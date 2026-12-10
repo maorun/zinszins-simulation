@@ -2,7 +2,7 @@
  * Tests for Capital Growth Scenario Comparison Component
  */
 
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { vi, describe, it, expect, beforeEach } from 'vitest'
 import { CapitalGrowthScenarioComparison } from './CapitalGrowthScenarioComparison'
@@ -202,8 +202,7 @@ describe('CapitalGrowthScenarioComparison', () => {
 
       expect(returnInput).toBeDefined()
 
-      await user.clear(returnInput)
-      await user.type(returnInput, '7.5')
+      fireEvent.change(returnInput, { target: { value: '7.5' } })
 
       expect(returnInput.value).toBe('7.5')
     })

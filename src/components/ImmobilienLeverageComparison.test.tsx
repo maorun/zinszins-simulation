@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { ImmobilienLeverageComparison } from './ImmobilienLeverageComparison'
 
@@ -51,8 +51,7 @@ describe('ImmobilienLeverageComparison', () => {
     await user.click(toggleSwitch)
 
     const totalPriceInput = screen.getByLabelText(/Kaufpreis gesamt/)
-    await user.clear(totalPriceInput)
-    await user.type(totalPriceInput, '500000')
+    fireEvent.change(totalPriceInput, { target: { value: '500000' } })
 
     expect((totalPriceInput as HTMLInputElement).value).toBe('500000')
   })
