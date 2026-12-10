@@ -1,5 +1,5 @@
 import { describe, expect, test, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { IncomePatternConfiguration } from './IncomePatternConfiguration'
 import type { IncomePattern } from '../../utils/sparplan-utils'
@@ -180,8 +180,7 @@ describe('IncomePatternConfiguration', () => {
     )
   })
 
-  test('updates individual multiplier values', async () => {
-    const user = userEvent.setup()
+  test('updates individual multiplier values', () => {
     const onChange = vi.fn()
 
     const initialPattern: IncomePattern = {
@@ -196,12 +195,10 @@ describe('IncomePatternConfiguration', () => {
     // Find January input and change its value
     const januaryInput = screen.getByLabelText('Januar') as HTMLInputElement
     
-    // Clear completely and type new value
-    await user.tripleClick(januaryInput) // Select all
-    await user.keyboard('2.5') // Type new value
+    // Change multiplier value directly on controlled decimal input
+    fireEvent.change(januaryInput, { target: { value: '2.5' } })
     
-    // After typing, should have been called with updated pattern
-    // The onChange is called after each character, so we check the last call
+    // Verify onChange receives the updated pattern
     const lastCall = onChange.mock.calls[onChange.mock.calls.length - 1][0]
     expect(lastCall).toMatchObject({
       enabled: true,

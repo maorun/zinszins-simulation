@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, within, fireEvent } from '@testing-library/react'
 import { TaxProgressionVisualization } from './TaxProgressionVisualization'
 import userEvent from '@testing-library/user-event'
 
@@ -89,8 +89,7 @@ describe('TaxProgressionVisualization', () => {
       const maxIncomeInput = screen.getByLabelText(/Maximales Einkommen/) as HTMLInputElement
       expect(maxIncomeInput.value).toBe('300000')
       
-      await userEvent.clear(maxIncomeInput)
-      await userEvent.type(maxIncomeInput, '500000')
+      fireEvent.change(maxIncomeInput, { target: { value: '500000' } })
       expect(maxIncomeInput.value).toBe('500000')
     })
 

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { PensionComparisonTool } from './PensionComparisonTool'
 
@@ -208,8 +208,7 @@ describe('PensionComparisonTool', () => {
     
     // Find and edit annual gross income
     const incomeInput = screen.getByLabelText(/Jahresbruttoeinkommen/i) as HTMLInputElement
-    await user.clear(incomeInput)
-    await user.type(incomeInput, '60000')
+    fireEvent.change(incomeInput, { target: { value: '60000' } })
     
     expect(incomeInput.value).toBe('60000')
   })

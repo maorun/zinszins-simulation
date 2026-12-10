@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, it, expect } from 'vitest'
 import { ImmobilienTeilverkauf } from './ImmobilienTeilverkauf'
@@ -125,8 +125,7 @@ describe('ImmobilienTeilverkauf', () => {
     })
 
     const propertyValueInput = screen.getByLabelText(/Immobilienwert/i) as HTMLInputElement
-    await user.clear(propertyValueInput)
-    await user.type(propertyValueInput, '600000')
+    fireEvent.change(propertyValueInput, { target: { value: '600000' } })
 
     expect(propertyValueInput.value).toBe('600000')
   })

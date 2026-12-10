@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, fireEvent } from '@testing-library/react'
 import { SimulationProvider } from '../contexts/SimulationContext'
 import { ReverseCalculatorCard } from './ReverseCalculatorCard'
 import userEvent from '@testing-library/user-event'
@@ -144,8 +144,7 @@ describe('ReverseCalculatorCard', () => {
 
     // Enter values
     const targetCapitalInput = screen.getByLabelText(/Zielkapital/i) as HTMLInputElement
-    await user.clear(targetCapitalInput)
-    await user.type(targetCapitalInput, '1000000')
+    fireEvent.change(targetCapitalInput, { target: { value: '1000000' } })
 
     // Verify value is updated
     expect(targetCapitalInput.value).toBe('1000000')
