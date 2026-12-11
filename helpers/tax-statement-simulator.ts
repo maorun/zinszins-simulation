@@ -6,7 +6,7 @@
  * The statement helps users understand their tax documents and prepare for tax filing.
  */
 
-import type { SimulationResult } from '../src/utils/simulate'
+import type { SimulationResult } from '../src/domain/types/simulation'
 
 /**
  * Annual tax statement data structure matching German tax certificates

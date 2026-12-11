@@ -1,68 +1,7 @@
-import {
-  type WithdrawalStrategy,
-  type MonthlyWithdrawalConfig,
-  type InflationConfig,
-  type DynamicWithdrawalConfig,
-  type BucketStrategyConfig,
-  type RMDConfig,
-  type SteueroptimierteEntnahmeConfig,
-} from '../../helpers/withdrawal'
-import type { ReturnConfiguration } from './random-returns'
-import type { WithdrawalFrequency } from './config-storage'
-import type { StatutoryPensionConfig } from '../../helpers/statutory-pension'
-
-/**
- * Configuration for a single withdrawal segment (time period)
- */
-export type WithdrawalSegment = {
-  /** Unique identifier for the segment */
-  id: string
-  /** Display name for the segment */
-  name: string
-  /** Start year of the segment (inclusive) */
-  startYear: number
-  /** End year of the segment (inclusive) */
-  endYear: number
-  /** Withdrawal strategy for this segment */
-  strategy: WithdrawalStrategy
-  /** Withdrawal frequency for this segment */
-  withdrawalFrequency: WithdrawalFrequency
-  /** Return configuration for this segment */
-  returnConfig: ReturnConfiguration
-  /** Custom withdrawal percentage (for variabel_prozent strategy) */
-  customPercentage?: number
-  /** Monthly withdrawal configuration (for monatlich_fest strategy) */
-  monthlyConfig?: MonthlyWithdrawalConfig
-  /** Inflation configuration for this segment */
-  inflationConfig?: InflationConfig
-  /** Dynamic withdrawal configuration (for dynamisch strategy) */
-  dynamicConfig?: DynamicWithdrawalConfig
-  /** Bucket strategy configuration (for bucket_strategie strategy) */
-  bucketConfig?: BucketStrategyConfig
-  /** RMD configuration (for rmd strategy) */
-  rmdConfig?: RMDConfig
-  /** Steueroptimierte Entnahme configuration (for steueroptimiert strategy) */
-  steuerOptimierteConfig?: SteueroptimierteEntnahmeConfig
-  /** Whether taxes should reduce capital for this segment */
-  steuerReduzierenEndkapital?: boolean
-}
-
-/**
- * Configuration for segmented withdrawal strategy
- */
-export type SegmentedWithdrawalConfig = {
-  /** Array of withdrawal segments ordered by time */
-  segments: WithdrawalSegment[]
-  /** Global tax rate applied to all segments */
-  taxRate: number
-  /** Global tax allowance configuration */
-  freibetragPerYear?: { [year: number]: number }
-  /** Statutory pension configuration (applies to all segments) */
-  statutoryPensionConfig?: StatutoryPensionConfig
-  /** Church tax configuration */
-  kirchensteuerAktiv?: boolean
-  kirchensteuersatz?: number
-}
+import type { WithdrawalStrategy, MonthlyWithdrawalConfig, InflationConfig } from '../../helpers/withdrawal'
+import type { ReturnConfiguration } from '../domain/types/returns'
+import type { WithdrawalFrequency, WithdrawalSegment, SegmentedWithdrawalConfig } from '../domain/types/withdrawal'
+export type { WithdrawalSegment, SegmentedWithdrawalConfig } from '../domain/types/withdrawal'
 
 /**
  * Validate segment date ranges

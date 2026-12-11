@@ -17,7 +17,7 @@
  */
 
 import { GERMAN_TAX_CONSTANTS, getBasiszinsForYear } from './steuer'
-import type { BasiszinsConfiguration } from '../src/services/bundesbank-api'
+import type { BasiszinsConfiguration } from '../src/domain/types/basiszins'
 
 /**
  * Child's tax allowances for 2024 (German tax law)

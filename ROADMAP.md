@@ -53,15 +53,6 @@ No open entry.
 - **Goal:** Update the packages with a patched version. Set `vulnerabilityAlerts` in `renovate.json` so that Renovate opens a pull request at once for a new alert. Start with the runtime packages and the critical alert.
 - **Acceptance test:** `npm audit --omit=dev` reports no critical and no high finding. `npm run build`, `npm run lint`, `npm run typecheck` and `npm test` pass. The Dependabot page shows no open critical alert.
 
-### Architecture step 3: Move the shared domain types into `src/domain/types/`
-
-- **Rank:** Maintenance model. Total 28/40 (reach 8, safety 6, speed 5, unblocks 9). Effort M. Estimate.
-- **Area:** architecture, tech-debt.
-- **Code:** new folder `src/domain/types/`, `src/services/bundesbank-api.ts`, `src/utils/config-storage.ts`, `src/utils/sparplan-utils.ts`, `src/utils/simulate.ts`, `src/utils/random-returns.tsx`, `src/utils/segmented-withdrawal.tsx`, `src/utils/tax-constants.ts`.
-- **Problem:** 14 files in `helpers/` import from `src/`. `helpers/` and `src/` have a circular dependency. Run `rg -l "from '\.\./src" helpers` for the list.
-- **Goal:** Move each type that `helpers/` imports from `src/` into one file in `src/domain/types/`, for example `BasiszinsConfiguration`, `WithdrawalFrequency`, `SparplanElement`, `RelationshipType`, `CreditTerms`, `SimulationResult`, `ReturnConfiguration` and `WithdrawalSegment`. Move `FREIBETRAG_CONSTANTS` to `src/domain/tax-constants.ts`. Re-export each moved name from its old file, so that no other import changes. Import the new files in `helpers/`.
-- **Acceptance test:** `rg "from '\.\./src/(utils|services|contexts)" helpers -g '!*.test.*'` finds no match. The golden master test passes.
-
 ### Architecture step 4: Move `helpers/` into `src/domain/`
 
 - **Rank:** Maintenance model. Total 28/40 (reach 10, safety 5, speed 6, unblocks 7). Effort M. Estimate.

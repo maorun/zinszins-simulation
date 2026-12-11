@@ -1,4 +1,4 @@
-import type { BasiszinsConfiguration } from '../src/services/bundesbank-api'
+import type { BasiszinsConfiguration } from '../src/domain/types/basiszins'
 
 // German tax constants (as of 2024)
 export const GERMAN_TAX_CONSTANTS = {
