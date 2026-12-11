@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { PartTimeRetirementWorkConfiguration } from './PartTimeRetirementWorkConfiguration'
-import { createDefaultPartTimeRetirementWorkConfig } from '../../helpers/part-time-retirement-work'
+import { createDefaultPartTimeRetirementWorkConfig } from '@domain/part-time-retirement-work'
 
 describe('PartTimeRetirementWorkConfiguration', () => {
   const defaultProps = {

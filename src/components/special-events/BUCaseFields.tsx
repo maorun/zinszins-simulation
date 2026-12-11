@@ -4,7 +4,7 @@ import { Input } from '../ui/input'
 import { Label } from '../ui/label'
 import { Switch } from '../ui/switch'
 import { generateFormId } from '../../utils/unique-id'
-import { getErtragsanteil, calculateAgeAtBUStart } from '../../../helpers/bu-case'
+import { getErtragsanteil, calculateAgeAtBUStart } from '@domain/bu-case'
 import type { EventFormValues } from './EventFormFields'
 
 interface BUCaseFieldsProps {

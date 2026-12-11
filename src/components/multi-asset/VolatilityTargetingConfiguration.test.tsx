@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { VolatilityTargetingConfiguration } from './VolatilityTargetingConfiguration'
-import { createDefaultVolatilityTargetingConfig } from '../../../helpers/volatility-targeting'
+import { createDefaultVolatilityTargetingConfig } from '@domain/volatility-targeting'
 
 describe('VolatilityTargetingConfiguration', () => {
   it('renders with default config', () => {

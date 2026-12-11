@@ -1,4 +1,4 @@
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 import { useWithdrawalModals } from './useWithdrawalModals'
 import { useHealthCareInsuranceHandlers } from './useHealthCareInsuranceHandlers'
 import { useWithdrawalVariablesProps } from './useWithdrawalVariablesProps'

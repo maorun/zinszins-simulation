@@ -2,7 +2,7 @@ import type { ChangeEvent } from 'react'
 import { Label } from '../ui/label'
 import { Input } from '../ui/input'
 import { RadioTile, RadioTileGroup } from '../ui/radio-tile'
-import type { EMRenteConfig } from '../../../helpers/em-rente'
+import type { EMRenteConfig } from '@domain/em-rente'
 
 interface EMRenteMainConfigurationProps {
   config: EMRenteConfig

@@ -7,7 +7,7 @@ import { PensionComparisonResults } from './pension-comparison/PensionComparison
 import {
   comparePensionTypes,
   type PensionComparisonConfig,
-} from '../../helpers/pension-comparison'
+} from '@domain/pension-comparison'
 
 /**
  * Info message explaining pension comparison

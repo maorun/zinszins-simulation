@@ -8,7 +8,7 @@ import { ChevronDown, ChevronUp } from 'lucide-react'
 import {
   type CareInsuranceConfig,
   createDefaultCareInsuranceConfig,
-} from '../../helpers/care-insurance'
+} from '@domain/care-insurance'
 import { generateFormId } from '../utils/unique-id'
 
 interface CareInsuranceConfigurationProps {

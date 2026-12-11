@@ -1,4 +1,4 @@
-import type { WithdrawalStrategy, MonthlyWithdrawalConfig, InflationConfig } from '../../helpers/withdrawal'
+import type { WithdrawalStrategy, MonthlyWithdrawalConfig, InflationConfig } from '@domain/withdrawal'
 import type { ReturnConfiguration } from '../domain/types/returns'
 import type { WithdrawalFrequency, WithdrawalSegment, SegmentedWithdrawalConfig } from '../domain/types/withdrawal'
 export type { WithdrawalSegment, SegmentedWithdrawalConfig } from '../domain/types/withdrawal'

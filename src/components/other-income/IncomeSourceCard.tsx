@@ -1,5 +1,5 @@
 import { Card, CardContent } from '../ui/card'
-import type { OtherIncomeSource } from '../../../helpers/other-income'
+import type { OtherIncomeSource } from '@domain/other-income'
 import { IncomeSourceBadges } from './IncomeSourceBadges'
 import { IncomeSourceDetails } from './IncomeSourceDetails'
 import { IncomeSourceActions } from './IncomeSourceActions'

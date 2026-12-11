@@ -1,7 +1,7 @@
 import { TrendingUp, TrendingDown, Calendar } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card'
 import { Alert, AlertDescription } from '../ui/alert'
-import type { ComparisonSummary } from '../../../helpers/eigenheim-vs-miete'
+import type { ComparisonSummary } from '@domain/eigenheim-vs-miete'
 
 interface ComparisonResultsDisplayProps {
   summary: ComparisonSummary

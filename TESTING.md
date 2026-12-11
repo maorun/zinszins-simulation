@@ -211,7 +211,7 @@ Unit-Tests testen einzelne Funktionen und Module isoliert.
 #### Beispiel: Helper-Funktionen
 
 ```typescript
-// helpers/steuer.test.ts
+// src/domain/steuer.test.ts
 import { describe, it, expect } from 'vitest'
 import { calculateVorabpauschale } from './steuer'
 
@@ -451,7 +451,7 @@ Dies generiert einen detaillierten Coverage-Report in `coverage/`.
 
 ### Wichtige Bereiche für Coverage
 
-1. **Finanzielle Berechnungen** (helpers/):
+1. **Finanzielle Berechnungen** (src/domain/):
    - Vorabpauschale-Berechnung
    - Zinseszins-Simulation
    - Entnahme-Strategien

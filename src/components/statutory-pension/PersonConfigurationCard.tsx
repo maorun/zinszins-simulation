@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import { CollapsibleCard, CollapsibleCardHeader, CollapsibleCardContent } from '../ui/collapsible-card'
-import type { IndividualStatutoryPensionConfig } from '../../../helpers/statutory-pension'
+import type { IndividualStatutoryPensionConfig } from '@domain/statutory-pension'
 
 interface PersonPensionConfigurationProps {
   config: IndividualStatutoryPensionConfig

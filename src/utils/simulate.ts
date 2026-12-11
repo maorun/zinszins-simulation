@@ -1,10 +1,10 @@
 import type { SparplanElement } from '../utils/sparplan-utils'
-import { getBasiszinsForYear, calculateVorabpauschaleDetailed, performGuenstigerPruefung } from '../../helpers/steuer'
+import { getBasiszinsForYear, calculateVorabpauschaleDetailed, performGuenstigerPruefung } from '@domain/steuer'
 import { type ReturnConfiguration, generateRandomReturns } from './random-returns'
 import type { BasiszinsConfiguration } from '../services/bundesbank-api'
 import { getHistoricalReturns } from './historical-data'
 import { calculateRealValue } from './inflation-adjustment'
-import { generateMultiAssetReturns } from '../../helpers/multi-asset-calculations'
+import { generateMultiAssetReturns } from '@domain/multi-asset-calculations'
 import {
   type LossAccountState,
   type RealizedLossesConfig,
@@ -12,8 +12,8 @@ import {
   calculateLossOffset,
   createInitialLossAccountState,
   createDefaultRealizedLosses,
-} from '../../helpers/loss-offset-accounts'
-import { calculateDynamicSavingsRate } from '../../helpers/dynamic-savings-rate'
+} from '@domain/loss-offset-accounts'
+import { calculateDynamicSavingsRate } from '@domain/dynamic-savings-rate'
 import {
   SimulationAnnual,
   type VorabpauschaleDetails,

@@ -2,14 +2,14 @@ import { useMemo } from 'react'
 import { Input } from '../ui/input'
 import { Label } from '../ui/label'
 import { Card } from '../ui/card'
-import type { OtherIncomeSource } from '../../../helpers/other-income'
+import type { OtherIncomeSource } from '@domain/other-income'
 import { generateFormId } from '../../utils/unique-id'
 import {
   createStandardEducationPath,
   createVocationalEducationPath,
   getEducationPhaseDisplayName,
   type ChildrenEducationConfig,
-} from '../../../helpers/children-education'
+} from '@domain/children-education'
 
 interface ChildrenEducationConfigSectionProps {
   editingSource: OtherIncomeSource

@@ -1,4 +1,4 @@
-import type { PropertyFinancingConfig } from '../../../helpers/immobilien-leverage'
+import type { PropertyFinancingConfig } from '@domain/immobilien-leverage'
 import { PriceFields, IncomeFields } from './BasicPropertyFields'
 import { TaxAndFinancingFields } from './TaxAndFinancingFields'
 

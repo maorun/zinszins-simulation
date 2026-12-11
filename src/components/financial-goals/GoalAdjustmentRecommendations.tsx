@@ -1,5 +1,5 @@
 import { AlertCircle, TrendingUp, Calendar, Target, DollarSign, Minimize2 } from 'lucide-react'
-import { type AdjustmentRecommendation, type AdjustmentType, type AdjustmentSeverity } from '../../../helpers/goal-adjustments'
+import { type AdjustmentRecommendation, type AdjustmentType, type AdjustmentSeverity } from '@domain/goal-adjustments'
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card'
 import { Alert, AlertDescription } from '../ui/alert'
 import type { ReactElement } from 'react'

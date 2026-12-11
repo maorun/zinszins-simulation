@@ -1,7 +1,7 @@
 import { Input } from '../ui/input'
 import { Label } from '../ui/label'
 import { Switch } from '../ui/switch'
-import type { OtherIncomeSource, ElterngeldConfig } from '../../../helpers/other-income'
+import type { OtherIncomeSource, ElterngeldConfig } from '@domain/other-income'
 import { useFormId } from '../../utils/unique-id'
 
 interface ElterngeldConfigSectionProps {

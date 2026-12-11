@@ -5,7 +5,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { LossOffsetDisplay, LossOffsetDetailedView } from './LossOffsetDisplay'
-import type { LossOffsetResult } from '../../helpers/loss-offset-accounts'
+import type { LossOffsetResult } from '@domain/loss-offset-accounts'
 
 describe('LossOffsetDisplay', () => {
   const mockLossOffsetResult: LossOffsetResult = {

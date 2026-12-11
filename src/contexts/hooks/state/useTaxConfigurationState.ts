@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { ExtendedSavedConfiguration } from '../../helpers/config-types'
-import type { AssetClass } from '../../../../helpers/asset-class'
-import type { BankAccount } from '../../../../helpers/freistellungsauftrag-optimization'
+import type { AssetClass } from '@domain/asset-class'
+import type { BankAccount } from '@domain/freistellungsauftrag-optimization'
 
 export interface TaxConfigurationStateConfig {
   extendedInitialConfig: ExtendedSavedConfiguration

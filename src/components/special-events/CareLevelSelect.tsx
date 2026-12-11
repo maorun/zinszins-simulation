@@ -1,5 +1,5 @@
 import { Label } from '../ui/label'
-import { DEFAULT_CARE_LEVELS, type CareLevel } from '../../../helpers/care-cost-simulation'
+import { DEFAULT_CARE_LEVELS, type CareLevel } from '@domain/care-cost-simulation'
 import type { EventFormValues } from './EventFormFields'
 
 interface CareLevelSelectProps {

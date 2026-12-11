@@ -9,7 +9,7 @@
  * but the tax optimization opportunities differ based on how capital gains are distributed.
  */
 
-import { FREIBETRAG_CONSTANTS } from '../src/domain/tax-constants'
+import { FREIBETRAG_CONSTANTS } from '@domain/tax-constants'
 
 export type AccountStructure = 'separate' | 'joint'
 

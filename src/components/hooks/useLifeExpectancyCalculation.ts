@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from 'react'
-import { calculateEndOfLifeYear, calculateCurrentAge } from '../../../helpers/life-expectancy'
-import { calculateJointLifeExpectancy } from '../../../helpers/rmd-tables'
+import { calculateEndOfLifeYear, calculateCurrentAge } from '@domain/life-expectancy'
+import { calculateJointLifeExpectancy } from '@domain/rmd-tables'
 
 type PlanningMode = 'individual' | 'couple'
 type Gender = 'male' | 'female'

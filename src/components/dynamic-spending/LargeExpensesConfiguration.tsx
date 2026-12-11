@@ -4,7 +4,7 @@ import { Button } from '../ui/button'
 import { Badge } from '../ui/badge'
 import { Plus, Trash2 } from 'lucide-react'
 import { Alert, AlertDescription } from '../ui/alert'
-import { type LargeExpense, getExpenseCategoryNameGerman } from '../../../helpers/dynamic-spending'
+import { type LargeExpense, getExpenseCategoryNameGerman } from '@domain/dynamic-spending'
 
 interface LargeExpensesConfigurationProps {
   largeExpenses: LargeExpense[]

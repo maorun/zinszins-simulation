@@ -2,7 +2,7 @@ import { InfoPanel } from './InfoPanel'
 import { WarningPanel } from './WarningPanel'
 import { EnableDisableControl } from './EnableDisableControl'
 import { EnabledScenarioSection } from './EnabledScenarioSection'
-import type { InflationScenario, InflationScenarioId } from '../../../helpers/inflation-scenarios'
+import type { InflationScenario, InflationScenarioId } from '@domain/inflation-scenarios'
 
 interface InflationScenarioContentProps {
   isEnabled: boolean

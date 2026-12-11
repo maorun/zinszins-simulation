@@ -1,6 +1,6 @@
 import type { SimulationResult } from './simulate'
 import type { SparplanElement } from '../utils/sparplan-utils'
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
 import { getStrategyDisplayName } from './withdrawal-strategy-utils'
 

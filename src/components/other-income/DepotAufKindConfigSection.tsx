@@ -16,7 +16,7 @@ import {
   type DepotAufKindConfig,
   type ChildDepotAssetType,
   CHILD_TAX_ALLOWANCES,
-} from '../../../helpers/depot-auf-kind'
+} from '@domain/depot-auf-kind'
 import { formatCurrency } from '../../utils/currency'
 import { Info, TrendingUp, Shield, Calculator } from 'lucide-react'
 

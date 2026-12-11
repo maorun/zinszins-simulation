@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { IncomeSourceCard } from './IncomeSourceCard'
-import type { OtherIncomeSource } from '../../../helpers/other-income'
+import type { OtherIncomeSource } from '@domain/other-income'
 
 describe('IncomeSourceCard', () => {
   const mockSource: OtherIncomeSource = {

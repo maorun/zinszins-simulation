@@ -6,7 +6,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { GeographicDiversificationConfiguration } from './GeographicDiversificationConfiguration'
-import { createDefaultGeographicDiversificationConfig } from '../../../helpers/geographic-diversification'
+import { createDefaultGeographicDiversificationConfig } from '@domain/geographic-diversification'
 
 describe('GeographicDiversificationConfiguration', () => {
   it('renders the main switch', () => {

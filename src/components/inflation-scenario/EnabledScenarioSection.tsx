@@ -1,7 +1,7 @@
 import { ScenarioSelector } from './ScenarioSelector'
 import { YearSlider } from './YearSlider'
 import { ScenarioDetailsCard } from './ScenarioDetailsCard'
-import type { InflationScenario, InflationScenarioId } from '../../../helpers/inflation-scenarios'
+import type { InflationScenario, InflationScenarioId } from '@domain/inflation-scenarios'
 import { formatPercent } from './utils'
 
 interface EnabledScenarioSectionProps {

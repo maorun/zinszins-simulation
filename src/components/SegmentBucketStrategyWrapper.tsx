@@ -1,6 +1,6 @@
 import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
 import { BucketStrategyConfiguration } from './bucket-strategy/BucketStrategyConfiguration'
-import type { BucketSubStrategy } from '../../helpers/withdrawal'
+import type { BucketSubStrategy } from '@domain/withdrawal'
 
 interface Props {
   segment: WithdrawalSegment

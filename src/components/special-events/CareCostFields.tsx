@@ -5,7 +5,7 @@ import type { EventFormValues } from './EventFormFields'
 import { CareCostInfoBox } from './CareCostInfoBox'
 import { CareLevelSelect } from './CareLevelSelect'
 import { CareCostInputFields } from './CareCostInputFields'
-import { DEFAULT_CARE_LEVELS } from '../../../helpers/care-cost-simulation'
+import { DEFAULT_CARE_LEVELS } from '@domain/care-cost-simulation'
 
 interface CareCostFieldsProps {
   formValues: EventFormValues

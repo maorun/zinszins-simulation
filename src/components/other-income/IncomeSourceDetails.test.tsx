@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { IncomeSourceDetails } from './IncomeSourceDetails'
-import type { OtherIncomeSource } from '../../../helpers/other-income'
+import type { OtherIncomeSource } from '@domain/other-income'
 
 describe('IncomeSourceDetails', () => {
   const createMockSource = (overrides?: Partial<OtherIncomeSource>): OtherIncomeSource => ({

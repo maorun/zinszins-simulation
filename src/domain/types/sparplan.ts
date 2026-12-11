@@ -1,5 +1,5 @@
 import type { SimulationResult } from './simulation'
-import type { DynamicSavingsRateConfig } from '../../../helpers/dynamic-savings-rate'
+import type { DynamicSavingsRateConfig } from '@domain/dynamic-savings-rate'
 
 export type RelationshipType =
   | 'spouse' // Ehegatte - €500,000 exemption

@@ -1,4 +1,4 @@
-import type { PensionComparisonResult, PensionTypeComparison } from '../../../helpers/pension-comparison'
+import type { PensionComparisonResult, PensionTypeComparison } from '@domain/pension-comparison'
 import { formatCurrency } from '../../utils/currency'
 
 interface PensionComparisonResultsProps {

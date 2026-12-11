@@ -1,6 +1,6 @@
 import React, { type ReactElement } from 'react'
 import { Activity, AlertTriangle, Award } from 'lucide-react'
-import type { PortfolioPerformanceMetrics } from '../../../helpers/portfolio-performance'
+import type { PortfolioPerformanceMetrics } from '@domain/portfolio-performance'
 
 /**
  * Metric card component

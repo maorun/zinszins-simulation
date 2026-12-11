@@ -1,4 +1,4 @@
-import { getReserveAllocationRecommendation, type ReserveStrategy } from '../../../helpers/emergency-fund'
+import { getReserveAllocationRecommendation, type ReserveStrategy } from '@domain/emergency-fund'
 import { formatCurrency } from '../../utils/currency'
 import { Wallet, Landmark, TrendingUp, type LucideIcon } from 'lucide-react'
 

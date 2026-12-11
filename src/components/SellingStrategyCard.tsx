@@ -9,7 +9,7 @@ import {
   getDefaultSellingStrategyConfig,
   type InvestmentLot,
   type SellingStrategyConfig,
-} from '../../helpers/selling-strategy'
+} from '@domain/selling-strategy'
 import { SellingStrategyConfigForm } from './selling-strategy/SellingStrategyConfigForm'
 import { SellingStrategyResults } from './selling-strategy/SellingStrategyResults'
 import { SellingStrategyComparison } from './selling-strategy/SellingStrategyComparison'

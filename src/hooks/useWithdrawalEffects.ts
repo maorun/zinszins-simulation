@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
 
 interface WithdrawalData {

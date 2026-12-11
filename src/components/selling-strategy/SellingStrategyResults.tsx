@@ -1,5 +1,5 @@
 import { formatCurrency } from '../../utils/currency'
-import type { SellingStrategyConfig, SellingStrategyResult } from '../../../helpers/selling-strategy'
+import type { SellingStrategyConfig, SellingStrategyResult } from '@domain/selling-strategy'
 
 interface SellingStrategyResultsProps {
   result: SellingStrategyResult | null

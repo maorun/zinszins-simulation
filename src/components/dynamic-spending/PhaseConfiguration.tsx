@@ -2,7 +2,7 @@ import { Label } from '../ui/label'
 import { Input } from '../ui/input'
 import { Badge } from '../ui/badge'
 import { type ReactNode, useMemo } from 'react'
-import { type RetirementPhaseConfig, getPhaseNameGerman, getPhaseDescriptionGerman } from '../../../helpers/dynamic-spending'
+import { type RetirementPhaseConfig, getPhaseNameGerman, getPhaseDescriptionGerman } from '@domain/dynamic-spending'
 import { generateFormId } from '../../utils/unique-id'
 
 interface PhaseConfigurationProps {

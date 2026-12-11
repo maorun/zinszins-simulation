@@ -28,7 +28,7 @@ export function useMultiAssetState(config: MultiAssetStateConfig) {
 }
 
 function createConservativeConfig(
-  defaultConfig: import('../../../../helpers/multi-asset-portfolio').MultiAssetPortfolioConfig,
+  defaultConfig: import('@domain/multi-asset-portfolio').MultiAssetPortfolioConfig,
 ) {
   return {
     ...defaultConfig,

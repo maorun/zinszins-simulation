@@ -1,7 +1,7 @@
 import { Label } from '../ui/label'
 import { RadioTileGroup, RadioTile } from '../ui/radio-tile'
 import { formatCurrency } from '../../utils/currency'
-import { type CareLevel, DEFAULT_CARE_LEVELS } from '../../../helpers/care-cost-simulation'
+import { type CareLevel, DEFAULT_CARE_LEVELS } from '@domain/care-cost-simulation'
 
 interface CareLevelSelectorProps {
   careLevel: CareLevel

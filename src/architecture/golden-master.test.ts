@@ -11,8 +11,8 @@
  * The architecture steps in ROADMAP.md must not change these snapshots.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
-import { getPredefinedScenarios } from '../../helpers/predefined-scenarios'
-import { calculateWithdrawal } from '../../helpers/withdrawal'
+import { getPredefinedScenarios } from '@domain/predefined-scenarios'
+import { calculateWithdrawal } from '@domain/withdrawal'
 import type { ReturnConfiguration } from '../utils/random-returns'
 import { simulate } from '../utils/simulate'
 import { convertSparplanToElements } from '../utils/sparplan-utils'

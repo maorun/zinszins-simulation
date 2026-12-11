@@ -5,7 +5,7 @@ import {
   areSeparateAccountsWorthwhile,
   type PartnerCapitalGains,
 } from './account-type-comparison'
-import { FREIBETRAG_CONSTANTS } from '../src/utils/tax-constants'
+import { FREIBETRAG_CONSTANTS } from '~/utils/tax-constants'
 
 describe('account-type-comparison', () => {
   const DEFAULT_TAX_RATE = 26.375

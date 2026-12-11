@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { applyBlackSwanEvent, type BlackSwanEvent, type BlackSwanEventId } from '../../../helpers/black-swan-events'
+import { applyBlackSwanEvent, type BlackSwanEvent, type BlackSwanEventId } from '@domain/black-swan-events'
 
 /**
  * Helper function to apply event and trigger callback

@@ -1,6 +1,6 @@
 import { useEffect, useCallback } from 'react'
-import type { CoupleStatutoryPensionConfig } from '../../../helpers/statutory-pension'
-import type { CareCostConfiguration } from '../../../helpers/care-cost-simulation'
+import type { CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
+import type { CareCostConfiguration } from '@domain/care-cost-simulation'
 import { useEndOfLifeSync } from './effects/useEndOfLifeSync'
 import { useFreibetragSync } from './effects/useFreibetragSync'
 import { usePensionConfigSync } from './effects/usePensionConfigSync'

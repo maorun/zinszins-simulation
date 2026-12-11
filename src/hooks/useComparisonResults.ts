@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import type { SparplanElement } from '../utils/sparplan-utils'
-import type { StatutoryPensionConfig } from '../../helpers/statutory-pension'
+import type { StatutoryPensionConfig } from '@domain/statutory-pension'
 import type { WithdrawalConfiguration, ComparisonStrategy } from '../utils/config-storage'
 import { useSimulation } from '../contexts/useSimulation'
 import { calculateComparisonStrategy } from './useWithdrawalCalculations.helpers'

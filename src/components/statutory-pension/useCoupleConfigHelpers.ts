@@ -3,7 +3,7 @@ import {
   type CoupleStatutoryPensionConfig,
   type IndividualStatutoryPensionConfig,
   createDefaultCoupleStatutoryPensionConfig,
-} from '../../../helpers/statutory-pension'
+} from '@domain/statutory-pension'
 
 export function useInitialConfig(
   config: CoupleStatutoryPensionConfig | null,

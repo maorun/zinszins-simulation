@@ -4,7 +4,7 @@ import { CouplePreviewDisplay } from './health-insurance/CouplePreviewDisplay'
 import { IndividualPreviewDisplay } from './health-insurance/IndividualPreviewDisplay'
 import { DisabledStateView } from './health-insurance/DisabledStateView'
 import { HealthCareInsuranceCard } from './health-insurance/HealthCareInsuranceCard'
-import type { HealthCareInsuranceYearResult } from '../../helpers/health-care-insurance'
+import type { HealthCareInsuranceYearResult } from '@domain/health-care-insurance'
 
 interface HealthCareInsuranceFormValues {
   enabled: boolean

@@ -13,7 +13,7 @@ import { Input } from './ui/input'
 import {
   validateDynamicSavingsConfig,
   type DynamicSavingsRateConfig,
-} from '../../helpers/dynamic-savings-rate'
+} from '@domain/dynamic-savings-rate'
 import { generateFormId } from '../utils/unique-id'
 import { TrendingUp, AlertCircle } from 'lucide-react'
 

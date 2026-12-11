@@ -1604,7 +1604,7 @@ Dieses Dokument enthält die detaillierten Beschreibungen aller implementierten 
     - **Allowance Optimization**: Maximale Nutzung von Sparerpauschbetrag (€1.000/€2.000) und Grundfreibetrag (€11.604/€23.208)
     - **Teilfreistellung**: Automatische Berücksichtigung der 30% Teilfreistellung für Aktienfonds im Depot
     - **Comparison Capability**: Vergleich optimierte vs. naive Entnahme mit detaillierter Steuerersparnis-Berechnung
-    - **Programmatische API**: Verfügbar über `helpers/multi-source-tax-optimization.ts` für Integration
+    - **Programmatische API**: Verfügbar über `src/domain/multi-source-tax-optimization.ts` für Integration
     - **Vollständig getestet**: 23 Tests mit 100% Pass-Rate, umfasst Single-Source, Multi-Source, Edge Cases und realistische Szenarien
 - **Monatliche Entnahme-Strategien** - Feste monatliche Entnahmen mit Inflationsanpassung und Anzeige realer Kaufkraft
 - **Variable Renditen** - Jahr-für-Jahr konfigurierbare Renditen für die Entnahmephase

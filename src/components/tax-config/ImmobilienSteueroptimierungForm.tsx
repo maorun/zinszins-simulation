@@ -3,7 +3,7 @@ import { Label } from '../ui/label'
 import { Input } from '../ui/input'
 import { Switch } from '../ui/switch'
 import { generateFormId } from '../../utils/unique-id'
-import type { RentalPropertyConfig } from '../../../helpers/immobilien-steueroptimierung'
+import type { RentalPropertyConfig } from '@domain/immobilien-steueroptimierung'
 
 interface ImmobilienSteueroptimierungFormProps {
   config: RentalPropertyConfig

@@ -1,4 +1,4 @@
-import type { CreditTerms } from '../src/domain/types/sparplan'
+import type { CreditTerms } from '@domain/types/sparplan'
 
 /**
  * Calculate monthly payment for a loan using the standard loan payment formula

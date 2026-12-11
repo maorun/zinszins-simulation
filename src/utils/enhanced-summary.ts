@@ -1,4 +1,4 @@
-import { calculateWithdrawal, type WithdrawalResult } from '../../helpers/withdrawal'
+import { calculateWithdrawal, type WithdrawalResult } from '@domain/withdrawal'
 import { getEnhancedSummary } from './summary-utils'
 import type { SimulationData } from '../contexts/helpers/config-types'
 import type { WithdrawalConfiguration } from './config-storage'

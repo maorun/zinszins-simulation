@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { getBasiszinsForYear } from './steuer'
-import type { BasiszinsConfiguration } from '../src/services/bundesbank-api'
+import type { BasiszinsConfiguration } from '~/services/bundesbank-api'
 
 describe('Steuer Helper - Basiszins Configuration', () => {
   describe('getBasiszinsForYear', () => {

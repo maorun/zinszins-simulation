@@ -1,4 +1,4 @@
-import type { LeverageComparisonResults } from '../../../helpers/immobilien-leverage'
+import type { LeverageComparisonResults } from '@domain/immobilien-leverage'
 import { formatCurrency } from '../../utils/currency'
 
 function getRiskColor(riskLevel: string): string {

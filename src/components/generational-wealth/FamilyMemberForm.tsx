@@ -5,7 +5,7 @@ import { Input } from '../ui/input'
 import { Label } from '../ui/label'
 import { RadioTileGroup, RadioTile } from '../ui/radio-tile'
 import type { RelationshipType } from '../../utils/sparplan-utils'
-import { getRelationshipTypeLabel, INHERITANCE_TAX_EXEMPTIONS } from '../../../helpers/inheritance-tax'
+import { getRelationshipTypeLabel, INHERITANCE_TAX_EXEMPTIONS } from '@domain/inheritance-tax'
 import { formatCurrency } from '../../utils/currency'
 import { generateFormId } from '../../utils/unique-id'
 

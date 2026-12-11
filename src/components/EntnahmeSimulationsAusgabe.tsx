@@ -1,4 +1,4 @@
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 import type { SparplanElement } from '../utils/sparplan-utils'
 import { useEntnahmeSimulationData } from '../hooks/useEntnahmeSimulationData'
 import { WithdrawalVariablesCard } from './WithdrawalVariablesCard'

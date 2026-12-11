@@ -3,12 +3,12 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { useLifeExpectancyCalculation } from './useLifeExpectancyCalculation'
 
 // Mock the helper functions
-vi.mock('../../../helpers/life-expectancy', () => ({
+vi.mock('@domain/life-expectancy', () => ({
   calculateEndOfLifeYear: vi.fn((birthYear: number, expectedLifespan: number) => birthYear + expectedLifespan),
   calculateCurrentAge: vi.fn((birthYear: number) => new Date().getFullYear() - birthYear),
 }))
 
-vi.mock('../../../helpers/rmd-tables', () => ({
+vi.mock('@domain/rmd-tables', () => ({
   calculateJointLifeExpectancy: vi.fn(() => 30),
 }))
 

@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from 'react'
 import { Target } from 'lucide-react'
 import { useSimulation } from '../contexts/useSimulation'
-import { createDefaultGoal, updateMilestoneAchievements } from '../../helpers/financial-goals'
+import { createDefaultGoal, updateMilestoneAchievements } from '@domain/financial-goals'
 import { CollapsibleCard, CollapsibleCardContent, CollapsibleCardHeader } from './ui/collapsible-card'
 import { CardDescription } from './ui/card'
 import { GoalForm } from './financial-goals/GoalForm'

@@ -1,6 +1,6 @@
 import { Label } from '../ui/label'
 import { Slider } from '../ui/slider'
-import type { OtherIncomeSource } from '../../../helpers/other-income'
+import type { OtherIncomeSource } from '@domain/other-income'
 
 interface TaxRateSectionProps {
   editingSource: OtherIncomeSource

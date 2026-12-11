@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import type { ReturnMode } from '../../utils/random-returns'
-import type { MultiAssetPortfolioConfig } from '../../../helpers/multi-asset-portfolio'
+import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 
 interface UseReturnConfigurationHandlersParams {
   setReturnMode: (mode: ReturnMode) => void

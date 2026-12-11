@@ -1,6 +1,6 @@
 import { Label } from '../ui/label'
 import { Input } from '../ui/input'
-import type { PropertyFinancingConfig } from '../../../helpers/immobilien-leverage'
+import type { PropertyFinancingConfig } from '@domain/immobilien-leverage'
 import { formatCurrency } from '../../utils/currency'
 
 interface PriceFieldsProps {

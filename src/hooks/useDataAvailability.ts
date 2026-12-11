@@ -1,7 +1,7 @@
 import { useSimulation } from '../contexts/useSimulation'
 import { SimulationData } from '../contexts/helpers/config-types'
 import { WithdrawalConfiguration } from '../utils/config-storage'
-import { WithdrawalResult } from '../../helpers/withdrawal'
+import { WithdrawalResult } from '@domain/withdrawal'
 
 interface DataAvailability {
   hasSavingsData: boolean

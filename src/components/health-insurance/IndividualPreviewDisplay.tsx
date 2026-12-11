@@ -1,5 +1,5 @@
 import { formatCurrency } from '../../utils/currency'
-import type { HealthCareInsuranceYearResult } from '../../../helpers/health-care-insurance'
+import type { HealthCareInsuranceYearResult } from '@domain/health-care-insurance'
 
 interface IndividualPreviewDisplayProps {
   individualResults: HealthCareInsuranceYearResult

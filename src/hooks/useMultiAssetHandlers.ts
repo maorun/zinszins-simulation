@@ -3,15 +3,15 @@ import {
   type MultiAssetPortfolioConfig,
   type AssetClass,
   createDefaultMultiAssetConfig,
-} from '../../helpers/multi-asset-portfolio'
-import type { VolatilityTargetingConfig } from '../../helpers/volatility-targeting'
-import type { GlidePathConfig } from '../../helpers/glide-path'
-import type { Currency, CurrencyHedgingConfig } from '../../helpers/currency-risk'
-import type { ESGFilterConfig } from '../../helpers/esg-scoring'
+} from '@domain/multi-asset-portfolio'
+import type { VolatilityTargetingConfig } from '@domain/volatility-targeting'
+import type { GlidePathConfig } from '@domain/glide-path'
+import type { Currency, CurrencyHedgingConfig } from '@domain/currency-risk'
+import type { ESGFilterConfig } from '@domain/esg-scoring'
 import {
   type GeographicDiversificationConfig,
   createDefaultGeographicDiversificationConfig,
-} from '../../helpers/geographic-diversification'
+} from '@domain/geographic-diversification'
 
 interface UseMultiAssetHandlersProps {
   config: MultiAssetPortfolioConfig

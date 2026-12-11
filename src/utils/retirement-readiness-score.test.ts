@@ -6,7 +6,7 @@ import {
   type RetirementReadinessMetrics,
 } from './retirement-readiness-score'
 import type { EnhancedSummary } from './summary-utils'
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 
 describe('retirement-readiness-score', () => {
   describe('calculateRetirementReadinessScore', () => {

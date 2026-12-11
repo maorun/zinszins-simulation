@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { PflegezusatzversicherungConfigSection } from './PflegezusatzversicherungConfigSection'
-import type { OtherIncomeSource } from '../../../helpers/other-income'
+import type { OtherIncomeSource } from '@domain/other-income'
 
 describe('PflegezusatzversicherungConfigSection', () => {
   const currentYear = 2025

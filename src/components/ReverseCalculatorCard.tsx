@@ -10,7 +10,7 @@ import {
   performSensitivityAnalysis,
   getDefaultReverseCalculatorConfig,
   type ReverseCalculatorConfig,
-} from '../../helpers/reverse-calculator'
+} from '@domain/reverse-calculator'
 import { useSimulation } from '../contexts/useSimulation'
 import { formatCurrency } from '../utils/currency'
 import { logError } from '../utils/logger'

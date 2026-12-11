@@ -3,7 +3,7 @@ import {
   type OtherIncomeSource,
   getIncomeTypeDisplayName,
   getAmountTypeDisplayName,
-} from '../../../helpers/other-income'
+} from '@domain/other-income'
 
 interface IncomeSourceBadgesProps {
   source: OtherIncomeSource

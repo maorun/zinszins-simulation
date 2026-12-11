@@ -1,7 +1,7 @@
 import { Label } from './ui/label'
 import { Input } from './ui/input'
-import { calculateCurrentAge } from '../../helpers/life-expectancy'
-import { calculateJointLifeExpectancy } from '../../helpers/rmd-tables'
+import { calculateCurrentAge } from '@domain/life-expectancy'
+import { calculateJointLifeExpectancy } from '@domain/rmd-tables'
 
 interface AutomaticCalculationHelperProps {
   config: {

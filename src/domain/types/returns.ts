@@ -22,5 +22,5 @@ export type ReturnConfiguration = {
   randomConfig?: RandomReturnConfig // Used when mode is 'random'
   variableConfig?: VariableReturnConfig // Used when mode is 'variable'
   historicalConfig?: HistoricalReturnConfig // Used when mode is 'historical'
-  multiAssetConfig?: import('../../../helpers/multi-asset-portfolio').MultiAssetPortfolioConfig // Used when mode is 'multiasset'
+  multiAssetConfig?: import('@domain/multi-asset-portfolio').MultiAssetPortfolioConfig // Used when mode is 'multiasset'
 }

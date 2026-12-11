@@ -1,5 +1,5 @@
 import type { WithdrawalFormValue, WithdrawalReturnMode } from '../utils/config-storage'
-import type { MultiAssetPortfolioConfig } from '../../helpers/multi-asset-portfolio'
+import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 import { WithdrawalReturnModeConfiguration } from './WithdrawalReturnModeConfiguration'
 import { WithdrawalStrategySelector } from './WithdrawalStrategySelector'
 import { WithdrawalFrequencyConfiguration } from './WithdrawalFrequencyConfiguration'

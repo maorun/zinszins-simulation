@@ -1,6 +1,6 @@
 import { useNestingLevel } from '../lib/nesting-utils'
 import { useFormId } from '../utils/unique-id'
-import { createDefaultEMRenteConfig, estimatePensionPointsFromMonthlyPension, type EMRenteConfig } from '../../helpers/em-rente'
+import { createDefaultEMRenteConfig, estimatePensionPointsFromMonthlyPension, type EMRenteConfig } from '@domain/em-rente'
 import { EMRenteDisabledState } from './EMRenteConfiguration/EMRenteDisabledState'
 import { EMRenteEnabledState } from './EMRenteConfiguration/EMRenteEnabledState'
 

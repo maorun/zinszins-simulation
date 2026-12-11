@@ -1,7 +1,7 @@
-import type { MultiAssetPortfolioConfig } from '../../../helpers/multi-asset-portfolio'
-import { createDefaultVolatilityTargetingConfig } from '../../../helpers/volatility-targeting'
-import { createDefaultGeographicDiversificationConfig } from '../../../helpers/geographic-diversification'
-import { createDefaultGlidePathConfig } from '../../../helpers/glide-path'
+import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
+import { createDefaultVolatilityTargetingConfig } from '@domain/volatility-targeting'
+import { createDefaultGeographicDiversificationConfig } from '@domain/geographic-diversification'
+import { createDefaultGlidePathConfig } from '@domain/glide-path'
 
 /**
  * Create stocks asset classes for savings phase

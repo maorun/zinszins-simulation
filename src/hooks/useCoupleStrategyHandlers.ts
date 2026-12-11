@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { createDefaultCoupleHealthInsuranceConfig } from '../../helpers/health-care-insurance'
+import { createDefaultCoupleHealthInsuranceConfig } from '@domain/health-care-insurance'
 import type { WithdrawalFormValue } from '../utils/config-storage'
 import { createHealthCareConfigUpdate } from './health-care-config-helpers'
 import { useFamilyThresholdHandlers } from './useFamilyThresholdHandlers'

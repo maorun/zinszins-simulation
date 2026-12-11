@@ -2,7 +2,7 @@ import React from 'react'
 import { Label } from '../ui/label'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
-import type { CountryWithholdingTaxRate } from '../../../helpers/quellensteuer'
+import type { CountryWithholdingTaxRate } from '@domain/quellensteuer'
 
 interface WithholdingTaxRateSectionProps {
   showCustomRate: boolean

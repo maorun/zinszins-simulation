@@ -1,7 +1,7 @@
 import { Label } from '../ui/label'
 import { Input } from '../ui/input'
 import { useFormId } from '../../utils/unique-id'
-import type { RuerupRenteConfig } from '../../../helpers/ruerup-rente'
+import type { RuerupRenteConfig } from '@domain/ruerup-rente'
 import { formatCurrency } from '../../utils/currency'
 
 interface RuerupConfigurationFieldsProps {

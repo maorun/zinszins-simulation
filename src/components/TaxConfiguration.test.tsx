@@ -2,7 +2,7 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import TaxConfiguration from './TaxConfiguration'
-import { GERMAN_TAX_CONSTANTS } from '../../helpers/steuer'
+import { GERMAN_TAX_CONSTANTS } from '@domain/steuer'
 
 // Mock useSimulation hook
 const mockUseSimulation = {

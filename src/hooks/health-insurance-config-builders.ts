@@ -1,7 +1,7 @@
 import {
   createDefaultHealthCareInsuranceConfig,
   type HealthCareInsuranceConfig,
-} from '../../helpers/health-care-insurance'
+} from '@domain/health-care-insurance'
 
 interface HealthCareInsuranceFormValues {
   enabled: boolean

@@ -2,7 +2,7 @@ import {
   calculateTaxSavingsPercentage,
   isFuenftelregelungBeneficial,
   type SeveranceTaxResult,
-} from '../../../helpers/abfindung'
+} from '@domain/abfindung'
 import { formatCurrency } from '../../utils/currency'
 
 interface SingleResultDisplayProps {

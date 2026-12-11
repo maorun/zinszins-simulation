@@ -37,7 +37,7 @@ import {
   getCategoryDisplayName,
   type PredefinedScenario,
   type ScenarioCategory,
-} from '../../helpers/predefined-scenarios'
+} from '@domain/predefined-scenarios'
 import type { ExtendedSavedConfiguration } from '../contexts/helpers/config-types'
 import { useNavigationItem } from '../hooks/useNavigationItem'
 

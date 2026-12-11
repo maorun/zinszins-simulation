@@ -3,7 +3,7 @@
  */
 
 import type { WithdrawalConfiguration } from '../utils/config-storage'
-import type { CoupleStatutoryPensionConfig, StatutoryPensionConfig } from '../../helpers/statutory-pension'
+import type { CoupleStatutoryPensionConfig, StatutoryPensionConfig } from '@domain/statutory-pension'
 
 /**
  * Parameters for converting couple statutory pension config to legacy format
@@ -94,7 +94,7 @@ export interface SegmentedComparisonResult {
  */
 export type WithdrawalData = {
   startingCapital: number
-  withdrawalArray: Array<import('../../helpers/withdrawal').WithdrawalResultElement & { year: number }>
-  withdrawalResult: import('../../helpers/withdrawal').WithdrawalResult | null
+  withdrawalArray: Array<import('@domain/withdrawal').WithdrawalResultElement & { year: number }>
+  withdrawalResult: import('@domain/withdrawal').WithdrawalResult | null
   duration: number | null | string
 } | null

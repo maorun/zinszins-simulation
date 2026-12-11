@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { createReturnConfigForMode, getReturnModeFromConfig } from './segment-return-config-helpers'
-import { createDefaultMultiAssetConfig } from '../../helpers/multi-asset-portfolio'
+import { createDefaultMultiAssetConfig } from '@domain/multi-asset-portfolio'
 import type { ReturnConfiguration } from '../utils/random-returns'
 
 describe('segment-return-config-helpers', () => {

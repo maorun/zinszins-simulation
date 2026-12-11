@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { InsuranceAndBenefitsFields } from './InsuranceAndBenefitsFields'
-import { createDefaultCareCostConfiguration } from '../../../helpers/care-cost-simulation'
+import { createDefaultCareCostConfiguration } from '@domain/care-cost-simulation'
 
 describe('InsuranceAndBenefitsFields', () => {
   const defaultProps = {

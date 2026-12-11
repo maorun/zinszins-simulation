@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
 import { SegmentedComparisonTable } from './SegmentedComparisonTable'
 import type { SegmentedComparisonStrategy } from '../utils/config-storage'
-import type { WithdrawalStrategy } from '../../helpers/withdrawal'
+import type { WithdrawalStrategy } from '@domain/withdrawal'
 
 // Mock currency formatting
 vi.mock('../utils/currency', () => ({

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { OtherIncomeConfigurationComponent } from './OtherIncomeConfiguration'
-import { type OtherIncomeConfiguration } from '../../helpers/other-income'
+import { type OtherIncomeConfiguration } from '@domain/other-income'
 
 // Mock sonner toast
 vi.mock('sonner', () => ({

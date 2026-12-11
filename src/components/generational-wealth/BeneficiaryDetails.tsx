@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card'
 import { CheckCircle2 } from 'lucide-react'
-import type { BeneficiaryAggregate } from '../../../helpers/generational-wealth-transfer'
+import type { BeneficiaryAggregate } from '@domain/generational-wealth-transfer'
 import { formatCurrency } from '../../utils/currency'
 
 interface BeneficiaryDetailsProps {

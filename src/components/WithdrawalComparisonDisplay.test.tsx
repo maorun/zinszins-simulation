@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { WithdrawalComparisonDisplay } from './WithdrawalComparisonDisplay'
 import type { WithdrawalFormValue, ComparisonStrategy } from '../utils/config-storage'
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 
 // Mock data for testing
 const mockWithdrawalData = {

@@ -6,7 +6,7 @@ import { TrendingUp, Info, CheckCircle2, BarChart3, Clock } from 'lucide-react'
 import type {
   LossRealizationStrategy,
   ScenarioComparisonResult,
-} from '../../../helpers/loss-carryforward-simulator'
+} from '@domain/loss-carryforward-simulator'
 import { formatCurrency } from '../../utils/currency'
 
 interface StrategyComparisonDisplayProps {

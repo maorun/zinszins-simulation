@@ -1,6 +1,6 @@
 import { Label } from '../ui/label'
 import { RadioGroup, RadioGroupItem } from '../ui/radio-group'
-import type { BlackSwanEvent, BlackSwanEventId } from '../../../helpers/black-swan-events'
+import type { BlackSwanEvent, BlackSwanEventId } from '@domain/black-swan-events'
 
 interface EventSelectorProps {
   selectedEventId: BlackSwanEventId | 'none'

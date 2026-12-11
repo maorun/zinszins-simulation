@@ -1,4 +1,4 @@
-import type { InflationScenario } from '../../../helpers/inflation-scenarios'
+import type { InflationScenario } from '@domain/inflation-scenarios'
 import { formatPercent as formatPercentUtil } from '../../utils/currency'
 
 /**

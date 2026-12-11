@@ -2,7 +2,7 @@ import {
   type ProgressionsvorbehaltConfig,
   calculateIncomeTaxWithProgressionsvorbehalt,
   calculateGermanIncomeTax,
-} from '../../../helpers/progressionsvorbehalt'
+} from '@domain/progressionsvorbehalt'
 
 export function calculateTaxComparisonData(
   config: ProgressionsvorbehaltConfig,

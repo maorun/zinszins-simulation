@@ -2,7 +2,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '../ui/card'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible'
 import { ChevronDown } from 'lucide-react'
 import { InflationScenarioContent } from './InflationScenarioContent'
-import type { InflationScenario, InflationScenarioId } from '../../../helpers/inflation-scenarios'
+import type { InflationScenario, InflationScenarioId } from '@domain/inflation-scenarios'
 
 interface InflationScenarioCardProps {
   isEnabled: boolean

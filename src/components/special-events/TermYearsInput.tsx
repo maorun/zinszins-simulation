@@ -1,5 +1,5 @@
 import type { EventFormValues } from './EventFormFields'
-import { getDefaultCreditTerms } from '../../../helpers/credit-calculation'
+import { getDefaultCreditTerms } from '@domain/credit-calculation'
 import { Label } from '../ui/label'
 import { Input } from '../ui/input'
 import { InfoIcon } from './InfoIcon'

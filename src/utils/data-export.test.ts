@@ -9,7 +9,7 @@ import {
   type ExportData,
 } from './data-export'
 import type { SimulationContextState } from '../contexts/SimulationContext'
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 import type { MockSavingsData } from '../test-utils/types'
 import type { WithdrawalFormValue } from './config-storage'
 

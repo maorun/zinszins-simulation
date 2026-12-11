@@ -1,4 +1,4 @@
-import { calculateWithdrawal } from '../../helpers/withdrawal'
+import { calculateWithdrawal } from '@domain/withdrawal'
 import type { SparplanElement } from './sparplan-utils'
 
 describe('Grundfreibetrag Calculation Fix', () => {

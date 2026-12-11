@@ -2,7 +2,7 @@
 // Educational scenarios to help users understand different investment approaches
 
 import type { ReturnMode } from '../utils/random-returns'
-import type { WithdrawalStrategy } from '../../helpers/withdrawal'
+import type { WithdrawalStrategy } from '@domain/withdrawal'
 import { DEFAULT_TAX_RATES } from '../utils/business-constants'
 
 export interface FinancialScenario {

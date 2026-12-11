@@ -4,18 +4,18 @@ import {
   convertLegacyToCoupleConfig,
   type StatutoryPensionConfig,
   type CoupleStatutoryPensionConfig,
-} from '../../../../helpers/statutory-pension'
+} from '@domain/statutory-pension'
 import {
   createDefaultCareCostConfiguration,
   type CareCostConfiguration,
-} from '../../../../helpers/care-cost-simulation'
-import type { FinancialGoal } from '../../../../helpers/financial-goals'
-import { defaultEmergencyFundConfig, type EmergencyFundConfig } from '../../../../helpers/emergency-fund'
-import type { TermLifeInsuranceConfig } from '../../../../helpers/term-life-insurance'
-import type { CareInsuranceConfig } from '../../../../helpers/care-insurance'
+} from '@domain/care-cost-simulation'
+import type { FinancialGoal } from '@domain/financial-goals'
+import { defaultEmergencyFundConfig, type EmergencyFundConfig } from '@domain/emergency-fund'
+import type { TermLifeInsuranceConfig } from '@domain/term-life-insurance'
+import type { CareInsuranceConfig } from '@domain/care-insurance'
 import type { ExtendedSavedConfiguration } from '../../helpers/config-types'
-import { getDefaultAlimonyConfig, type AlimonyConfig } from '../../../../helpers/alimony'
-import type { EMRenteConfig } from '../../../../helpers/em-rente'
+import { getDefaultAlimonyConfig, type AlimonyConfig } from '@domain/alimony'
+import type { EMRenteConfig } from '@domain/em-rente'
 
 export interface WithdrawalConfigStateConfig {
   initialConfig: SavedConfiguration

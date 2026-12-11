@@ -1,10 +1,10 @@
 import { useMemo } from 'react'
 import type { SparplanElement } from '../utils/sparplan-utils'
-import { getTotalCapitalAtYear, calculateWithdrawalDuration, type WithdrawalResult } from '../../helpers/withdrawal'
+import { getTotalCapitalAtYear, calculateWithdrawalDuration, type WithdrawalResult } from '@domain/withdrawal'
 import type { WithdrawalConfiguration } from '../utils/config-storage'
 import { useSimulation } from '../contexts/useSimulation'
-import type { StatutoryPensionConfig } from '../../helpers/statutory-pension'
-import type { MultiAssetPortfolioConfig } from '../../helpers/multi-asset-portfolio'
+import type { StatutoryPensionConfig } from '@domain/statutory-pension'
+import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 import {
   buildSegmentedWithdrawalResult,
   buildSingleStrategyWithdrawalResult,

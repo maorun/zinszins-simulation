@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { PensionComparisonTool } from './PensionComparisonTool'
 
 // Mock the pension comparison helper
-vi.mock('../../helpers/pension-comparison', () => ({
+vi.mock('@domain/pension-comparison', () => ({
   comparePensionTypes: vi.fn((config) => {
     const comparisons = []
     let totalAnnualContributions = 0

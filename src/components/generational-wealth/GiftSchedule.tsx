@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card'
-import type { GenerationalGiftResult } from '../../../helpers/generational-wealth-transfer'
+import type { GenerationalGiftResult } from '@domain/generational-wealth-transfer'
 import { formatCurrency } from '../../utils/currency'
 
 interface GiftScheduleProps {

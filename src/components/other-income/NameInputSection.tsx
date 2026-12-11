@@ -1,6 +1,6 @@
 import { Input } from '../ui/input'
 import { Label } from '../ui/label'
-import type { OtherIncomeSource } from '../../../helpers/other-income'
+import type { OtherIncomeSource } from '@domain/other-income'
 
 interface NameInputSectionProps {
   editingSource: OtherIncomeSource

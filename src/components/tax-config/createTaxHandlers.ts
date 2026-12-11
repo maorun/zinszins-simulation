@@ -1,4 +1,4 @@
-import { type AssetClass, getTeilfreistellungsquoteForAssetClass } from '../../../helpers/asset-class'
+import { type AssetClass, getTeilfreistellungsquoteForAssetClass } from '@domain/asset-class'
 import type { SimulationContext } from './TaxSectionsContent'
 
 export function createTaxHandlers(simulation: SimulationContext) {

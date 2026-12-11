@@ -1,5 +1,5 @@
 import type { OptimizationResult } from '../../utils/portfolio-optimization'
-import type { MultiAssetPortfolioConfig, AssetClass } from '../../../helpers/multi-asset-portfolio'
+import type { MultiAssetPortfolioConfig, AssetClass } from '@domain/multi-asset-portfolio'
 
 interface AllocationsListProps {
   result: OptimizationResult

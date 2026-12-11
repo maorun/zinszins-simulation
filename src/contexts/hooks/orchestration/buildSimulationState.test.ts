@@ -2,7 +2,7 @@ import { renderHook } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import { useBuildSimulationState } from './buildSimulationState'
 import type { useSimulationState } from '../useSimulationState'
-import { createDefaultMultiAssetConfig } from '../../../../helpers/multi-asset-portfolio'
+import { createDefaultMultiAssetConfig } from '@domain/multi-asset-portfolio'
 
 // Mock state with all required properties
 const createMockState = (): ReturnType<typeof useSimulationState> =>

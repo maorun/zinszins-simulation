@@ -1,7 +1,7 @@
 import { Label } from '../ui/label'
 import { Input } from '../ui/input'
 import { Switch } from '../ui/switch'
-import type { CareCostConfiguration } from '../../../helpers/care-cost-simulation'
+import type { CareCostConfiguration } from '@domain/care-cost-simulation'
 
 interface InsuranceAndBenefitsFieldsProps {
   values: CareCostConfiguration

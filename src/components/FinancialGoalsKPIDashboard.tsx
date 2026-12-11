@@ -9,7 +9,7 @@ import {
   getNextMilestone,
   updateMilestoneAchievements,
   calculateAmountRemaining,
-} from '../../helpers/financial-goals'
+} from '@domain/financial-goals'
 import { formatCurrency } from '../utils/currency'
 
 /**

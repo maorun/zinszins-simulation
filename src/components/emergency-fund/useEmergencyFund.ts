@@ -6,7 +6,7 @@ import {
   type EmploymentType,
   type ReserveStrategy,
   type EmergencyFundConfig,
-} from '../../../helpers/emergency-fund'
+} from '@domain/emergency-fund'
 
 function useComputedValues(emergencyFundConfig: EmergencyFundConfig, simulationData: unknown) {
   const currentCapital = useMemo(() => {

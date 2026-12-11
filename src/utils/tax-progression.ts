@@ -5,7 +5,7 @@
  * It shows how tax rates and amounts change across different income levels.
  */
 
-import { calculateGermanIncomeTax } from '../../helpers/progressionsvorbehalt'
+import { calculateGermanIncomeTax } from '@domain/progressionsvorbehalt'
 
 export interface TaxProgressionDataPoint {
   /** Income amount in euros */

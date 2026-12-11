@@ -1,7 +1,7 @@
 import { Input } from '../ui/input'
 import { Label } from '../ui/label'
 import { Switch } from '../ui/switch'
-import type { OtherIncomeSource } from '../../../helpers/other-income'
+import type { OtherIncomeSource } from '@domain/other-income'
 
 interface BURenteConfigSectionProps {
   editingSource: OtherIncomeSource

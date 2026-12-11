@@ -10,7 +10,7 @@ import {
   getStrategyName,
   getStrategyDescription,
   validateVolatilityTargetingConfig,
-} from '../../../helpers/volatility-targeting'
+} from '@domain/volatility-targeting'
 
 /** Props for volatility targeting parameters */
 interface ParametersProps {

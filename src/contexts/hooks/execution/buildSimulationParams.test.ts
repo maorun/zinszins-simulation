@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { buildSimulationConfig, buildRunSimulationParams } from './buildSimulationParams'
 import type { SimulationExecutionState } from '../useSimulationExecution'
-import { createDefaultMultiAssetConfig } from '../../../../helpers/multi-asset-portfolio'
+import { createDefaultMultiAssetConfig } from '@domain/multi-asset-portfolio'
 
 describe('buildSimulationParams', () => {
   const mockState: SimulationExecutionState = {

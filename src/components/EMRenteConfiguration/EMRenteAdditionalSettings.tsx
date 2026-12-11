@@ -1,7 +1,7 @@
 import { Label } from '../ui/label'
 import { Input } from '../ui/input'
 import { Switch } from '../ui/switch'
-import type { EMRenteConfig } from '../../../helpers/em-rente'
+import type { EMRenteConfig } from '@domain/em-rente'
 
 interface EMRenteAdditionalSettingsProps {
   config: EMRenteConfig

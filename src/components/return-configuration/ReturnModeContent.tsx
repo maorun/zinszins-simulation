@@ -1,5 +1,5 @@
 import type { ReturnMode } from '../../utils/random-returns'
-import type { MultiAssetPortfolioConfig } from '../../../helpers/multi-asset-portfolio'
+import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 import { NestingProvider } from '../../lib/nesting-context'
 import FixedReturnConfiguration from '../FixedReturnConfiguration'
 import HistoricalReturnConfiguration from '../HistoricalReturnConfiguration'

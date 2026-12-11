@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { FinancialGoalsKPIDashboard } from './FinancialGoalsKPIDashboard'
-import type { FinancialGoal } from '../../helpers/financial-goals'
+import type { FinancialGoal } from '@domain/financial-goals'
 
 const mockUseSimulation = vi.hoisted(() => vi.fn())
 vi.mock('../contexts/useSimulation', () => ({

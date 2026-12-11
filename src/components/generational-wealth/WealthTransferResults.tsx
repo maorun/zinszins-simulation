@@ -2,7 +2,7 @@ import { TransferSummary } from './TransferSummary'
 import { GenerationBreakdown } from './GenerationBreakdown'
 import { BeneficiaryDetails } from './BeneficiaryDetails'
 import { GiftSchedule } from './GiftSchedule'
-import type { GenerationalTransferPlan } from '../../../helpers/generational-wealth-transfer'
+import type { GenerationalTransferPlan } from '@domain/generational-wealth-transfer'
 
 interface WealthTransferResultsProps {
   plan: GenerationalTransferPlan

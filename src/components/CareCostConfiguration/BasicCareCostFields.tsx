@@ -6,7 +6,7 @@ import {
   type CareLevel,
   DEFAULT_CARE_LEVELS,
   getCareLevelDisplayName,
-} from '../../../helpers/care-cost-simulation'
+} from '@domain/care-cost-simulation'
 
 interface BasicCareCostFieldsProps {
   values: CareCostConfiguration

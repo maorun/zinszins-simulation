@@ -9,7 +9,7 @@ import {
   calculateSolidaritaetszuschlag,
   SOLI_CONSTANTS,
   type SoliPlanningMode,
-} from '../../helpers/solidaritaetszuschlag'
+} from '@domain/solidaritaetszuschlag'
 import { formatCurrency } from '../utils/currency'
 
 function InfoMessage() {

@@ -1,4 +1,4 @@
-import { updateMilestoneAchievements } from '../../../helpers/financial-goals'
+import { updateMilestoneAchievements } from '@domain/financial-goals'
 import { Alert, AlertDescription } from '../ui/alert'
 import { GoalItem } from './GoalItem'
 

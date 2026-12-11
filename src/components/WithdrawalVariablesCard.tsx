@@ -5,13 +5,13 @@ import type {
   WithdrawalReturnMode,
 } from '../utils/config-storage'
 import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
-import type { MultiAssetPortfolioConfig } from '../../helpers/multi-asset-portfolio'
-import type { OtherIncomeConfiguration } from '../../helpers/other-income'
-import type { CoupleStatutoryPensionConfig } from '../../helpers/statutory-pension'
+import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
+import type { OtherIncomeConfiguration } from '@domain/other-income'
+import type { CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
 import {
   type PartTimeRetirementWorkConfig,
   createDefaultPartTimeRetirementWorkConfig,
-} from '../../helpers/part-time-retirement-work'
+} from '@domain/part-time-retirement-work'
 import { OtherIncomeConfigurationComponent } from './OtherIncomeConfiguration'
 import { WithdrawalModeSelector } from './WithdrawalModeSelector'
 import { WithdrawalModeContent } from './WithdrawalModeContent'

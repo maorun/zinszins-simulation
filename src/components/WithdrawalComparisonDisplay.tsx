@@ -1,5 +1,5 @@
 import { formatCurrency } from '../utils/currency'
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 import type { WithdrawalFormValue, ComparisonStrategy } from '../utils/config-storage'
 import { useComparisonData } from '../hooks/useComparisonData'
 import { ComparisonMetrics } from './ComparisonMetrics'

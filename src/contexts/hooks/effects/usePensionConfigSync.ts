@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import type { CoupleStatutoryPensionConfig } from '../../../../helpers/statutory-pension'
+import type { CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
 
 function createCoupleConfig(config: CoupleStatutoryPensionConfig): CoupleStatutoryPensionConfig {
   return {

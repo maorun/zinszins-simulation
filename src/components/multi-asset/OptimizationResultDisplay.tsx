@@ -1,6 +1,6 @@
 import { Button } from '../ui/button'
 import type { OptimizationResult } from '../../utils/portfolio-optimization'
-import type { MultiAssetPortfolioConfig } from '../../../helpers/multi-asset-portfolio'
+import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 import { MetricsDisplay } from './MetricsDisplay'
 import { AllocationsList } from './AllocationsList'
 

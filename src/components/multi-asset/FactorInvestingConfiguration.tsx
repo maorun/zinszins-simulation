@@ -23,7 +23,7 @@ import {
   formatFactorExposure,
   formatFactorPremium,
   getAllFactors,
-} from '../../../helpers/factor-investing'
+} from '@domain/factor-investing'
 import { generateFormId } from '../../utils/unique-id'
 
 interface FactorInvestingConfigurationProps {

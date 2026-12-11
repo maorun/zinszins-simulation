@@ -1,5 +1,5 @@
 import { formatCurrency } from '../../utils/currency'
-import type { SellingStrategyResult } from '../../../helpers/selling-strategy'
+import type { SellingStrategyResult } from '@domain/selling-strategy'
 
 interface SellingStrategyComparisonProps {
   comparison: {

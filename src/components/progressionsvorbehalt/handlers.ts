@@ -1,7 +1,7 @@
 import {
   type ProgressionsvorbehaltConfig,
   DEFAULT_PROGRESSIONSVORBEHALT_CONFIG,
-} from '../../../helpers/progressionsvorbehalt'
+} from '@domain/progressionsvorbehalt'
 import type { ExampleScenario } from './scenarios'
 
 export function createHandlers(config: ProgressionsvorbehaltConfig, onChange: (config: ProgressionsvorbehaltConfig) => void) {

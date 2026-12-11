@@ -1,6 +1,6 @@
 import { Label } from '../ui/label'
 import { RadioGroup, RadioGroupItem } from '../ui/radio-group'
-import type { InflationScenario, InflationScenarioId } from '../../../helpers/inflation-scenarios'
+import type { InflationScenario, InflationScenarioId } from '@domain/inflation-scenarios'
 import { generateFormId } from '../../utils/unique-id'
 
 interface ScenarioSelectorProps {

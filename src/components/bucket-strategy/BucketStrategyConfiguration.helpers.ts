@@ -1,4 +1,4 @@
-import type { BucketSubStrategy } from '../../../helpers/withdrawal'
+import type { BucketSubStrategy } from '@domain/withdrawal'
 
 export interface BucketStrategyFormValues {
   bucketConfig?: {

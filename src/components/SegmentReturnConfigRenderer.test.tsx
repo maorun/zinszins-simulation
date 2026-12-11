@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
 import { SegmentReturnConfigRenderer } from './SegmentReturnConfigRenderer'
-import { createDefaultMultiAssetConfig } from '../../helpers/multi-asset-portfolio'
+import { createDefaultMultiAssetConfig } from '@domain/multi-asset-portfolio'
 import type { ReturnConfiguration } from '../utils/random-returns'
 
 // Mock child components

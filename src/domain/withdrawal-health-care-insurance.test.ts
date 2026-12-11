@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { calculateWithdrawal } from './withdrawal'
 import { createDefaultHealthCareInsuranceConfig } from './health-care-insurance'
-import type { SparplanElement } from '../src/utils/sparplan-utils'
+import type { SparplanElement } from '~/utils/sparplan-utils'
 
 describe('Withdrawal with Health Care Insurance Integration', () => {
   // Helper function to create test elements

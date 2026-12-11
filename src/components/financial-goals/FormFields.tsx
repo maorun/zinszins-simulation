@@ -1,4 +1,4 @@
-import { type FinancialGoalType } from '../../../helpers/financial-goals'
+import { type FinancialGoalType } from '@domain/financial-goals'
 import { Input } from '../ui/input'
 import { Label } from '../ui/label'
 import { GoalTypeSelect } from './GoalTypeSelect'

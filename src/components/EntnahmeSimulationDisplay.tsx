@@ -1,4 +1,4 @@
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 import type { WithdrawalFormValue, ComparisonStrategy, SegmentedComparisonStrategy } from '../utils/config-storage'
 import { WithdrawalComparisonDisplay } from './WithdrawalComparisonDisplay'
 import { SegmentedWithdrawalComparisonDisplay } from './SegmentedWithdrawalComparisonDisplay'
@@ -12,7 +12,7 @@ import { WithdrawalStrategySummary } from './WithdrawalStrategySummary'
 import { formatDuration } from '../utils/duration-formatter'
 import { PensionGapAnalysis } from './PensionGapAnalysis'
 import { calculatePensionGapFromWithdrawal } from '../utils/pension-gap-converter'
-import { createDefaultRetirementLifestyleConfig } from '../../helpers/pension-gap-analysis'
+import { createDefaultRetirementLifestyleConfig } from '@domain/pension-gap-analysis'
 
 // Lazy load the InteractiveChart to prevent Recharts from initializing during collapsible mount
 const InteractiveChart = lazy(() => import('./InteractiveChart'))

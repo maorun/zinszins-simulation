@@ -3,7 +3,7 @@ import {
   type AssetClass,
   type MultiAssetPortfolioConfig,
   ASSET_CORRELATION_MATRIX,
-} from '../../../helpers/multi-asset-portfolio'
+} from '@domain/multi-asset-portfolio'
 import { Info } from 'lucide-react'
 
 interface CorrelationMatrixHeatmapProps {

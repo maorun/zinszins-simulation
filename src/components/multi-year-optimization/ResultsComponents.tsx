@@ -1,6 +1,6 @@
 import { formatCurrency } from '../../utils/currency'
 import { TrendingUp, Calendar } from 'lucide-react'
-import type { MultiYearOptimizationResult, MultiYearFreibetragOptimizationConfig } from '../../../helpers/multi-year-freibetrag-optimization'
+import type { MultiYearOptimizationResult, MultiYearFreibetragOptimizationConfig } from '@domain/multi-year-freibetrag-optimization'
 
 /**
  * Results summary card showing tax savings and utilization

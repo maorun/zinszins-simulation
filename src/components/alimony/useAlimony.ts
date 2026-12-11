@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { useSimulation } from '../../contexts/useSimulation'
-import { getDefaultAlimonyPayment, type AlimonyConfig, type AlimonyPaymentConfig } from '../../../helpers/alimony'
+import { getDefaultAlimonyPayment, type AlimonyConfig, type AlimonyPaymentConfig } from '@domain/alimony'
 
 /**
  * Custom hook for alimony configuration logic

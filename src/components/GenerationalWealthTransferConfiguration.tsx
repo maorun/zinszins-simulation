@@ -11,7 +11,7 @@ import { Label } from './ui/label'
 import { FamilyMemberManager } from './generational-wealth/FamilyMemberManager'
 import { WealthTransferConfiguration } from './generational-wealth/WealthTransferConfiguration'
 import { WealthTransferResults } from './generational-wealth/WealthTransferResults'
-import { createGenerationalTransferPlan, type FamilyMember } from '../../helpers/generational-wealth-transfer'
+import { createGenerationalTransferPlan, type FamilyMember } from '@domain/generational-wealth-transfer'
 import { generateFormId } from '../utils/unique-id'
 
 function GenerationalWealthTransferHeader() {

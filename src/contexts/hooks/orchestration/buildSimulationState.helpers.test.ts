@@ -6,7 +6,7 @@ import {
   extractInflationConfig,
   extractSimulationBasics,
 } from './buildSimulationState.helpers'
-import { createDefaultMultiAssetConfig } from '../../../../helpers/multi-asset-portfolio'
+import { createDefaultMultiAssetConfig } from '@domain/multi-asset-portfolio'
 
 // Mock state with all required properties
 const createMockState = (): ReturnType<typeof useSimulationState> =>

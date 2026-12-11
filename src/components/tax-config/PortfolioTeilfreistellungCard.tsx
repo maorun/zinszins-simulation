@@ -11,7 +11,7 @@ import {
   getAllAssetClasses,
   getAssetClassName,
   DEFAULT_TEILFREISTELLUNGSQUOTEN,
-} from '../../../helpers/asset-class'
+} from '@domain/asset-class'
 import {
   type PortfolioHolding,
   calculateWeightedTeilfreistellungsquote,
@@ -19,7 +19,7 @@ import {
   validatePortfolioHoldings,
   suggestPortfolioOptimization,
   formatWeightedQuote,
-} from '../../../helpers/portfolio-teilfreistellung'
+} from '@domain/portfolio-teilfreistellung'
 import { Alert, AlertDescription } from '../ui/alert'
 import { Separator } from '../ui/separator'
 

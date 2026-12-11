@@ -1,6 +1,6 @@
 import { Label } from '../ui/label'
 import { RadioGroup, RadioGroupItem } from '../ui/radio-group'
-import { COMMON_WITHHOLDING_TAX_RATES } from '../../../helpers/quellensteuer'
+import { COMMON_WITHHOLDING_TAX_RATES } from '@domain/quellensteuer'
 
 interface CountrySelectionProps {
   countryCode: string

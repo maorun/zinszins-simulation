@@ -12,7 +12,7 @@ import {
   areSeparateAccountsWorthwhile,
   type PartnerCapitalGains,
   type AccountStructure,
-} from '../../helpers/account-type-comparison'
+} from '@domain/account-type-comparison'
 import { Alert, AlertDescription } from './ui/alert'
 
 interface AccountTypeComparisonCardProps {

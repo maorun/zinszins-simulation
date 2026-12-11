@@ -16,7 +16,7 @@ import {
   getOptimizationRecommendations,
   type PfaendungsfreigrenzeConfig,
   type AssetProtectionConfig,
-} from '../../helpers/pfaendungsfreigrenze'
+} from '@domain/pfaendungsfreigrenze'
 
 interface InputFieldProps {
   id: string

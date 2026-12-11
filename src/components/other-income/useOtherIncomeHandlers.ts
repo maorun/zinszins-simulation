@@ -3,7 +3,7 @@ import {
   type OtherIncomeConfiguration,
   type OtherIncomeSource,
   createDefaultOtherIncomeSource,
-} from '../../../helpers/other-income'
+} from '@domain/other-income'
 import {
   createConfigUpdater,
   createSourceUpdater,

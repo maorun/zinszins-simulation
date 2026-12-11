@@ -12,7 +12,7 @@ import {
   getTeilfreistellungsquoteForAssetClass,
   isCustomAssetClass,
   formatTeilfreistellungsquote,
-} from '../../../helpers/asset-class'
+} from '@domain/asset-class'
 
 interface AssetClassSelectorProps {
   assetClass: AssetClass

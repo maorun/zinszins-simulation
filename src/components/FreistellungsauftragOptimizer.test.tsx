@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { FreistellungsauftragOptimizer } from './FreistellungsauftragOptimizer'
-import type { BankAccount } from '../../helpers/freistellungsauftrag-optimization'
+import type { BankAccount } from '@domain/freistellungsauftrag-optimization'
 
 describe('FreistellungsauftragOptimizer', () => {
   const defaultProps = {

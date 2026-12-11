@@ -40,7 +40,7 @@ Durchsuche das Projekt nach Code **ohne** zugehörige Tests:
 
 ```bash
 # Finde alle Quellcode-Dateien
-find src helpers -type f \( -name "*.ts" -o -name "*.tsx" \) ! -name "*.test.ts" ! -name "*.test.tsx" ! -name "*.d.ts"
+find src -type f \( -name "*.ts" -o -name "*.tsx" \) ! -name "*.test.ts" ! -name "*.test.tsx" ! -name "*.d.ts"
 
 # Prüfe für jede Datei, ob eine entsprechende .test.ts(x) Datei existiert
 # Beispiel: src/utils/example.ts sollte src/utils/example.test.ts haben
@@ -50,9 +50,9 @@ find src helpers -type f \( -name "*.ts" -o -name "*.tsx" \) ! -name "*.test.ts"
 
 Analysiere **jede Kategorie** systematisch und identifiziere fehlende Tests:
 
-**A. Helper-Funktionen (helpers/)**
+**A. Helper-Funktionen (src/domain/)**
 
-- Prüfe JEDE Datei in helpers/ auf zugehörige .test.ts Dateien
+- Prüfe JEDE Datei in src/domain/ auf zugehörige .test.ts Dateien
 - Identifiziere Funktionen ohne Test-Coverage
 - Fokus auf finanzielle Berechnungen:
   - Steuerberechnung (Vorabpauschale, Freibetrag, Kapitalertragsteuer)
@@ -249,7 +249,7 @@ npm run test:coverage
 
 ```bash
 # 1. Liste alle Source-Dateien
-find src helpers -type f \( -name "*.ts" -o -name "*.tsx" \) ! -name "*.test.*" ! -name "*.d.ts"
+find src -type f \( -name "*.ts" -o -name "*.tsx" \) ! -name "*.test.*" ! -name "*.d.ts"
 
 # 2. Für jede Datei: Prüfe ob .test.ts(x) existiert
 # Beispiel: src/utils/currency.ts -> src/utils/currency.test.ts sollte existieren
@@ -263,7 +263,7 @@ find src helpers -type f \( -name "*.ts" -o -name "*.tsx" \) ! -name "*.test.*" 
 Systematische Analyse nach Kategorien:
 
 1. **Finanzielle Berechnungen** (Höchste Priorität)
-   - Alle Funktionen in helpers/ durchgehen
+   - Alle Funktionen in src/domain/ durchgehen
    - Jede Export-Funktion benötigt Tests
    - Edge Cases für finanzielle Berechnungen kritisch
 
@@ -285,7 +285,7 @@ Systematische Analyse nach Kategorien:
 ### 1. Finanzielle Berechnungen (KRITISCH)
 
 ```typescript
-// helpers/steuer.test.ts
+// src/domain/steuer.test.ts
 describe('Vorabpauschale', () => {
   it('should calculate Vorabpauschale correctly for positive returns', () => {
     // Test mit typischen Werten

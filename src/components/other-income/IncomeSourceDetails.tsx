@@ -1,4 +1,4 @@
-import type { OtherIncomeSource } from '../../../helpers/other-income'
+import type { OtherIncomeSource } from '@domain/other-income'
 import { RealEstateDetails } from './RealEstateDetails'
 
 interface IncomeSourceDetailsProps {

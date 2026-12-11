@@ -1,4 +1,4 @@
-import type { OtherIncomeSource } from '../../../helpers/other-income'
+import type { OtherIncomeSource } from '@domain/other-income'
 import { useFormId } from '../../utils/unique-id'
 import { PropertyValueInput } from './PropertyValueInput'
 import { MaintenanceCostSlider } from './MaintenanceCostSlider'

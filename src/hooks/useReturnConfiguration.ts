@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import type { ReturnConfiguration, ReturnMode } from '../utils/random-returns'
-import type { MultiAssetPortfolioConfig } from '../../helpers/multi-asset-portfolio'
+import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 
 interface ReturnConfigurationParams {
   returnMode: ReturnMode

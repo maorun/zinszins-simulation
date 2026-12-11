@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card'
 import { Label } from '../ui/label'
 import { Input } from '../ui/input'
-import type { CoupleStatutoryPensionConfig } from '../../../helpers/statutory-pension'
+import type { CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
 
 interface IndividualModePensionConfigProps {
   config: CoupleStatutoryPensionConfig

@@ -6,7 +6,7 @@ import { KirchensteuerSection } from './KirchensteuerSection'
 import { SteuerReduziertEndkapitalSection } from './SteuerReduziertEndkapitalSection'
 import { FreibetragPerYearTable } from './FreibetragPerYearTable'
 import { createTaxHandlers } from './createTaxHandlers'
-import type { AssetClass } from '../../../helpers/asset-class'
+import type { AssetClass } from '@domain/asset-class'
 
 export interface SimulationContext {
   performSimulation: () => void

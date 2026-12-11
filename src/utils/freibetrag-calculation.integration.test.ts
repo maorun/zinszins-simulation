@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { calculateWithdrawal } from '../../helpers/withdrawal'
+import { calculateWithdrawal } from '@domain/withdrawal'
 import type { SparplanElement } from './sparplan-utils'
 import { createPlanningModeAwareFreibetragPerYear } from './freibetrag-calculation'
 

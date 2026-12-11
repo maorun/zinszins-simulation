@@ -10,7 +10,7 @@ import {
   generateOptimizationRecommendations,
   type InsuranceCostSummary,
   type InsuranceOptimizationRecommendation,
-} from '../../helpers/insurance-cost-overview'
+} from '@domain/insurance-cost-overview'
 
 /**
  * Info message explaining what this tool shows

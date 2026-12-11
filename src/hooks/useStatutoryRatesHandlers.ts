@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { createDefaultHealthCareInsuranceConfig } from '../../helpers/health-care-insurance'
+import { createDefaultHealthCareInsuranceConfig } from '@domain/health-care-insurance'
 import type { WithdrawalFormValue } from '../utils/config-storage'
 
 /**

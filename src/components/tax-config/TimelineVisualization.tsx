@@ -4,7 +4,7 @@ import {
   generateTimelineData,
   type LossSimulationScenario,
   type LossRealizationStrategy,
-} from '../../../helpers/loss-carryforward-simulator'
+} from '@domain/loss-carryforward-simulator'
 import { formatCurrency } from '../../utils/currency'
 
 interface TimelineVisualizationProps {

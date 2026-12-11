@@ -12,9 +12,9 @@ import {
   compareRebalancingStrategies,
   recommendBestStrategy,
   type StrategyComparisonResult,
-} from '../../helpers/rebalancing-comparison'
-import { createDefaultRebalancingTaxConfig, createDefaultTransactionCostConfig } from '../../helpers/rebalancing'
-import type { AssetClass } from '../../helpers/multi-asset-portfolio'
+} from '@domain/rebalancing-comparison'
+import { createDefaultRebalancingTaxConfig, createDefaultTransactionCostConfig } from '@domain/rebalancing'
+import type { AssetClass } from '@domain/multi-asset-portfolio'
 import { formatCurrency, formatPercentage } from '../utils/currency'
 import { useNestingLevel } from '../lib/nesting-utils'
 

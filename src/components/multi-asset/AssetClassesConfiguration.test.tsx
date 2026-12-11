@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { AssetClassesConfiguration } from './AssetClassesConfiguration'
-import { createDefaultMultiAssetConfig } from '../../../helpers/multi-asset-portfolio'
+import { createDefaultMultiAssetConfig } from '@domain/multi-asset-portfolio'
 
 describe('AssetClassesConfiguration', () => {
   const mockOnAssetClassChange = vi.fn()

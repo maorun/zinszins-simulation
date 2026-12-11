@@ -2,7 +2,7 @@ import { useCallback } from 'react'
 import {
   createDefaultCoupleHealthInsuranceConfig,
   createDefaultFamilyInsuranceThresholds,
-} from '../../helpers/health-care-insurance'
+} from '@domain/health-care-insurance'
 import type { WithdrawalFormValue } from '../utils/config-storage'
 import { createHealthCareConfigUpdate } from './health-care-config-helpers'
 

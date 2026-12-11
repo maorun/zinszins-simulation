@@ -3,7 +3,7 @@ import { generateFormId } from '../../utils/unique-id'
 import {
   analyzeSequenceRisk,
   getDefaultSequenceRiskConfig,
-} from '../../../helpers/sequence-risk'
+} from '@domain/sequence-risk'
 
 export function useSequenceRiskAnalysis() {
   const defaultConfig = getDefaultSequenceRiskConfig()

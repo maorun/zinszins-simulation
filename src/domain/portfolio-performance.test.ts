@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import type { SimulationResult } from '../src/utils/simulate'
+import type { SimulationResult } from '~/utils/simulate'
 import {
   calculateAnnualReturns,
   calculateReturns,

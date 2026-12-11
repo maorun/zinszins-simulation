@@ -2,7 +2,7 @@ import { Card, CardContent } from '../ui/card'
 import { Collapsible, CollapsibleContent } from '../ui/collapsible'
 import { CollapsibleCardHeader } from '../ui/collapsible-card'
 import { TaxSectionsContent } from './TaxSectionsContent'
-import type { AssetClass } from '../../../helpers/asset-class'
+import type { AssetClass } from '@domain/asset-class'
 
 interface SimulationContext {
   performSimulation: () => void

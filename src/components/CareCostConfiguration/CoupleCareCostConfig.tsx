@@ -3,7 +3,7 @@ import { Switch } from '../ui/switch'
 import { Label } from '../ui/label'
 import { Input } from '../ui/input'
 import { RadioTileGroup, RadioTile } from '../ui/radio-tile'
-import { type CareCostConfiguration, type CareLevel, DEFAULT_CARE_LEVELS } from '../../../helpers/care-cost-simulation'
+import { type CareCostConfiguration, type CareLevel, DEFAULT_CARE_LEVELS } from '@domain/care-cost-simulation'
 
 interface CoupleCareCostConfigProps {
   values: CareCostConfiguration

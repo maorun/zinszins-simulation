@@ -1,7 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import { SegmentedComparisonConfiguration } from './SegmentedComparisonConfiguration'
 import type { SegmentedComparisonStrategy } from '../utils/config-storage'
-import type { WithdrawalStrategy } from '../../helpers/withdrawal'
+import type { WithdrawalStrategy } from '@domain/withdrawal'
 import { describe, it, expect, vi } from 'vitest'
 
 const mockStrategy: SegmentedComparisonStrategy = {

@@ -1,4 +1,4 @@
-import type { OtherIncomeSource } from '../../../helpers/other-income'
+import type { OtherIncomeSource } from '@domain/other-income'
 import { OtherIncomeAddButton } from './OtherIncomeAddButton'
 import { OtherIncomeSourceFormEditor } from './OtherIncomeSourceFormEditor'
 import { OtherIncomeSourceList } from './OtherIncomeSourceList'

@@ -1,7 +1,7 @@
 import { DollarSign } from 'lucide-react'
 import { Label } from '../ui/label'
 import { Input } from '../ui/input'
-import type { EigenheimVsMieteConfig } from '../../../helpers/eigenheim-vs-miete'
+import type { EigenheimVsMieteConfig } from '@domain/eigenheim-vs-miete'
 
 interface RentalConfigProps {
   config: EigenheimVsMieteConfig

@@ -2,23 +2,23 @@ import { useMemo, type ReactNode } from 'react'
 import type { ReturnMode } from '../utils/random-returns'
 import type { Sparplan, SparplanElement } from '../utils/sparplan-utils'
 import type { SimulationAnnualType } from '../utils/simulate'
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 import { SimulationContext } from './SimulationContextValue'
 import type { SavedConfiguration, WithdrawalConfiguration } from '../utils/config-storage'
 import type { BasiszinsConfiguration } from '../services/bundesbank-api'
-import type { StatutoryPensionConfig, CoupleStatutoryPensionConfig } from '../../helpers/statutory-pension'
-import type { CareCostConfiguration } from '../../helpers/care-cost-simulation'
-import type { FinancialGoal } from '../../helpers/financial-goals'
-import type { EmergencyFundConfig } from '../../helpers/emergency-fund'
-import type { TermLifeInsuranceConfig } from '../../helpers/term-life-insurance'
+import type { StatutoryPensionConfig, CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
+import type { CareCostConfiguration } from '@domain/care-cost-simulation'
+import type { FinancialGoal } from '@domain/financial-goals'
+import type { EmergencyFundConfig } from '@domain/emergency-fund'
+import type { TermLifeInsuranceConfig } from '@domain/term-life-insurance'
 import type { ExtendedSavedConfiguration, SimulationData } from './helpers/config-types'
 import { createDefaultConfiguration } from './helpers/default-config'
 import { useSimulationState } from './hooks/useSimulationState'
 import { useInitialConfiguration } from './hooks/useInitialConfiguration'
 import { useSimulationOrchestration } from './hooks/useSimulationOrchestration'
 import { useSimulationContextValue } from './hooks/useSimulationContextValue'
-import type { AssetClass } from '../../helpers/asset-class'
-import type { BankAccount } from '../../helpers/freistellungsauftrag-optimization'
+import type { AssetClass } from '@domain/asset-class'
+import type { BankAccount } from '@domain/freistellungsauftrag-optimization'
 
 export interface SimulationContextState {
   rendite: number
@@ -86,12 +86,12 @@ export interface SimulationContextState {
   inflationScenarioName: string
   setInflationScenarioName: (inflationScenarioName: string) => void
   // Multi-asset portfolio configuration
-  multiAssetConfig: import('../../helpers/multi-asset-portfolio').MultiAssetPortfolioConfig
-  setMultiAssetConfig: (config: import('../../helpers/multi-asset-portfolio').MultiAssetPortfolioConfig) => void
+  multiAssetConfig: import('@domain/multi-asset-portfolio').MultiAssetPortfolioConfig
+  setMultiAssetConfig: (config: import('@domain/multi-asset-portfolio').MultiAssetPortfolioConfig) => void
   // Multi-asset portfolio configuration for withdrawal phase
-  withdrawalMultiAssetConfig: import('../../helpers/multi-asset-portfolio').MultiAssetPortfolioConfig
+  withdrawalMultiAssetConfig: import('@domain/multi-asset-portfolio').MultiAssetPortfolioConfig
   setWithdrawalMultiAssetConfig: (
-    config: import('../../helpers/multi-asset-portfolio').MultiAssetPortfolioConfig,
+    config: import('@domain/multi-asset-portfolio').MultiAssetPortfolioConfig,
   ) => void
   // Inflation settings for savings phase
   inflationAktivSparphase: boolean
@@ -161,17 +161,17 @@ export interface SimulationContextState {
   termLifeInsuranceConfig: TermLifeInsuranceConfig | null
   setTermLifeInsuranceConfig: (config: TermLifeInsuranceConfig | null) => void
   // Care insurance configuration
-  careInsuranceConfig: import('../../helpers/care-insurance').CareInsuranceConfig | null
-  setCareInsuranceConfig: (config: import('../../helpers/care-insurance').CareInsuranceConfig | null) => void
+  careInsuranceConfig: import('@domain/care-insurance').CareInsuranceConfig | null
+  setCareInsuranceConfig: (config: import('@domain/care-insurance').CareInsuranceConfig | null) => void
   // Alimony configuration
-  alimonyConfig: import('../../helpers/alimony').AlimonyConfig
-  setAlimonyConfig: (config: import('../../helpers/alimony').AlimonyConfig) => void
+  alimonyConfig: import('@domain/alimony').AlimonyConfig
+  setAlimonyConfig: (config: import('@domain/alimony').AlimonyConfig) => void
   // EM-Rente configuration
-  emRenteConfig: import('../../helpers/em-rente').EMRenteConfig | null
-  setEMRenteConfig: (config: import('../../helpers/em-rente').EMRenteConfig | null) => void
+  emRenteConfig: import('@domain/em-rente').EMRenteConfig | null
+  setEMRenteConfig: (config: import('@domain/em-rente').EMRenteConfig | null) => void
   // Benchmark configuration
-  benchmarkConfig: import('../../helpers/benchmark').BenchmarkConfig
-  setBenchmarkConfig: (config: import('../../helpers/benchmark').BenchmarkConfig) => void
+  benchmarkConfig: import('@domain/benchmark').BenchmarkConfig
+  setBenchmarkConfig: (config: import('@domain/benchmark').BenchmarkConfig) => void
 }
 
 export const SimulationProvider = ({ children }: { children: ReactNode }) => {

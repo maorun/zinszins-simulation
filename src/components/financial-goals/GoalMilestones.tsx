@@ -1,4 +1,4 @@
-import { getNextMilestone, updateMilestoneAchievements } from '../../../helpers/financial-goals'
+import { getNextMilestone, updateMilestoneAchievements } from '@domain/financial-goals'
 import { formatEuro } from './helpers'
 
 /**

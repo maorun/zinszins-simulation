@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { useWithdrawalConfig } from '../../hooks/useWithdrawalConfig'
-import type { WithdrawalStrategy } from '../../../helpers/withdrawal'
+import type { WithdrawalStrategy } from '@domain/withdrawal'
 import { RadioGroup, RadioGroupItem } from '../ui/radio-group'
 import { Label } from '../ui/label'
 

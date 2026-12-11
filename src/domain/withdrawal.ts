@@ -1,18 +1,18 @@
-import type { SparplanElement } from '../src/domain/types/sparplan'
+import type { SparplanElement } from '@domain/types/sparplan'
 import {
   getBasiszinsForYear,
   calculateVorabpauschale,
   calculateSteuerOnVorabpauschale,
   performGuenstigerPruefung,
 } from './steuer'
-import { generateRandomReturns } from '../src/domain/random-returns'
-import type { ReturnConfiguration } from '../src/domain/types/returns'
+import { generateRandomReturns } from '@domain/random-returns'
+import type { ReturnConfiguration } from '@domain/types/returns'
 import type {
   SegmentedWithdrawalConfig,
   WithdrawalSegment,
   WithdrawalFrequency,
-} from '../src/domain/types/withdrawal'
-import type { BasiszinsConfiguration } from '../src/domain/types/basiszins'
+} from '@domain/types/withdrawal'
+import type { BasiszinsConfiguration } from '@domain/types/basiszins'
 import { calculateRMDWithdrawal } from './rmd-tables'
 import {
   calculateStatutoryPension,
@@ -39,7 +39,7 @@ import {
   getProgressionRelevantIncomeForYear,
   type ProgressionsvorbehaltConfig,
 } from './progressionsvorbehalt'
-import { FREIBETRAG_CONSTANTS } from '../src/domain/tax-constants'
+import { FREIBETRAG_CONSTANTS } from '@domain/tax-constants'
 
 export type WithdrawalStrategy =
   | '4prozent'

@@ -53,15 +53,6 @@ No open entry.
 - **Goal:** Update the packages with a patched version. Set `vulnerabilityAlerts` in `renovate.json` so that Renovate opens a pull request at once for a new alert. Start with the runtime packages and the critical alert.
 - **Acceptance test:** `npm audit --omit=dev` reports no critical and no high finding. `npm run build`, `npm run lint`, `npm run typecheck` and `npm test` pass. The Dependabot page shows no open critical alert.
 
-### Architecture step 4: Move `helpers/` into `src/domain/`
-
-- **Rank:** Maintenance model. Total 28/40 (reach 10, safety 5, speed 6, unblocks 7). Effort M. Estimate.
-- **Area:** architecture, tech-debt.
-- **Code:** `helpers/` (all files), `tsconfig.json`, `vite.config.ts`, `vitest.config.ts`, all files in `src/` that import `helpers/`.
-- **Problem:** The calculation code is outside `src/`. More than 560 imports use long relative paths, for example `../../../helpers/withdrawal`.
-- **Goal:** Do step 3 first. Move each file with `git mv helpers/<name> src/domain/<name>`. Rename `helpers/ausgaben-tracker.tsx` to `.ts`, because it has no JSX. Add the alias `@domain/*` for `src/domain/*` in the three config files. Rewrite each import of a `helpers/` file to `@domain/<name>`, also in `import('...')` types and `vi.mock('...')`. Use a one-off script in `/tmp`. Remove `helpers` from `tsconfig.json`.
-- **Acceptance test:** The folder `helpers/` does not exist. `rg "helpers/" src -g '*.ts*'` finds no import. Lint, typecheck, test and build pass with the same test count.
-
 ### Architecture step 5: Move the pure calculation from `src/utils/` into `src/domain/`
 
 - **Rank:** Maintenance model. Total 26/40 (reach 7, safety 5, speed 5, unblocks 9). Effort M. Estimate.

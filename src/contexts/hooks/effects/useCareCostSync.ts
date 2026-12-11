@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import type { CareCostConfiguration } from '../../../../helpers/care-cost-simulation'
+import type { CareCostConfiguration } from '@domain/care-cost-simulation'
 
 export function useCareCostSync(
   planningMode: 'individual' | 'couple',

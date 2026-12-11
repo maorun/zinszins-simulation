@@ -4,7 +4,7 @@ import {
   calculateCoupleHealthInsuranceForYear,
   type HealthCareInsuranceYearResult,
   type CoupleHealthInsuranceYearResult,
-} from '../../helpers/health-care-insurance'
+} from '@domain/health-care-insurance'
 import { createCouplePreviewConfig, createIndividualPreviewConfig } from './health-insurance-config-builders'
 
 interface HealthCareInsuranceFormValues {

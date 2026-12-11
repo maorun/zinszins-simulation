@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { DynamicSavingsRateConfiguration } from './DynamicSavingsRateConfiguration'
-import { createDefaultDynamicSavingsConfig } from '../../helpers/dynamic-savings-rate'
+import { createDefaultDynamicSavingsConfig } from '@domain/dynamic-savings-rate'
 
 describe('DynamicSavingsRateConfiguration', () => {
   it('should render with default config', () => {

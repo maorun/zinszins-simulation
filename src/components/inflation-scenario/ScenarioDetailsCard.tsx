@@ -1,4 +1,4 @@
-import type { InflationScenario } from '../../../helpers/inflation-scenarios'
+import type { InflationScenario } from '@domain/inflation-scenarios'
 import { YearlyRatesDisplay } from './YearlyRatesDisplay'
 import { ReturnModifiersDisplay } from './ReturnModifiersDisplay'
 import { ScenarioStatistics } from './ScenarioStatistics'

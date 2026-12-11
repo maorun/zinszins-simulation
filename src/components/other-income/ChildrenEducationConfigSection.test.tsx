@@ -2,8 +2,8 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { ChildrenEducationConfigSection } from './ChildrenEducationConfigSection'
-import type { OtherIncomeSource } from '../../../helpers/other-income'
-import { createStandardEducationPath } from '../../../helpers/children-education'
+import type { OtherIncomeSource } from '@domain/other-income'
+import { createStandardEducationPath } from '@domain/children-education'
 
 describe('ChildrenEducationConfigSection', () => {
   const currentYear = 2024

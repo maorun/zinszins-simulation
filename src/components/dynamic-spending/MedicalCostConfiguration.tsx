@@ -2,7 +2,7 @@ import { Label } from '../ui/label'
 import { Input } from '../ui/input'
 import { Switch } from '../ui/switch'
 import { useMemo } from 'react'
-import { type MedicalCostConfig } from '../../../helpers/dynamic-spending'
+import { type MedicalCostConfig } from '@domain/dynamic-spending'
 import { generateFormId } from '../../utils/unique-id'
 
 interface MedicalCostConfigurationProps {

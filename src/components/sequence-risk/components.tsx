@@ -3,7 +3,7 @@ import { Input } from '../ui/input'
 import { Label } from '../ui/label'
 import { TrendingUp, TrendingDown, Info, AlertTriangle } from 'lucide-react'
 import { formatCurrency } from '../../utils/currency'
-import type { SequenceRiskAnalysis } from '../../../helpers/sequence-risk'
+import type { SequenceRiskAnalysis } from '@domain/sequence-risk'
 
 export interface RiskLevelBadgeProps {
   level: 'low' | 'medium' | 'high' | 'critical'

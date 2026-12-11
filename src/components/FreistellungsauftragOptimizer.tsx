@@ -12,7 +12,7 @@ import {
   type BankAccount,
   type FreistellungsauftragConfig,
   type OptimizationResult,
-} from '../../helpers/freistellungsauftrag-optimization'
+} from '@domain/freistellungsauftrag-optimization'
 import { formatCurrency } from '../utils/currency'
 
 interface FreistellungsauftragOptimizerProps {

@@ -1,13 +1,13 @@
 /**
  * Converter to transform withdrawal data into pension gap analysis format
  */
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 import {
   calculatePensionGapAnalysis,
   type YearlyIncomeSources,
   type RetirementLifestyleConfig,
   type PensionGapAnalysisResult,
-} from '../../helpers/pension-gap-analysis'
+} from '@domain/pension-gap-analysis'
 import { isEmpty } from './array-utils'
 
 /**

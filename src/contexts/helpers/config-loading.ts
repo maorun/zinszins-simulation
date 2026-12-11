@@ -1,7 +1,7 @@
 import { convertSparplanToElements } from '../../utils/sparplan-utils'
-import { convertLegacyToCoupleConfig, type CoupleStatutoryPensionConfig } from '../../../helpers/statutory-pension'
-import { defaultEmergencyFundConfig } from '../../../helpers/emergency-fund'
-import { getDefaultAlimonyConfig } from '../../../helpers/alimony'
+import { convertLegacyToCoupleConfig, type CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
+import { defaultEmergencyFundConfig } from '@domain/emergency-fund'
+import { getDefaultAlimonyConfig } from '@domain/alimony'
 import type { ExtendedSavedConfiguration, DefaultConfiguration, ConfigurationSetters } from './config-types'
 
 /**

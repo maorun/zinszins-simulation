@@ -1,6 +1,6 @@
 import { useState, useMemo, useCallback } from 'react'
 import { optimizePortfolio, type OptimizationObjective, type OptimizationConfig, type OptimizationResult } from '../utils/portfolio-optimization'
-import type { MultiAssetPortfolioConfig } from '../../helpers/multi-asset-portfolio'
+import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 
 /**
  * Hook for portfolio optimization logic

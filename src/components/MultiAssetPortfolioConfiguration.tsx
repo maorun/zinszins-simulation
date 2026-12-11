@@ -3,7 +3,7 @@ import {
   type MultiAssetPortfolioConfig,
   createDefaultMultiAssetConfig,
   validateMultiAssetConfig,
-} from '../../helpers/multi-asset-portfolio'
+} from '@domain/multi-asset-portfolio'
 import { MultiAssetHeader } from './multi-asset/MultiAssetHeader'
 import { MultiAssetLoadingState } from './multi-asset/MultiAssetLoadingState'
 import { MultiAssetContent } from './MultiAssetContent'

@@ -5,7 +5,7 @@ import { Switch } from '../ui/switch'
 import { RadioGroup, RadioGroupItem } from '../ui/radio-group'
 import { Button } from '../ui/button'
 import { generateFormId } from '../../utils/unique-id'
-import type { SellingStrategyConfig } from '../../../helpers/selling-strategy'
+import type { SellingStrategyConfig } from '@domain/selling-strategy'
 
 interface SellingStrategyConfigFormProps {
   config: SellingStrategyConfig

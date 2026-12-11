@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Plus } from 'lucide-react'
-import { type FinancialGoalType, createDefaultGoal } from '../../../helpers/financial-goals'
+import { type FinancialGoalType, createDefaultGoal } from '@domain/financial-goals'
 import { Button } from '../ui/button'
 import { generateFormId } from '../../utils/unique-id'
 import { FormFields } from './FormFields'

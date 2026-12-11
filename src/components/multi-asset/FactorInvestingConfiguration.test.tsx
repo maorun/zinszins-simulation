@@ -6,7 +6,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { FactorInvestingConfiguration } from './FactorInvestingConfiguration'
-import { createDefaultFactorPortfolioConfig } from '../../../helpers/factor-investing'
+import { createDefaultFactorPortfolioConfig } from '@domain/factor-investing'
 
 describe('FactorInvestingConfiguration', () => {
   it('should render with factor investing disabled', () => {

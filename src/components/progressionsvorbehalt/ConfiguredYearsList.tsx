@@ -3,7 +3,7 @@ import { Input } from '../ui/input'
 import { Button } from '../ui/button'
 import { Trash2 } from 'lucide-react'
 import { formatCurrency } from '../../utils/currency'
-import type { ProgressionsvorbehaltConfig } from '../../../helpers/progressionsvorbehalt'
+import type { ProgressionsvorbehaltConfig } from '@domain/progressionsvorbehalt'
 
 interface ConfiguredYearsListProps {
   config: ProgressionsvorbehaltConfig

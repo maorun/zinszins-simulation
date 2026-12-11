@@ -3,7 +3,7 @@ import {
   getAvailableBlackSwanEvents,
   calculateCumulativeImpact,
   type BlackSwanEventId,
-} from '../../../helpers/black-swan-events'
+} from '@domain/black-swan-events'
 import { generateFormId } from '../../utils/unique-id'
 import { useBlackSwanHandlers } from './useBlackSwanHandlers'
 

@@ -1,4 +1,4 @@
-import type { LossAccountState, LossOffsetResult } from '../../../helpers/loss-offset-accounts'
+import type { LossAccountState, LossOffsetResult } from '@domain/loss-offset-accounts'
 
 export type VorabpauschaleDetails = {
   basiszins: number // Base interest rate for the year

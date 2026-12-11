@@ -6,7 +6,7 @@ import { Slider } from './ui/slider'
 import { Info } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip'
 import { generateFormId } from '../utils/unique-id'
-import type { ESGFilterConfig } from '../../helpers/esg-scoring'
+import type { ESGFilterConfig } from '@domain/esg-scoring'
 
 interface ESGFilterConfigurationProps {
   config: ESGFilterConfig

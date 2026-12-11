@@ -3,7 +3,7 @@
  */
 
 import { formatCurrency } from '../utils/currency'
-import type { LossOffsetResult } from '../../helpers/loss-offset-accounts'
+import type { LossOffsetResult } from '@domain/loss-offset-accounts'
 import { Info } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip'
 

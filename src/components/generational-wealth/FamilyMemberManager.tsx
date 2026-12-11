@@ -4,9 +4,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '../ui/card'
 import { Button } from '../ui/button'
 import { Alert, AlertDescription } from '../ui/alert'
 import { FamilyMemberForm } from './FamilyMemberForm'
-import type { FamilyMember } from '../../../helpers/generational-wealth-transfer'
+import type { FamilyMember } from '@domain/generational-wealth-transfer'
 import type { RelationshipType } from '../../utils/sparplan-utils'
-import { getRelationshipTypeLabel, INHERITANCE_TAX_EXEMPTIONS } from '../../../helpers/inheritance-tax'
+import { getRelationshipTypeLabel, INHERITANCE_TAX_EXEMPTIONS } from '@domain/inheritance-tax'
 import { formatCurrency } from '../../utils/currency'
 
 interface FamilyMemberManagerProps {
