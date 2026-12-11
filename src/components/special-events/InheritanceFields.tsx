@@ -1,5 +1,5 @@
 import type { EventFormValues } from './EventFormFields'
-import { calculateInheritanceTax } from '../../../helpers/inheritance-tax'
+import { calculateInheritanceTax } from '@domain/inheritance-tax'
 import { RelationshipTypeField } from './RelationshipTypeField'
 import { GrossAmountField } from './GrossAmountField'
 import { TaxCalculationDisplay } from './TaxCalculationDisplay'

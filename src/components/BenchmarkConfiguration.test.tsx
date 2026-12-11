@@ -2,7 +2,7 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
 import { BenchmarkConfiguration } from './BenchmarkConfiguration'
-import type { BenchmarkConfig } from '../../helpers/benchmark'
+import type { BenchmarkConfig } from '@domain/benchmark'
 
 describe('BenchmarkConfiguration', () => {
   const defaultConfig: BenchmarkConfig = {

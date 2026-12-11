@@ -12,7 +12,7 @@ import {
   getRuerupPensionTaxablePercentage,
   calculateRuerupTaxDeduction,
   calculateRuerupPensionTaxation,
-} from '../../helpers/ruerup-rente'
+} from '@domain/ruerup-rente'
 import { RuerupConfigurationFields } from './ruerup/RuerupConfigurationFields'
 import { RuerupTaxCalculationDetails } from './ruerup/RuerupTaxCalculationDetails'
 

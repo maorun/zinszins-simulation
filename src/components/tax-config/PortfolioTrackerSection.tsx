@@ -15,7 +15,7 @@ import {
   getDefaultWashSaleConfig,
   type PortfolioPosition,
   type LossHarvestingOpportunity,
-} from '../../../helpers/tax-loss-harvesting-tracker'
+} from '@domain/tax-loss-harvesting-tracker'
 
 interface PortfolioTrackerSectionProps {
   taxRate: number

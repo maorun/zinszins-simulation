@@ -4,7 +4,7 @@ import {
   getReserveStrategyDescription,
   type EmploymentType,
   type ReserveStrategy,
-} from '../../../helpers/emergency-fund'
+} from '@domain/emergency-fund'
 import { Label } from '../ui/label'
 import { RadioTile, RadioTileGroup } from '../ui/radio-tile'
 import { Slider } from '../ui/slider'

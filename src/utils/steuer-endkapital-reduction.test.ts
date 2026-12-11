@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { simulate } from './simulate'
-import { calculateWithdrawal } from '../../helpers/withdrawal'
+import { calculateWithdrawal } from '@domain/withdrawal'
 import type { SparplanElement } from './sparplan-utils'
 import type { ReturnConfiguration } from './random-returns'
 

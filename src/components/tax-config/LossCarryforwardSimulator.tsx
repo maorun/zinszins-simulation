@@ -7,7 +7,7 @@ import {
   type LossRealizationStrategy,
   type ScenarioComparisonResult,
   type OptimalTimingRecommendation,
-} from '../../../helpers/loss-carryforward-simulator'
+} from '@domain/loss-carryforward-simulator'
 import { LossSimulatorConfiguration } from './LossSimulatorConfiguration'
 import { StrategyComparisonDisplay } from './StrategyComparisonDisplay'
 import { OptimalTimingDisplay } from './OptimalTimingDisplay'

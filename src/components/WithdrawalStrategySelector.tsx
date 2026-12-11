@@ -1,6 +1,6 @@
 import { Label } from './ui/label'
 import { RadioTile, RadioTileGroup } from './ui/radio-tile'
-import type { WithdrawalStrategy } from '../../helpers/withdrawal'
+import type { WithdrawalStrategy } from '@domain/withdrawal'
 
 interface WithdrawalStrategySelectorProps {
   strategie: WithdrawalStrategy

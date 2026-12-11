@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { MultiAssetPortfolioConfiguration } from './MultiAssetPortfolioConfiguration'
-import { createDefaultMultiAssetConfig } from '../../helpers/multi-asset-portfolio'
+import { createDefaultMultiAssetConfig } from '@domain/multi-asset-portfolio'
 import type { ReactNode } from 'react'
 
 // Define types for mock component props

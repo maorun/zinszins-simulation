@@ -9,7 +9,7 @@ import {
   createDefaultImmobilienTeilverkaufConfig,
   compareTeilverkaufStrategies,
   type ImmobilienTeilverkaufConfig,
-} from '../../../helpers/immobilien-teilverkauf'
+} from '@domain/immobilien-teilverkauf'
 
 export function ImmobilienTeilverkauf() {
   const [isOpen, setIsOpen] = useState(false)

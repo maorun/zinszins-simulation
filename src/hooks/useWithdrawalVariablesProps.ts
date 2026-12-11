@@ -5,12 +5,12 @@ import type {
   SegmentedComparisonStrategy,
   WithdrawalReturnMode,
 } from '../utils/config-storage'
-import type { OtherIncomeConfiguration } from '../../helpers/other-income'
+import type { OtherIncomeConfiguration } from '@domain/other-income'
 import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
-import type { MultiAssetPortfolioConfig } from '../../helpers/multi-asset-portfolio'
+import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 import type { HealthCareInsuranceChangeHandlers } from '../components/HealthCareInsuranceConfiguration'
-import type { CoupleStatutoryPensionConfig } from '../../helpers/statutory-pension'
-import type { PartTimeRetirementWorkConfig } from '../../helpers/part-time-retirement-work'
+import type { CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
+import type { PartTimeRetirementWorkConfig } from '@domain/part-time-retirement-work'
 
 interface UseWithdrawalVariablesPropsParams {
   currentConfig: {

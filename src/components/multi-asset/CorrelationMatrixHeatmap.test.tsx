@@ -5,7 +5,7 @@ import {
   createDefaultMultiAssetConfig,
   type MultiAssetPortfolioConfig,
   type AssetClass,
-} from '../../../helpers/multi-asset-portfolio'
+} from '@domain/multi-asset-portfolio'
 
 describe('CorrelationMatrixHeatmap', () => {
   // Helper to create config with specific enabled assets

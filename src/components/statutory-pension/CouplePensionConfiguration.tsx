@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import type { IndividualStatutoryPensionConfig } from '../../../helpers/statutory-pension'
+import type { IndividualStatutoryPensionConfig } from '@domain/statutory-pension'
 import { CoupleOverviewSummary } from './CoupleOverviewSummary'
 import { PersonConfigurationCard } from './PersonConfigurationCard'
 

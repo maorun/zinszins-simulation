@@ -11,7 +11,7 @@ import {
   type BenchmarkType,
   getBenchmarkName,
   validateBenchmarkConfig,
-} from '../../helpers/benchmark'
+} from '@domain/benchmark'
 import { generateFormId } from '../utils/unique-id'
 import { NestingProvider } from '../lib/nesting-context'
 

@@ -7,7 +7,7 @@ import { AlertCircle, TrendingDown, Heart, Home, HelpCircle } from 'lucide-react
 import { Alert, AlertDescription } from './ui/alert'
 import { useMemo, useState, type ReactNode } from 'react'
 import { generateFormId } from '../utils/unique-id'
-import { type DynamicSpendingConfig, type RetirementPhase, calculateDynamicSpending, calculateDynamicSpendingSummary, validateDynamicSpendingConfig } from '../../helpers/dynamic-spending'
+import { type DynamicSpendingConfig, type RetirementPhase, calculateDynamicSpending, calculateDynamicSpendingSummary, validateDynamicSpendingConfig } from '@domain/dynamic-spending'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip'
 import { PhaseConfiguration } from './dynamic-spending/PhaseConfiguration'
 import { MedicalCostConfiguration } from './dynamic-spending/MedicalCostConfiguration'

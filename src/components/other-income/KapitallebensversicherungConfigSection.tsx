@@ -1,7 +1,7 @@
 import { Input } from '../ui/input'
 import { Label } from '../ui/label'
 import { Switch } from '../ui/switch'
-import type { OtherIncomeSource, KapitallebensversicherungConfig } from '../../../helpers/other-income'
+import type { OtherIncomeSource, KapitallebensversicherungConfig } from '@domain/other-income'
 
 interface KapitallebensversicherungConfigSectionProps {
   editingSource: OtherIncomeSource

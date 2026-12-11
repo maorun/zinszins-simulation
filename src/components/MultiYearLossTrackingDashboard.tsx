@@ -22,7 +22,7 @@ import {
   type YearLossAnalysis,
   type LossWarning,
   type LossRecommendation,
-} from '../../helpers/loss-offset-accounts'
+} from '@domain/loss-offset-accounts'
 import { AlertTriangle, TrendingUp, Info, CheckCircle2, AlertCircle } from 'lucide-react'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible'
 

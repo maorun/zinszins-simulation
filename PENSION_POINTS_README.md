@@ -15,7 +15,7 @@ The German pension system calculates your pension based on **pension points (Ren
 ### Basic Calculation
 
 ```typescript
-import { calculatePensionPoints, createProjectedSalaryHistory } from './helpers/pension-points'
+import { calculatePensionPoints, createProjectedSalaryHistory } from '@domain/pension-points'
 
 // Create a salary history projection
 const { salaryHistory, averageSalaryHistory } = createProjectedSalaryHistory(
@@ -40,7 +40,7 @@ console.log(`Annual pension: €${result.annualPension}`)
 ### Manual Salary History
 
 ```typescript
-import { calculatePensionPoints } from './helpers/pension-points'
+import { calculatePensionPoints } from '@domain/pension-points'
 
 const result = calculatePensionPoints({
   salaryHistory: {

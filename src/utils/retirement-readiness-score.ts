@@ -1,4 +1,4 @@
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 import type { EnhancedSummary } from './summary-utils'
 import {
   RETIREMENT_INCOME_THRESHOLDS,

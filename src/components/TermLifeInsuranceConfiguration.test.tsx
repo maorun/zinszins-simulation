@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { TermLifeInsuranceConfiguration } from './TermLifeInsuranceConfiguration'
-import { createDefaultTermLifeInsuranceConfig } from '../../helpers/term-life-insurance'
+import { createDefaultTermLifeInsuranceConfig } from '@domain/term-life-insurance'
 
 describe('TermLifeInsuranceConfiguration', () => {
   const defaultProps = {

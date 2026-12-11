@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { DynamicSpendingConfiguration } from './DynamicSpendingConfiguration'
-import { getDefaultDynamicSpendingConfig } from '../../helpers/dynamic-spending'
+import { getDefaultDynamicSpendingConfig } from '@domain/dynamic-spending'
 
 describe('DynamicSpendingConfiguration', () => {
   const defaultProps = {

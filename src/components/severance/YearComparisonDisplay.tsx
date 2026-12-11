@@ -1,4 +1,4 @@
-import type { SeveranceComparisonResult } from '../../../helpers/abfindung'
+import type { SeveranceComparisonResult } from '@domain/abfindung'
 import { formatCurrency } from '../../utils/currency'
 
 interface YearComparisonDisplayProps {

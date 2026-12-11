@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card'
 import { Info } from 'lucide-react'
 import { formatCurrency } from '../../utils/currency'
-import type { CareCostYearResult } from '../../../helpers/care-cost-simulation'
+import type { CareCostYearResult } from '@domain/care-cost-simulation'
 
 interface CareCostPreviewProps {
   previewYear: number

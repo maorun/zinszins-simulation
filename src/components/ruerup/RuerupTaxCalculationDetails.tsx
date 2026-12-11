@@ -1,5 +1,5 @@
 import { formatCurrency } from '../../utils/currency'
-import type { RuerupTaxDeductionResult, RuerupPensionTaxationResult } from '../../../helpers/ruerup-rente'
+import type { RuerupTaxDeductionResult, RuerupPensionTaxationResult } from '@domain/ruerup-rente'
 
 interface RuerupTaxCalculationDetailsProps {
   contributionResult: RuerupTaxDeductionResult

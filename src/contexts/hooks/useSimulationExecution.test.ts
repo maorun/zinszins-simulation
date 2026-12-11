@@ -1,7 +1,7 @@
 import { renderHook, waitFor } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { useSimulationExecution, type SimulationExecutionState } from './useSimulationExecution'
-import { createDefaultMultiAssetConfig } from '../../../helpers/multi-asset-portfolio'
+import { createDefaultMultiAssetConfig } from '@domain/multi-asset-portfolio'
 import * as buildSimulationParams from './execution/buildSimulationParams'
 import * as runSimulation from './execution/runSimulation'
 

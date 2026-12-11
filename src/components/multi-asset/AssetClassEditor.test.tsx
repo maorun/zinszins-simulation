@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { AssetClassEditor } from './AssetClassEditor'
-import type { AssetClass } from '../../../helpers/multi-asset-portfolio'
+import type { AssetClass } from '@domain/multi-asset-portfolio'
 
 describe('AssetClassEditor', () => {
   const mockOnChange = vi.fn()

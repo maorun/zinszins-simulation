@@ -1,5 +1,5 @@
 import { formatCurrency } from '../../utils/currency'
-import type { QuellensteuerconfigCalculationResult } from '../../../helpers/quellensteuer'
+import type { QuellensteuerconfigCalculationResult } from '@domain/quellensteuer'
 
 interface CalculationResultProps {
   result: QuellensteuerconfigCalculationResult

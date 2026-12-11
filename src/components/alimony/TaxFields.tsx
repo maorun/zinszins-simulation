@@ -1,6 +1,6 @@
 import { Info } from 'lucide-react'
 import { Label } from '../ui/label'
-import type { AlimonyPaymentConfig } from '../../../helpers/alimony'
+import type { AlimonyPaymentConfig } from '@domain/alimony'
 import { TAX_TREATMENT_LABELS } from './formConstants'
 
 interface TaxFieldsProps {

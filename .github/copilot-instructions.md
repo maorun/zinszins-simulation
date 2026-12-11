@@ -146,7 +146,7 @@ After making changes, ALWAYS test the complete user workflow:
 
 - **`src/pages/HomePage.tsx`** - Main application page with all UI components and state management
 - **`src/utils/simulate.ts`** - Core compound interest calculation logic with German tax considerations
-- **`helpers/steuer.tsx`** - German tax calculation utilities (Vorabpauschale, Freibetrag)
+- **`src/domain/steuer.ts`** - German tax calculation utilities (Vorabpauschale, Freibetrag)
 
 ### UI Components
 
@@ -303,7 +303,7 @@ The project has been successfully migrated from RSuite to shadcn/ui components:
 
 **Architecture Requirements for New Strategies:**
 
-- Add strategy type to `WithdrawalStrategy` union type in `helpers/withdrawal.tsx`
+- Add strategy type to `WithdrawalStrategy` union type in `src/domain/withdrawal.ts`
 - Implement calculation logic in withdrawal helper functions
 - Add configuration components for both unified and segmented contexts
 - Add strategy to comparison displays for both systems
@@ -317,7 +317,7 @@ The project has been successfully migrated from RSuite to shadcn/ui components:
 1. **Ensure dependencies are installed** with `npm install` (if in a fresh clone)
 2. **Always run `npm run dev` first** to ensure baseline functionality
 3. **Run tests with `npm run test`** to verify existing functionality
-4. **Update both calculation logic** (helpers/ or src/utils/) and UI components
+4. **Update both calculation logic** (src/domain/ or src/utils/) and UI components
 5. **Integrate UI components into the application** - New UI components must be added to the appropriate parent component
    - **Tax-related information cards** (like TaxLossHarvestingCard, ProgressionsvorbehaltInfo, etc.) → Add to `src/components/TaxConfiguration.tsx`
    - **Withdrawal-related components** → Add to relevant sections in withdrawal views

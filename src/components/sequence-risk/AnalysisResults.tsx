@@ -1,6 +1,6 @@
 import { formatCurrency } from '../../utils/currency'
 import { RiskLevelBadge, ScenarioComparison } from './components'
-import type { analyzeSequenceRisk } from '../../../helpers/sequence-risk'
+import type { analyzeSequenceRisk } from '@domain/sequence-risk'
 
 type AnalysisResult = ReturnType<typeof analyzeSequenceRisk>
 

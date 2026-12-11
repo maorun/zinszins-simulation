@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { PortfolioOptimizer } from './PortfolioOptimizer'
-import { createDefaultMultiAssetConfig } from '../../../helpers/multi-asset-portfolio'
+import { createDefaultMultiAssetConfig } from '@domain/multi-asset-portfolio'
 
 describe('PortfolioOptimizer', () => {
   it('should render portfolio optimizer', () => {

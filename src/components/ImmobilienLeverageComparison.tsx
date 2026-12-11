@@ -5,7 +5,7 @@ import {
   createDefaultPropertyFinancingConfig,
   createStandardLeverageScenarios,
   compareLeverageScenarios,
-} from '../../helpers/immobilien-leverage'
+} from '@domain/immobilien-leverage'
 import { CollapsedLeverageCard } from './immobilien-leverage/CollapsedLeverageCard'
 import { ExpandedHeader } from './immobilien-leverage/ExpandedHeader'
 import { PropertyConfiguration } from './immobilien-leverage/PropertyConfiguration'

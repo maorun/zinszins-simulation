@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { SegmentedWithdrawalComparisonDisplay } from './SegmentedWithdrawalComparisonDisplay'
 import type { SegmentedComparisonStrategy } from '../utils/config-storage'
-import type { WithdrawalStrategy } from '../../helpers/withdrawal'
+import type { WithdrawalStrategy } from '@domain/withdrawal'
 import { describe, it, expect } from 'vitest'
 
 // Mock currency formatting

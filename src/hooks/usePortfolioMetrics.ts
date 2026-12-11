@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import type { MultiAssetPortfolioConfig } from '../../helpers/multi-asset-portfolio'
+import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 
 /**
  * Calculate portfolio metrics (expected return and risk) from enabled asset classes

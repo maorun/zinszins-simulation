@@ -1,5 +1,5 @@
 import { TrendingUp } from 'lucide-react'
-import type { ImmobilienTeilverkaufConfig } from '../../../helpers/immobilien-teilverkauf'
+import type { ImmobilienTeilverkaufConfig } from '@domain/immobilien-teilverkauf'
 import { useMemo } from 'react'
 import { generateFormId } from '../../utils/unique-id'
 import { InputField } from './InputField'

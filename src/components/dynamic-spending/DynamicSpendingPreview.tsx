@@ -1,6 +1,6 @@
 import { Button } from '../ui/button'
 import { Alert, AlertDescription } from '../ui/alert'
-import { type DynamicSpendingSummary } from '../../../helpers/dynamic-spending'
+import { type DynamicSpendingSummary } from '@domain/dynamic-spending'
 
 interface DynamicSpendingPreviewProps {
   summary: DynamicSpendingSummary | null

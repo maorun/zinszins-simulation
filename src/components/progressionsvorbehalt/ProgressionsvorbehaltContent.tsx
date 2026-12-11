@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react'
 import { Button } from '../ui/button'
-import type { ProgressionsvorbehaltConfig } from '../../../helpers/progressionsvorbehalt'
+import type { ProgressionsvorbehaltConfig } from '@domain/progressionsvorbehalt'
 import { ProgressionsvorbehaltInfo } from './ProgressionsvorbehaltInfo'
 import { ProgressionsvorbehaltScenarios } from './ProgressionsvorbehaltScenarios'
 import { ProgressionsvorbehaltTaxComparison } from './ProgressionsvorbehaltTaxComparison'

@@ -11,7 +11,7 @@ import {
   getBetriebsrenteTaxLimits,
   calculateBetriebsrenteTaxBenefit,
   calculateBetriebsrentePensionTaxation,
-} from '../../helpers/betriebsrente'
+} from '@domain/betriebsrente'
 import { RadioTile, RadioTileGroup } from './ui/radio-tile'
 
 interface BetriebsrenteConfigurationProps {

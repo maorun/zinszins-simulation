@@ -11,7 +11,7 @@
 
 import { calculateRuerupTaxDeduction, calculateRuerupPensionTaxation } from './ruerup-rente'
 import { calculateVorabpauschale, calculateSteuerOnVorabpauschale, getBasiszinsForYear } from './steuer'
-import type { BasiszinsConfiguration } from '../src/domain/types/basiszins'
+import type { BasiszinsConfiguration } from '@domain/types/basiszins'
 
 /**
  * Configuration for Rürup vs. ETF comparison

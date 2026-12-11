@@ -9,7 +9,7 @@ import {
   estimateTypicalExpenses,
   validateRentalPropertyConfig,
   type RentalPropertyConfig,
-} from '../../helpers/immobilien-steueroptimierung'
+} from '@domain/immobilien-steueroptimierung'
 import { ImmobilienSteueroptimierungForm } from './tax-config/ImmobilienSteueroptimierungForm'
 
 function InfoMessage() {

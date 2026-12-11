@@ -1,4 +1,4 @@
-import { createDefaultMultiAssetConfig } from '../../helpers/multi-asset-portfolio'
+import { createDefaultMultiAssetConfig } from '@domain/multi-asset-portfolio'
 import type { ReturnConfiguration } from '../utils/random-returns'
 import type { WithdrawalReturnMode } from './SegmentReturnConfiguration'
 

@@ -3,7 +3,7 @@
  * Provides comprehensive comparison and ranking of different withdrawal strategies
  */
 
-import type { WithdrawalStrategy } from '../../helpers/withdrawal'
+import type { WithdrawalStrategy } from '@domain/withdrawal'
 
 /**
  * Risk profile for strategy recommendations

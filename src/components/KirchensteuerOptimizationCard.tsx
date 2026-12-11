@@ -11,7 +11,7 @@ import {
   simulateSperrvermerk,
   calculateEffectiveTaxRate,
   type KirchensteuerConfig,
-} from '../../helpers/kirchensteuer-optimization'
+} from '@domain/kirchensteuer-optimization'
 import { Alert, AlertDescription } from './ui/alert'
 import {
   Table,

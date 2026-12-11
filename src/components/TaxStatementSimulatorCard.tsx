@@ -21,7 +21,7 @@ import {
   generateTaxStatement,
   exportForTaxFiling,
   type TaxStatementConfig,
-} from '../../helpers/tax-statement-simulator'
+} from '@domain/tax-statement-simulator'
 
 /**
  * Information box explaining what the tax statement shows

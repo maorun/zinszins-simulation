@@ -1,4 +1,4 @@
-import { GERMAN_TAX_CONSTANTS } from '../../../helpers/steuer'
+import { GERMAN_TAX_CONSTANTS } from '@domain/steuer'
 
 interface GrundfreibetragInfoProps {
   recommendedGrundfreibetrag: number

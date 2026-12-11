@@ -35,7 +35,7 @@ import {
   type AusgabenTrackerConfig,
   type AusgabenKategorie,
   type JahresAusgaben,
-} from '../../helpers/ausgaben-tracker'
+} from '@domain/ausgaben-tracker'
 import { generateFormId } from '../utils/unique-id'
 import { formatCurrency } from '../utils/currency'
 

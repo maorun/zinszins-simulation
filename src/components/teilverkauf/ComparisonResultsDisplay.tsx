@@ -1,6 +1,6 @@
 import { TrendingUp, AlertCircle, CheckCircle2 } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card'
-import type { TeilverkaufComparisonResult } from '../../../helpers/immobilien-teilverkauf'
+import type { TeilverkaufComparisonResult } from '@domain/immobilien-teilverkauf'
 import { formatCurrencyWhole } from '../../utils/currency'
 
 interface ComparisonResultsDisplayProps {

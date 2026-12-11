@@ -12,7 +12,7 @@ import {
   calculateEMRente,
   estimatePensionPointsFromMonthlyPension,
   type EMRenteConfig,
-} from '../helpers/em-rente'
+} from '@domain/em-rente'
 
 console.log('='.repeat(80))
 console.log('EM-Rente (Erwerbsminderungsrente) Calculation Examples')

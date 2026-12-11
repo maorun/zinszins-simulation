@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { SegmentedComparisonStrategy } from './config-storage'
-import type { WithdrawalStrategy } from '../../helpers/withdrawal'
+import type { WithdrawalStrategy } from '@domain/withdrawal'
 
 describe('Config Storage - Segmented Comparison Interface Tests', () => {
   it('validates SegmentedComparisonStrategy interface structure', () => {

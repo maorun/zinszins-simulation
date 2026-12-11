@@ -2,7 +2,7 @@ import { type ReactNode } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card'
 import { Badge } from '../ui/badge'
 import { Clock, TrendingUp, TrendingDown } from 'lucide-react'
-import type { OptimalTimingRecommendation } from '../../../helpers/loss-carryforward-simulator'
+import type { OptimalTimingRecommendation } from '@domain/loss-carryforward-simulator'
 import { formatCurrency } from '../../utils/currency'
 
 interface OptimalTimingDisplayProps {

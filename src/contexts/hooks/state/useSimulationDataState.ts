@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { WithdrawalResult } from '../../../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 import type { SimulationData } from '../../helpers/config-types'
 
 export function useSimulationDataState() {

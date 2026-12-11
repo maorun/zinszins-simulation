@@ -1,6 +1,6 @@
 import { CardTitle } from '../ui/card'
 import { ChevronDown } from 'lucide-react'
-import type { BlackSwanEvent } from '../../../helpers/black-swan-events'
+import type { BlackSwanEvent } from '@domain/black-swan-events'
 
 interface BlackSwanHeaderProps {
   isEnabled: boolean

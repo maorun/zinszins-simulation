@@ -1,4 +1,4 @@
-import type { BlackSwanEvent } from '../../../helpers/black-swan-events'
+import type { BlackSwanEvent } from '@domain/black-swan-events'
 
 /**
  * Renders yearly returns list for an event

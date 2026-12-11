@@ -1,6 +1,6 @@
 import { Label } from '../ui/label'
 import { Input } from '../ui/input'
-import type { AlimonyPaymentConfig } from '../../../helpers/alimony'
+import type { AlimonyPaymentConfig } from '@domain/alimony'
 import { TYPE_LABELS, FREQUENCY_LABELS } from './formConstants'
 
 interface BasicFieldsProps {

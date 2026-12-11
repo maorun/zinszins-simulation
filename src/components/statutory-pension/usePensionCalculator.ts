@@ -4,7 +4,7 @@ import {
   createSalaryHistory,
   type PensionPointsConfig,
   type PensionPointsResult,
-} from '../../../helpers/pension-points'
+} from '@domain/pension-points'
 
 interface UsePensionCalculatorReturn {
   quickMode: boolean

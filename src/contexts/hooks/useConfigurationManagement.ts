@@ -22,7 +22,7 @@ export interface ConfigurationStateSetters {
   setGuenstigerPruefungAktiv: (value: boolean) => void
   setKirchensteuerAktiv: (value: boolean) => void
   setKirchensteuersatz: (value: number) => void
-  setAssetClass: (value: import('../../../helpers/asset-class').AssetClass) => void
+  setAssetClass: (value: import('@domain/asset-class').AssetClass) => void
   setCustomTeilfreistellungsquote: (value: number) => void
   // Return config setters
   setReturnMode: (value: import('../../utils/random-returns').ReturnMode) => void
@@ -53,15 +53,15 @@ export interface ConfigurationStateSetters {
   setUseAutomaticCalculation: (value: boolean) => void
   // Withdrawal config setters
   setWithdrawalConfig: (value: import('../../utils/config-storage').WithdrawalConfiguration | null) => void
-  setStatutoryPensionConfig: (value: import('../../../helpers/statutory-pension').StatutoryPensionConfig | null) => void
+  setStatutoryPensionConfig: (value: import('@domain/statutory-pension').StatutoryPensionConfig | null) => void
   setCoupleStatutoryPensionConfig: (
-    value: import('../../../helpers/statutory-pension').CoupleStatutoryPensionConfig | null,
+    value: import('@domain/statutory-pension').CoupleStatutoryPensionConfig | null,
   ) => void
-  setCareCostConfiguration: (value: import('../../../helpers/care-cost-simulation').CareCostConfiguration) => void
-  setFinancialGoals: (value: Array<import('../../../helpers/financial-goals').FinancialGoal>) => void
-  setEmergencyFundConfig: (value: import('../../../helpers/emergency-fund').EmergencyFundConfig) => void
-  setAlimonyConfig: (value: import('../../../helpers/alimony').AlimonyConfig) => void
-  setEMRenteConfig: (value: import('../../../helpers/em-rente').EMRenteConfig | null) => void
+  setCareCostConfiguration: (value: import('@domain/care-cost-simulation').CareCostConfiguration) => void
+  setFinancialGoals: (value: Array<import('@domain/financial-goals').FinancialGoal>) => void
+  setEmergencyFundConfig: (value: import('@domain/emergency-fund').EmergencyFundConfig) => void
+  setAlimonyConfig: (value: import('@domain/alimony').AlimonyConfig) => void
+  setEMRenteConfig: (value: import('@domain/em-rente').EMRenteConfig | null) => void
 }
 
 export interface ConfigurationState {
@@ -79,7 +79,7 @@ export interface ConfigurationState {
   guenstigerPruefungAktiv: boolean
   kirchensteuerAktiv: boolean
   kirchensteuersatz: number
-  assetClass: import('../../../helpers/asset-class').AssetClass
+  assetClass: import('@domain/asset-class').AssetClass
   customTeilfreistellungsquote: number
   returnMode: import('../../utils/random-returns').ReturnMode
   averageReturn: number
@@ -103,13 +103,13 @@ export interface ConfigurationState {
   expectedLifespan: number | undefined
   useAutomaticCalculation: boolean
   withdrawalConfig: import('../../utils/config-storage').WithdrawalConfiguration | null
-  statutoryPensionConfig: import('../../../helpers/statutory-pension').StatutoryPensionConfig | null
-  coupleStatutoryPensionConfig: import('../../../helpers/statutory-pension').CoupleStatutoryPensionConfig | null
-  careCostConfiguration: import('../../../helpers/care-cost-simulation').CareCostConfiguration
-  financialGoals: Array<import('../../../helpers/financial-goals').FinancialGoal>
-  emergencyFundConfig: import('../../../helpers/emergency-fund').EmergencyFundConfig
-  alimonyConfig: import('../../../helpers/alimony').AlimonyConfig
-  emRenteConfig: import('../../../helpers/em-rente').EMRenteConfig | null
+  statutoryPensionConfig: import('@domain/statutory-pension').StatutoryPensionConfig | null
+  coupleStatutoryPensionConfig: import('@domain/statutory-pension').CoupleStatutoryPensionConfig | null
+  careCostConfiguration: import('@domain/care-cost-simulation').CareCostConfiguration
+  financialGoals: Array<import('@domain/financial-goals').FinancialGoal>
+  emergencyFundConfig: import('@domain/emergency-fund').EmergencyFundConfig
+  alimonyConfig: import('@domain/alimony').AlimonyConfig
+  emRenteConfig: import('@domain/em-rente').EMRenteConfig | null
 }
 
 export function useConfigurationManagement(

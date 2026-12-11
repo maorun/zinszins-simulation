@@ -4,7 +4,7 @@ import { EMRenteInfoCard } from './EMRenteInfoCard'
 import { EMRenteMainConfiguration } from './EMRenteMainConfiguration'
 import { EMRenteEstimationCard } from './EMRenteEstimationCard'
 import { EMRenteAdditionalSettings } from './EMRenteAdditionalSettings'
-import type { EMRenteConfig } from '../../../helpers/em-rente'
+import type { EMRenteConfig } from '@domain/em-rente'
 
 interface EMRenteEnabledStateProps {
   nestingLevel: number

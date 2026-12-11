@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../ui/card'
 import { Button } from '../ui/button'
 import { Trash2 } from 'lucide-react'
 import { generateFormId } from '../../utils/unique-id'
-import { getSuggestedDescription, type AlimonyPaymentConfig } from '../../../helpers/alimony'
+import { getSuggestedDescription, type AlimonyPaymentConfig } from '@domain/alimony'
 import { BasicFields } from './BasicFields'
 import { TaxFields } from './TaxFields'
 

@@ -1,7 +1,7 @@
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
 import { Trash2 } from 'lucide-react'
-import { getAverageGrossSalary } from '../../../helpers/pension-points'
+import { getAverageGrossSalary } from '@domain/pension-points'
 
 interface ManualYearEntryProps {
   year: number

@@ -1,7 +1,7 @@
 import { Label } from './ui/label'
 import { Slider } from './ui/slider'
 import { Switch } from './ui/switch'
-import type { InflationConfig } from '../../helpers/withdrawal'
+import type { InflationConfig } from '@domain/withdrawal'
 
 interface SegmentInflationConfigProps {
   inflationConfig: InflationConfig | undefined

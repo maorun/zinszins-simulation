@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Label } from '../ui/label'
 import { Input } from '../ui/input'
-import type { SeveranceConfig } from '../../../helpers/abfindung'
+import type { SeveranceConfig } from '@domain/abfindung'
 import { generateFormId } from '../../utils/unique-id'
 
 interface SingleYearFieldsProps {

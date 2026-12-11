@@ -1,5 +1,5 @@
 import { formatCurrency } from '../utils/currency'
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 import { SegmentedComparisonBaseMetrics } from './SegmentedComparisonBaseMetrics'
 import { SegmentedComparisonCard, type SegmentedComparisonResult } from './SegmentedComparisonCard'
 import { SegmentedComparisonTable } from './SegmentedComparisonTable'

@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { COMMON_WITHHOLDING_TAX_RATES, calculateQuellensteuerconfigCredit } from '../../../helpers/quellensteuer'
+import { COMMON_WITHHOLDING_TAX_RATES, calculateQuellensteuerconfigCredit } from '@domain/quellensteuer'
 
 export function useQuellensteuerHandlers(
   enabled: boolean,

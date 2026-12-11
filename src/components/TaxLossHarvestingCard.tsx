@@ -5,7 +5,7 @@ import { CollapsibleCardHeader } from './ui/collapsible-card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs'
 import { TaxLossHarvestingSection } from './tax-config/TaxLossHarvestingSection'
 import { PortfolioTrackerSection } from './tax-config/PortfolioTrackerSection'
-import { calculateTaxLossHarvesting, getDefaultTaxLossHarvestingConfig } from '../../helpers/tax-loss-harvesting'
+import { calculateTaxLossHarvesting, getDefaultTaxLossHarvestingConfig } from '@domain/tax-loss-harvesting'
 import { useSimulation } from '../contexts/useSimulation'
 import { formatCurrency } from '../utils/currency'
 

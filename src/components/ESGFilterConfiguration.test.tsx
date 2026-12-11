@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { ESGFilterConfiguration } from './ESGFilterConfiguration'
-import { createDefaultESGFilterConfig } from '../../helpers/esg-scoring'
+import { createDefaultESGFilterConfig } from '@domain/esg-scoring'
 import { TooltipProvider } from './ui/tooltip'
 
 // Wrapper component for tests

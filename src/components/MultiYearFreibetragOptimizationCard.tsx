@@ -10,7 +10,7 @@ import {
   compareFreibetragOptimizationHorizons,
   type MultiYearFreibetragOptimizationConfig,
   type MultiYearOptimizationResult,
-} from '../../helpers/multi-year-freibetrag-optimization'
+} from '@domain/multi-year-freibetrag-optimization'
 import { useSimulation } from '../contexts/useSimulation'
 import { formatCurrency } from '../utils/currency'
 import { Calendar, Info } from 'lucide-react'

@@ -2,7 +2,7 @@ import { useSimulation } from '../contexts/useSimulation'
 import { NestingProvider } from '../lib/nesting-context'
 import BasiszinsConfiguration from './BasiszinsConfiguration'
 import { useEffect, useState } from 'react'
-import { getGrundfreibetragForPlanningMode, isStandardGrundfreibetragValue } from '../../helpers/steuer'
+import { getGrundfreibetragForPlanningMode, isStandardGrundfreibetragValue } from '@domain/steuer'
 import { TooltipProvider } from './ui/tooltip'
 import { GrundfreibetragConfiguration } from './tax-config/GrundfreibetragConfiguration'
 import { TaxConfigurationCard } from './tax-config/TaxConfigurationCard'
@@ -16,7 +16,7 @@ import { ReverseCalculatorCard } from './ReverseCalculatorCard'
 import { SequenceRiskAnalysisCard } from './SequenceRiskAnalysisCard'
 import { useWithdrawalConfig } from '../hooks/useWithdrawalConfig'
 import { ProgressionsvorbehaltConfiguration } from './ProgressionsvorbehaltConfiguration'
-import { DEFAULT_PROGRESSIONSVORBEHALT_CONFIG, type ProgressionsvorbehaltConfig } from '../../helpers/progressionsvorbehalt'
+import { DEFAULT_PROGRESSIONSVORBEHALT_CONFIG, type ProgressionsvorbehaltConfig } from '@domain/progressionsvorbehalt'
 import { TaxProgressionVisualization } from './TaxProgressionVisualization'
 import { InsuranceCostOverview } from './InsuranceCostOverview'
 import { PensionComparisonTool } from './PensionComparisonTool'
@@ -126,7 +126,7 @@ function FreistellungsauftragSection({
 }) {
   const totalFreibetrag = planningMode === 'couple' ? 2000 : 1000
 
-  const handleAccountsChange = (accounts: Array<import('../../helpers/freistellungsauftrag-optimization').BankAccount>) => {
+  const handleAccountsChange = (accounts: Array<import('@domain/freistellungsauftrag-optimization').BankAccount>) => {
     if (simulation.setFreistellungsauftragAccounts) {
       simulation.setFreistellungsauftragAccounts(accounts)
     }

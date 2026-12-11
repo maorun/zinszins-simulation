@@ -1,7 +1,7 @@
 import { Label } from '../ui/label'
 import { Input } from '../ui/input'
 import { Slider } from '../ui/slider'
-import type { IndividualStatutoryPensionConfig } from '../../../helpers/statutory-pension'
+import type { IndividualStatutoryPensionConfig } from '@domain/statutory-pension'
 
 interface PersonPensionFieldsProps {
   config: IndividualStatutoryPensionConfig

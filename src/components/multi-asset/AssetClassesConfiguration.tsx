@@ -4,7 +4,7 @@ import {
   type AssetClass,
   DEFAULT_ASSET_CLASSES,
   type MultiAssetPortfolioConfig,
-} from '../../../helpers/multi-asset-portfolio'
+} from '@domain/multi-asset-portfolio'
 import { AssetClassEditor } from './AssetClassEditor'
 import { AlternativeInvestmentsInfo } from './AlternativeInvestmentsInfo'
 import { useMemo, useState } from 'react'

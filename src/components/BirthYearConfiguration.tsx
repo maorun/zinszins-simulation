@@ -1,7 +1,7 @@
 import type { ChangeEvent } from 'react'
 import { Label } from './ui/label'
 import { Input } from './ui/input'
-import { calculateCurrentAge, getDefaultLifeExpectancy } from '../../helpers/life-expectancy'
+import { calculateCurrentAge, getDefaultLifeExpectancy } from '@domain/life-expectancy'
 
 interface BirthYearConfigurationProps {
   config: {

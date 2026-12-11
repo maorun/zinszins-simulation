@@ -1,6 +1,6 @@
 import { Label } from '../ui/label'
 import { Input } from '../ui/input'
-import type { SeveranceConfig } from '../../../helpers/abfindung'
+import type { SeveranceConfig } from '@domain/abfindung'
 import { DEFAULT_TAX_RATES } from '../../utils/business-constants'
 
 interface AdvancedSettingsCollapsibleProps {

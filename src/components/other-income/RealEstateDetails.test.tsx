@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { RealEstateDetails } from './RealEstateDetails'
-import type { RealEstateConfig } from '../../../helpers/other-income'
+import type { RealEstateConfig } from '@domain/other-income'
 
 describe('RealEstateDetails', () => {
   it('renders all real estate details correctly', () => {

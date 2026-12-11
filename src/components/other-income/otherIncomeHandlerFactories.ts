@@ -1,5 +1,5 @@
 import { toast } from 'sonner'
-import { type OtherIncomeConfiguration, type OtherIncomeSource } from '../../../helpers/other-income'
+import { type OtherIncomeConfiguration, type OtherIncomeSource } from '@domain/other-income'
 
 export function createConfigUpdater(
   config: OtherIncomeConfiguration,

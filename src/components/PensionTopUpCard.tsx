@@ -12,7 +12,7 @@ import {
   getDefaultPensionTopUpConfig,
   validatePensionTopUpConfig,
   type PensionTopUpConfig,
-} from '../../helpers/pension-top-up'
+} from '@domain/pension-top-up'
 
 function InfoMessage() {
   return (

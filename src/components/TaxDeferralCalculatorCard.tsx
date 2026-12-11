@@ -9,7 +9,7 @@ import {
   calculateTaxDeferralComparison,
   createDefaultTaxDeferralConfig,
   type TaxDeferralConfig,
-} from '../../helpers/tax-deferral'
+} from '@domain/tax-deferral'
 import { useSimulation } from '../contexts/useSimulation'
 import { formatCurrency } from '../utils/currency'
 import { Info, TrendingUp } from 'lucide-react'

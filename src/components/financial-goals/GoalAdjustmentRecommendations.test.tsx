@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { GoalAdjustmentRecommendations } from './GoalAdjustmentRecommendations'
-import { type AdjustmentRecommendation } from '../../../helpers/goal-adjustments'
+import { type AdjustmentRecommendation } from '@domain/goal-adjustments'
 
 describe('GoalAdjustmentRecommendations', () => {
   const onTrackRecommendation: AdjustmentRecommendation = {

@@ -6,7 +6,7 @@ import { Switch } from './ui/switch'
 import { Label } from './ui/label'
 import { GiftTaxConfigForm } from './GiftTaxConfigForm'
 import { GiftTaxResultsDisplay } from './GiftTaxResultsDisplay'
-import { optimizeGiftStrategy } from '../../helpers/gift-tax'
+import { optimizeGiftStrategy } from '@domain/gift-tax'
 import type { RelationshipType } from '../utils/sparplan-utils'
 import { generateFormId } from '../utils/unique-id'
 

@@ -8,7 +8,7 @@ import {
   calculateCumulativeImpact,
   type BlackSwanEvent,
   type BlackSwanEventId,
-} from '../../helpers/black-swan-events'
+} from '@domain/black-swan-events'
 
 export interface StressTestScenario {
   id: string

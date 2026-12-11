@@ -3,7 +3,7 @@ import { ForeignIncomeInput } from './ForeignIncomeInput'
 import { WithholdingTaxRateSection } from './WithholdingTaxRateSection'
 import { CalculationResult } from './CalculationResult'
 import { InformationalHints } from './InformationalHints'
-import type { CountryWithholdingTaxRate, QuellensteuerconfigCalculationResult } from '../../../helpers/quellensteuer'
+import type { CountryWithholdingTaxRate, QuellensteuerconfigCalculationResult } from '@domain/quellensteuer'
 
 interface ConfigurationContentProps {
   countryCode: string

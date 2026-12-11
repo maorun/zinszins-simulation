@@ -3,7 +3,7 @@ import { Label } from '../ui/label'
 import { Input } from '../ui/input'
 import { Slider } from '../ui/slider'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip'
-import type { EigenheimVsMieteConfig } from '../../../helpers/eigenheim-vs-miete'
+import type { EigenheimVsMieteConfig } from '@domain/eigenheim-vs-miete'
 
 interface ComparisonSettingsProps {
   config: EigenheimVsMieteConfig

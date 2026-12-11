@@ -10,7 +10,7 @@ import {
   type PartTimeWorkPhase,
   type PartTimeRetirementWorkConfig,
   validatePartTimeWorkPhase,
-} from '../../helpers/part-time-retirement-work'
+} from '@domain/part-time-retirement-work'
 
 interface PartTimeRetirementWorkConfigurationProps {
   config: PartTimeRetirementWorkConfig

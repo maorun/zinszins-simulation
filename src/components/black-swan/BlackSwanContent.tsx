@@ -2,7 +2,7 @@ import { InfoBox } from './InfoBox'
 import { EnableDisableToggle } from './EnableDisableToggle'
 import { WarningBox } from './WarningBox'
 import { EnabledEventConfig } from './EnabledEventConfig'
-import type { BlackSwanEvent, BlackSwanEventId } from '../../../helpers/black-swan-events'
+import type { BlackSwanEvent, BlackSwanEventId } from '@domain/black-swan-events'
 
 interface BlackSwanContentProps {
   isEnabled: boolean

@@ -8,7 +8,7 @@ import {
   type HedgingStrategy,
   CURRENCY_NAMES,
   HEDGING_STRATEGY_NAMES,
-} from '../../helpers/currency-risk'
+} from '@domain/currency-risk'
 import { generateFormId } from '../utils/unique-id'
 
 interface CurrencyAllocation {

@@ -9,7 +9,7 @@
  * - Target Return Optimization
  */
 
-import { ASSET_CORRELATION_MATRIX, type AssetClass, type MultiAssetPortfolioConfig } from '../../helpers/multi-asset-portfolio'
+import { ASSET_CORRELATION_MATRIX, type AssetClass, type MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 
 /**
  * Default optimization parameters based on Modern Portfolio Theory best practices.

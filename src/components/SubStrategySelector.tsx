@@ -1,6 +1,6 @@
 import { Label } from './ui/label'
 import { RadioTileGroup, RadioTile } from './ui/radio-tile'
-import type { BucketSubStrategy } from '../../helpers/withdrawal'
+import type { BucketSubStrategy } from '@domain/withdrawal'
 
 interface SubStrategySelectorProps {
   value: BucketSubStrategy

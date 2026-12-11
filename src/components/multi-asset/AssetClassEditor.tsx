@@ -1,4 +1,4 @@
-import type { AssetClass } from '../../../helpers/multi-asset-portfolio'
+import type { AssetClass } from '@domain/multi-asset-portfolio'
 import { AssetClassHeader } from './AssetClassHeader'
 import { ConfigurationSliders } from './ConfigurationSliders'
 

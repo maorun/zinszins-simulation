@@ -12,7 +12,7 @@ import {
   type RuerupVsEtfComparisonConfig,
   type RuerupVsEtfComparison,
   type InvestmentResult,
-} from '../../helpers/ruerup-vs-etf-comparison'
+} from '@domain/ruerup-vs-etf-comparison'
 import { useSimulation } from '../contexts/useSimulation'
 import { formatCurrency } from '../utils/currency'
 import { Info, TrendingUp, PiggyBank, Wallet, ArrowRight, Award, AlertCircle } from 'lucide-react'

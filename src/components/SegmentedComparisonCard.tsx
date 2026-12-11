@@ -1,6 +1,6 @@
 import { formatCurrency } from '../utils/currency'
 import { getStrategyDisplayName } from '../utils/withdrawal-strategy-utils'
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 import type { SegmentedComparisonStrategy } from '../utils/config-storage'
 
 // Type for segmented comparison results

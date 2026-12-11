@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { PensionComparisonResults } from './PensionComparisonResults'
-import type { PensionComparisonResult } from '../../../helpers/pension-comparison'
+import type { PensionComparisonResult } from '@domain/pension-comparison'
 
 describe('PensionComparisonResults', () => {
   const mockSinglePensionResult: PensionComparisonResult = {

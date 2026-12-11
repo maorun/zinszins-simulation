@@ -1,6 +1,6 @@
 import type { SimulationContextState } from '../contexts/SimulationContext'
-import type { WithdrawalResult, WithdrawalResultElement } from '../../helpers/withdrawal'
-import type { OtherIncomeSource } from '../../helpers/other-income'
+import type { WithdrawalResult, WithdrawalResultElement } from '@domain/withdrawal'
+import type { OtherIncomeSource } from '@domain/other-income'
 import type { WithdrawalSegment } from './segmented-withdrawal'
 import type { SparplanElement, Sparplan } from './sparplan-utils'
 import type { WithdrawalConfiguration } from './config-storage'

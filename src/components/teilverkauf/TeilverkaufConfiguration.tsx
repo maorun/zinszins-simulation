@@ -1,7 +1,7 @@
 import { Building2 } from 'lucide-react'
 import { Label } from '../ui/label'
 import { Switch } from '../ui/switch'
-import type { ImmobilienTeilverkaufConfig } from '../../../helpers/immobilien-teilverkauf'
+import type { ImmobilienTeilverkaufConfig } from '@domain/immobilien-teilverkauf'
 import { useMemo } from 'react'
 import { generateFormId } from '../../utils/unique-id'
 import { TeilverkaufFormFields } from './TeilverkaufFormFields'

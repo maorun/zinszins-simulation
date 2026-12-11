@@ -1,4 +1,4 @@
-import type { EmergencyFundStatus } from '../../../helpers/emergency-fund'
+import type { EmergencyFundStatus } from '@domain/emergency-fund'
 import { formatCurrency } from '../../utils/currency'
 
 interface EmergencyFundStatusDisplayProps {

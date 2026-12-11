@@ -14,7 +14,7 @@ import {
   SV_CONSTANTS_2024,
   type MidijobConfig,
   type MidijobErgebnis,
-} from '../../helpers/sozialversicherung-optimierung'
+} from '@domain/sozialversicherung-optimierung'
 import { formatCurrency } from '../utils/currency'
 import { generateFormId } from '../utils/unique-id'
 

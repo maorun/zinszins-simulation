@@ -6,13 +6,13 @@ import type {
   BucketStrategyConfig,
   RMDConfig,
   SteueroptimierteEntnahmeConfig,
-} from '../../../helpers/withdrawal'
+} from '@domain/withdrawal'
 import type { ReturnConfiguration } from './returns'
-import type { StatutoryPensionConfig } from '../../../helpers/statutory-pension'
-import type { OtherIncomeConfiguration } from '../../../helpers/other-income'
-import type { HealthCareInsuranceConfig } from '../../../helpers/health-care-insurance'
-import type { MultiAssetPortfolioConfig } from '../../../helpers/multi-asset-portfolio'
-import type { PartTimeRetirementWorkConfig } from '../../../helpers/part-time-retirement-work'
+import type { StatutoryPensionConfig } from '@domain/statutory-pension'
+import type { OtherIncomeConfiguration } from '@domain/other-income'
+import type { HealthCareInsuranceConfig } from '@domain/health-care-insurance'
+import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
+import type { PartTimeRetirementWorkConfig } from '@domain/part-time-retirement-work'
 
 /**
  * Configuration for a single withdrawal segment (time period)

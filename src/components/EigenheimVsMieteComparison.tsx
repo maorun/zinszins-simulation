@@ -6,7 +6,7 @@ import {
   createDefaultEigenheimVsMieteConfig,
   compareEigenheimVsMiete,
   type EigenheimVsMieteConfig,
-} from '../../helpers/eigenheim-vs-miete'
+} from '@domain/eigenheim-vs-miete'
 import { generateFormId } from '../utils/unique-id'
 import { formatCurrencyWhole } from '../utils/currency'
 import { ComparisonResultsDisplay } from './eigenheim-vs-miete/ComparisonResultsDisplay'

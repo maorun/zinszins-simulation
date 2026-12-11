@@ -1,4 +1,4 @@
-import type { WithdrawalStrategy } from '../../../helpers/withdrawal'
+import type { WithdrawalStrategy } from '@domain/withdrawal'
 import type { ComparisonStrategy } from '../../utils/config-storage'
 import { getStrategyDisplayName } from '../../utils/withdrawal-strategy-utils'
 import {

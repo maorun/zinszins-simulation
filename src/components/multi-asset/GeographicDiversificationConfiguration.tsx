@@ -11,7 +11,7 @@ import {
   calculateGeographicPortfolioVolatility,
   normalizeGeographicAllocations,
   validateGeographicDiversificationConfig,
-} from '../../../helpers/geographic-diversification'
+} from '@domain/geographic-diversification'
 import { Switch } from '../ui/switch'
 import { Label } from '../ui/label'
 import { Slider } from '../ui/slider'

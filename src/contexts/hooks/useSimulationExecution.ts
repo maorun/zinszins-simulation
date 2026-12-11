@@ -18,7 +18,7 @@ export interface SimulationExecutionState {
   blackSwanReturns: Record<number, number> | null
   inflationScenarioRates: Record<number, number> | null
   inflationScenarioReturnModifiers: Record<number, number> | null
-  multiAssetConfig: import('../../../helpers/multi-asset-portfolio').MultiAssetPortfolioConfig
+  multiAssetConfig: import('@domain/multi-asset-portfolio').MultiAssetPortfolioConfig
   simulationAnnual: SimulationAnnualType
   sparplanElemente: SparplanElement[]
   startEnd: [number, number]

@@ -13,7 +13,7 @@ export interface ReturnConfigParams {
   randomSeed: number | undefined
   variableReturns: Record<number, number>
   historicalIndex: string
-  multiAssetConfig: import('../../../../helpers/multi-asset-portfolio').MultiAssetPortfolioConfig
+  multiAssetConfig: import('@domain/multi-asset-portfolio').MultiAssetPortfolioConfig
   blackSwanReturns: Record<number, number> | null
   inflationScenarioReturnModifiers: Record<number, number> | null
 }

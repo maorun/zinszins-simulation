@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { calculateWithdrawal, type KapitalverzehrConfig } from './withdrawal'
-import type { SparplanElement } from '../src/utils/sparplan-utils'
+import type { SparplanElement } from '~/utils/sparplan-utils'
 
 describe('Kapitalverzehr (Capital Depletion) Strategy', () => {
   // Helper to create a simple investment element

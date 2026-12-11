@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 import { useSimulation } from '../contexts/useSimulation'
 import type { SimulationContextState } from '../contexts/SimulationContext'
-import { calculateWithdrawal, type WithdrawalStrategy } from '../../helpers/withdrawal'
+import { calculateWithdrawal, type WithdrawalStrategy } from '@domain/withdrawal'
 import {
   exportSavingsDataToCSV,
   exportWithdrawalDataToCSV,

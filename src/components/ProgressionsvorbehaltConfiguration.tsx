@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Switch } from './ui/switch'
 import { Label } from './ui/label'
-import type { ProgressionsvorbehaltConfig } from '../../helpers/progressionsvorbehalt'
+import type { ProgressionsvorbehaltConfig } from '@domain/progressionsvorbehalt'
 import { GlossaryTerm } from './GlossaryTerm'
 import { ProgressionsvorbehaltContent } from './progressionsvorbehalt/ProgressionsvorbehaltContent'
 

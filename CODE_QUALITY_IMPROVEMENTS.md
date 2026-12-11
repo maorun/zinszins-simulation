@@ -205,7 +205,7 @@ All improvements follow the principle of **minimal, surgical changes** focused o
 
 **Files Modified:**
 
-- `helpers/withdrawal.ts` - Improved documentation for growth rate generation functions
+- `src/domain/withdrawal.ts` - Improved documentation for growth rate generation functions
 
 **Improvements:**
 

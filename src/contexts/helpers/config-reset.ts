@@ -1,9 +1,9 @@
 import { convertSparplanToElements } from '../../utils/sparplan-utils'
-import { createDefaultCareCostConfiguration, type CareCostConfiguration } from '../../../helpers/care-cost-simulation'
-import type { StatutoryPensionConfig, CoupleStatutoryPensionConfig } from '../../../helpers/statutory-pension'
-import type { FinancialGoal } from '../../../helpers/financial-goals'
-import { defaultEmergencyFundConfig, type EmergencyFundConfig } from '../../../helpers/emergency-fund'
-import { getDefaultAlimonyConfig } from '../../../helpers/alimony'
+import { createDefaultCareCostConfiguration, type CareCostConfiguration } from '@domain/care-cost-simulation'
+import type { StatutoryPensionConfig, CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
+import type { FinancialGoal } from '@domain/financial-goals'
+import { defaultEmergencyFundConfig, type EmergencyFundConfig } from '@domain/emergency-fund'
+import { getDefaultAlimonyConfig } from '@domain/alimony'
 import type { WithdrawalConfiguration } from '../../utils/config-storage'
 import type { DefaultConfigType } from './default-config'
 import type { ConfigurationSetters } from './config-types'
@@ -27,8 +27,8 @@ type AdditionalSetters = {
   setCareCostConfiguration: (value: CareCostConfiguration) => void
   setFinancialGoals: (value: FinancialGoal[]) => void
   setEmergencyFundConfig: (value: EmergencyFundConfig) => void
-  setAlimonyConfig: (value: import('../../../helpers/alimony').AlimonyConfig) => void
-  setEMRenteConfig: (value: import('../../../helpers/em-rente').EMRenteConfig | null) => void
+  setAlimonyConfig: (value: import('@domain/alimony').AlimonyConfig) => void
+  setEMRenteConfig: (value: import('@domain/em-rente').EMRenteConfig | null) => void
 }
 
 /**

@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { WithdrawalVariablesCard } from './WithdrawalVariablesCard'
-import type { CoupleStatutoryPensionConfig } from '../../helpers/statutory-pension'
+import type { CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
 
 describe('WithdrawalVariablesCard - Statutory Pension Integration', () => {
   const createDefaultProps = (overrides = {}) => ({

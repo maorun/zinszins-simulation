@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card'
-import type { LeverageScenarioResults } from '../../../helpers/immobilien-leverage'
+import type { LeverageScenarioResults } from '@domain/immobilien-leverage'
 import { KeyMetricsGrid } from './KeyMetricsGrid'
 import { RiskMetrics } from './RiskMetrics'
 

@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { PensionComparisonConfiguration } from './PensionComparisonConfiguration'
-import type { PensionComparisonConfig } from '../../../helpers/pension-comparison'
+import type { PensionComparisonConfig } from '@domain/pension-comparison'
 
 describe('PensionComparisonConfiguration', () => {
   const defaultConfig: PensionComparisonConfig = {

@@ -17,7 +17,7 @@ import {
   type TailRiskHedgingConfig,
   type HedgingStrategy,
   type TailRiskHedgingSummary,
-} from '../../helpers/tail-risk-hedging'
+} from '@domain/tail-risk-hedging'
 import { formatCurrency } from '../utils/currency'
 
 interface ConfigSectionProps {

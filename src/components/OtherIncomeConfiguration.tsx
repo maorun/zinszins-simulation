@@ -1,4 +1,4 @@
-import { type OtherIncomeConfiguration } from '../../helpers/other-income'
+import { type OtherIncomeConfiguration } from '@domain/other-income'
 import { OtherIncomeCard } from './other-income/OtherIncomeCard'
 import { OtherIncomeInfoBox } from './other-income/OtherIncomeInfoBox'
 import { OtherIncomeEnableToggle } from './other-income/OtherIncomeEnableToggle'

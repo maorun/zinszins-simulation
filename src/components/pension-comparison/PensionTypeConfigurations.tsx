@@ -2,9 +2,9 @@ import { Label } from '../ui/label'
 import { Input } from '../ui/input'
 import { Switch } from '../ui/switch'
 import { useFormId } from '../../utils/unique-id'
-import type { RiesterRenteConfig } from '../../../helpers/riester-rente'
-import type { RuerupRenteConfig } from '../../../helpers/ruerup-rente'
-import type { BetriebsrenteConfig } from '../../../helpers/betriebsrente'
+import type { RiesterRenteConfig } from '@domain/riester-rente'
+import type { RuerupRenteConfig } from '@domain/ruerup-rente'
+import type { BetriebsrenteConfig } from '@domain/betriebsrente'
 import { formatCurrency } from '../../utils/currency'
 
 // Wohn-Riester Info Box

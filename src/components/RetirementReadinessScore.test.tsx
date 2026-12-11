@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { RetirementReadinessScore } from './RetirementReadinessScore'
 import type { EnhancedSummary } from '../utils/summary-utils'
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 
 describe('RetirementReadinessScore', () => {
   const mockEnhancedSummary: EnhancedSummary = {

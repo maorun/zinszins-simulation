@@ -9,8 +9,8 @@
  * planning situations and compare their own situation against common benchmarks.
  */
 
-import type { ExtendedSavedConfiguration } from '../src/domain/types/configuration'
-import { SimulationAnnual } from '../src/domain/types/simulation'
+import type { ExtendedSavedConfiguration } from '@domain/types/configuration'
+import { SimulationAnnual } from '@domain/types/simulation'
 
 /**
  * Category of predefined scenarios

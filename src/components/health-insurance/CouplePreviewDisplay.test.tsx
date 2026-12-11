@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { CouplePreviewDisplay } from './CouplePreviewDisplay'
-import type { CoupleHealthInsuranceYearResult } from '../../../helpers/health-care-insurance'
+import type { CoupleHealthInsuranceYearResult } from '@domain/health-care-insurance'
 
 describe('CouplePreviewDisplay', () => {
   const mockCoupleResults: CoupleHealthInsuranceYearResult = {

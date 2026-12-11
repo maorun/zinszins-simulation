@@ -1,7 +1,7 @@
 import { EventSelector } from './EventSelector'
 import { EventYearSlider } from './EventYearSlider'
 import { EventDetails } from './EventDetails'
-import type { BlackSwanEvent, BlackSwanEventId } from '../../../helpers/black-swan-events'
+import type { BlackSwanEvent, BlackSwanEventId } from '@domain/black-swan-events'
 
 interface EnabledEventConfigProps {
   selectedEvent: BlackSwanEvent | null

@@ -4,7 +4,7 @@ import { Label } from '../ui/label'
 import type {
   OtherIncomeSource,
   RisikolebensversicherungConfig,
-} from '../../../helpers/other-income'
+} from '@domain/other-income'
 import { generateFormId } from '../../utils/unique-id'
 
 interface RisikolebensversicherungConfigSectionProps {

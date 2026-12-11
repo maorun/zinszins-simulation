@@ -10,7 +10,7 @@ import {
   compareSeveranceYears,
   createDefaultSeveranceConfig,
   type SeveranceConfig,
-} from '../../helpers/abfindung'
+} from '@domain/abfindung'
 
 /**
  * Info message explaining the Fünftelregelung

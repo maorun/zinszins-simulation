@@ -14,7 +14,7 @@
  */
 
 import { calculateVorabpauschale, getBasiszinsForYear } from './steuer'
-import type { BasiszinsConfiguration } from '../src/domain/types/basiszins'
+import type { BasiszinsConfiguration } from '@domain/types/basiszins'
 
 /**
  * Configuration for multi-year tax allowance optimization

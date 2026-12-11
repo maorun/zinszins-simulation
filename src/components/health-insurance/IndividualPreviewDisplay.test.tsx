@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { IndividualPreviewDisplay } from './IndividualPreviewDisplay'
-import type { HealthCareInsuranceYearResult } from '../../../helpers/health-care-insurance'
+import type { HealthCareInsuranceYearResult } from '@domain/health-care-insurance'
 
 describe('IndividualPreviewDisplay', () => {
   const mockIndividualResults: HealthCareInsuranceYearResult = {

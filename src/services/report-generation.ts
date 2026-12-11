@@ -4,7 +4,7 @@
 
 import type { SimulationContextState } from '../contexts/SimulationContext'
 import type { ReportConfiguration, ReportContentSelection, ReportGenerationResult } from '../types/automated-report'
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 import type { SimulationResultElement } from '../utils/simulate'
 import { formatCurrency, formatPercentage, formatNumberGerman } from '../utils/currency'
 import { exportSavingsDataToExcel } from '../utils/excel-export'

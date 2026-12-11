@@ -8,7 +8,7 @@ import {
   calculatePurchasingPowerImpact,
   type InflationScenarioId,
   type InflationScenario,
-} from '../../../helpers/inflation-scenarios'
+} from '@domain/inflation-scenarios'
 import { generateFormId } from '../../utils/unique-id'
 
 interface UseInflationScenarioLogicParams {

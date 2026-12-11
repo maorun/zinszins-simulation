@@ -6,8 +6,7 @@ Write this file in ASD-STE100 Simplified Technical English.
 
 ## Current state (December 2026)
 
-- `helpers/` holds 91 calculation modules outside `src/`. `src/` imports them with relative paths, for example `../../helpers/withdrawal`. The code has more than 560 of these imports.
-- 14 files in `helpers/` import from `src/`, for example `BasiszinsConfiguration` from `src/services/bundesbank-api.ts` and `WithdrawalFrequency` from `src/utils/config-storage.ts`. The two folders have a circular dependency.
+- `src/domain/` holds the calculation modules that moved from `helpers/`. The alias `@domain/*` points to this folder. Many of these modules still import from `src/utils/` and `src/services/`, for example `BasiszinsConfiguration` from `src/services/bundesbank-api.ts`. The two folders keep a circular dependency until step 5.
 - `src/utils/` mixes pure calculation (`simulate.ts`, `random-returns.tsx`), browser storage (`config-storage.ts`, `profile-storage.ts`), file export (`pdf-export.ts`, `excel-export.ts`) and UI helpers (`calculation-colors.ts`).
 - `src/components/` has 256 component files in one flat folder.
 - `SimulationContext` has approximately 70 values, each with its own setter. 66 files call `useSimulation()`. Each change of one value renders all consumers again.

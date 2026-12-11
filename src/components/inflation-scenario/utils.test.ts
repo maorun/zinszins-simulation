@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { formatPercent, getScenarioColors } from './utils'
-import type { InflationScenario } from '../../../helpers/inflation-scenarios'
+import type { InflationScenario } from '@domain/inflation-scenarios'
 
 describe('utils', () => {
   describe('formatPercent', () => {

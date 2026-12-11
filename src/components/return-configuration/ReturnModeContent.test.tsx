@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
 import ReturnModeContent from './ReturnModeContent'
 import { SimulationProvider } from '../../contexts/SimulationContext'
-import { createDefaultMultiAssetConfig } from '../../../helpers/multi-asset-portfolio'
+import { createDefaultMultiAssetConfig } from '@domain/multi-asset-portfolio'
 
 describe('ReturnModeContent', () => {
   const mockMultiAssetConfig = createDefaultMultiAssetConfig()

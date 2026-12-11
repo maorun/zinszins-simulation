@@ -10,8 +10,8 @@ import {
   createDefaultKapitallebensversicherungConfig,
   createDefaultPflegezusatzversicherungConfig,
   createDefaultRisikolebensversicherungConfig,
-} from '../../../helpers/other-income'
-import { createDefaultDepotAufKindConfig } from '../../../helpers/depot-auf-kind'
+} from '@domain/other-income'
+import { createDefaultDepotAufKindConfig } from '@domain/depot-auf-kind'
 import { useFormId } from '../../utils/unique-id'
 import { NameInputSection } from './NameInputSection'
 import { TypeSelectSection } from './TypeSelectSection'

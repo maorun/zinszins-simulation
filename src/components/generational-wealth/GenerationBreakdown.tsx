@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card'
-import type { GenerationAggregate } from '../../../helpers/generational-wealth-transfer'
+import type { GenerationAggregate } from '@domain/generational-wealth-transfer'
 import { formatCurrency } from '../../utils/currency'
 
 interface GenerationBreakdownProps {

@@ -9,7 +9,7 @@ import {
   type GlidePathCurve,
   getGlidePathCurveDescription,
   validateGlidePathConfig,
-} from '../../../helpers/glide-path'
+} from '@domain/glide-path'
 
 interface GlidePathConfigurationProps {
   config: GlidePathConfig

@@ -8,7 +8,7 @@ import { ChevronDown, ChevronUp } from 'lucide-react'
 import {
   type TermLifeInsuranceConfig,
   createDefaultTermLifeInsuranceConfig,
-} from '../../helpers/term-life-insurance'
+} from '@domain/term-life-insurance'
 import { generateFormId } from '../utils/unique-id'
 
 interface TermLifeInsuranceConfigurationProps {

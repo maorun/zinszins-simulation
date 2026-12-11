@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { convertWithdrawalToPensionGapSources, calculatePensionGapFromWithdrawal } from './pension-gap-converter'
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 
 describe('pension-gap-converter', () => {
   const mockWithdrawalResult: WithdrawalResult = {

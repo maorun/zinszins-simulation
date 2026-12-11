@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest'
 import { renderHook } from '@testing-library/react'
 import { useReturnConfiguration } from './useReturnConfiguration'
-import { createDefaultMultiAssetConfig } from '../../helpers/multi-asset-portfolio'
+import { createDefaultMultiAssetConfig } from '@domain/multi-asset-portfolio'
 
 describe('useReturnConfiguration', () => {
   const defaultMultiAssetConfig = createDefaultMultiAssetConfig()

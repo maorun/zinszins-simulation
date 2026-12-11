@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { extractWithdrawalMetrics } from './summary-utils'
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 
 describe('extractWithdrawalMetrics - Segmented Withdrawal', () => {
   it('should fix the specific issue scenario with 3 segments (4k monthly + 4k monthly + variable percentage)', () => {

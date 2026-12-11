@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Info, TrendingDown, TrendingUp, AlertCircle } from 'lucide-react'
 import { formatCurrency } from '../utils/currency'
-import type { PensionGapAnalysisResult, YearlyPensionGapResult } from '../../helpers/pension-gap-analysis'
+import type { PensionGapAnalysisResult, YearlyPensionGapResult } from '@domain/pension-gap-analysis'
 import { useNestingLevel } from '../lib/nesting-utils'
 
 interface PensionGapAnalysisProps {

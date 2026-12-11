@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { BetriebsrenteConfiguration } from './BetriebsrenteConfiguration'
-import type { BetriebsrenteConfig } from '../../helpers/betriebsrente'
+import type { BetriebsrenteConfig } from '@domain/betriebsrente'
 
 describe('BetriebsrenteConfiguration', () => {
   const defaultConfig: BetriebsrenteConfig = {

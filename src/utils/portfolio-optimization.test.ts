@@ -12,7 +12,7 @@ import {
   getOptimizationObjectiveDescription,
   type OptimizationConfig,
 } from './portfolio-optimization'
-import { createDefaultMultiAssetConfig, type AssetClass } from '../../helpers/multi-asset-portfolio'
+import { createDefaultMultiAssetConfig, type AssetClass } from '@domain/multi-asset-portfolio'
 
 describe('portfolio-optimization', () => {
   describe('calculatePortfolioReturn', () => {

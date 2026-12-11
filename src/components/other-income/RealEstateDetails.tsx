@@ -1,4 +1,4 @@
-import type { RealEstateConfig } from '../../../helpers/other-income'
+import type { RealEstateConfig } from '@domain/other-income'
 
 interface RealEstateDetailsProps {
   config: RealEstateConfig

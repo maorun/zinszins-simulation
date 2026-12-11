@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { FormConfigurationSections } from './FormConfigurationSections'
-import type { OtherIncomeSource } from '../../../helpers/other-income'
+import type { OtherIncomeSource } from '@domain/other-income'
 
 describe('FormConfigurationSections', () => {
   const mockOnUpdate = vi.fn()

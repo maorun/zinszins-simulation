@@ -14,7 +14,7 @@ import {
   arePrepaymentsRequired,
   getOptimizationSuggestions,
   type QuarterlyTaxPrepaymentConfig,
-} from '../../helpers/quarterly-tax-prepayments'
+} from '@domain/quarterly-tax-prepayments'
 
 interface InputFieldProps {
   id: string

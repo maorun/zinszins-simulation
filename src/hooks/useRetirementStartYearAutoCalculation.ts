@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { calculateRetirementStartYear } from '../../helpers/statutory-pension'
+import { calculateRetirementStartYear } from '@domain/statutory-pension'
 
 interface UseRetirementStartYearAutoCalculationProps {
   planningMode: 'individual' | 'couple'

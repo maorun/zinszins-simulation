@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import type { RelationshipType } from '../src/utils/sparplan-utils'
+import type { RelationshipType } from '~/utils/sparplan-utils'
 import {
   calculateGiftTax,
   groupGiftsByPeriod,

@@ -3,7 +3,7 @@ import {
   estimateMonthlyPensionFromTaxReturn,
   estimateTaxablePercentageFromTaxReturn,
   calculateRetirementStartYear,
-} from '../../helpers/statutory-pension'
+} from '@domain/statutory-pension'
 
 interface PensionCalculationsProps {
   values: {

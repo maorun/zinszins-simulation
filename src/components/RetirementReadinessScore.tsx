@@ -7,7 +7,7 @@ import {
   type RetirementReadinessMetrics,
 } from '../utils/retirement-readiness-score'
 import type { EnhancedSummary } from '../utils/summary-utils'
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 import { formatCurrency } from '../utils/currency'
 
 interface RetirementReadinessScoreProps {

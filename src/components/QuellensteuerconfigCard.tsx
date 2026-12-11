@@ -3,7 +3,7 @@ import { Card, CardContent } from './ui/card'
 import { Collapsible, CollapsibleContent } from './ui/collapsible'
 import { CollapsibleCardHeader } from './ui/collapsible-card'
 import { QuellensteuerconfigurationSection } from './QuellensteuerconfigurationSection'
-import { createDefaultQuellensteuerconfigConfiguration } from '../../helpers/quellensteuer'
+import { createDefaultQuellensteuerconfigConfiguration } from '@domain/quellensteuer'
 
 /**
  * Quellensteueranrechnung (Foreign Withholding Tax Credit) Information Card

@@ -6,7 +6,7 @@
  */
 
 import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
-import type { WithdrawalStrategy, BucketSubStrategy, RMDConfig } from '../../helpers/withdrawal'
+import type { WithdrawalStrategy, BucketSubStrategy, RMDConfig } from '@domain/withdrawal'
 
 /**
  * Parameters for initializing a withdrawal strategy with defaults

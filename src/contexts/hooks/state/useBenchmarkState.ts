@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { type BenchmarkConfig, getDefaultBenchmarkConfig } from '../../../../helpers/benchmark'
+import { type BenchmarkConfig, getDefaultBenchmarkConfig } from '@domain/benchmark'
 
 /**
  * Hook for managing benchmark comparison state

@@ -1,4 +1,4 @@
-import type { OtherIncomeSource } from '../../../helpers/other-income'
+import type { OtherIncomeSource } from '@domain/other-income'
 import { AmountTypeSection } from './AmountTypeSection'
 import { TaxRateSection } from './TaxRateSection'
 import { InflationRateSection } from './InflationRateSection'

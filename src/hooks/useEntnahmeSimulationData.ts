@@ -1,4 +1,4 @@
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 import type { SparplanElement } from '../utils/sparplan-utils'
 import { useWithdrawalCalculations } from './useWithdrawalCalculations'
 import { useEntnahmeConfigHooks } from './useEntnahmeConfigHooks'

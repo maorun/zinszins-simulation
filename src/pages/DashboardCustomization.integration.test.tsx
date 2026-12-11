@@ -26,7 +26,7 @@ vi.mock('../utils/enhanced-summary', () => ({
   })),
 }))
 
-vi.mock('../../helpers/withdrawal', () => ({
+vi.mock('@domain/withdrawal', () => ({
   calculateWithdrawal: vi.fn(() => ({ result: {} })),
   getTotalCapitalAtYear: vi.fn(() => 596168.79),
 }))

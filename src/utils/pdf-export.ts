@@ -1,6 +1,6 @@
 import { jsPDF } from 'jspdf'
 import type { SimulationContextState } from '../contexts/SimulationContext'
-import type { WithdrawalResult } from '../../helpers/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
 import type { SparplanElement } from './sparplan-utils'
 import type { ExportData } from './data-export'
 import { formatCurrency, formatPercentage } from './currency'

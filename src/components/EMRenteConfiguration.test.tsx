@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { EMRenteConfiguration } from './EMRenteConfiguration'
-import type { EMRenteConfig } from '../../helpers/em-rente'
+import type { EMRenteConfig } from '@domain/em-rente'
 
 describe('EMRenteConfiguration', () => {
   const mockOnChange = vi.fn()

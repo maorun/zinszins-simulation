@@ -8,7 +8,7 @@ import {
   createDefaultCareCostConfiguration,
   calculateCareCostsForYear,
   validateCareCostConfiguration,
-} from '../../helpers/care-cost-simulation'
+} from '@domain/care-cost-simulation'
 import { CareLevelSelector } from './CareCostConfiguration/CareLevelSelector'
 import { CoupleCareCostConfig } from './CareCostConfiguration/CoupleCareCostConfig'
 import { CareCostPreview } from './CareCostConfiguration/CareCostPreview'

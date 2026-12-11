@@ -1,7 +1,7 @@
 import React, { type ReactElement } from 'react'
 import { TrendingUp, Target, Award } from 'lucide-react'
 import { formatCurrency } from '../../utils/currency'
-import type { PortfolioPerformanceMetrics } from '../../../helpers/portfolio-performance'
+import type { PortfolioPerformanceMetrics } from '@domain/portfolio-performance'
 
 /**
  * Metric card component

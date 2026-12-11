@@ -3,7 +3,7 @@
  */
 
 import type { ReturnConfiguration } from '../utils/random-returns'
-import type { StatutoryPensionConfig } from '../../helpers/statutory-pension'
+import type { StatutoryPensionConfig } from '@domain/statutory-pension'
 import type { ComparisonStrategy, SegmentedComparisonStrategy, WithdrawalConfiguration } from '../utils/config-storage'
 import {
   calculateSegmentedWithdrawal,
@@ -11,7 +11,7 @@ import {
   calculateWithdrawalDuration,
   type WithdrawalResult,
   type WithdrawalResultElement,
-} from '../../helpers/withdrawal'
+} from '@domain/withdrawal'
 import { createPlanningModeAwareFreibetragPerYear } from '../utils/freibetrag-calculation'
 import type {
   BuildWithdrawalReturnConfigParams,
@@ -21,9 +21,9 @@ import type {
 } from './useWithdrawalCalculations.types'
 import type { SparplanElement } from '../utils/sparplan-utils'
 import type { SegmentedWithdrawalConfig, WithdrawalSegment } from '../utils/segmented-withdrawal'
-import type { HealthCareInsuranceConfig } from '../../helpers/health-care-insurance'
-import type { OtherIncomeConfiguration } from '../../helpers/other-income'
-import type { MultiAssetPortfolioConfig } from '../../helpers/multi-asset-portfolio'
+import type { HealthCareInsuranceConfig } from '@domain/health-care-insurance'
+import type { OtherIncomeConfiguration } from '@domain/other-income'
+import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 
 /**
  * Convert couple statutory pension config to legacy single config for backward compatibility

@@ -3,7 +3,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { PortfolioTrackerSection } from './PortfolioTrackerSection'
 
 // Mock the helper functions
-vi.mock('../../../helpers/tax-loss-harvesting-tracker', () => ({
+vi.mock('@domain/tax-loss-harvesting-tracker', () => ({
   createPortfolioPosition: vi.fn((id, name, symbol, assetClass, date, purchasePrice, currentPrice, quantity, totalCost, isStockFund) => ({
     id,
     name,
