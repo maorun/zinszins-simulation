@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { renderHook } from '@testing-library/react'
 import { useWithdrawalEffects } from './useWithdrawalEffects'
-import { createDefaultWithdrawalSegment } from '../utils/segmented-withdrawal'
+import { createDefaultWithdrawalSegment } from '@domain/segmented-withdrawal'
 import type { WithdrawalResult } from '@domain/withdrawal'
 
 interface WithdrawalData {

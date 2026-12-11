@@ -4,7 +4,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collap
 import { ChevronDown } from 'lucide-react'
 import { useSimulation } from '../contexts/useSimulation'
 import { useNestingLevel } from '../lib/nesting-utils'
-import { convertSparplanToElements } from '../utils/sparplan-utils'
+import { convertSparplanToElements } from '@domain/sparplan-utils'
 import CalculationModeSwitch from './CalculationModeSwitch'
 
 const SimulationConfiguration = () => {
@@ -30,7 +30,7 @@ const SimulationConfiguration = () => {
               <CalculationModeSwitch
                 simulationAnnual={simulationAnnual}
                 onToggle={checked => {
-                  const value: import('../utils/simulate').SimulationAnnualType = checked ? 'monthly' : 'yearly'
+                  const value: import('@domain/types/simulation').SimulationAnnualType = checked ? 'monthly' : 'yearly'
                   setSimulationAnnual(value)
                   setSparplanElemente(convertSparplanToElements(sparplan, startEnd, value))
                 }}

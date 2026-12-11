@@ -5,9 +5,9 @@ import { Button } from '../ui/button'
 import { Alert, AlertDescription } from '../ui/alert'
 import { FamilyMemberForm } from './FamilyMemberForm'
 import type { FamilyMember } from '@domain/generational-wealth-transfer'
-import type { RelationshipType } from '../../utils/sparplan-utils'
 import { getRelationshipTypeLabel, INHERITANCE_TAX_EXEMPTIONS } from '@domain/inheritance-tax'
 import { formatCurrency } from '../../utils/currency'
+import type { RelationshipType } from '@domain/types/sparplan'
 
 interface FamilyMemberManagerProps {
   familyMembers: FamilyMember[]

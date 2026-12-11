@@ -1,9 +1,9 @@
-import type { VorabpauschaleDetails } from '../utils/simulate'
 import StepBasiszins from './vorabpauschale-steps/StepBasiszins'
 import StepBasisertrag from './vorabpauschale-steps/StepBasisertrag'
 import StepJahresgewinn from './vorabpauschale-steps/StepJahresgewinn'
 import StepVorabpauschale from './vorabpauschale-steps/StepVorabpauschale'
 import StepSteuer from './vorabpauschale-steps/StepSteuer'
+import type { VorabpauschaleDetails } from '@domain/types/simulation'
 
 interface VorabpauschaleCalculationStepsProps {
   selectedVorabDetails: VorabpauschaleDetails

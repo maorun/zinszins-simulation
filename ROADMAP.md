@@ -53,15 +53,6 @@ No open entry.
 - **Goal:** Update the packages with a patched version. Set `vulnerabilityAlerts` in `renovate.json` so that Renovate opens a pull request at once for a new alert. Start with the runtime packages and the critical alert.
 - **Acceptance test:** `npm audit --omit=dev` reports no critical and no high finding. `npm run build`, `npm run lint`, `npm run typecheck` and `npm test` pass. The Dependabot page shows no open critical alert.
 
-### Architecture step 5: Move the pure calculation from `src/utils/` into `src/domain/`
-
-- **Rank:** Maintenance model. Total 26/40 (reach 7, safety 5, speed 5, unblocks 9). Effort M. Estimate.
-- **Area:** architecture, tech-debt.
-- **Code:** `src/utils/simulate.ts`, `src/utils/random-returns.tsx`, `src/utils/segmented-withdrawal.tsx`, `src/utils/sparplan-utils.ts`, `src/utils/historical-data.ts`, `src/utils/inflation-adjustment.ts`, `src/utils/tax-progression.ts`, `src/utils/risk-metrics.ts`, `src/utils/value-at-risk.ts`, `src/utils/sensitivity-analysis.ts`, `src/utils/stress-test*.ts`, `src/utils/withdrawal-strategy-*.ts`.
-- **Problem:** `src/utils/` mixes calculation, storage, export and UI helpers. The calculation has no clear home.
-- **Goal:** Do step 4 first. Move each listed file that does not use `react`, `window`, `document` or `localStorage` to `src/domain/`. Rename `.tsx` files without JSX to `.ts`. Rewrite the imports to `@domain/<name>`. Remove the re-exports from step 3.
-- **Acceptance test:** `rg -l "from 'react'|localStorage|window\.|document\." src/domain -g '!*.test.*'` finds no file. The golden master test passes.
-
 ### Architecture step 6: ESLint import boundaries
 
 - **Rank:** Maintenance model. Total 26/40 (reach 8, safety 8, speed 4, unblocks 6). Effort S. Estimate.

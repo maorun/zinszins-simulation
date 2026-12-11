@@ -1,6 +1,6 @@
 import type { WithdrawalStrategy } from '@domain/withdrawal'
 import type { ComparisonStrategy } from '../../utils/config-storage'
-import { getStrategyDisplayName } from '../../utils/withdrawal-strategy-utils'
+import { getStrategyDisplayName } from '@domain/withdrawal-strategy-utils'
 import {
   VARIABLE_PERCENTAGE,
   MONTHLY_AMOUNT,

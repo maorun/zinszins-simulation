@@ -2,8 +2,8 @@ import { describe, it, expect, vi } from 'vitest'
 import { renderHook } from '@testing-library/react'
 import { useComparisonResults } from './useComparisonResults'
 import type { WithdrawalConfiguration, ComparisonStrategy } from '../utils/config-storage'
-import type { SparplanElement } from '../utils/sparplan-utils'
 import type { WithdrawalData } from './useWithdrawalCalculations.types'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 // Mock the simulation context
 vi.mock('../contexts/useSimulation', () => ({

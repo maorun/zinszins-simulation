@@ -14,8 +14,8 @@ import {
 } from './excel-export'
 import type { SimulationContextState } from '../contexts/SimulationContext'
 import type { SavingsData } from './data-export'
-import type { SparplanElement } from './sparplan-utils'
-import type { SimulationResult } from './simulate'
+import type { SparplanElement } from '@domain/types/sparplan'
+import type { SimulationResult } from '@domain/types/simulation'
 
 // Type for withdrawal data used in Excel export
 interface WithdrawalDataForExcel {

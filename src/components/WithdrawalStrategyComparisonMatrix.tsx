@@ -14,7 +14,7 @@ import {
   type StrategyComparisonResult,
   type RiskProfile,
   RISK_PROFILE_WEIGHTS,
-} from '../utils/withdrawal-strategy-ranking'
+} from '@domain/withdrawal-strategy-ranking'
 import { Trophy, TrendingUp, Shield, DollarSign, AlertCircle } from 'lucide-react'
 
 interface WithdrawalStrategyComparisonMatrixProps {

@@ -1,4 +1,4 @@
-import type { RandomReturnConfig } from '../utils/random-returns'
+import type { RandomReturnConfig } from '@domain/types/returns'
 
 /**
  * Helper function to get risk configuration based on phase

@@ -5,7 +5,7 @@ import {
   convertWithdrawalResultToSimulationResult,
   hasWithdrawalInflationAdjustedValues,
 } from './chart-data-converter'
-import type { SparplanElement } from './sparplan-utils'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 describe('chart-data-converter', () => {
   describe('convertSparplanElementsToSimulationResult', () => {

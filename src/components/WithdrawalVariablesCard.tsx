@@ -4,7 +4,6 @@ import type {
   SegmentedComparisonStrategy,
   WithdrawalReturnMode,
 } from '../utils/config-storage'
-import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
 import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 import type { OtherIncomeConfiguration } from '@domain/other-income'
 import type { CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
@@ -22,6 +21,7 @@ import { CoupleStatutoryPensionConfiguration } from './StatutoryPensionConfigura
 import { PartTimeRetirementWorkConfiguration } from './PartTimeRetirementWorkConfiguration'
 import { useWithdrawalModeChange } from './useWithdrawalModeChange'
 import { AusgabenTrackerCard } from './AusgabenTrackerCard'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 interface WithdrawalVariablesCardProps {
   // Other income config

@@ -1,7 +1,4 @@
 import type { BasiszinsConfiguration } from '../../services/bundesbank-api'
-import type { ReturnMode } from '../../utils/random-returns'
-import type { Sparplan, SparplanElement } from '../../utils/sparplan-utils'
-import type { SimulationAnnualType } from '../../utils/simulate'
 import type { StatutoryPensionConfig, CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
 import type { CareCostConfiguration } from '@domain/care-cost-simulation'
 import type { FinancialGoal } from '@domain/financial-goals'
@@ -10,6 +7,9 @@ import type { WithdrawalConfiguration } from '../../utils/config-storage'
 import type { AssetClass } from '@domain/asset-class'
 import type { AlimonyConfig } from '@domain/alimony'
 import type { EMRenteConfig } from '@domain/em-rente'
+import type { ReturnMode } from '@domain/types/returns'
+import type { Sparplan, SparplanElement } from '@domain/types/sparplan'
+import type { SimulationAnnualType } from '@domain/types/simulation'
 
 /**
  * Extended SparplanElement with additional fields for simulation results

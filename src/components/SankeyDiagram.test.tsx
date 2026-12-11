@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { SankeyDiagram } from './SankeyDiagram'
-import type { SimulationResult } from '../utils/simulate'
+import type { SimulationResult } from '@domain/types/simulation'
 
 // Mock Chart component from react-chartjs-2
 vi.mock('react-chartjs-2', () => ({

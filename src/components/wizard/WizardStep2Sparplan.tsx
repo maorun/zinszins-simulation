@@ -3,7 +3,7 @@ import { Slider } from '../ui/slider'
 import { Label } from '../ui/label'
 import { Input } from '../ui/input'
 import { useSimulation } from '../../contexts/useSimulation'
-import { convertSparplanToElements } from '../../utils/sparplan-utils'
+import { convertSparplanToElements } from '@domain/sparplan-utils'
 
 const INFLATION_MIN = 0
 const INFLATION_MAX = 5

@@ -4,7 +4,7 @@ import {
   createDefaultHealthCareInsuranceConfig,
   createDefaultCoupleHealthInsuranceConfig,
 } from './health-care-insurance'
-import type { SparplanElement } from '~/utils/sparplan-utils'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 describe('Withdrawal - Couple Health Insurance Integration', () => {
   // Helper function to create test elements matching existing test pattern

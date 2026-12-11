@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import SensitivityAnalysisDisplay from './SensitivityAnalysisDisplay'
-import type { SensitivityAnalysisConfig } from '../utils/sensitivity-analysis'
+import type { SensitivityAnalysisConfig } from '@domain/sensitivity-analysis'
 
 // Mock react-chartjs-2 to avoid rendering issues in tests
 vi.mock('react-chartjs-2', () => ({

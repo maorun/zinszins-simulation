@@ -1,7 +1,7 @@
 import { SegmentReturnModeSelector } from './SegmentReturnModeSelector'
 import { SegmentReturnConfigRenderer } from './SegmentReturnConfigRenderer'
 import { createReturnConfigForMode, getReturnModeFromConfig } from './segment-return-config-helpers'
-import type { ReturnConfiguration } from '../utils/random-returns'
+import type { ReturnConfiguration } from '@domain/types/returns'
 
 export type WithdrawalReturnMode = 'fixed' | 'random' | 'variable' | 'multiasset'
 

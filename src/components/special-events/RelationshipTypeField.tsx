@@ -1,7 +1,7 @@
-import type { RelationshipType } from '../../utils/sparplan-utils'
 import type { EventFormValues } from './EventFormFields'
 import { Label } from '../ui/label'
 import { InfoIcon } from './InfoIcon'
+import type { RelationshipType } from '@domain/types/sparplan'
 
 interface RelationshipTypeFieldProps {
   formValues: EventFormValues

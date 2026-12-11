@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'vitest'
 import { getYearlyPortfolioProgression } from './summary-utils'
-import { convertSparplanToElements, type Sparplan } from './sparplan-utils'
-import { SimulationAnnual } from './simulate'
+import { convertSparplanToElements } from '@domain/sparplan-utils'
+import type { Sparplan } from '@domain/types/sparplan'
+import { SimulationAnnual } from '@domain/types/simulation'
 
 describe('summary-utils - getYearlyPortfolioProgression', () => {
   test('should not show contributions for years after Sparplan ends', () => {

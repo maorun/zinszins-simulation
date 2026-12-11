@@ -145,7 +145,7 @@ After making changes, ALWAYS test the complete user workflow:
 ### Key Application Files
 
 - **`src/pages/HomePage.tsx`** - Main application page with all UI components and state management
-- **`src/utils/simulate.ts`** - Core compound interest calculation logic with German tax considerations
+- **`src/domain/simulate.ts`** - Core compound interest calculation logic with German tax considerations
 - **`src/domain/steuer.ts`** - German tax calculation utilities (Vorabpauschale, Freibetrag)
 
 ### UI Components

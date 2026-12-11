@@ -1,8 +1,8 @@
 import { renderHook } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
 import { useSparplanState, useEditState, useSparplanHandlers } from './SparplanEingabe.hooks'
-import { SimulationAnnual } from '../utils/simulate'
-import type { Sparplan } from '../utils/sparplan-utils'
+import { SimulationAnnual } from '@domain/types/simulation'
+import type { Sparplan } from '@domain/types/sparplan'
 
 // Mock sonner toast
 vi.mock('sonner', () => ({

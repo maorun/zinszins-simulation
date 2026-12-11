@@ -12,7 +12,7 @@ import {
   getTaxZoneColor,
   getTaxZoneLabel,
   type TaxProgressionDataPoint,
-} from '../utils/tax-progression'
+} from '@domain/tax-progression'
 import { formatCurrency } from '../utils/currency'
 import { useFormId } from '../utils/unique-id'
 import '../utils/chart-setup' // Ensure Chart.js is registered

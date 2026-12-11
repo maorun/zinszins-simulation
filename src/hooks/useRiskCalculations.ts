@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import type { SimulationData } from '../contexts/helpers/config-types'
-import { calculateRiskMetrics, type PortfolioData } from '../utils/risk-metrics'
+import { calculateRiskMetrics, type PortfolioData } from '@domain/risk-metrics'
 
 export function useRiskCalculations(simulationData: SimulationData | null) {
   // Extract portfolio data for risk calculations

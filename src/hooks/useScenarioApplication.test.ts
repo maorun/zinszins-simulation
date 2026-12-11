@@ -4,8 +4,8 @@ import { renderHook } from '@testing-library/react'
 import { useScenarioApplication } from './useScenarioApplication'
 import type { FinancialScenario } from '../data/scenarios'
 import type { MockHandlers } from '../test-utils/types'
-import type { Sparplan } from '../utils/sparplan-utils'
-import type { ReturnMode } from '../utils/random-returns'
+import type { Sparplan } from '@domain/types/sparplan'
+import type { ReturnMode } from '@domain/types/returns'
 
 interface ScenarioApplicationHandlers {
   setStartEnd: (value: [number, number]) => void

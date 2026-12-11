@@ -1,10 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import {
-  synchronizeWithdrawalSegmentsEndYear,
-  createDefaultWithdrawalSegment,
-  validateWithdrawalSegments,
-  type WithdrawalSegment,
-} from './segmented-withdrawal'
+import { synchronizeWithdrawalSegmentsEndYear, createDefaultWithdrawalSegment, validateWithdrawalSegments } from '@domain/segmented-withdrawal'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 describe('segmented-withdrawal synchronization', () => {
   describe('synchronizeWithdrawalSegmentsEndYear', () => {

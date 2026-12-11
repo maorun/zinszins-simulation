@@ -6,7 +6,7 @@ import {
   compareTaxBurdenScenarios,
   type TaxBurdenAnalysis,
 } from './tax-burden-analysis'
-import type { SimulationResult } from '~/utils/simulate'
+import type { SimulationResult } from '@domain/types/simulation'
 
 describe('analyzeTaxBurden', () => {
   it('should handle empty simulation results', () => {

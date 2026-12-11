@@ -8,7 +8,7 @@ import {
   HYPOTHETICAL_STRESS_SCENARIOS,
   type StressTestResult,
   type StressScenario,
-} from '../utils/stress-test'
+} from '@domain/stress-test'
 import { formatCurrencyWhole, formatPercentGerman } from '../utils/currency'
 
 interface StressTestDisplayProps {

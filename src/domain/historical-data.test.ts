@@ -5,7 +5,7 @@ import {
   getHistoricalReturns,
   getAvailableYears,
   isYearRangeAvailable,
-} from './historical-data'
+} from '@domain/historical-data'
 
 describe('historical-data', () => {
   describe('HISTORICAL_INDICES', () => {

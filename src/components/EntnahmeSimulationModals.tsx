@@ -1,7 +1,7 @@
 import CalculationExplanationModal from './CalculationExplanationModal'
 import VorabpauschaleExplanationModal from './VorabpauschaleExplanationModal'
 import type { CalculationExplanation } from '../hooks/useWithdrawalModals.types'
-import type { VorabpauschaleDetails } from '../utils/simulate'
+import type { VorabpauschaleDetails } from '@domain/types/simulation'
 
 interface EntnahmeSimulationModalsProps {
   showCalculationModal: boolean

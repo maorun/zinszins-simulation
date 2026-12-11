@@ -3,9 +3,9 @@ import { describe, it, expect } from 'vitest'
 import { AnalysenWerkzeugeSection } from './AnalysenWerkzeugeSection'
 import { SimulationProvider } from '../../contexts/SimulationContext'
 import { NavigationProvider } from '../../contexts/NavigationContext'
-import type { SensitivityAnalysisConfig } from '../../utils/sensitivity-analysis'
-import type { ReturnConfiguration } from '../../utils/random-returns'
+import type { SensitivityAnalysisConfig } from '@domain/sensitivity-analysis'
 import React from 'react'
+import type { ReturnConfiguration } from '@domain/types/returns'
 
 const mockSensitivityConfig: SensitivityAnalysisConfig = {
   startYear: 2025,

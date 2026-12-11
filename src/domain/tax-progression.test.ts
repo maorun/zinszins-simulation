@@ -6,7 +6,7 @@ import {
   generateTaxProgressionData,
   findDataPointForIncome,
   getTaxZoneColor,
-} from './tax-progression'
+} from '@domain/tax-progression'
 
 describe('getTaxZone', () => {
   it('should return grundfreibetrag for income below or equal to threshold', () => {

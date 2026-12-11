@@ -1,8 +1,8 @@
 import type { ChangeEvent } from 'react'
-import type { Sparplan } from '../utils/sparplan-utils'
-import type { SimulationAnnualType } from '../utils/simulate'
 import type { SingleFormValue, SparplanFormValue } from './SparplanEingabe.helpers'
 import { SparplanList } from './sparplan-forms/SparplanList'
+import type { Sparplan } from '@domain/types/sparplan'
+import type { SimulationAnnualType } from '@domain/types/simulation'
 
 interface SavedSparplansListContentProps {
   sparplans: Sparplan[]

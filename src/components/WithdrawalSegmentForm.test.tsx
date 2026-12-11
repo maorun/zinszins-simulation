@@ -1,7 +1,8 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { WithdrawalSegmentForm } from './WithdrawalSegmentForm'
-import { createDefaultWithdrawalSegment, type WithdrawalSegment } from '../utils/segmented-withdrawal'
+import { createDefaultWithdrawalSegment } from '@domain/segmented-withdrawal'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 describe('WithdrawalSegmentForm', () => {
   const defaultSegments: WithdrawalSegment[] = [createDefaultWithdrawalSegment('test-1', 'Hauptphase', 2041, 2080)]

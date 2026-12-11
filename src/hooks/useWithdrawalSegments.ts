@@ -1,9 +1,6 @@
 import { useState, useCallback } from 'react'
-import {
-  validateWithdrawalSegments,
-  createDefaultWithdrawalSegment,
-  type WithdrawalSegment,
-} from '../utils/segmented-withdrawal'
+import { validateWithdrawalSegments, createDefaultWithdrawalSegment } from '@domain/segmented-withdrawal'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 function getNewSegmentYears(segments: WithdrawalSegment[], withdrawalStartYear: number) {
   let startYear: number

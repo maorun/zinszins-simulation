@@ -4,7 +4,7 @@ import { Input } from './ui/input'
 import { RadioTileGroup, RadioTile } from './ui/radio-tile'
 import { formatCurrency } from '../utils/currency'
 import { getRelationshipTypeLabel, INHERITANCE_TAX_EXEMPTIONS } from '@domain/inheritance-tax'
-import type { RelationshipType } from '../utils/sparplan-utils'
+import type { RelationshipType } from '@domain/types/sparplan'
 
 interface GiftTaxConfigFormProps {
   targetAmount: number

@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'vitest'
-import { simulate } from './simulate'
-import type { SparplanElement } from './sparplan-utils'
+import { simulate } from '@domain/simulate'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 // Helper function to create a savings plan element
 function createSparplanElement(start: string, einzahlung: number): SparplanElement {

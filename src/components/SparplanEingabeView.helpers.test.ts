@@ -7,8 +7,8 @@ import {
   computeViewProps,
   type SparplanEingabeViewProps,
 } from './SparplanEingabeView.helpers'
-import { SimulationAnnual } from '../utils/simulate'
 import type { SparplanFormValue, SingleFormValue } from './SparplanEingabe.helpers'
+import { SimulationAnnual } from '@domain/types/simulation'
 
 describe('SparplanEingabeView.helpers', () => {
   describe('getSparplanFormProps', () => {

@@ -12,7 +12,7 @@ import type {
   WithdrawalReturnMode,
 } from '../utils/config-storage'
 import type { SimulationContextState } from '../contexts/SimulationContext'
-import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 /**
  * Configuration values returned by useWithdrawalConfigValues

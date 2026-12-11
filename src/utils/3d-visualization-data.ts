@@ -1,4 +1,4 @@
-import type { SimulationResult, SimulationResultElement } from './simulate'
+import type { SimulationResult, SimulationResultElement } from '@domain/types/simulation'
 
 /**
  * Data point for 3D visualization

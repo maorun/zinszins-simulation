@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import { TaxBurdenAnalysisCard } from './TaxBurdenAnalysisCard'
-import type { SimulationResult } from '../utils/simulate'
 import userEvent from '@testing-library/user-event'
+import type { SimulationResult } from '@domain/types/simulation'
 
 describe('TaxBurdenAnalysisCard', () => {
   it('should not render when simulation result is undefined', () => {

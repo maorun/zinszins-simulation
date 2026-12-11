@@ -3,8 +3,8 @@ import { SparenView } from './SparenView'
 import { EntnahmeView } from './EntnahmeView'
 import { SonstigesView } from './SonstigesView'
 import type { FinancialScenario } from '../data/scenarios'
-import type { SensitivityAnalysisConfig } from '../utils/sensitivity-analysis'
-import type { ReturnConfiguration } from '../utils/random-returns'
+import type { SensitivityAnalysisConfig } from '@domain/sensitivity-analysis'
+import type { ReturnConfiguration } from '@domain/types/returns'
 
 interface MainNavigationProps {
   handleApplyScenario: (scenario: FinancialScenario) => void

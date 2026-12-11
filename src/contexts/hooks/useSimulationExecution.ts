@@ -1,11 +1,11 @@
 import { useCallback } from 'react'
-import type { SimulationAnnualType } from '../../utils/simulate'
-import type { ReturnMode } from '../../utils/random-returns'
-import type { SparplanElement } from '../../utils/sparplan-utils'
 import type { BasiszinsConfiguration } from '../../services/bundesbank-api'
 import type { SimulationData } from '../helpers/config-types'
 import { buildSimulationConfig, buildRunSimulationParams } from './execution/buildSimulationParams'
 import { runSimulation } from './execution/runSimulation'
+import type { SimulationAnnualType } from '@domain/types/simulation'
+import type { ReturnMode } from '@domain/types/returns'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 export interface SimulationExecutionState {
   rendite: number

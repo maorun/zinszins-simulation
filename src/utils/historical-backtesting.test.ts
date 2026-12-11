@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest'
-import { simulate, SimulationAnnual } from './simulate'
-import type { ReturnConfiguration } from './random-returns'
-import type { SparplanElement } from './sparplan-utils'
+import { simulate } from '@domain/simulate'
+import { SimulationAnnual } from '@domain/types/simulation'
+import type { ReturnConfiguration } from '@domain/types/returns'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 describe('Historical Backtesting Integration', () => {
   // Helper function to create test SparplanElement (same as in simulate.test.ts)

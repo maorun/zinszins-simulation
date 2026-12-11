@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { HistoricalReturnContent } from './HistoricalReturnContent'
-import { HISTORICAL_INDICES } from '../../utils/historical-data'
+import { HISTORICAL_INDICES } from '@domain/historical-data'
 
 describe('HistoricalReturnContent', () => {
   const daxIndex = HISTORICAL_INDICES.find(idx => idx.id === 'dax')!

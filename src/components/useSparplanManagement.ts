@@ -1,6 +1,6 @@
 import { useSparplanState, useEditState, useSparplanHandlers } from './SparplanEingabe.hooks'
-import type { SimulationAnnualType } from '../utils/simulate'
-import type { Sparplan } from '../utils/sparplan-utils'
+import type { SimulationAnnualType } from '@domain/types/simulation'
+import type { Sparplan } from '@domain/types/sparplan'
 
 /**
  * Combined hook that aggregates all Sparplan-related state and handlers

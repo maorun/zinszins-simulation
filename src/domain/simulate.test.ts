@@ -1,6 +1,7 @@
-import { simulate, SimulationAnnual } from './simulate'
-import type { SparplanElement } from './sparplan-utils'
-import type { ReturnConfiguration } from './random-returns'
+import { simulate } from '@domain/simulate'
+import { SimulationAnnual } from '@domain/types/simulation'
+import type { SparplanElement } from '@domain/types/sparplan'
+import type { ReturnConfiguration } from '@domain/types/returns'
 
 describe('Simulate (Compound Interest) Calculations', () => {
   // Helper function to create test SparplanElement

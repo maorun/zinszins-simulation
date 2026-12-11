@@ -13,7 +13,7 @@ import {
   RISK_PROFILE_WEIGHTS,
   type StrategyComparisonResult,
   type RiskProfile,
-} from './withdrawal-strategy-ranking'
+} from '@domain/withdrawal-strategy-ranking'
 
 describe('withdrawal-strategy-ranking', () => {
   // Sample strategy results for testing

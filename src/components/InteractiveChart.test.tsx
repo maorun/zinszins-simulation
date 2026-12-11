@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { InteractiveChart } from './InteractiveChart'
-import type { SimulationResult } from '../utils/simulate'
+import type { SimulationResult } from '@domain/types/simulation'
 
 // Mock react-chartjs-2 to avoid canvas rendering issues in tests
 vi.mock('react-chartjs-2', () => ({

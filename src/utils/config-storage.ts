@@ -1,6 +1,3 @@
-import type { ReturnMode } from './random-returns'
-import type { Sparplan } from './sparplan-utils'
-import type { SimulationAnnualType } from './simulate'
 import type { BasiszinsConfiguration } from '../services/bundesbank-api'
 import type { StatutoryPensionConfig, CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
 import type { OtherIncomeConfiguration } from '@domain/other-income'
@@ -8,6 +5,9 @@ import type { CareCostConfiguration } from '@domain/care-cost-simulation'
 import type { FinancialGoal } from '@domain/financial-goals'
 
 import type { WithdrawalFormValue, WithdrawalConfiguration } from '../domain/types/withdrawal'
+import type { ReturnMode } from '@domain/types/returns'
+import type { Sparplan } from '@domain/types/sparplan'
+import type { SimulationAnnualType } from '@domain/types/simulation'
 export type { WithdrawalReturnMode, WithdrawalFrequency, WithdrawalFormValue, ComparisonStrategy, SegmentedComparisonStrategy, WithdrawalConfiguration } from '../domain/types/withdrawal'
 
 /**

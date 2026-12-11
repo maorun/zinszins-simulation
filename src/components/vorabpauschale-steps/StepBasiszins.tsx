@@ -1,4 +1,4 @@
-import type { VorabpauschaleDetails } from '../../utils/simulate'
+import type { VorabpauschaleDetails } from '@domain/types/simulation'
 
 interface StepBasiszinsProps {
   selectedVorabDetails: VorabpauschaleDetails

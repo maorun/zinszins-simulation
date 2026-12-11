@@ -4,7 +4,6 @@ import { Label } from './ui/label'
 import { Switch } from './ui/switch'
 import { ThreeDVisualization } from './ThreeDVisualization'
 import { prepareThreeDData } from '../utils/3d-visualization-data'
-import type { SimulationResult } from '../utils/simulate'
 import { generateUniqueId } from '../utils/unique-id'
 import { Box, Info } from 'lucide-react'
 
@@ -260,3 +259,4 @@ export function ThreeDVisualizationCard({ simulationResult }: ThreeDVisualizatio
 
 // Import React for useState
 import * as React from 'react'
+import type { SimulationResult } from '@domain/types/simulation'

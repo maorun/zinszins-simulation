@@ -1,9 +1,9 @@
-import type { RelationshipType, ExpenseType } from '../../utils/sparplan-utils'
 import { EventTypeSpecificFields } from './EventTypeSpecificFields'
 import { PhaseSelectionField } from './PhaseSelectionField'
 import { DateField } from './DateField'
 import { EventTypeField } from './EventTypeField'
 import { DescriptionField } from './DescriptionField'
+import type { RelationshipType, ExpenseType } from '@domain/types/sparplan'
 
 type EventPhase = 'sparphase' | 'entsparphase'
 

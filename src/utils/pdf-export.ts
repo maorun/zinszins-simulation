@@ -1,10 +1,10 @@
 import { jsPDF } from 'jspdf'
 import type { SimulationContextState } from '../contexts/SimulationContext'
 import type { WithdrawalResult } from '@domain/withdrawal'
-import type { SparplanElement } from './sparplan-utils'
 import type { ExportData } from './data-export'
 import { formatCurrency, formatPercentage } from './currency'
 import { isEmpty } from './array-utils'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 /**
  * PDF Export utility for generating comprehensive financial reports

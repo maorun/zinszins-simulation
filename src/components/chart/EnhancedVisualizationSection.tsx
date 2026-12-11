@@ -4,7 +4,6 @@
  */
 
 import { Card, CardHeader, CardTitle, CardContent } from '../ui/card'
-import type { SimulationResult } from '../../utils/simulate'
 import { useState, useMemo } from 'react'
 import { Button } from '../ui/button'
 import { Label } from '../ui/label'
@@ -12,6 +11,7 @@ import { Switch } from '../ui/switch'
 import { CapitalCompositionAreaChart } from './CapitalCompositionAreaChart'
 import { YearOverYearBarChart } from './YearOverYearBarChart'
 import { prepareAreaChartData, prepareBarChartData } from '../../utils/chart-data-preparation'
+import type { SimulationResult } from '@domain/types/simulation'
 
 interface EnhancedVisualizationSectionProps {
   simulationData: SimulationResult

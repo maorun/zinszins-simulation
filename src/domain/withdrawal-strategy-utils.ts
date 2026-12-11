@@ -2,7 +2,7 @@
  * Utility functions for withdrawal strategy display and formatting
  */
 
-import type { ReadonlyRecord } from '../types'
+import type { ReadonlyRecord } from '~/types'
 
 /**
  * Map of withdrawal strategy identifiers to user-friendly German names

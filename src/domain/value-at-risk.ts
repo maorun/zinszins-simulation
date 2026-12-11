@@ -14,7 +14,7 @@
  * 3. Monte Carlo VaR: Uses simulation results
  */
 
-import { PERCENTILE_CONSTANTS } from './business-constants'
+import { PERCENTILE_CONSTANTS } from '~/utils/business-constants'
 
 /**
  * VaR confidence levels commonly used in finance

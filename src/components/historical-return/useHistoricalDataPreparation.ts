@@ -1,5 +1,5 @@
 import { useSimulation } from '../../contexts/useSimulation'
-import { HISTORICAL_INDICES, getHistoricalReturns, isYearRangeAvailable } from '../../utils/historical-data'
+import { HISTORICAL_INDICES, getHistoricalReturns, isYearRangeAvailable } from '@domain/historical-data'
 
 /**
  * Custom hook for preparing historical data for display

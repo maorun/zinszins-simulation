@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { simulate, type SimulateOptions } from './simulate'
-import type { SparplanElement } from './sparplan-utils'
+import { simulate, type SimulateOptions } from '@domain/simulate'
 import { createDefaultDynamicSavingsConfig } from '@domain/dynamic-savings-rate'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 describe('simulate with dynamic savings rates', () => {
   it('should use static einzahlung when dynamic savings is disabled', () => {

@@ -2,7 +2,7 @@
 import { render, screen } from '@testing-library/react'
 import { vi, describe, it, expect } from 'vitest'
 import { SavedSparplansListContent } from './SavedSparplansListContent'
-import type { Sparplan } from '../utils/sparplan-utils'
+import type { Sparplan } from '@domain/types/sparplan'
 
 // Mock SparplanList component
 vi.mock('./sparplan-forms/SparplanList', () => ({

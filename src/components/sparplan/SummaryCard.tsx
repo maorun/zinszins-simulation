@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { formatInflationAdjustedValue } from '../../utils/inflation-adjustment'
+import { formatInflationAdjustedValue } from '@domain/inflation-adjustment'
 import type { Summary, PortfolioProgressionEntry } from '../../utils/summary-utils'
 
 // Helper to format numbers with thousands separators

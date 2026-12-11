@@ -6,8 +6,8 @@ import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MilestoneTrackerCard } from './MilestoneTrackerCard'
 import type { SimulationData } from '../contexts/helpers/config-types'
-import type { SimulationResult } from '../utils/simulate'
 import { createCustomMilestone } from '../utils/milestone-tracker'
+import type { SimulationResult } from '@domain/types/simulation'
 
 // Helper function to create mock simulation data
 function createMockSimulationData(endCapital: number, year = 2024): SimulationData {

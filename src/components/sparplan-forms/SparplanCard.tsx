@@ -3,9 +3,9 @@ import { Button } from '../ui/button'
 import { Input } from '../ui/input'
 import { Label } from '../ui/label'
 import { Edit2 } from 'lucide-react'
-import { SimulationAnnual, type SimulationAnnualType } from '../../utils/simulate'
-import type { Sparplan } from '../../utils/sparplan-utils'
 import { isEinmalzahlung, type SingleFormValue, type SparplanFormValue } from '../SparplanEingabe.helpers'
+import { SimulationAnnual, type SimulationAnnualType } from '@domain/types/simulation'
+import type { Sparplan } from '@domain/types/sparplan'
 
 // Simple Close icon component
 const CloseIcon = () => (

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { prepareAreaChartData, prepareBarChartData } from './chart-data-preparation'
-import type { SimulationResult } from './simulate'
+import type { SimulationResult } from '@domain/types/simulation'
 
 describe('chart-data-preparation', () => {
   const mockSimulationData: SimulationResult = {

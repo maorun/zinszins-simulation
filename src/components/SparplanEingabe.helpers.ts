@@ -1,5 +1,5 @@
-import { SimulationAnnual, type SimulationAnnualType } from '../utils/simulate'
-import type { IncomePattern, Sparplan } from '../utils/sparplan-utils'
+import { SimulationAnnual, type SimulationAnnualType } from '@domain/types/simulation'
+import type { IncomePattern, Sparplan } from '@domain/types/sparplan'
 
 // Type definitions for form values
 export interface SingleFormValue {

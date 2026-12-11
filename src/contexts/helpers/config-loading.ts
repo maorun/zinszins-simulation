@@ -1,4 +1,4 @@
-import { convertSparplanToElements } from '../../utils/sparplan-utils'
+import { convertSparplanToElements } from '@domain/sparplan-utils'
 import { convertLegacyToCoupleConfig, type CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
 import { defaultEmergencyFundConfig } from '@domain/emergency-fund'
 import { getDefaultAlimonyConfig } from '@domain/alimony'

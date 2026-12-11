@@ -1,9 +1,9 @@
-import type { RandomReturnConfig } from '../utils/random-returns'
 import { CollapsibleCard, CollapsibleCardContent, CollapsibleCardHeader } from './ui/collapsible-card'
 import { useRiskAssessmentData } from '../hooks/useRiskAssessmentData'
 import { RiskMetricsContainer } from './RiskMetricsContainer'
 import { RiskEventConfiguration } from './RiskEventConfiguration'
 import { RiskAnalysisPanels } from './RiskAnalysisPanels'
+import type { RandomReturnConfig } from '@domain/types/returns'
 
 interface RiskAssessmentProps {
   phase: 'savings' | 'withdrawal'

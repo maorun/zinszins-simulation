@@ -1,4 +1,4 @@
-import { formatRiskMetric, type RiskMetrics } from '../utils/risk-metrics'
+import { formatRiskMetric, type RiskMetrics } from '@domain/risk-metrics'
 
 interface RiskMetricsDisplayProps {
   riskMetrics: RiskMetrics

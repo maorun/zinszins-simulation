@@ -11,7 +11,7 @@ vi.mock('@vercel/analytics/react', () => ({
 }))
 
 // Mock expensive operations
-vi.mock('../utils/simulate', () => ({
+vi.mock('@domain/simulate', () => ({
   SimulationAnnual: { yearly: 'yearly', monthly: 'monthly' },
   simulate: vi.fn(() => []),
 }))

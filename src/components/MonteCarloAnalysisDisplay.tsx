@@ -1,9 +1,9 @@
 import { useMemo } from 'react'
-import type { RandomReturnConfig } from '../utils/random-returns'
 import { createScenarios, calculateBlackSwanScenario } from './monte-carlo-helpers'
 import SimulationParametersInfo from './SimulationParametersInfo'
 import ScenarioCard from './ScenarioCard'
 import DisclaimerSection from './DisclaimerSection'
+import type { RandomReturnConfig } from '@domain/types/returns'
 
 interface MonteCarloAnalysisDisplayProps {
   config: RandomReturnConfig

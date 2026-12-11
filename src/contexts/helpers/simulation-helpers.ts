@@ -1,7 +1,7 @@
-import type { ReturnMode, ReturnConfiguration } from '../../utils/random-returns'
 import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 import { mergeBlackSwanReturns } from '@domain/black-swan-events'
 import { mergeInflationWithBaseRate } from '@domain/inflation-scenarios'
+import type { ReturnMode, ReturnConfiguration } from '@domain/types/returns'
 
 /**
  * Build return configuration based on return mode

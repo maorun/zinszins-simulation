@@ -1,9 +1,9 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogClose } from './ui/dialog'
 import { Button } from './ui/button'
-import type { VorabpauschaleDetails } from '../utils/simulate'
 import VorabpauschaleIntroduction from './VorabpauschaleIntroduction'
 import VorabpauschaleCalculationSteps from './VorabpauschaleCalculationSteps'
 import VorabpauschaleResultSummary from './VorabpauschaleResultSummary'
+import type { VorabpauschaleDetails } from '@domain/types/simulation'
 
 interface VorabpauschaleExplanationModalProps {
   open: boolean

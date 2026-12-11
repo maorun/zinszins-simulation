@@ -2,7 +2,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { expect, test, describe, vi } from 'vitest'
 import { EntnahmeSimulationsAusgabe } from './EntnahmeSimulationsAusgabe'
 import { SimulationProvider } from '../contexts/SimulationContext'
-import type { SparplanElement } from '../utils/sparplan-utils'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 // Mock the calculation helpers
 vi.mock('./calculationHelpers', () => ({

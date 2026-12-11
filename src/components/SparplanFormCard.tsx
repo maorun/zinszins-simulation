@@ -1,5 +1,4 @@
 import type { ChangeEvent } from 'react'
-import { type SimulationAnnualType, SimulationAnnual } from '../utils/simulate'
 import { type SparplanFormValue } from './SparplanEingabe.helpers'
 import { SparplanFormFields } from './sparplan-forms/SparplanFormFields'
 import { CostFactorFields } from './sparplan-forms/CostFactorFields'
@@ -8,6 +7,7 @@ import { Button } from './ui/button'
 import { Card, CardContent } from './ui/card'
 import { Collapsible, CollapsibleContent } from './ui/collapsible'
 import { CollapsibleCardHeader } from './ui/collapsible-card'
+import { type SimulationAnnualType, SimulationAnnual } from '@domain/types/simulation'
 
 interface SparplanFormCardProps {
   isOpen: boolean

@@ -1,4 +1,3 @@
-import type { Sparplan } from '../utils/sparplan-utils'
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible'
 import { ChevronDown } from 'lucide-react'
@@ -6,6 +5,7 @@ import { useNavigationItem } from '../hooks/useNavigationItem'
 import { EventsList } from './special-events/EventsList'
 import { SpecialEventForm } from './special-events/SpecialEventForm'
 import { useSpecialEvents } from '../hooks/useSpecialEvents'
+import type { Sparplan } from '@domain/types/sparplan'
 
 interface SpecialEventsProps {
   dispatch: (val: Sparplan[]) => void

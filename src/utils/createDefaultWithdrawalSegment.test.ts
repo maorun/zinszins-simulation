@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { createDefaultWithdrawalSegment } from './segmented-withdrawal'
+import { createDefaultWithdrawalSegment } from '@domain/segmented-withdrawal'
 
 describe('createDefaultWithdrawalSegment', () => {
   it('should create a withdrawal segment with all required properties', () => {

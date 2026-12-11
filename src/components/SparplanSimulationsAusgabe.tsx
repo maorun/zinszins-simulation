@@ -2,7 +2,6 @@
 import { Card, CardContent } from './ui/card'
 import { Collapsible, CollapsibleContent } from './ui/collapsible'
 import { CollapsibleCardHeader } from './ui/collapsible-card'
-import type { SparplanElement } from '../utils/sparplan-utils'
 import { fullSummary, getYearlyPortfolioProgression, type Summary } from '../utils/summary-utils'
 import VorabpauschaleExplanationModal from './VorabpauschaleExplanationModal'
 import CalculationExplanationModal from './CalculationExplanationModal'
@@ -17,7 +16,6 @@ import { EnhancedVisualizationSection } from './chart/EnhancedVisualizationSecti
 import { SankeyDiagram } from './SankeyDiagram'
 import { convertSparplanElementsToSimulationResult, hasInflationAdjustedValues } from '../utils/chart-data-converter'
 import { TooltipProvider } from './ui/tooltip'
-import type { SimulationResultElement, VorabpauschaleDetails } from '../utils/simulate'
 import { YearlyProgressionCard } from './sparplan/YearlyProgressionCard'
 import { SummaryCard } from './sparplan/SummaryCard'
 import { useSimulationModals } from '../hooks/useSimulationModals'
@@ -25,6 +23,8 @@ import { useCallback, useMemo } from 'react'
 import { FinancialGoalsKPIDashboard } from './FinancialGoalsKPIDashboard'
 import { PortfolioTimeline } from './timeline/PortfolioTimeline'
 import { TaxBurdenAnalysisCard } from './TaxBurdenAnalysisCard'
+import type { SparplanElement } from '@domain/types/sparplan'
+import type { SimulationResultElement, VorabpauschaleDetails } from '@domain/types/simulation'
 
 // Type for calculation info click data
 interface CalculationInfoData {

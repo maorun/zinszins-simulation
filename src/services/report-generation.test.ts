@@ -11,9 +11,9 @@ import {
   generateAndDownloadReport,
   type ReportData,
 } from './report-generation'
-import type { SimulationResultElement } from '../utils/simulate'
 import type { SimulationContextState } from '../contexts/SimulationContext'
 import { DEFAULT_REPORT_CONFIG, type ReportConfiguration } from '../types/automated-report'
+import type { SimulationResultElement } from '@domain/types/simulation'
 
 // Mock the utility functions
 vi.mock('../utils/data-export', () => ({

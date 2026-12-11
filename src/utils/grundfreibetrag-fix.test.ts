@@ -1,5 +1,5 @@
 import { calculateWithdrawal } from '@domain/withdrawal'
-import type { SparplanElement } from './sparplan-utils'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 describe('Grundfreibetrag Calculation Fix', () => {
   // Helper to create mock SparplanElement data with existing capital

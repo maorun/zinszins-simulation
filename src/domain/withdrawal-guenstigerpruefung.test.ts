@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { calculateWithdrawal } from './withdrawal'
-import type { SparplanElement } from '~/utils/sparplan-utils'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 describe('calculateWithdrawal with Günstigerprüfung', () => {
   const mockElement: SparplanElement = {

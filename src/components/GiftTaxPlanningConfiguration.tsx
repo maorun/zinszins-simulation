@@ -7,8 +7,8 @@ import { Label } from './ui/label'
 import { GiftTaxConfigForm } from './GiftTaxConfigForm'
 import { GiftTaxResultsDisplay } from './GiftTaxResultsDisplay'
 import { optimizeGiftStrategy } from '@domain/gift-tax'
-import type { RelationshipType } from '../utils/sparplan-utils'
 import { generateFormId } from '../utils/unique-id'
+import type { RelationshipType } from '@domain/types/sparplan'
 
 function GiftTaxPlanningHeader() {
   return (

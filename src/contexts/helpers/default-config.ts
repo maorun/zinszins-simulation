@@ -1,8 +1,8 @@
 import { type BasiszinsConfiguration } from '../../services/bundesbank-api'
-import { SimulationAnnual } from '../../utils/simulate'
-import { initialSparplan } from '../../utils/sparplan-utils'
-import type { ReturnMode } from '../../utils/random-returns'
+import { initialSparplan } from '@domain/sparplan-utils'
 import { DEFAULT_TAX_RATES } from '../../utils/business-constants'
+import { SimulationAnnual } from '@domain/types/simulation'
+import type { ReturnMode } from '@domain/types/returns'
 
 export interface DefaultConfigType {
   rendite: number

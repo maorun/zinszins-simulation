@@ -1,8 +1,8 @@
 import { lazy } from 'react'
 import { CollapsibleCategory } from './CollapsibleCategory'
 import { ConfigurationSection } from './ConfigurationSection'
-import type { SensitivityAnalysisConfig } from '../../utils/sensitivity-analysis'
-import type { ReturnConfiguration } from '../../utils/random-returns'
+import type { SensitivityAnalysisConfig } from '@domain/sensitivity-analysis'
+import type { ReturnConfiguration } from '@domain/types/returns'
 
 // Lazy load analysis and tool components
 const DataExport = lazy(() => import('../DataExport'))

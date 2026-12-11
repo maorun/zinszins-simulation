@@ -1,12 +1,12 @@
 import type { ChangeEvent } from 'react'
-import type { Sparplan } from '../utils/sparplan-utils'
-import type { SimulationAnnualType } from '../utils/simulate'
 import type { SingleFormValue, SparplanFormValue } from './SparplanEingabe.helpers'
 import { SavedSparplansListHeader } from './SavedSparplansListHeader'
 import { SavedSparplansListDescription } from './SavedSparplansListDescription'
 import { SavedSparplansListContent } from './SavedSparplansListContent'
 import { Card, CardContent } from './ui/card'
 import { Collapsible, CollapsibleContent } from './ui/collapsible'
+import type { Sparplan } from '@domain/types/sparplan'
+import type { SimulationAnnualType } from '@domain/types/simulation'
 
 interface SavedSparplansListProps {
   sparplans: Sparplan[]

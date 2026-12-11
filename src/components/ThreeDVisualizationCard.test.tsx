@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { ThreeDVisualizationCard } from './ThreeDVisualizationCard'
-import type { SimulationResult, SimulationResultElement } from '../utils/simulate'
+import type { SimulationResult, SimulationResultElement } from '@domain/types/simulation'
 
 // Mock the ThreeDVisualization component
 vi.mock('./ThreeDVisualization', () => ({

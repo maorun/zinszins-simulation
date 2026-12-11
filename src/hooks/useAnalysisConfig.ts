@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useSimulation } from '../contexts/useSimulation'
 import { useReturnConfiguration } from './useReturnConfiguration'
-import type { SensitivityAnalysisConfig } from '../utils/sensitivity-analysis'
+import type { SensitivityAnalysisConfig } from '@domain/sensitivity-analysis'
 
 /**
  * Custom hook that provides analysis configuration for HomePageAnalysisSection

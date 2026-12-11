@@ -1,5 +1,5 @@
 import React from 'react'
-import type { Sparplan } from '../utils/sparplan-utils'
+import type { Sparplan } from '@domain/types/sparplan'
 
 // Helper functions for date formatting and handling
 export const formatDateForInput = (date: Date | string | null, format: string): string => {

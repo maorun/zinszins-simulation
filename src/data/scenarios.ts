@@ -1,9 +1,9 @@
 // What-If Scenarios - Predefined financial scenarios for learning and exploration
 // Educational scenarios to help users understand different investment approaches
 
-import type { ReturnMode } from '../utils/random-returns'
 import type { WithdrawalStrategy } from '@domain/withdrawal'
 import { DEFAULT_TAX_RATES } from '../utils/business-constants'
+import type { ReturnMode } from '@domain/types/returns'
 
 export interface FinancialScenario {
   id: string

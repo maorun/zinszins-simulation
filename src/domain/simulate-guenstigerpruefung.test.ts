@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { simulate } from './simulate'
-import type { SparplanElement } from './sparplan-utils'
+import { simulate } from '@domain/simulate'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 describe('simulate with Günstigerprüfung with Progressive Tax', () => {
   // Note: With progressive tax enabled, the behavior is different from flat tax rates.

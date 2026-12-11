@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { DrawdownAnalysis } from './DrawdownAnalysis'
-import type { RiskMetrics, PortfolioData } from '../utils/risk-metrics'
+import type { RiskMetrics, PortfolioData } from '@domain/risk-metrics'
 
 describe('DrawdownAnalysis', () => {
   const setupTest = () => {

@@ -1,7 +1,6 @@
-import { SimulationAnnual, type SimulationAnnualType } from './simulate'
 
-import type { IncomePattern, Sparplan, SparplanElement } from '../domain/types/sparplan'
-export type { RelationshipType, ExpenseType, CreditTerms, IncomePattern, SpecialEventData, Sparplan, SparplanElement } from '../domain/types/sparplan'
+import type { IncomePattern, Sparplan, SparplanElement } from '@domain/types/sparplan'
+import { SimulationAnnual, type SimulationAnnualType } from '@domain/types/simulation'
 
 export const initialSparplan: Sparplan = {
   id: 1,

@@ -1,9 +1,9 @@
-import type { ReturnMode, ReturnConfiguration } from '../../../utils/random-returns'
 import {
   buildReturnConfig,
   applyBlackSwanReturns,
   applyInflationScenarioModifiers,
 } from '../../helpers/simulation-helpers'
+import type { ReturnMode, ReturnConfiguration } from '@domain/types/returns'
 
 export interface ReturnConfigParams {
   returnMode: ReturnMode

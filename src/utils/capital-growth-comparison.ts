@@ -5,14 +5,15 @@
  * Provides calculation and analysis functions for comparing multiple financial scenarios
  */
 
-import { simulate, type SimulationResultElement } from '../utils/simulate'
-import type { ReturnConfiguration } from '../utils/random-returns.tsx'
+import { simulate } from '@domain/simulate'
 import type {
   ComparisonScenario,
   ScenarioSimulationResult,
   ComparisonStatistics,
   CapitalGrowthComparison,
 } from '../types/capital-growth-comparison'
+import type { SimulationResultElement } from '@domain/types/simulation'
+import type { ReturnConfiguration } from '@domain/types/returns'
 
 /**
  * Extended simulation result element with year number

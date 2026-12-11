@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
-import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
 import { handleWithdrawalModeChange } from './withdrawal-mode-helpers'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 interface UseWithdrawalModeChangeParams {
   withdrawalSegments: WithdrawalSegment[]

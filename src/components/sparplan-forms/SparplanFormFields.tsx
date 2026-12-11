@@ -1,8 +1,8 @@
 import type { ChangeEvent } from 'react'
 import { Input } from '../ui/input'
 import { Label } from '../ui/label'
-import { SimulationAnnual, type SimulationAnnualType } from '../../utils/simulate'
 import type { SparplanFormValue } from '../SparplanEingabe.helpers'
+import { SimulationAnnual, type SimulationAnnualType } from '@domain/types/simulation'
 
 const InfoIcon = () => (
   <svg

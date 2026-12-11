@@ -25,7 +25,7 @@ export interface ConfigurationStateSetters {
   setAssetClass: (value: import('@domain/asset-class').AssetClass) => void
   setCustomTeilfreistellungsquote: (value: number) => void
   // Return config setters
-  setReturnMode: (value: import('../../utils/random-returns').ReturnMode) => void
+  setReturnMode: (value: import('@domain/types/returns').ReturnMode) => void
   setAverageReturn: (value: number) => void
   setStandardDeviation: (value: number) => void
   setRandomSeed: (value: number | undefined) => void
@@ -37,9 +37,9 @@ export interface ConfigurationStateSetters {
   setInflationAnwendungSparphase: (value: 'sparplan' | 'gesamtmenge') => void
   // Sparplan config setters
   setStartEnd: (value: [number, number]) => void
-  setSparplan: (value: Array<import('../../utils/sparplan-utils').Sparplan>) => void
-  setSimulationAnnual: (value: import('../../utils/simulate').SimulationAnnualType) => void
-  setSparplanElemente: (value: Array<import('../../utils/sparplan-utils').SparplanElement>) => void
+  setSparplan: (value: Array<import('@domain/types/sparplan').Sparplan>) => void
+  setSimulationAnnual: (value: import('@domain/types/simulation').SimulationAnnualType) => void
+  setSparplanElemente: (value: Array<import('@domain/types/sparplan').SparplanElement>) => void
   // Life expectancy config setters
   setEndOfLife: (value: number) => void
   setLifeExpectancyTable: (value: 'german_2020_22' | 'german_male_2020_22' | 'german_female_2020_22' | 'custom') => void
@@ -81,7 +81,7 @@ export interface ConfigurationState {
   kirchensteuersatz: number
   assetClass: import('@domain/asset-class').AssetClass
   customTeilfreistellungsquote: number
-  returnMode: import('../../utils/random-returns').ReturnMode
+  returnMode: import('@domain/types/returns').ReturnMode
   averageReturn: number
   standardDeviation: number
   randomSeed: number | undefined
@@ -91,8 +91,8 @@ export interface ConfigurationState {
   inflationsrateSparphase: number
   inflationAnwendungSparphase: 'sparplan' | 'gesamtmenge'
   startEnd: [number, number]
-  sparplan: Array<import('../../utils/sparplan-utils').Sparplan>
-  simulationAnnual: import('../../utils/simulate').SimulationAnnualType
+  sparplan: Array<import('@domain/types/sparplan').Sparplan>
+  simulationAnnual: import('@domain/types/simulation').SimulationAnnualType
   endOfLife: number
   lifeExpectancyTable: 'german_2020_22' | 'german_male_2020_22' | 'german_female_2020_22' | 'custom'
   customLifeExpectancy: number | undefined

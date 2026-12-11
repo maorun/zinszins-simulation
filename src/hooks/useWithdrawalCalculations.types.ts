@@ -31,7 +31,7 @@ export interface BuildWithdrawalReturnConfigParams {
  */
 export interface CalculateComparisonStrategyParams {
   strategy: WithdrawalConfiguration['comparisonStrategies'][0]
-  elements: Array<import('../utils/sparplan-utils').SparplanElement>
+  elements: Array<import('@domain/types/sparplan').SparplanElement>
   startOfIndependence: number
   endOfLife: number
   steuerlast: number
@@ -69,7 +69,7 @@ export interface ComparisonStrategyResult {
  */
 export interface CalculateSegmentedComparisonParams {
   strategy: WithdrawalConfiguration['segmentedComparisonStrategies'][0]
-  elements: Array<import('../utils/sparplan-utils').SparplanElement>
+  elements: Array<import('@domain/types/sparplan').SparplanElement>
   startOfIndependence: number
   endOfLife: number
   steuerlast: number

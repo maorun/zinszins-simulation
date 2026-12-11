@@ -1,11 +1,11 @@
 import { useMemo } from 'react'
-import type { SparplanElement } from '../utils/sparplan-utils'
 import type { StatutoryPensionConfig } from '@domain/statutory-pension'
 import type { WithdrawalConfiguration, ComparisonStrategy } from '../utils/config-storage'
 import { useSimulation } from '../contexts/useSimulation'
 import { calculateComparisonStrategy } from './useWithdrawalCalculations.helpers'
 import type { WithdrawalData, CalculateComparisonStrategyParams } from './useWithdrawalCalculations.types'
 import { getEffectiveLifeExpectancyTable } from './useWithdrawalCalculations'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 /**
  * Extract simulation context values needed for comparison calculations

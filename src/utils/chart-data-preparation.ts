@@ -1,9 +1,9 @@
+import type { SimulationResult } from '@domain/types/simulation'
 /**
  * Chart Data Preparation Utilities
  * Converts simulation data to formats required by different chart components
  */
 
-import type { SimulationResult } from '../utils/simulate'
 
 /**
  * Data format for Area Chart (Capital Composition)

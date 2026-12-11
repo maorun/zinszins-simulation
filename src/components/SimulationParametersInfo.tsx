@@ -1,5 +1,5 @@
-import type { RandomReturnConfig } from '../utils/random-returns'
 import { formatPercent } from '../utils/currency'
+import type { RandomReturnConfig } from '@domain/types/returns'
 
 interface SimulationParametersInfoProps {
   config: RandomReturnConfig

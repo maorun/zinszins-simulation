@@ -3,7 +3,7 @@ import { SparplanSimulationsAusgabe } from './SparplanSimulationsAusgabe'
 import RiskAssessment from './RiskAssessment'
 import ReturnConfiguration from './ReturnConfiguration'
 import { useSimulation } from '../contexts/useSimulation'
-import { convertSparplanToElements } from '../utils/sparplan-utils'
+import { convertSparplanToElements } from '@domain/sparplan-utils'
 import { CollapsibleCard, CollapsibleCardContent, CollapsibleCardHeader } from './ui/collapsible-card'
 
 const SavingsPlan = () => {

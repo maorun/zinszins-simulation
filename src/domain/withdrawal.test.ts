@@ -1,8 +1,8 @@
 import { describe, test, expect } from 'vitest'
 import { calculateWithdrawal } from './withdrawal'
-import type { SparplanElement } from '~/utils/sparplan-utils'
-import type { ReturnConfiguration } from '~/utils/random-returns'
 import { getBasiszinsForYear, calculateVorabpauschale, calculateSteuerOnVorabpauschale } from './steuer'
+import type { SparplanElement } from '@domain/types/sparplan'
+import type { ReturnConfiguration } from '@domain/types/returns'
 
 // Helper to create mock SparplanElement data
 const createMockElement = (

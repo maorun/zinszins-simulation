@@ -1,6 +1,7 @@
 import { useEffect, useCallback } from 'react'
-import { convertSparplanToElements, type Sparplan, type SparplanElement } from '../utils/sparplan-utils'
-import type { SimulationAnnualType } from '../utils/simulate'
+import { convertSparplanToElements } from '@domain/sparplan-utils'
+import type { Sparplan, SparplanElement } from '@domain/types/sparplan'
+import type { SimulationAnnualType } from '@domain/types/simulation'
 
 /**
  * Custom hook to manage HomePage recalculation logic

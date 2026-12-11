@@ -9,7 +9,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collap
 import { ChevronDown, AlertTriangle, TrendingDown, Calendar } from 'lucide-react'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
 import { formatCurrency } from '../utils/currency'
-import type { StressTestResult, StressTestSummary } from '../utils/stress-testing'
+import type { StressTestResult, StressTestSummary } from '@domain/stress-testing'
 
 interface StressTestingDisplayProps {
   results: StressTestResult[]

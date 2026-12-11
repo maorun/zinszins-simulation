@@ -7,7 +7,7 @@ import {
   handleAddComparisonStrategy,
   handleRemoveComparisonStrategy,
 } from './withdrawal-mode-helpers'
-import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 describe('withdrawal-mode-helpers', () => {
   describe('handleWithdrawalModeChange', () => {

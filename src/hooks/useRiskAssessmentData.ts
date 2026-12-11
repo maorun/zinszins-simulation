@@ -2,7 +2,7 @@ import { useSimulation } from '../contexts/useSimulation'
 import { useRiskCalculations } from './useRiskCalculations'
 import { useRiskEventHandlers } from './useRiskEventHandlers'
 import { getRiskConfig, getPhaseTitle } from '../components/risk-assessment-helpers'
-import type { RandomReturnConfig } from '../utils/random-returns'
+import type { RandomReturnConfig } from '@domain/types/returns'
 
 interface UseRiskAssessmentDataParams {
   phase: 'savings' | 'withdrawal'

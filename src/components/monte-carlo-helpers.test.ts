@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { createScenarios, calculateBlackSwanScenario } from './monte-carlo-helpers'
-import type { RandomReturnConfig } from '../utils/random-returns'
 import { formatPercent } from '../utils/currency'
+import type { RandomReturnConfig } from '@domain/types/returns'
 
 describe('monte-carlo-helpers', () => {
   describe('formatPercent', () => {

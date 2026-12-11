@@ -1,6 +1,5 @@
 import { lazy, useMemo } from 'react'
-import type { SensitivityAnalysisConfig } from '../utils/sensitivity-analysis'
-import type { ReturnConfiguration } from '../utils/random-returns'
+import type { SensitivityAnalysisConfig } from '@domain/sensitivity-analysis'
 import type { FinancialScenario } from '../data/scenarios'
 import { TutorialManager } from './TutorialManager'
 import { HomePageSpecialEvents } from './HomePageSpecialEvents'
@@ -15,6 +14,7 @@ import { RealEstateConfigurations } from './sonstiges-sections/RealEstateConfigu
 import { AnalysenWerkzeugeSection } from './sonstiges-sections/AnalysenWerkzeugeSection'
 import { useSimulation } from '../contexts/useSimulation'
 import { convertSparplanElementsToSimulationResult } from '../utils/chart-data-converter'
+import type { ReturnConfiguration } from '@domain/types/returns'
 
 // Lazy load scenario selector
 const ScenarioSelector = lazy(() => import('./ScenarioSelector'))
