@@ -1,14 +1,18 @@
-import type { SparplanElement } from '../src/utils/sparplan-utils'
+import type { SparplanElement } from '../src/domain/types/sparplan'
 import {
   getBasiszinsForYear,
   calculateVorabpauschale,
   calculateSteuerOnVorabpauschale,
   performGuenstigerPruefung,
 } from './steuer'
-import { generateRandomReturns, type ReturnConfiguration } from '../src/utils/random-returns'
-import type { SegmentedWithdrawalConfig, WithdrawalSegment } from '../src/utils/segmented-withdrawal'
-import type { WithdrawalFrequency } from '../src/utils/config-storage'
-import type { BasiszinsConfiguration } from '../src/services/bundesbank-api'
+import { generateRandomReturns } from '../src/domain/random-returns'
+import type { ReturnConfiguration } from '../src/domain/types/returns'
+import type {
+  SegmentedWithdrawalConfig,
+  WithdrawalSegment,
+  WithdrawalFrequency,
+} from '../src/domain/types/withdrawal'
+import type { BasiszinsConfiguration } from '../src/domain/types/basiszins'
 import { calculateRMDWithdrawal } from './rmd-tables'
 import {
   calculateStatutoryPension,
@@ -35,7 +39,7 @@ import {
   getProgressionRelevantIncomeForYear,
   type ProgressionsvorbehaltConfig,
 } from './progressionsvorbehalt'
-import { FREIBETRAG_CONSTANTS } from '../src/utils/tax-constants'
+import { FREIBETRAG_CONSTANTS } from '../src/domain/tax-constants'
 
 export type WithdrawalStrategy =
   | '4prozent'

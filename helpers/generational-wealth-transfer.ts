@@ -1,4 +1,4 @@
-import type { RelationshipType } from '../src/utils/sparplan-utils'
+import type { RelationshipType } from '../src/domain/types/sparplan'
 import { calculateGiftTax, type Gift, type GiftTaxResult } from './gift-tax'
 import { INHERITANCE_TAX_EXEMPTIONS } from './inheritance-tax'
 

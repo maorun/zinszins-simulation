@@ -1,4 +1,4 @@
-import type { RelationshipType } from '../src/utils/sparplan-utils'
+import type { RelationshipType } from '../src/domain/types/sparplan'
 import {
   INHERITANCE_TAX_EXEMPTIONS,
   RELATIONSHIP_TO_TAX_CLASS,

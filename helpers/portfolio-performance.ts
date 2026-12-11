@@ -1,4 +1,4 @@
-import type { SimulationResult } from '../src/utils/simulate'
+import type { SimulationResult } from '../src/domain/types/simulation'
 
 /**
  * Portfolio Performance Metrics for comprehensive analysis

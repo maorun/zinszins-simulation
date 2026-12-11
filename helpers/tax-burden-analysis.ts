@@ -1,4 +1,4 @@
-import type { SimulationResult } from '../src/utils/simulate'
+import type { SimulationResult } from '../src/domain/types/simulation'
 
 /**
  * Represents the tax burden for a single year

@@ -3,16 +3,8 @@
  * Provides access to official German interest rates and economic data
  */
 
-export interface BasiszinsData {
-  year: number
-  rate: number
-  source: 'api' | 'manual' | 'fallback'
-  lastUpdated?: string
-}
-
-export interface BasiszinsConfiguration {
-  [year: number]: BasiszinsData
-}
+import type { BasiszinsData, BasiszinsConfiguration } from '../domain/types/basiszins'
+export type { BasiszinsData, BasiszinsConfiguration } from '../domain/types/basiszins'
 
 /**
  * Try to fetch data from a given API source with error handling

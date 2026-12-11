@@ -11,7 +11,7 @@
  */
 
 import { calculateVorabpauschale, calculateSteuerOnVorabpauschale, getBasiszinsForYear } from './steuer'
-import type { BasiszinsConfiguration } from '../src/services/bundesbank-api'
+import type { BasiszinsConfiguration } from '../src/domain/types/basiszins'
 
 /**
  * Configuration for tax deferral comparison calculation

@@ -1,4 +1,4 @@
-import type { RelationshipType } from '../src/utils/sparplan-utils'
+import type { RelationshipType } from '../src/domain/types/sparplan'
 
 /**
  * German inheritance tax exemptions (Freibeträge) by relationship type
