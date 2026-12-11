@@ -14,7 +14,6 @@ Write this file in ASD-STE100 Simplified Technical English.
 - Four types describe the same configuration: `SavedConfiguration`, `ExtendedSavedConfiguration`, `DefaultConfiguration` and `SimulationContextState`.
 - Four call sites start `calculateWithdrawal` with their own parameter assembly: `useWithdrawalCalculations.helpers.ts` (two times), `useDataExport.ts` and `enhanced-summary.ts`.
 - `config-storage.ts` replaces a saved configuration with the defaults when the storage version changes. The user loses the data.
-- `vitest.config.ts` uses the folder `app/`, which does not exist, for the coverage and for the alias `~/`.
 
 ## Target layers
 

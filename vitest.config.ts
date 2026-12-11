@@ -27,14 +27,14 @@ export default defineConfig({
 
     coverage: {
       provider: 'v8',
-      include: ['helpers/**/*.{ts,tsx}', 'app/**/*.{ts,tsx}'],
-      exclude: ['app/**/*.d.ts', '**/*.config.{ts,js}', '**/node_modules/**', 'coverage/**'],
+      include: ['src/**/*.{ts,tsx}', 'helpers/**/*.{ts,tsx}'],
+      exclude: ['src/**/*.d.ts', '**/*.test.*', '**/*.config.{ts,js}', '**/node_modules/**', 'coverage/**'],
       reporter: ['text', 'lcov', 'html'],
     },
   },
   resolve: {
     alias: {
-      '~/': new URL('./app/', import.meta.url).pathname,
+      '~': new URL('./src', import.meta.url).pathname,
       'helpers/': new URL('./helpers/', import.meta.url).pathname,
     },
   },

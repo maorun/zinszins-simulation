@@ -53,15 +53,6 @@ No open entry.
 - **Goal:** Update the packages with a patched version. Set `vulnerabilityAlerts` in `renovate.json` so that Renovate opens a pull request at once for a new alert. Start with the runtime packages and the critical alert.
 - **Acceptance test:** `npm audit --omit=dev` reports no critical and no high finding. `npm run build`, `npm run lint`, `npm run typecheck` and `npm test` pass. The Dependabot page shows no open critical alert.
 
-### Architecture step 2: Fix the paths in `vitest.config.ts`
-
-- **Rank:** Maintenance model. Total 27/40 (reach 7, safety 6, speed 5, unblocks 9). Effort S. Estimate.
-- **Area:** architecture, tests, tech-debt.
-- **Code:** `vitest.config.ts`, `vite.config.ts`, `tsconfig.json`.
-- **Problem:** `vitest.config.ts` sets the alias `~/` and the coverage `include` to the folder `app/`. This folder does not exist. The coverage does not measure `src/`.
-- **Goal:** Set the alias `~` to `./src` in all three files. Set the coverage `include` to `src/**/*.{ts,tsx}` and `helpers/**/*.{ts,tsx}`. Exclude `**/*.test.*`. Do not change other options.
-- **Acceptance test:** `npm run test:coverage` shows files from `src/` in the report. A test that imports `~/utils/currency` passes.
-
 ### Architecture step 3: Move the shared domain types into `src/domain/types/`
 
 - **Rank:** Maintenance model. Total 28/40 (reach 8, safety 6, speed 5, unblocks 9). Effort M. Estimate.
