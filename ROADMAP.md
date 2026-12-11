@@ -53,15 +53,6 @@ No open entry.
 - **Goal:** Update the packages with a patched version. Set `vulnerabilityAlerts` in `renovate.json` so that Renovate opens a pull request at once for a new alert. Start with the runtime packages and the critical alert.
 - **Acceptance test:** `npm audit --omit=dev` reports no critical and no high finding. `npm run build`, `npm run lint`, `npm run typecheck` and `npm test` pass. The Dependabot page shows no open critical alert.
 
-### Architecture step 1: Golden master tests for the calculation
-
-- **Rank:** Maintenance model. Total 31/40 (reach 8, safety 10, speed 4, unblocks 9). Effort S. Estimate.
-- **Area:** architecture, tests, tech-debt.
-- **Code:** new file `src/architecture/golden-master.test.ts`, `src/utils/simulate.ts`, `helpers/withdrawal.ts`, `helpers/predefined-scenarios.ts`.
-- **Problem:** The architecture steps below move and change many files. No single test shows that the total calculation result stays the same.
-- **Goal:** For each scenario of `getPredefinedScenarios()`, run `simulate` and `calculateWithdrawal` with a fixed `randomSeed`. Save the yearly capital, tax and withdrawal with `toMatchFileSnapshot` in `src/architecture/__snapshots__/`. Read `docs/ARCHITECTURE.md` first. Do this step before all other architecture steps.
-- **Acceptance test:** The new test passes. A change of `FREIBETRAG_CONSTANTS` by 1 EUR makes the test fail. Revert this change before the commit.
-
 ### Architecture step 2: Fix the paths in `vitest.config.ts`
 
 - **Rank:** Maintenance model. Total 27/40 (reach 7, safety 6, speed 5, unblocks 9). Effort S. Estimate.
