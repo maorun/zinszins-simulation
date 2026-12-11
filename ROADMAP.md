@@ -1,0 +1,128 @@
+# Roadmap
+
+This file lists the open work for zinszins-simulation, a German compound-interest and tax calculator (React, TypeScript, Vite).
+The app calculates savings plans, German capital gains tax and withdrawal plans. The list uses priorities. Priority 1 is the highest priority.
+Do the work in priority order, unless the maintainer gives a different order.
+
+Rules for this file:
+
+- Write in ASD-STE100 Simplified Technical English.
+- Add one entry for each open item. Do not give an entry a status. Each entry in this file is open.
+- Remove an entry in the pull request that completes it. Describe the finished feature in `README.md` and `FEATURES.md`.
+- Each entry names the code location, the goal and the acceptance test.
+- Each entry has an `Area` line with its tags. Write each tag in lowercase, and use a hyphen inside a tag, for example `tech-debt`. Separate the tags with a comma. Give each entry 2 to 4 tags. Write this line also for each new entry that you add or generate.
+- Use a tag that another entry in this file already uses. Add a new tag only for a subject that no tag covers. The Roadmap panel reads this line and filters the list by tag.
+- Each entry has a `Rank` line with the model, the total score, the four single scores and the effort size. See "Rules for ranking".
+- Put each entry in the priority that matches its total score. Order the entries inside a priority by total score, highest first. For equal scores, put the smaller effort first. Put a dependency above the entry that needs it.
+- Priority 1 is the exception. It holds faults that give a wrong calculation result and has no score band.
+- Do not propose a feature that `FEATURES.md` lists under "Explizit NICHT zu entwickelnde Features". This includes foreign tax systems, user accounts, cloud storage, PWA functions and machine learning.
+- Do not record review findings in this file. Name them in the review report and in the pull request description.
+
+## Priority 1: Faults that give a wrong result
+
+No open entry.
+
+## Priority 2
+
+### Automatic tax optimization suggestions
+
+- **Rank:** Feature model. Total 31/40 (use 9, tax 9, harmony 8, safety 5). Effort L. Estimate.
+- **Area:** feature, tax, optimization.
+- **Code:** `src/components/FreistellungsauftragOptimizer.tsx`, `src/components/KirchensteuerOptimizationCard.tsx`, `src/components/MultiYearFreibetragOptimizationCard.tsx`, new file `src/utils/tax-suggestions.ts`.
+- **Problem:** The optimizer cards work alone. The user must find each saving by hand. No view shows all savings together.
+- **Goal:** Add a rule-based function that reads the current configuration and returns a list of suggestions. Each suggestion has a title, an action and an estimated tax saving. Show the list in one card. Use no machine learning (see `FEATURES.md`).
+- **Acceptance test:** A unit test gives a configuration with an unused allowance and checks that a suggestion with a saving above 0 exists. A second test gives a fully used allowance and checks that the list is empty.
+
+### Cash flow statement
+
+- **Rank:** Feature model. Total 28/40 (use 8, tax 6, harmony 8, safety 6). Effort M. Estimate.
+- **Area:** feature, visualization, planning.
+- **Code:** new file `src/utils/cash-flow.ts`, `src/components/chart/`, `src/utils/chart-data-preparation.ts`.
+- **Problem:** The app shows the capital by year. It shows no view of the money flows: savings, withdrawals, taxes and other income.
+- **Goal:** Build a yearly cash flow table and a chart. Color each category. Show the cumulative amount and mark each year with a negative balance.
+- **Acceptance test:** A unit test checks that the sum of all flows of a year equals the change of the capital of that year. A component test checks that a year with a shortfall has the mark.
+
+## Priority 3
+
+### Crypto tax rules
+
+- **Rank:** Feature model. Total 25/40 (use 6, tax 8, harmony 6, safety 5). Effort M. Estimate.
+- **Area:** feature, tax.
+- **Code:** `src/utils/tax-constants.ts`, new file `src/utils/crypto-tax.ts`, `src/utils/fifo-cost-basis.test.ts` (existing FIFO tests).
+- **Problem:** The app has no rule for the holding period of one year and no limit of 600 EUR for private sales.
+- **Decision needed:** Name the tax year for the limit. The law changes the limit over time.
+- **Goal:** Calculate the tax of a crypto sale with FIFO. Show a warning when the user sells inside the holding period. Show the income tax that applies.
+- **Acceptance test:** A test sells after 364 days and after 366 days and checks the tax. A test checks the result at, below and above the limit.
+
+### Donation optimization
+
+- **Rank:** Feature model. Total 22/40 (use 5, tax 7, harmony 5, safety 5). Effort M. Estimate.
+- **Area:** feature, tax, optimization.
+- **Code:** new file `src/utils/donation-optimization.ts`, `src/utils/tax-constants.ts`.
+- **Problem:** The app does not show the effect of a donation on the tax.
+- **Goal:** Calculate the maximum deduction of 20 % of the total income. Compare one large donation with the same total over several years.
+- **Acceptance test:** A test checks that a donation above the limit gives the limit as deduction. A test checks the carry-forward into the next year.
+
+### Test coverage check in CI
+
+- **Rank:** Maintenance model. Total 24/40 (reach 8, safety 7, speed 5, unblocks 4). Effort S. Estimate.
+- **Area:** ci, tests, tech-debt.
+- **Code:** `.github/workflows/ci.yml`, `vitest.config.ts`, `package.json` (script `test:coverage`).
+- **Problem:** The script `test:coverage` exists, but the CI workflow does not run it. A pull request can lower the coverage without a signal.
+- **Goal:** Add a CI job that runs `npm run test:coverage`. Set a minimum threshold in `vitest.config.ts` that equals the current value.
+- **Acceptance test:** A pull request that removes a test file and lowers the coverage below the threshold fails the CI job.
+
+## Priority 4
+
+### Typecheck job in CI
+
+- **Rank:** Maintenance model. Total 19/40 (reach 6, safety 6, speed 4, unblocks 3). Effort S. Estimate.
+- **Area:** ci, tech-debt.
+- **Code:** `.github/workflows/ci.yml`, `package.json` (script `typecheck`).
+- **Problem:** `npm run typecheck` is a script of the project, but the CI workflow has the jobs build and lint only.
+- **Goal:** Add a CI job that runs `npm run typecheck`.
+- **Acceptance test:** A pull request with a type error fails the new job.
+
+## Priority 5
+
+No open entry.
+
+## Rules for ranking
+
+Rate each entry with one of two models. Each model has four criteria. Each criterion has a value from 0 to 10. The total score is the sum, with a maximum of 40.
+Both models use the same scale. Therefore, one priority table applies to both models.
+Effort does not add to the total. Give the effort as a size: S (one small pull request), M (one large pull request), L (several pull requests).
+
+**Feature model.** Use it for an entry that changes the calculation or the user interface:
+
+1. **Use:** How much does the idea help a typical user to plan the savings and the withdrawals?
+2. **Tax:** How much does the idea improve the accuracy or the use of the German tax rules?
+3. **Harmony:** How many existing features does the idea use or extend?
+4. **Safety:** How small is the risk of a wrong result or of a privacy problem? 10 means no risk.
+
+**Maintenance model.** Use it for an entry that changes code structure, tests or tooling. The entry has no direct effect on the calculation result:
+
+1. **Reach:** How many modules or features gain from the change?
+2. **Safety:** How many bugs or regressions does the change prevent or find?
+3. **Speed:** How much does the change speed up the daily work of maintainers?
+4. **Unblocks:** How many other entries need this entry or become cheaper after it?
+
+If an entry fits neither model, add a model here first. Do not reinterpret the criteria of a model.
+
+The mark `Estimate` means that the maintainer did not rate the entry. Replace the estimate when the maintainer rates the entry.
+
+Put a new entry in the priority that matches its total score:
+
+| Total score | Priority |
+|---|---|
+| 26 or more | 2 |
+| 21 to 25 | 3 |
+| 16 to 20 | 4 |
+| below 16 | 5 |
+
+Follow these rules for each new feature:
+
+- Keep the calculation deterministic. Do not add machine learning.
+- Calculate only with German tax law.
+- Write unit tests for each new function and component tests for each new card.
+- Run `npm run lint`, `npm run typecheck` and `npm test` before the pull request.
