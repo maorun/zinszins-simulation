@@ -1,6 +1,6 @@
 import { Slider } from '~/components/ui/slider'
 import { Label } from '~/components/ui/label'
-import { GlossaryTerm } from '~/components/GlossaryTerm'
+import { GlossaryTerm } from '~/features/education'
 
 interface TeilfreistellungsquoteSectionProps {
   teilfreistellungsquote: number

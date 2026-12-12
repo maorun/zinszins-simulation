@@ -8,11 +8,11 @@
  * - Risk management
  */
 
-import { CollapsibleCard } from './ui/collapsible-card'
+import { CollapsibleCard } from '../../components/ui/collapsible-card'
 import { QuizConfiguration } from './quiz/QuizConfiguration'
 import { QuizQuestionDisplay } from './quiz/QuizQuestionDisplay'
 import { QuizResults } from './quiz/QuizResults'
-import { useQuizState } from '../hooks/useQuizState'
+import { useQuizState } from './hooks/useQuizState'
 
 /**
  * Props for FinancialEducationQuiz component

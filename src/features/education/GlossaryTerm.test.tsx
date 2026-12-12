@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import type { ReactElement } from 'react'
-import { TooltipProvider } from './ui/tooltip'
+import { TooltipProvider } from '../../components/ui/tooltip'
 import { GlossaryTerm } from './GlossaryTerm'
 
 // Helper to render with TooltipProvider

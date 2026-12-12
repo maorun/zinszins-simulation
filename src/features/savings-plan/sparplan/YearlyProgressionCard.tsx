@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { formatInflationAdjustedValue } from '@domain/inflation-adjustment'
-import { GlossaryTerm } from '../../../components/GlossaryTerm'
+import { GlossaryTerm } from '~/features/education'
 import type { PortfolioProgressionEntry } from '../../../utils/summary-utils'
 import type { SparplanElement } from '@domain/types/sparplan'
 import type { VorabpauschaleDetails } from '@domain/types/simulation'

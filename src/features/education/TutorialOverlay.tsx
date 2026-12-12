@@ -1,5 +1,5 @@
 import { useState, type MouseEvent } from 'react'
-import { Button } from './ui/button'
+import { Button } from '../../components/ui/button'
 import {
   Dialog,
   DialogContent,
@@ -7,8 +7,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from './ui/dialog'
-import { type Tutorial, getTutorialById } from '../data/tutorials'
+} from '../../components/ui/dialog'
+import { type Tutorial, getTutorialById } from '../../data/tutorials'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 
 interface TutorialOverlayProps {

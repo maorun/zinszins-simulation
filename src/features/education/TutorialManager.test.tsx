@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { TutorialManager } from './TutorialManager'
 import * as tutorialProgress from '~/infrastructure/storage/tutorial-progress'
-import * as tutorialsData from '../data/tutorials'
+import * as tutorialsData from '../../data/tutorials'
 
 // Mock the tutorial progress functions
 vi.mock('~/infrastructure/storage/tutorial-progress', () => ({
@@ -12,8 +12,8 @@ vi.mock('~/infrastructure/storage/tutorial-progress', () => ({
 }))
 
 // Mock tutorials data
-vi.mock('../data/tutorials', async () => {
-  const actual = await vi.importActual<typeof import('../data/tutorials')>('../data/tutorials')
+vi.mock('../../data/tutorials', async () => {
+  const actual = await vi.importActual<typeof import('../../data/tutorials')>('../../data/tutorials')
   return {
     ...actual,
     canStartTutorial: vi.fn(() => true),

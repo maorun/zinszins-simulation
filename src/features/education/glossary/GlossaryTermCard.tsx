@@ -1,6 +1,6 @@
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../ui/card'
-import { Button } from '../ui/button'
-import type { GlossaryTerm } from '../../data/glossary'
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../../../components/ui/card'
+import { Button } from '../../../components/ui/button'
+import type { GlossaryTerm } from '../../../data/glossary'
 
 interface GlossaryTermCardProps {
   term: GlossaryTerm

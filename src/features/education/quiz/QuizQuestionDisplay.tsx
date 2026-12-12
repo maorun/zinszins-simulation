@@ -3,12 +3,12 @@
  * Shows a question with multiple choice answers and feedback
  */
 
-import { Button } from '../ui/button'
-import { Badge } from '../ui/badge'
-import { Progress } from '../ui/progress'
-import { RadioGroup } from '../ui/radio-group'
+import { Button } from '../../../components/ui/button'
+import { Badge } from '../../../components/ui/badge'
+import { Progress } from '../../../components/ui/progress'
+import { RadioGroup } from '../../../components/ui/radio-group'
 import { Check, X } from 'lucide-react'
-import type { QuizQuestion } from '../../data/quiz'
+import type { QuizQuestion } from '../../../data/quiz'
 
 interface QuizQuestionDisplayProps {
   question: QuizQuestion

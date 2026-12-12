@@ -31,7 +31,7 @@ import { LossCarryforwardSimulator } from './tax-config/LossCarryforwardSimulato
 import { ImmobilienSteueroptimierungCard } from '~/components/ImmobilienSteueroptimierungCard'
 import { SellingStrategyCard } from '~/components/SellingStrategyCard'
 import { MultiYearFreibetragOptimizationCard } from './MultiYearFreibetragOptimizationCard'
-import { FinancialEducationQuiz } from '~/components/FinancialEducationQuiz'
+import { FinancialEducationQuiz } from '~/features/education'
 import { TaxStatementSimulatorCard } from './TaxStatementSimulatorCard'
 
 interface TaxConfigurationProps {

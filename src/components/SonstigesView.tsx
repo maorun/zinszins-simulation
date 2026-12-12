@@ -1,7 +1,7 @@
 import { lazy, useMemo } from 'react'
 import type { SensitivityAnalysisConfig } from '@domain/sensitivity-analysis'
 import type { FinancialScenario } from '../data/scenarios'
-import { TutorialManager } from './TutorialManager'
+import { TutorialManager } from '~/features/education'
 import { HomePageSpecialEvents } from './HomePageSpecialEvents'
 import { BehavioralFinanceInsights } from './BehavioralFinanceInsights'
 import { MarketPsychologyIndicators } from './MarketPsychologyIndicators'

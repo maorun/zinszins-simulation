@@ -4,7 +4,7 @@ import { Label } from '~/components/ui/label'
 import { Slider } from '~/components/ui/slider'
 import { Button } from '~/components/ui/button'
 import { Plus, Trash2, TrendingUp, AlertCircle, Info } from 'lucide-react'
-import { GlossaryTerm } from '~/components/GlossaryTerm'
+import { GlossaryTerm } from '~/features/education'
 import { generateFormId } from '~/utils/unique-id'
 import {
   type AssetClass,

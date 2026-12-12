@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { GlossaryTermCard } from './GlossaryTermCard'
-import type { GlossaryTerm } from '../../data/glossary'
+import type { GlossaryTerm } from '../../../data/glossary'
 
 describe('GlossaryTermCard', () => {
   const mockTerm: GlossaryTerm = {

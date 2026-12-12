@@ -3,9 +3,9 @@
  * Allows users to select category, difficulty, and number of questions
  */
 
-import { Button } from '../ui/button'
+import { Button } from '../../../components/ui/button'
 import { GraduationCap } from 'lucide-react'
-import type { QuizCategory, QuizDifficulty } from '../../data/quiz'
+import type { QuizCategory, QuizDifficulty } from '../../../data/quiz'
 
 interface QuizConfigurationProps {
   selectedCategory: QuizCategory | 'Alle'

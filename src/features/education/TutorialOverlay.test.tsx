@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { TutorialOverlay, TutorialCard, TutorialStepIndicator } from './TutorialOverlay'
-import { type Tutorial } from '../data/tutorials'
+import { type Tutorial } from '../../data/tutorials'
 
 const mockTutorial: Tutorial = {
   id: 'test-tutorial',

@@ -1,8 +1,8 @@
 import { Search } from 'lucide-react'
-import { Card, CardContent } from '../ui/card'
-import { Input } from '../ui/input'
-import { Button } from '../ui/button'
-import type { GlossaryCategory } from '../../data/glossary'
+import { Card, CardContent } from '../../../components/ui/card'
+import { Input } from '../../../components/ui/input'
+import { Button } from '../../../components/ui/button'
+import type { GlossaryCategory } from '../../../data/glossary'
 
 interface GlossarySearchAndFilterProps {
   searchQuery: string
