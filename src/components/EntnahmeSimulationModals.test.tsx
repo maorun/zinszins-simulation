@@ -9,8 +9,9 @@ vi.mock('./CalculationExplanationModal', () => ({
     open ? <div data-testid="calculation-modal">{title}</div> : null,
 }))
 
-vi.mock('./VorabpauschaleExplanationModal', () => ({
-  default: ({ open }: { open: boolean }) =>
+vi.mock('~/features/tax', async importOriginal => ({
+  ...(await importOriginal<typeof import('~/features/tax')>()),
+  VorabpauschaleExplanationModal: ({ open }: { open: boolean }) =>
     open ? <div data-testid="vorabpauschale-modal">Vorabpauschale Modal</div> : null,
 }))
 

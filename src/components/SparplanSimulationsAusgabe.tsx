@@ -3,7 +3,6 @@ import { Card, CardContent } from './ui/card'
 import { Collapsible, CollapsibleContent } from './ui/collapsible'
 import { CollapsibleCardHeader } from './ui/collapsible-card'
 import { fullSummary, getYearlyPortfolioProgression, type Summary } from '../utils/summary-utils'
-import VorabpauschaleExplanationModal from './VorabpauschaleExplanationModal'
 import CalculationExplanationModal from './CalculationExplanationModal'
 import {
   createInterestExplanation,
@@ -22,7 +21,7 @@ import { useSimulationModals } from '../hooks/useSimulationModals'
 import { useCallback, useMemo } from 'react'
 import { FinancialGoalsKPIDashboard } from './FinancialGoalsKPIDashboard'
 import { PortfolioTimeline } from './timeline/PortfolioTimeline'
-import { TaxBurdenAnalysisCard } from './TaxBurdenAnalysisCard'
+import { TaxBurdenAnalysisCard, VorabpauschaleExplanationModal } from '~/features/tax'
 import type { SparplanElement } from '@domain/types/sparplan'
 import type { SimulationResultElement, VorabpauschaleDetails } from '@domain/types/simulation'
 

@@ -3,7 +3,7 @@ import { CollapsibleCategory } from './CollapsibleCategory'
 import { ConfigurationSection } from './ConfigurationSection'
 
 // Lazy load tax configuration component
-const TaxConfiguration = lazy(() => import('../TaxConfiguration'))
+const TaxConfiguration = lazy(() => import('~/features/tax').then(m => ({ default: m.TaxConfiguration })))
 
 interface SteuerKonfigurationSectionProps {
   planningMode?: 'individual' | 'couple'

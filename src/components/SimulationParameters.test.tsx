@@ -5,8 +5,9 @@ import SimulationParameters from './SimulationParameters'
 import { SimulationProvider } from '../contexts/SimulationContext'
 
 // Mock TaxConfiguration to verify it receives the correct planningMode prop
-vi.mock('./TaxConfiguration', () => ({
-  default: ({ planningMode }: { planningMode?: 'individual' | 'couple' }) => (
+vi.mock('~/features/tax', async importOriginal => ({
+  ...(await importOriginal<typeof import('~/features/tax')>()),
+  TaxConfiguration: ({ planningMode }: { planningMode?: 'individual' | 'couple' }) => (
     <div data-testid="tax-configuration" data-planning-mode={planningMode}>
       TaxConfiguration with planningMode: {planningMode}
     </div>
