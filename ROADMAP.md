@@ -53,15 +53,6 @@ No open entry.
 - **Goal:** Update the packages with a patched version. Set `vulnerabilityAlerts` in `renovate.json` so that Renovate opens a pull request at once for a new alert. Start with the runtime packages and the critical alert.
 - **Acceptance test:** `npm audit --omit=dev` reports no critical and no high finding. `npm run build`, `npm run lint`, `npm run typecheck` and `npm test` pass. The Dependabot page shows no open critical alert.
 
-### Architecture step 9: One engine entry point `runPlan`
-
-- **Rank:** Maintenance model. Total 27/40 (reach 8, safety 9, speed 4, unblocks 6). Effort M. Estimate.
-- **Area:** architecture, tech-debt.
-- **Code:** new file `src/domain/engine/run-plan.ts`, `src/contexts/hooks/execution/`, `src/hooks/useWithdrawalCalculations.helpers.ts`, `src/hooks/useDataExport.ts`, `src/utils/enhanced-summary.ts`.
-- **Problem:** Four call sites build the parameters of `calculateWithdrawal` themselves. A new setting must be added in each place. The export can show other values than the screen.
-- **Goal:** Do step 8 first. Write `runPlan(config: SimulationConfig): PlanResult`. `PlanResult` holds the savings result and the withdrawal result. Move the parameter assembly from `buildSimulationParams.ts` and `useWithdrawalCalculations.helpers.ts` into `run-plan.ts`. Change the four call sites to call `runPlan`.
-- **Acceptance test:** `rg "calculateWithdrawal\(" src -g '!*.test.*'` finds only `src/domain/`. A test checks that `useDataExport` and the screen get the same final capital for one configuration. The golden master test passes.
-
 ## Priority 3
 
 ### Crypto tax rules

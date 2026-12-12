@@ -12,7 +12,7 @@ Write this file in ASD-STE100 Simplified Technical English.
 - `src/components/` has 256 component files in one flat folder.
 - `SimulationContext` has approximately 70 values, each with its own setter. 66 files call `useSimulation()`. Each change of one value renders all consumers again.
 - `src/domain/types/simulation-config.ts` holds `SimulationConfigSchema` (zod) and the derived type `SimulationConfig`. `SavedConfiguration` and `ExtendedSavedConfiguration` are aliases of it. `DefaultConfiguration` adds the fields that `createDefaultConfiguration()` always sets. `loadConfiguration` validates stored data with `safeParse` and replaces each invalid field with its default. `SimulationContextState` is still a separate type.
-- Four call sites start `calculateWithdrawal` with their own parameter assembly: `useWithdrawalCalculations.helpers.ts` (two times), `useDataExport.ts` and `enhanced-summary.ts`.
+- `src/domain/engine/run-plan.ts` holds `runPlan(config, options)`. It is the one entry point for a full simulation and returns `PlanResult` (`savings` and `withdrawal`). `withdrawal-params.ts` holds the one assembly of the parameters of `calculateWithdrawal`. The screen (`useWithdrawalData`, `useSimulationExecution`), the export (`useDataExport`) and the overview summary (`enhanced-summary.ts`) call `runPlan`. `calculateWithdrawal` is called only inside `src/domain/`. The export uses the same settings as the screen. Without a withdrawal form value, it uses the 4 % rule with 5 % return up to the global end year.
 
 ## Target layers
 
@@ -24,7 +24,7 @@ src/
   state/           Simulation store, slices and selector hooks
   domain/          Pure calculation, no React, no browser API
     types/         Shared domain types
-    engine/        runPlan(): the one entry point for a full simulation
+    engine/        runPlan(): the one entry point for a full simulation; withdrawal-params.ts builds the parameters
   infrastructure/
     storage/       All localStorage access, versioned with migrations
     api/           Bundesbank API

@@ -2,9 +2,9 @@ import { useMemo } from 'react'
 import type { StatutoryPensionConfig } from '@domain/statutory-pension'
 import type { WithdrawalConfiguration, ComparisonStrategy } from '~/infrastructure/storage/config-storage'
 import { useSimulation } from '../contexts/useSimulation'
-import { calculateComparisonStrategy } from './useWithdrawalCalculations.helpers'
+import { calculateComparisonStrategy } from '@domain/engine/comparison'
 import type { WithdrawalData, CalculateComparisonStrategyParams } from './useWithdrawalCalculations.types'
-import { getEffectiveLifeExpectancyTable } from './useWithdrawalCalculations'
+import { getEffectiveLifeExpectancyTable } from '@domain/engine/withdrawal-params'
 import type { SparplanElement } from '@domain/types/sparplan'
 
 /**
@@ -89,17 +89,13 @@ function buildComparisonStrategyParams(
     planningMode: params.planningMode,
     grundfreibetragAktiv: params.grundfreibetragAktiv,
     grundfreibetragBetrag: params.grundfreibetragBetrag,
-    einkommensteuersatz: params.einkommensteuersatz,
     steuerReduzierenEndkapitalEntspharphase: params.steuerReduzierenEndkapitalEntspharphase,
     effectiveStatutoryPensionConfig: params.effectiveStatutoryPensionConfig,
     otherIncomeConfig: params.otherIncomeConfig,
     healthCareInsuranceConfig: params.healthCareInsuranceConfig,
     birthYear: params.birthYear,
     customLifeExpectancy: params.customLifeExpectancy,
-    lifeExpectancyTable: params.lifeExpectancyTable,
-    gender: params.gender,
     guenstigerPruefungAktiv: params.guenstigerPruefungAktiv,
-    personalTaxRate: params.personalTaxRate,
     getEffectiveLifeExpectancyTable: () =>
       getEffectiveLifeExpectancyTable(params.lifeExpectancyTable, params.planningMode, params.gender),
   }

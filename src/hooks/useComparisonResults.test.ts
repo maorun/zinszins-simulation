@@ -23,7 +23,7 @@ vi.mock('../contexts/useSimulation', () => ({
 }))
 
 // Mock the withdrawal calculations helper
-vi.mock('./useWithdrawalCalculations.helpers', () => ({
+vi.mock('@domain/engine/comparison', () => ({
   calculateComparisonStrategy: vi.fn(params => ({
     strategy: params.strategy,
     withdrawalData: {
@@ -32,11 +32,6 @@ vi.mock('./useWithdrawalCalculations.helpers', () => ({
       duration: 25,
     },
   })),
-}))
-
-// Mock getEffectiveLifeExpectancyTable
-vi.mock('./useWithdrawalCalculations', () => ({
-  getEffectiveLifeExpectancyTable: vi.fn(() => 'german_2020_22'),
 }))
 
 const createMockElement = (year: number, value: number): SparplanElement => ({

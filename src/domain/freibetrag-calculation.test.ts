@@ -4,7 +4,7 @@ import {
   createPlanningModeAwareFreibetragPerYear,
   updateFreibetragForPlanningMode,
   type PlanningMode,
-} from './freibetrag-calculation'
+} from '@domain/freibetrag-calculation'
 
 describe('freibetrag-calculation', () => {
   describe('calculateFreibetragForPlanningMode', () => {
