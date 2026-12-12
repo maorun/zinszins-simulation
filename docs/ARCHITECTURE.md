@@ -46,7 +46,9 @@ state -> infrastructure/storage
 - Only `infrastructure/storage/` uses `localStorage`.
 - Only `infrastructure/export/` imports `jspdf` and `@e965/xlsx`. It loads them with a dynamic `import()`.
 - `features/` calls `domain/engine/` or a selector hook. It does not assemble the parameters of `simulate` or `calculateWithdrawal` itself.
-- ESLint rules (`no-restricted-imports`) enforce these rules. The ESLint step in `ROADMAP.md` adds them.
+- ESLint enforces the rules for `domain/` as errors. The block for `src/domain/**` in `eslint.config.js` uses `no-restricted-imports` and `no-restricted-globals`. It also applies to test files in `src/domain/`.
+- The test `src/architecture/eslint-boundaries.test.ts` checks that these ESLint rules stay active.
+- The rules for `infrastructure/` and `features/` need ESLint blocks too. Add each block in the step that creates the folder.
 
 ## Import paths
 

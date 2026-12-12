@@ -53,15 +53,6 @@ No open entry.
 - **Goal:** Update the packages with a patched version. Set `vulnerabilityAlerts` in `renovate.json` so that Renovate opens a pull request at once for a new alert. Start with the runtime packages and the critical alert.
 - **Acceptance test:** `npm audit --omit=dev` reports no critical and no high finding. `npm run build`, `npm run lint`, `npm run typecheck` and `npm test` pass. The Dependabot page shows no open critical alert.
 
-### Architecture step 6: ESLint import boundaries
-
-- **Rank:** Maintenance model. Total 26/40 (reach 8, safety 8, speed 4, unblocks 6). Effort S. Estimate.
-- **Area:** architecture, ci, tech-debt.
-- **Code:** `eslint.config.js`, `docs/ARCHITECTURE.md`.
-- **Problem:** No rule keeps the layers apart. A new feature can import React or `localStorage` into the calculation again.
-- **Goal:** Do step 5 first. Add a config block for `src/domain/**` with `no-restricted-imports`. Forbid the paths `react`, `react-dom`, `~/components/*`, `~/hooks/*`, `~/contexts/*`, `jspdf` and `@e965/xlsx`. Add `no-restricted-globals` for `localStorage`, `window` and `document`. Use `error`, not `warn`.
-- **Acceptance test:** A file in `src/domain/` that imports `react` fails `npm run lint`. Remove the test file before the commit. `npm run lint` passes on `master`.
-
 ### Architecture step 7: One storage layer with migrations
 
 - **Rank:** Maintenance model. Total 27/40 (reach 7, safety 9, speed 4, unblocks 7). Effort M. Estimate.
