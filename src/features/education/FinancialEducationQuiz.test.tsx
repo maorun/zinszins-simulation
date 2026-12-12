@@ -3,7 +3,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { FinancialEducationQuiz } from './FinancialEducationQuiz'
 
 // Mock unique-id utility
-vi.mock('../utils/unique-id', () => ({
+vi.mock('../../utils/unique-id', () => ({
   generateFormId: () => 'mock-id',
 }))
 

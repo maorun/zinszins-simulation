@@ -1,4 +1,4 @@
-import { GlossaryTerm } from '~/components/GlossaryTerm'
+import { GlossaryTerm } from '~/features/education'
 import { useMemo } from 'react'
 import { generateFormId } from '~/utils/unique-id'
 

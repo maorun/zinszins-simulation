@@ -1,6 +1,6 @@
 import { BookOpen, ArrowLeft } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
-import { Button } from '../ui/button'
+import { Button } from '../../../components/ui/button'
 
 export function GlossaryHeader() {
   const navigate = useNavigate()

@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible'
-import { Button } from './ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../../components/ui/collapsible'
+import { Button } from '../../components/ui/button'
 import { TutorialOverlay, TutorialCard } from './TutorialOverlay'
 import {
   tutorials,
@@ -9,7 +9,7 @@ import {
   getTutorialsByCategory,
   getCategoryName,
   canStartTutorial as tutorialCanStart,
-} from '../data/tutorials'
+} from '../../data/tutorials'
 import {
   getCompletedTutorialIds,
   markTutorialCompleted,

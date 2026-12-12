@@ -4,7 +4,7 @@ import { Label } from '~/components/ui/label'
 import { Info } from 'lucide-react'
 import { useMemo } from 'react'
 import { generateFormId } from '~/utils/unique-id'
-import { GlossaryTerm } from '~/components/GlossaryTerm'
+import { GlossaryTerm } from '~/features/education'
 
 interface TaxLossHarvestingConfig {
   enabled: boolean

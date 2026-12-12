@@ -1,8 +1,6 @@
 import { useState, useMemo } from 'react'
 import { Card, CardContent } from '../components/ui/card'
-import { GlossaryHeader } from '../components/glossary/GlossaryHeader'
-import { GlossarySearchAndFilter } from '../components/glossary/GlossarySearchAndFilter'
-import { GlossaryTermCard } from '../components/glossary/GlossaryTermCard'
+import { GlossaryHeader, GlossarySearchAndFilter, GlossaryTermCard } from '~/features/education'
 import {
   getSortedGlossaryTerms,
   getGlossaryTermsByCategory,

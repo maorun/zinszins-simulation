@@ -1,6 +1,6 @@
 import { Switch } from '~/components/ui/switch'
 import { Label } from '~/components/ui/label'
-import { GlossaryTerm } from '~/components/GlossaryTerm'
+import { GlossaryTerm } from '~/features/education'
 
 interface GuenstigerpruefungSectionProps {
   guenstigerPruefungAktiv: boolean

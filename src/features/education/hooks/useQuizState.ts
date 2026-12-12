@@ -11,7 +11,7 @@ import {
   type QuizCategory,
   type QuizDifficulty,
   type QuizQuestion,
-} from '../data/quiz'
+} from '../../../data/quiz'
 
 function useQuizConfiguration() {
   const [selectedCategory, setSelectedCategory] = useState<QuizCategory | 'Alle'>('Alle')

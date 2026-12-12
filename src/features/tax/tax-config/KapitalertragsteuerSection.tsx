@@ -1,7 +1,7 @@
 import { Slider } from '~/components/ui/slider'
 import { Button } from '~/components/ui/button'
 import { Label } from '~/components/ui/label'
-import { GlossaryTerm } from '~/components/GlossaryTerm'
+import { GlossaryTerm } from '~/features/education'
 import { DEFAULT_TAX_RATES } from '~/utils/business-constants'
 
 interface KapitalertragsteuerSectionProps {

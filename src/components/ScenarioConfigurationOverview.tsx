@@ -1,4 +1,4 @@
-import { GlossaryTerm } from './GlossaryTerm'
+import { GlossaryTerm } from '~/features/education'
 import type { FinancialScenario } from '../data/scenarios'
 
 interface ConfigFieldProps {

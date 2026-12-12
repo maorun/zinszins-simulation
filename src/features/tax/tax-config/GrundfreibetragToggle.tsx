@@ -1,6 +1,6 @@
 import { Label } from '~/components/ui/label'
 import { Switch } from '~/components/ui/switch'
-import { GlossaryTerm } from '~/components/GlossaryTerm'
+import { GlossaryTerm } from '~/features/education'
 
 interface GrundfreibetragToggleProps {
   grundfreibetragAktiv: boolean

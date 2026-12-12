@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Label } from '~/components/ui/label'
 import { Slider } from '~/components/ui/slider'
-import { GlossaryTerm } from '~/components/GlossaryTerm'
+import { GlossaryTerm } from '~/features/education'
 import { RadioGroup, RadioGroupItem } from '~/components/ui/radio-group'
 import { generateFormId } from '~/utils/unique-id'
 import {

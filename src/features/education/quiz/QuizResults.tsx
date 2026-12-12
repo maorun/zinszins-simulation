@@ -3,11 +3,11 @@
  * Displays quiz statistics and performance feedback
  */
 
-import { Button } from '../ui/button'
-import { Card } from '../ui/card'
-import { Progress } from '../ui/progress'
+import { Button } from '../../../components/ui/button'
+import { Card } from '../../../components/ui/card'
+import { Progress } from '../../../components/ui/progress'
 import { RefreshCw, TrendingUp } from 'lucide-react'
-import type { QuizStats } from '../../data/quiz'
+import type { QuizStats } from '../../../data/quiz'
 
 interface QuizResultsProps {
   stats: QuizStats

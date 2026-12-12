@@ -1,7 +1,7 @@
 import { ReactNode } from 'react'
 import { HelpCircle } from 'lucide-react'
-import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip'
-import { getGlossaryTerm } from '../data/glossary'
+import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip'
+import { getGlossaryTerm } from '../../data/glossary'
 
 interface GlossaryTermProps {
   term: string
