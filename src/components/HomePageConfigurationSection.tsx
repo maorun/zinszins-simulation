@@ -16,7 +16,7 @@ const EmergencyFundConfiguration = lazy(() => import('./EmergencyFundConfigurati
 const AlimonyConfiguration = lazy(() => import('./AlimonyConfiguration'))
 const GiftTaxPlanningConfiguration = lazy(() => import('./GiftTaxPlanningConfiguration'))
 const EigenheimVsMieteComparison = lazy(() =>
-  import('./EigenheimVsMieteComparison').then(m => ({ default: m.EigenheimVsMieteComparison })),
+  import('../features/real-estate/EigenheimVsMieteComparison').then(m => ({ default: m.EigenheimVsMieteComparison })),
 )
 const ProfileManagement = lazy(() => import('./ProfileManagement'))
 const ScenarioSelector = lazy(() => import('./ScenarioSelector'))
