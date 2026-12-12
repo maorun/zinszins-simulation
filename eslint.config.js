@@ -119,6 +119,36 @@ export default [
       'no-console': 'off', // Allow console in tests for debugging
     },
   },
+  // Architecture boundary: src/domain/ stays pure (see docs/ARCHITECTURE.md)
+  {
+    files: ['src/domain/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            { name: 'react', message: 'src/domain/ must not import React.' },
+            { name: 'react-dom', message: 'src/domain/ must not import React DOM.' },
+            { name: 'jspdf', message: 'src/domain/ must not import jspdf. Only src/infrastructure/export/ may import it.' },
+            { name: '@e965/xlsx', message: 'src/domain/ must not import @e965/xlsx. Only src/infrastructure/export/ may import it.' },
+          ],
+          patterns: [
+            { group: ['react/*', 'react-dom/*'], message: 'src/domain/ must not import React.' },
+            {
+              group: ['~/components', '~/components/*', '~/hooks', '~/hooks/*', '~/contexts', '~/contexts/*'],
+              message: 'src/domain/ must not import UI code.',
+            },
+          ],
+        },
+      ],
+      'no-restricted-globals': [
+        'error',
+        { name: 'localStorage', message: 'Only src/infrastructure/storage/ may use localStorage.' },
+        { name: 'window', message: 'src/domain/ must not use browser APIs.' },
+        { name: 'document', message: 'src/domain/ must not use browser APIs.' },
+      ],
+    },
+  },
   // Prettier config should be last to disable all conflicting formatting rules
   prettierConfig,
 ]
