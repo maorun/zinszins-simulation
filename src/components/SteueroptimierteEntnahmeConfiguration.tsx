@@ -1,7 +1,7 @@
 import { Label } from './ui/label'
 import { PercentageSlider } from './PercentageSlider'
 import { OptimizationModeRadioGroup } from './OptimizationModeRadioGroup'
-import { TaxOptimizationInfo } from './TaxOptimizationInfo'
+import { TaxOptimizationInfo } from '~/features/tax'
 
 interface SteueroptimierteEntnahmeFormValues {
   steueroptimierteEntnahmeBaseWithdrawalRate: number

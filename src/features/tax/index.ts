@@ -1,0 +1,5 @@
+export { default as TaxConfiguration } from './TaxConfiguration'
+export { TaxOptimizationInfo } from './TaxOptimizationInfo'
+export { default as VorabpauschaleExplanationModal } from './VorabpauschaleExplanationModal'
+export { TaxBurdenAnalysisCard } from './TaxBurdenAnalysisCard'
+export { ImmobilienSteueroptimierungForm } from './tax-config/ImmobilienSteueroptimierungForm'
