@@ -1,4 +1,6 @@
-import type { SimulationStoreState, StateKey } from './simulation-state'
+import { ALL_STATE_KEYS, type SimulationStoreState, type StateKey } from './simulation-state'
+
+const KNOWN_KEYS: ReadonlySet<string> = new Set(ALL_STATE_KEYS)
 
 export type StateUpdater<T> = T | ((previous: T) => T)
 
@@ -63,10 +65,15 @@ export function createSimulationStore(initialState: SimulationStoreState): Simul
   }
 
   const update = (patch: Partial<SimulationStoreState>) => {
-    const keys = Object.keys(patch) as StateKey[]
+    // Ignore keys outside of the state. The type forbids them, but a cast can pass one.
+    const keys = (Object.keys(patch) as StateKey[]).filter(key => KNOWN_KEYS.has(key))
     const changed = keys.some(key => !Object.is(state[key], patch[key]))
     if (!changed) return
-    state = { ...state, ...patch }
+    const next = { ...state }
+    keys.forEach(key => {
+      Object.assign(next, { [key]: patch[key] })
+    })
+    state = next
     notify()
   }
 

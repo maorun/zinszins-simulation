@@ -46,6 +46,17 @@ describe('simulation store', () => {
     expect(store.getState().steuerlast).toBe(12.5)
   })
 
+  it('ignores keys that are not part of the state', () => {
+    const store = createStore()
+    const listener = vi.fn()
+    store.subscribe(listener)
+
+    store.update({ unknownKey: 1 } as never)
+
+    expect(listener).not.toHaveBeenCalled()
+    expect(store.getState()).not.toHaveProperty('unknownKey')
+  })
+
   it('merges a patch of several values in one notification', () => {
     const store = createStore()
     const listener = vi.fn()
@@ -218,7 +229,7 @@ describe('slice isolation', () => {
     expect(savingsRenders).toHaveBeenCalledTimes(1)
   })
 
-  it('isolates a slice hook that reads a key outside of its slice only through a failing control', () => {
+  it('renders again when a selector reads a key outside of its slice (leak control)', () => {
     // A slice hook with an extra foreign key renders again for that key. This proves the test detects leaks.
     const store = createStore()
     const renders = vi.fn()
