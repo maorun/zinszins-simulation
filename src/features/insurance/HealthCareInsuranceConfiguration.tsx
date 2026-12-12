@@ -1,5 +1,5 @@
-import { useHealthInsurancePreviewCalculation } from '../hooks/useHealthInsurancePreviewCalculation'
-import { useRetirementStartYearAutoCalculation } from '../hooks/useRetirementStartYearAutoCalculation'
+import { useHealthInsurancePreviewCalculation } from './hooks/useHealthInsurancePreviewCalculation'
+import { useRetirementStartYearAutoCalculation } from '../../hooks/useRetirementStartYearAutoCalculation'
 import { CouplePreviewDisplay } from './health-insurance/CouplePreviewDisplay'
 import { IndividualPreviewDisplay } from './health-insurance/IndividualPreviewDisplay'
 import { DisabledStateView } from './health-insurance/DisabledStateView'

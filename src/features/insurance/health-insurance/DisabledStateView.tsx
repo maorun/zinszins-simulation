@@ -1,4 +1,4 @@
-import { CollapsibleCard, CollapsibleCardContent, CollapsibleCardHeader } from '../ui/collapsible-card'
+import { CollapsibleCard, CollapsibleCardContent, CollapsibleCardHeader } from '../../../components/ui/collapsible-card'
 import { EnabledToggle } from './EnabledToggle'
 
 interface DisabledStateViewProps {

@@ -1,7 +1,7 @@
-import { formatCurrency } from '../../utils/currency'
-import { Input } from '../ui/input'
-import { Label } from '../ui/label'
-import { Slider } from '../ui/slider'
+import { formatCurrency } from '../../../utils/currency'
+import { Input } from '../../../components/ui/input'
+import { Label } from '../../../components/ui/label'
+import { Slider } from '../../../components/ui/slider'
 
 interface PrivateInsuranceConfigProps {
   privateHealthInsuranceMonthly: number

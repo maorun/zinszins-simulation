@@ -7,7 +7,7 @@ import type {
 } from '~/infrastructure/storage/config-storage'
 import type { OtherIncomeConfiguration } from '@domain/other-income'
 import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
-import type { HealthCareInsuranceChangeHandlers } from '~/components/HealthCareInsuranceConfiguration'
+import type { HealthCareInsuranceChangeHandlers } from '~/features/insurance/HealthCareInsuranceConfiguration'
 import type { CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
 import type { PartTimeRetirementWorkConfig } from '@domain/part-time-retirement-work'
 import type { WithdrawalSegment } from '@domain/types/withdrawal'

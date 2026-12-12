@@ -1,5 +1,5 @@
-import { Label } from '../ui/label'
-import { RadioTile, RadioTileGroup } from '../ui/radio-tile'
+import { Label } from '../../../components/ui/label'
+import { RadioTile, RadioTileGroup } from '../../../components/ui/radio-tile'
 
 interface InsuranceTypeSelectionProps {
   insuranceType: 'statutory' | 'private'

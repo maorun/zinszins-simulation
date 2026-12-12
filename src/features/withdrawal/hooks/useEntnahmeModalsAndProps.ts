@@ -1,6 +1,6 @@
 import type { WithdrawalResult } from '@domain/withdrawal'
 import { useWithdrawalModals } from './useWithdrawalModals'
-import { useHealthCareInsuranceHandlers } from '~/hooks/useHealthCareInsuranceHandlers'
+import { useHealthCareInsuranceHandlers } from '~/features/insurance/hooks/useHealthCareInsuranceHandlers'
 import { useWithdrawalVariablesProps } from './useWithdrawalVariablesProps'
 import { useWithdrawalEffects } from './useWithdrawalEffects'
 import type { WithdrawalData } from './useWithdrawalCalculations.types'

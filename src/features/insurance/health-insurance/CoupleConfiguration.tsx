@@ -1,8 +1,8 @@
-import { Input } from '../ui/input'
-import { Label } from '../ui/label'
-import { RadioTile, RadioTileGroup } from '../ui/radio-tile'
-import { Slider } from '../ui/slider'
-import { Switch } from '../ui/switch'
+import { Input } from '../../../components/ui/input'
+import { Label } from '../../../components/ui/label'
+import { RadioTile, RadioTileGroup } from '../../../components/ui/radio-tile'
+import { Slider } from '../../../components/ui/slider'
+import { Switch } from '../../../components/ui/switch'
 
 interface StrategySelectionProps {
   coupleStrategy: 'individual' | 'family' | 'optimize'
