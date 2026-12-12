@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { EntnahmeSimulationDisplay } from './EntnahmeSimulationDisplay'
 import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 
@@ -62,6 +62,16 @@ const mockComparisonResults = [
     duration: 20,
   },
 ]
+
+vi.mock('../../components/chart/CashFlowStatement', () => ({
+  CashFlowStatement: vi.fn(({ statement }) => (
+    <div data-testid="cash-flow">Cash Flow {statement.length} Jahre</div>
+  )),
+}))
+
+vi.mock('../../components/InteractiveChart', () => ({
+  default: () => <div data-testid="interactive-chart" />,
+}))
 
 describe('EntnahmeSimulationDisplay', () => {
   it('displays no data message when withdrawalData is null', () => {
@@ -552,5 +562,23 @@ describe('EntnahmeSimulationDisplay', () => {
       // Pension gap analysis should not be displayed in comparison mode
       expect(screen.queryByText('Rentenlücken-Analyse')).not.toBeInTheDocument()
     })
+  })
+
+  it('shows the cash flow statement with one entry for each withdrawal year', () => {
+    const withdrawalResult = {
+      2024: { startkapital: 500000, entnahme: 20000, endkapital: 480000, bezahlteSteuer: 3000, genutzterFreibetrag: 0, zinsen: 3000 },
+      2025: { startkapital: 480000, entnahme: 20000, endkapital: 470000, bezahlteSteuer: 2000, genutzterFreibetrag: 0, zinsen: 10000 },
+    }
+    render(
+      <EntnahmeSimulationDisplay
+        withdrawalData={{ ...mockWithdrawalData, withdrawalResult }}
+        formValue={mockFormValue}
+        useComparisonMode={false}
+        comparisonResults={[]}
+        onCalculationInfoClick={() => {}}
+      />,
+    )
+
+    expect(screen.getByTestId('cash-flow')).toHaveTextContent('Cash Flow 2 Jahre')
   })
 })

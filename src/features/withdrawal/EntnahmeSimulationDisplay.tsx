@@ -7,6 +7,8 @@ import {
   convertWithdrawalResultToSimulationResult,
   hasWithdrawalInflationAdjustedValues,
 } from '../../utils/chart-data-converter'
+import { CashFlowStatement } from '../../components/chart/CashFlowStatement'
+import { buildWithdrawalCashFlow } from '../../utils/cash-flow'
 import { WithdrawalYearCard } from './WithdrawalYearCard'
 import { WithdrawalStrategySummary } from './WithdrawalStrategySummary'
 import { formatDuration } from '../../utils/duration-formatter'
@@ -95,6 +97,7 @@ function SimulationHeader({
 }
 
 function SimulationChart({ withdrawalResult }: { withdrawalResult: WithdrawalResult }) {
+  const cashFlow = useMemo(() => buildWithdrawalCashFlow(withdrawalResult ?? {}), [withdrawalResult])
   if (!withdrawalResult || Object.keys(withdrawalResult).length === 0) return null
 
   return (
@@ -115,6 +118,7 @@ function SimulationChart({ withdrawalResult }: { withdrawalResult: WithdrawalRes
           className="mb-4"
         />
       </Suspense>
+      <CashFlowStatement statement={cashFlow} className="mt-6" />
     </div>
   )
 }

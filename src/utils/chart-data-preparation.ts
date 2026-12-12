@@ -1,4 +1,5 @@
 import type { SimulationResult } from '@domain/types/simulation'
+import type { CashFlowYear } from './cash-flow'
 /**
  * Chart Data Preparation Utilities
  * Converts simulation data to formats required by different chart components
@@ -172,4 +173,35 @@ export function prepareBarChartData(simulationData: SimulationResult): BarChartD
       taxesReal: undefined, // Would need tracking in simulation
     }
   })
+}
+
+/**
+ * Data format for the cash flow chart
+ */
+export interface CashFlowChartDataPoint {
+  year: number
+  einzahlungen: number
+  ertraege: number
+  steuern: number
+  entnahmen: number
+  sonstigeEinnahmen: number
+  kumuliert: number
+  isShortfall: boolean
+}
+
+/**
+ * Prepare data for the cash flow chart (stacked bars per category and a
+ * cumulative line)
+ */
+export function prepareCashFlowChartData(statement: CashFlowYear[]): CashFlowChartDataPoint[] {
+  return statement.map(entry => ({
+    year: entry.year,
+    einzahlungen: entry.einzahlungen,
+    ertraege: entry.ertraege,
+    steuern: entry.steuern,
+    entnahmen: entry.entnahmen,
+    sonstigeEinnahmen: entry.sonstigeEinnahmen,
+    kumuliert: entry.kumuliert,
+    isShortfall: entry.isShortfall,
+  }))
 }

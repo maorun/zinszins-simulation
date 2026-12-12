@@ -29,6 +29,15 @@ describe('chart-setup', () => {
     ChartJS.register = originalRegister
   })
 
+  describe('controllers', () => {
+    it('registers the bar and line controllers for mixed charts', async () => {
+      await import('./chart-setup')
+
+      expect(ChartJS.registry.getController('bar')).toBeDefined()
+      expect(ChartJS.registry.getController('line')).toBeDefined()
+    })
+  })
+
   describe('registerChartComponents', () => {
     it('should register Chart.js components on import', async () => {
       // Import the module fresh to test auto-registration

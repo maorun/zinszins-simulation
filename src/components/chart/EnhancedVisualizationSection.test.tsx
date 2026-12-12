@@ -16,6 +16,12 @@ vi.mock('./YearOverYearBarChart', () => ({
   )),
 }))
 
+vi.mock('./CashFlowStatement', () => ({
+  CashFlowStatement: vi.fn(({ statement }) => (
+    <div data-testid="cash-flow">Cash Flow {statement.length} Jahre</div>
+  )),
+}))
+
 describe('EnhancedVisualizationSection', () => {
   const mockSimulationData: SimulationResult = {
     2023: {
@@ -71,6 +77,16 @@ describe('EnhancedVisualizationSection', () => {
     // Now shows bar chart
     expect(screen.getByTestId('bar-chart')).toBeInTheDocument()
     expect(screen.queryByTestId('area-chart')).not.toBeInTheDocument()
+  })
+
+  it('switches to the cash flow statement with one entry for each year', () => {
+    render(<EnhancedVisualizationSection simulationData={mockSimulationData} />)
+
+    fireEvent.click(screen.getByRole('button', { name: /Kapitalfluss/i }))
+
+    expect(screen.getByTestId('cash-flow')).toHaveTextContent('Cash Flow 2 Jahre')
+    expect(screen.queryByTestId('area-chart')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('bar-chart')).not.toBeInTheDocument()
   })
 
   it('switches back to area chart when button clicked', () => {

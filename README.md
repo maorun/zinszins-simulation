@@ -154,6 +154,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Heatmaps** - Korrelationsmatrizen, Sensitivitätsanalysen
 - **3D-Visualisierung** - Dreidimensionale Darstellung von Zeit-Rendite-Kapital-Zusammenhängen mit interaktiven Steuerelementen
 - **Datentabellen** - Detaillierte Jahr-für-Jahr Aufschlüsselungen
+- **Kapitalflussrechnung** - Jährliche Tabelle und farbcodiertes Diagramm der Geldflüsse (Einzahlungen, Erträge, Steuern, Entnahmen, sonstige Einnahmen) mit kumuliertem Betrag. Jahre mit negativem Saldo sind markiert. Verfügbar in der Ansparphase und in der Entnahmephase
 
 #### Tastaturkürzel
 

@@ -10,6 +10,8 @@ import { Label } from '../ui/label'
 import { Switch } from '../ui/switch'
 import { CapitalCompositionAreaChart } from './CapitalCompositionAreaChart'
 import { YearOverYearBarChart } from './YearOverYearBarChart'
+import { CashFlowStatement } from './CashFlowStatement'
+import { buildSavingsCashFlow } from '../../utils/cash-flow'
 import { prepareAreaChartData, prepareBarChartData } from '../../utils/chart-data-preparation'
 import type { SimulationResult } from '@domain/types/simulation'
 
@@ -19,7 +21,7 @@ interface EnhancedVisualizationSectionProps {
   className?: string
 }
 
-type ChartType = 'area' | 'bar'
+type ChartType = 'area' | 'bar' | 'cashflow'
 
 /**
  * Chart type selector buttons
@@ -46,6 +48,13 @@ function ChartTypeSelector({
         onClick={() => onChartTypeChange('bar')}
       >
         📊 Jahr-zu-Jahr
+      </Button>
+      <Button
+        variant={activeChartType === 'cashflow' ? 'default' : 'outline'}
+        size="sm"
+        onClick={() => onChartTypeChange('cashflow')}
+      >
+        💶 Kapitalfluss
       </Button>
     </div>
   )
@@ -88,7 +97,11 @@ function UsageHints() {
           im Detail
         </li>
         <li>
-          <strong>PNG Export:</strong> Jedes Diagramm kann als PNG-Datei heruntergeladen werden
+          <strong>Kapitalfluss:</strong> Zeigt Einzahlungen, Erträge und Steuern je Jahr mit
+          kumuliertem Saldo. Jahre mit negativem Saldo sind markiert
+        </li>
+        <li>
+          <strong>PNG Export:</strong> Die Diagramme Kapitalzusammensetzung und Jahr-zu-Jahr können als PNG-Datei heruntergeladen werden
         </li>
         <li>
           <strong>Inflationsbereinigung:</strong> Schalten Sie zwischen nominalen und realen
@@ -106,15 +119,21 @@ function ChartDisplay({
   activeChartType,
   areaChartData,
   barChartData,
+  cashFlowData,
   showRealValues,
 }: {
   activeChartType: ChartType
   areaChartData: ReturnType<typeof prepareAreaChartData>
   barChartData: ReturnType<typeof prepareBarChartData>
+  cashFlowData: ReturnType<typeof buildSavingsCashFlow>
   showRealValues: boolean
 }) {
   if (activeChartType === 'area') {
     return <CapitalCompositionAreaChart data={areaChartData} showRealValues={showRealValues} />
+  }
+
+  if (activeChartType === 'cashflow') {
+    return <CashFlowStatement statement={cashFlowData} />
   }
 
   return <YearOverYearBarChart data={barChartData} showRealValues={showRealValues} />
@@ -154,6 +173,8 @@ export function EnhancedVisualizationSection({
   const areaChartData = useMemo(() => prepareAreaChartData(simulationData), [simulationData])
   const barChartData = useMemo(() => prepareBarChartData(simulationData), [simulationData])
 
+  const cashFlowData = useMemo(() => buildSavingsCashFlow(simulationData), [simulationData])
+
   // Check if we have any data
   const hasData = Object.keys(simulationData).length > 0
 
@@ -189,6 +210,7 @@ export function EnhancedVisualizationSection({
           activeChartType={activeChartType}
           areaChartData={areaChartData}
           barChartData={barChartData}
+          cashFlowData={cashFlowData}
           showRealValues={showRealValuesState}
         />
 
