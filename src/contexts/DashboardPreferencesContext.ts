@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react'
-import type { DashboardPreferences, DashboardSectionId } from '../utils/dashboard-preferences'
+import type { DashboardPreferences, DashboardSectionId } from '~/infrastructure/storage/dashboard-preferences'
 
 export interface DashboardPreferencesContextType {
   preferences: DashboardPreferences

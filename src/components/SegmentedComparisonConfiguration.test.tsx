@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import { SegmentedComparisonConfiguration } from './SegmentedComparisonConfiguration'
-import type { SegmentedComparisonStrategy } from '../utils/config-storage'
+import type { SegmentedComparisonStrategy } from '~/infrastructure/storage/config-storage'
 import type { WithdrawalStrategy } from '@domain/withdrawal'
 import { describe, it, expect, vi } from 'vitest'
 

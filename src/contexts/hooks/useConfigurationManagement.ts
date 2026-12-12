@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
-import { saveConfiguration, loadConfiguration, type SavedConfiguration } from '../../utils/config-storage'
-import { getActiveProfile, updateProfile, hasProfiles } from '../../utils/profile-storage'
+import { saveConfiguration, loadConfiguration, type SavedConfiguration } from '~/infrastructure/storage/config-storage'
+import { getActiveProfile, updateProfile, hasProfiles } from '~/infrastructure/storage/profile-storage'
 import type { ExtendedSavedConfiguration, DefaultConfiguration } from '../helpers/config-types'
 import { loadAllConfigurations } from './config/loadConfigurationHelpers'
 import { resetAllConfigurations } from './config/resetConfigurationHelpers'
@@ -52,7 +52,7 @@ export interface ConfigurationStateSetters {
   setExpectedLifespan: (value: number | undefined) => void
   setUseAutomaticCalculation: (value: boolean) => void
   // Withdrawal config setters
-  setWithdrawalConfig: (value: import('../../utils/config-storage').WithdrawalConfiguration | null) => void
+  setWithdrawalConfig: (value: import('~/infrastructure/storage/config-storage').WithdrawalConfiguration | null) => void
   setStatutoryPensionConfig: (value: import('@domain/statutory-pension').StatutoryPensionConfig | null) => void
   setCoupleStatutoryPensionConfig: (
     value: import('@domain/statutory-pension').CoupleStatutoryPensionConfig | null,
@@ -102,7 +102,7 @@ export interface ConfigurationState {
   birthYear: number | undefined
   expectedLifespan: number | undefined
   useAutomaticCalculation: boolean
-  withdrawalConfig: import('../../utils/config-storage').WithdrawalConfiguration | null
+  withdrawalConfig: import('~/infrastructure/storage/config-storage').WithdrawalConfiguration | null
   statutoryPensionConfig: import('@domain/statutory-pension').StatutoryPensionConfig | null
   coupleStatutoryPensionConfig: import('@domain/statutory-pension').CoupleStatutoryPensionConfig | null
   careCostConfiguration: import('@domain/care-cost-simulation').CareCostConfiguration

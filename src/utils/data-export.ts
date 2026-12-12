@@ -1,7 +1,7 @@
 import type { SimulationContextState } from '../contexts/SimulationContext'
 import type { WithdrawalResult, WithdrawalResultElement } from '@domain/withdrawal'
 import type { OtherIncomeSource } from '@domain/other-income'
-import type { WithdrawalConfiguration } from './config-storage'
+import type { WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
 import type { ReadonlyRecord } from '../types'
 import { formatCurrency, formatPercentage, formatNumberGerman } from './currency'
 import { isEmpty } from './array-utils'

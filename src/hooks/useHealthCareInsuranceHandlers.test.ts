@@ -1,7 +1,7 @@
 import { renderHook, act } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
 import { useHealthCareInsuranceHandlers } from './useHealthCareInsuranceHandlers'
-import type { WithdrawalFormValue } from '../utils/config-storage'
+import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 
 const createMockFormValue = (): WithdrawalFormValue => ({
   strategie: '4prozent' as const,

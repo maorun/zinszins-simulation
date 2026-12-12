@@ -1,7 +1,7 @@
 import { calculateWithdrawal, type WithdrawalResult } from '@domain/withdrawal'
 import { getEnhancedSummary } from './summary-utils'
 import type { SimulationData } from '../contexts/helpers/config-types'
-import type { WithdrawalConfiguration } from './config-storage'
+import type { WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
 
 /**
  * Generate enhanced overview summary for sticky navigation display

@@ -10,7 +10,7 @@ import {
   shouldGenerateReport,
   updateLastGenerated,
 } from './report-config-storage'
-import { DEFAULT_REPORT_CONFIG, type ReportConfiguration } from '../types/automated-report'
+import { DEFAULT_REPORT_CONFIG, type ReportConfiguration } from '~/types/automated-report'
 
 describe('report-config-storage', () => {
   beforeEach(() => {

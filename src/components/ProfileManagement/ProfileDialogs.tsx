@@ -2,7 +2,7 @@ import { CreateProfileDialog } from './CreateProfileDialog'
 import { EditProfileDialog } from './EditProfileDialog'
 import { DeleteProfileDialog } from './DeleteProfileDialog'
 import { ClearAllProfilesDialog } from './ClearAllProfilesDialog'
-import type { UserProfile } from '../../utils/profile-storage'
+import type { UserProfile } from '~/infrastructure/storage/profile-storage'
 
 interface ProfileFormData {
   name: string

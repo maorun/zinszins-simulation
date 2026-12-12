@@ -4,7 +4,7 @@ import type { StatutoryPensionConfig, CoupleStatutoryPensionConfig } from '@doma
 import type { FinancialGoal } from '@domain/financial-goals'
 import { defaultEmergencyFundConfig, type EmergencyFundConfig } from '@domain/emergency-fund'
 import { getDefaultAlimonyConfig } from '@domain/alimony'
-import type { WithdrawalConfiguration } from '../../utils/config-storage'
+import type { WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
 import type { DefaultConfigType } from './default-config'
 import type { ConfigurationSetters } from './config-types'
 

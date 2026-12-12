@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
-import { loadConfiguration } from '../../utils/config-storage'
-import { initializeProfileStorage, getActiveProfile } from '../../utils/profile-storage'
+import { loadConfiguration } from '~/infrastructure/storage/config-storage'
+import { initializeProfileStorage, getActiveProfile } from '~/infrastructure/storage/profile-storage'
 import type { DefaultConfigType } from '../helpers/default-config'
 
 /**

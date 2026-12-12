@@ -1,5 +1,5 @@
 import { formatCurrency } from '../utils/currency'
-import type { ComparisonStrategy } from '../utils/config-storage'
+import type { ComparisonStrategy } from '~/infrastructure/storage/config-storage'
 
 // Type for comparison results
 type ComparisonResult = {

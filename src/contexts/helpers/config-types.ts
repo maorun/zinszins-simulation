@@ -3,7 +3,7 @@ import type { StatutoryPensionConfig, CoupleStatutoryPensionConfig } from '@doma
 import type { CareCostConfiguration } from '@domain/care-cost-simulation'
 import type { FinancialGoal } from '@domain/financial-goals'
 import type { EmergencyFundConfig } from '@domain/emergency-fund'
-import type { WithdrawalConfiguration } from '../../utils/config-storage'
+import type { WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
 import type { AssetClass } from '@domain/asset-class'
 import type { AlimonyConfig } from '@domain/alimony'
 import type { EMRenteConfig } from '@domain/em-rente'

@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import type { StatutoryPensionConfig } from '@domain/statutory-pension'
-import type { WithdrawalConfiguration, ComparisonStrategy } from '../utils/config-storage'
+import type { WithdrawalConfiguration, ComparisonStrategy } from '~/infrastructure/storage/config-storage'
 import { useSimulation } from '../contexts/useSimulation'
 import { calculateComparisonStrategy } from './useWithdrawalCalculations.helpers'
 import type { WithdrawalData, CalculateComparisonStrategyParams } from './useWithdrawalCalculations.types'

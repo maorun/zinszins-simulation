@@ -1,5 +1,5 @@
-import type { UserProfile } from '../../utils/profile-storage'
-import type { SavedConfiguration } from '../../utils/config-storage'
+import type { UserProfile } from '~/infrastructure/storage/profile-storage'
+import type { SavedConfiguration } from '~/infrastructure/storage/config-storage'
 import { createProfileFormHandlers } from './profileFormHandlers'
 import { createProfileActionHandlers } from './profileActionHandlers'
 

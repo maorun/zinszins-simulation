@@ -1,4 +1,4 @@
-import type { WithdrawalFormValue } from '../utils/config-storage'
+import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 import { useCoupleStrategyHandlers } from './useCoupleStrategyHandlers'
 import { usePerson1Handlers } from './usePerson1Handlers'
 import { usePerson2Handlers } from './usePerson2Handlers'

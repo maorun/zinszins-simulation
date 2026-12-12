@@ -1,7 +1,7 @@
 import { describe, test, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { TaxSection } from './TaxSection'
-import type { WithdrawalFormValue } from '../../utils/config-storage'
+import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 
 const createMockFormValue = (): WithdrawalFormValue => ({
   strategie: '4prozent',

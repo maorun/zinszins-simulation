@@ -4,7 +4,7 @@ import type {
   ComparisonStrategy,
   SegmentedComparisonStrategy,
   WithdrawalReturnMode,
-} from '../utils/config-storage'
+} from '~/infrastructure/storage/config-storage'
 import type { OtherIncomeConfiguration } from '@domain/other-income'
 import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 import type { HealthCareInsuranceChangeHandlers } from '../components/HealthCareInsuranceConfiguration'

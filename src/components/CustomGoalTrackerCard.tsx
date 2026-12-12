@@ -6,7 +6,7 @@
  * - Priority levels and categories
  * - Progress visualization
  * - Required savings calculations
- * - localStorage persistence
+ * - local persistence
  */
 
 import { useState, useMemo } from 'react'
@@ -32,7 +32,7 @@ import {
   type GoalCategory,
   type GoalPriority,
   type CustomGoalProgress,
-} from '../utils/custom-goals'
+} from '~/infrastructure/storage/custom-goals'
 import type { SimulationData } from '../contexts/helpers/config-types'
 
 interface CustomGoalTrackerCardProps {

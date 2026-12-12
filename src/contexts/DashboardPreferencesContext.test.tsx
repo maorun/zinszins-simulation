@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { renderHook, act, waitFor } from '@testing-library/react'
 import { DashboardPreferencesProvider } from './DashboardPreferencesProvider'
 import { useDashboardPreferences } from './DashboardPreferencesContext'
-import * as dashboardPreferencesModule from '../utils/dashboard-preferences'
+import * as dashboardPreferencesModule from '~/infrastructure/storage/dashboard-preferences'
 
 describe('DashboardPreferencesContext', () => {
   beforeEach(() => {

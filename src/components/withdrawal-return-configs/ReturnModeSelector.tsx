@@ -1,6 +1,6 @@
 import { Label } from '../ui/label'
 import { RadioTile, RadioTileGroup } from '../ui/radio-tile'
-import type { WithdrawalReturnMode } from '../../utils/config-storage'
+import type { WithdrawalReturnMode } from '~/infrastructure/storage/config-storage'
 
 interface ReturnModeSelectorProps {
   withdrawalReturnMode: WithdrawalReturnMode

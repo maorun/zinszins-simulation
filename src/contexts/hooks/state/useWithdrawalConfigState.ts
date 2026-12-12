@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { SavedConfiguration, WithdrawalConfiguration } from '../../../utils/config-storage'
+import type { SavedConfiguration, WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
 import {
   convertLegacyToCoupleConfig,
   type StatutoryPensionConfig,

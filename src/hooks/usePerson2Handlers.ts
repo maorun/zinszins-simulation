@@ -1,4 +1,4 @@
-import type { WithdrawalFormValue } from '../utils/config-storage'
+import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 import { usePerson2BasicHandlers } from './usePerson2BasicHandlers'
 import { usePerson2AdvancedHandlers } from './usePerson2AdvancedHandlers'
 

@@ -16,8 +16,8 @@ import {
   exportScenariosToJSON,
   importScenariosFromJSON,
 } from './scenario-storage'
-import { SCENARIOS_STORAGE_KEY, COMPARISONS_STORAGE_KEY } from '../types/scenario-comparison'
-import type { ExtendedSavedConfiguration } from '../contexts/helpers/config-types'
+import { SCENARIOS_STORAGE_KEY, COMPARISONS_STORAGE_KEY } from '~/types/scenario-comparison'
+import type { ExtendedSavedConfiguration } from '~/contexts/helpers/config-types'
 
 // Mock localStorage
 const localStorageMock = (() => {

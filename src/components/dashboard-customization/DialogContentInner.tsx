@@ -1,6 +1,6 @@
 import React from 'react'
 import { Separator } from '../ui/separator'
-import type { DashboardSectionId, SectionPreference } from '../../utils/dashboard-preferences'
+import type { DashboardSectionId, SectionPreference } from '~/infrastructure/storage/dashboard-preferences'
 import { DialogHeaderSection } from './DialogHeaderSection'
 import { DialogFooterSection } from './DialogFooterSection'
 import { SectionList } from './SectionList'

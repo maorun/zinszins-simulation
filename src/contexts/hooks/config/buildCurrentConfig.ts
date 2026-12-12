@@ -1,4 +1,4 @@
-import type { SavedConfiguration } from '../../../utils/config-storage'
+import type { SavedConfiguration } from '~/infrastructure/storage/config-storage'
 import type { ConfigurationState } from '../useConfigurationManagement'
 
 export function buildBasicConfig(state: ConfigurationState) {

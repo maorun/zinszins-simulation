@@ -1,7 +1,7 @@
 import { useMemo, type ReactNode } from 'react'
 import type { WithdrawalResult } from '@domain/withdrawal'
 import { SimulationContext } from './SimulationContextValue'
-import type { SavedConfiguration, WithdrawalConfiguration } from '../utils/config-storage'
+import type { SavedConfiguration, WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
 import type { BasiszinsConfiguration } from '../services/bundesbank-api'
 import type { StatutoryPensionConfig, CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
 import type { CareCostConfiguration } from '@domain/care-cost-simulation'

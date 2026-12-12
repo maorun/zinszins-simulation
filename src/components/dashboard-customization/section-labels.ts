@@ -1,4 +1,4 @@
-import type { DashboardSectionId } from '../../utils/dashboard-preferences'
+import type { DashboardSectionId } from '~/infrastructure/storage/dashboard-preferences'
 
 /**
  * German section labels for display

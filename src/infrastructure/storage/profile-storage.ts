@@ -1,5 +1,5 @@
 import type { SavedConfiguration } from './config-storage'
-import { loadFromStorage, saveToStorage } from './storage-helpers'
+import { loadFromStorage, saveToStorage, removeStorageItem } from './storage-helpers'
 
 /**
  * Interface for a user profile
@@ -249,7 +249,7 @@ export function duplicateProfile(profileId: string, newName: string): UserProfil
  */
 export function clearAllProfiles(): void {
   try {
-    localStorage.removeItem(PROFILE_STORAGE_KEY)
+    removeStorageItem(PROFILE_STORAGE_KEY)
   } catch (error) {
     console.error('Failed to clear profile storage from localStorage:', error)
   }

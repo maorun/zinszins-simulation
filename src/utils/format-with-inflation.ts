@@ -1,5 +1,5 @@
 import { formatValueWithInflation } from '../components/inflation-helpers'
-import type { WithdrawalFormValue } from './config-storage'
+import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 
 /**
  * Format a monetary value with inflation adjustment for display

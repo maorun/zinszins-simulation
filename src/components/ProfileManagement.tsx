@@ -1,6 +1,6 @@
 import { useNestingLevel } from '../lib/nesting-utils'
 import { useNavigationItem } from '../hooks/useNavigationItem'
-import type { UserProfile } from '../utils/profile-storage'
+import type { UserProfile } from '~/infrastructure/storage/profile-storage'
 import { useSimulation } from '../contexts/useSimulation'
 import { ProfileCardInfo } from './ProfileManagement/ProfileCardInfo'
 import { ProfileCardActions } from './ProfileManagement/ProfileCardActions'

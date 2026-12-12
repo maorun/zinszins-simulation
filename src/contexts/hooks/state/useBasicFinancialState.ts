@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { BasiszinsConfiguration } from '../../../services/bundesbank-api'
-import type { SavedConfiguration } from '../../../utils/config-storage'
+import type { SavedConfiguration } from '~/infrastructure/storage/config-storage'
 import type { ExtendedSavedConfiguration } from '../../helpers/config-types'
 
 export interface BasicFinancialStateConfig {

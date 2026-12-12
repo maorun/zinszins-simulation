@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { getTotalCapitalAtYear, calculateWithdrawalDuration, type WithdrawalResult } from '@domain/withdrawal'
-import type { WithdrawalConfiguration } from '../utils/config-storage'
+import type { WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
 import { useSimulation } from '../contexts/useSimulation'
 import type { StatutoryPensionConfig } from '@domain/statutory-pension'
 import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'

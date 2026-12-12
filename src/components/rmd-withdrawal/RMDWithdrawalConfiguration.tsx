@@ -1,4 +1,4 @@
-import type { WithdrawalFormValue } from '../../utils/config-storage'
+import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 import { useSimulation } from '../../contexts/useSimulation'
 import { RMDStartAgeConfig } from './RMDStartAgeConfig'
 import { RMDLifeExpectancyTableConfig } from './RMDLifeExpectancyTableConfig'

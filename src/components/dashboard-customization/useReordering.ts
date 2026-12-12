@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import type { DashboardSectionId, SectionPreference } from '../../utils/dashboard-preferences'
+import type { DashboardSectionId, SectionPreference } from '~/infrastructure/storage/dashboard-preferences'
 
 export function useReordering(
   sortedPreferences: SectionPreference[],

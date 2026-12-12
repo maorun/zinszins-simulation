@@ -28,6 +28,35 @@ export interface LoadVersionedOptions<T> {
 }
 
 /**
+ * Read a raw string from localStorage. Errors propagate to the caller.
+ *
+ * @param key - The localStorage key to read from
+ * @returns The raw stored string or null
+ */
+export function getStorageItem(key: string): string | null {
+  return localStorage.getItem(key)
+}
+
+/**
+ * Write a raw string to localStorage. Errors propagate to the caller.
+ *
+ * @param key - The localStorage key to write to
+ * @param value - The raw string to store
+ */
+export function setStorageItem(key: string, value: string): void {
+  localStorage.setItem(key, value)
+}
+
+/**
+ * Remove a raw item from localStorage. Errors propagate to the caller.
+ *
+ * @param key - The localStorage key to remove
+ */
+export function removeStorageItem(key: string): void {
+  localStorage.removeItem(key)
+}
+
+/**
  * Safely load and parse data from localStorage
  *
  * @template T - The expected type of the stored data

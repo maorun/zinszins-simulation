@@ -1,4 +1,4 @@
-import type { SavedConfiguration } from '../../utils/config-storage'
+import type { SavedConfiguration } from '~/infrastructure/storage/config-storage'
 import type { ExtendedSavedConfiguration } from '../helpers/config-types'
 import { useBasicFinancialState } from './state/useBasicFinancialState'
 import { useTaxConfigurationState } from './state/useTaxConfigurationState'

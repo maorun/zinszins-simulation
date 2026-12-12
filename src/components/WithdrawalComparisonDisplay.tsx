@@ -1,6 +1,6 @@
 import { formatCurrency } from '../utils/currency'
 import type { WithdrawalResult } from '@domain/withdrawal'
-import type { WithdrawalFormValue, ComparisonStrategy } from '../utils/config-storage'
+import type { WithdrawalFormValue, ComparisonStrategy } from '~/infrastructure/storage/config-storage'
 import { useComparisonData } from '../hooks/useComparisonData'
 import { ComparisonMetrics } from './ComparisonMetrics'
 import { ComparisonTable } from './ComparisonTable'

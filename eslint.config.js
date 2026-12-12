@@ -119,6 +119,23 @@ export default [
       'no-console': 'off', // Allow console in tests for debugging
     },
   },
+  // Architecture boundary: only src/infrastructure/storage/ uses localStorage (see docs/ARCHITECTURE.md)
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/infrastructure/storage/**', 'src/**/*.test.{ts,tsx}', 'src/test/**'],
+    rules: {
+      'no-restricted-globals': [
+        'error',
+        { name: 'localStorage', message: 'Only src/infrastructure/storage/ may use localStorage.' },
+      ],
+      'no-restricted-properties': [
+        'error',
+        { object: 'window', property: 'localStorage', message: 'Only src/infrastructure/storage/ may use localStorage.' },
+        { object: 'globalThis', property: 'localStorage', message: 'Only src/infrastructure/storage/ may use localStorage.' },
+        { object: 'self', property: 'localStorage', message: 'Only src/infrastructure/storage/ may use localStorage.' },
+      ],
+    },
+  },
   // Architecture boundary: src/domain/ stays pure (see docs/ARCHITECTURE.md)
   {
     files: ['src/domain/**/*.{ts,tsx}'],

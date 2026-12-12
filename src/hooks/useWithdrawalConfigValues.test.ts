@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { renderHook } from '@testing-library/react'
 import { useWithdrawalConfigValues } from './useWithdrawalConfigValues'
-import type { WithdrawalConfiguration } from '../utils/config-storage'
+import type { WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
 import { createDefaultWithdrawalSegment } from '@domain/segmented-withdrawal'
 
 describe('useWithdrawalConfigValues', () => {

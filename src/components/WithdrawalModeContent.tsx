@@ -3,7 +3,7 @@ import type {
   ComparisonStrategy,
   SegmentedComparisonStrategy,
   WithdrawalReturnMode,
-} from '../utils/config-storage'
+} from '~/infrastructure/storage/config-storage'
 import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 import { WithdrawalSegmentForm } from './WithdrawalSegmentForm'
 import { ComparisonStrategyConfiguration } from './ComparisonStrategyConfiguration'

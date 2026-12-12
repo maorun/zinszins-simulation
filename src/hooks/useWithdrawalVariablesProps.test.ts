@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { renderHook } from '@testing-library/react'
 import { useWithdrawalVariablesProps } from './useWithdrawalVariablesProps'
-import type { WithdrawalFormValue } from '../utils/config-storage'
+import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 
 // Mock withdrawal form value helper
 const createMockFormValue = (): WithdrawalFormValue => ({

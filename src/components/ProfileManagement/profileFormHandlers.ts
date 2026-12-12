@@ -1,6 +1,6 @@
 import { toast } from 'sonner'
-import { createProfile, updateProfile, setActiveProfile, type UserProfile } from '../../utils/profile-storage'
-import type { SavedConfiguration } from '../../utils/config-storage'
+import { createProfile, updateProfile, setActiveProfile, type UserProfile } from '~/infrastructure/storage/profile-storage'
+import type { SavedConfiguration } from '~/infrastructure/storage/config-storage'
 
 interface ProfileFormData {
   name: string

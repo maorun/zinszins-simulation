@@ -1,5 +1,5 @@
 import { MultiAssetPortfolioConfiguration } from './MultiAssetPortfolioConfiguration'
-import type { WithdrawalReturnMode } from '../utils/config-storage'
+import type { WithdrawalReturnMode } from '~/infrastructure/storage/config-storage'
 import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 import {
   FixedReturnConfig,

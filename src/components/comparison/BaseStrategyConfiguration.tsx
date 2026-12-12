@@ -1,5 +1,5 @@
 import type { WithdrawalStrategy } from '@domain/withdrawal'
-import type { WithdrawalFormValue } from '../../utils/config-storage'
+import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 import { BucketStrategyConfiguration } from '../bucket-strategy/BucketStrategyConfiguration'
 import { DynamicWithdrawalConfiguration } from '../DynamicWithdrawalConfiguration'
 import { KapitalerhaltConfiguration } from '../KapitalerhaltConfiguration'

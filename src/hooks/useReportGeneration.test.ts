@@ -45,7 +45,7 @@ vi.mock('../services/report-generation', () => ({
 }))
 
 // Mock the storage utilities
-vi.mock('../utils/report-config-storage', () => ({
+vi.mock('~/infrastructure/storage/report-config-storage', () => ({
   loadReportConfig: vi.fn(() => ({
     enabled: false,
     frequency: 'quarterly',

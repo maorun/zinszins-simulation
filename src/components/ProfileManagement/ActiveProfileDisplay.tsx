@@ -1,5 +1,5 @@
 import { UserCheck } from 'lucide-react'
-import type { UserProfile } from '../../utils/profile-storage'
+import type { UserProfile } from '~/infrastructure/storage/profile-storage'
 
 interface ActiveProfileDisplayProps {
   profile: UserProfile

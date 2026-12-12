@@ -10,7 +10,7 @@ import type {
   ComparisonStrategy,
   SegmentedComparisonStrategy,
   WithdrawalReturnMode,
-} from '../utils/config-storage'
+} from '~/infrastructure/storage/config-storage'
 import type { SimulationContextState } from '../contexts/SimulationContext'
 import type { WithdrawalSegment } from '@domain/types/withdrawal'
 

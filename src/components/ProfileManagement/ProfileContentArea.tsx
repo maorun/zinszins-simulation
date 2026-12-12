@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import { Alert, AlertDescription } from '../ui/alert'
-import type { UserProfile } from '../../utils/profile-storage'
+import type { UserProfile } from '~/infrastructure/storage/profile-storage'
 import { ActiveProfileDisplay } from './ActiveProfileDisplay'
 import { ActionButtons } from './ActionButtons'
 import { StatusDisplay } from './StatusDisplay'

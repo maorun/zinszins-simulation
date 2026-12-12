@@ -2,7 +2,8 @@
  * Utility functions for persisting report configuration in browser's localStorage
  */
 
-import { DEFAULT_REPORT_CONFIG, type ReportConfiguration } from '../types/automated-report'
+import { DEFAULT_REPORT_CONFIG, type ReportConfiguration } from '~/types/automated-report'
+import { getStorageItem, setStorageItem, removeStorageItem } from './storage-helpers'
 
 const REPORT_CONFIG_STORAGE_KEY = 'zinszins-report-config'
 
@@ -14,7 +15,7 @@ const REPORT_CONFIG_STORAGE_KEY = 'zinszins-report-config'
 export function saveReportConfig(config: ReportConfiguration): boolean {
   try {
     const serialized = JSON.stringify(config)
-    localStorage.setItem(REPORT_CONFIG_STORAGE_KEY, serialized)
+    setStorageItem(REPORT_CONFIG_STORAGE_KEY, serialized)
     return true
   } catch (error) {
     console.error('Failed to save report configuration:', error)
@@ -28,7 +29,7 @@ export function saveReportConfig(config: ReportConfiguration): boolean {
  */
 export function loadReportConfig(): ReportConfiguration {
   try {
-    const serialized = localStorage.getItem(REPORT_CONFIG_STORAGE_KEY)
+    const serialized = getStorageItem(REPORT_CONFIG_STORAGE_KEY)
     if (!serialized) {
       return DEFAULT_REPORT_CONFIG
     }
@@ -54,7 +55,7 @@ export function loadReportConfig(): ReportConfiguration {
  */
 export function clearReportConfig(): boolean {
   try {
-    localStorage.removeItem(REPORT_CONFIG_STORAGE_KEY)
+    removeStorageItem(REPORT_CONFIG_STORAGE_KEY)
     return true
   } catch (error) {
     console.error('Failed to clear report configuration:', error)

@@ -1,6 +1,6 @@
 import { useSimulation } from '../contexts/useSimulation'
 import { SimulationData } from '../contexts/helpers/config-types'
-import { WithdrawalConfiguration } from '../utils/config-storage'
+import { WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
 import { WithdrawalResult } from '@domain/withdrawal'
 
 interface DataAvailability {

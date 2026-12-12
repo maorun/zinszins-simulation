@@ -7,7 +7,7 @@ import type {
   ComparisonStrategy,
   SegmentedComparisonStrategy,
   WithdrawalConfiguration,
-} from '../utils/config-storage'
+} from '~/infrastructure/storage/config-storage'
 import { createDefaultHealthCareInsuranceConfig } from '@domain/health-care-insurance'
 import { DEFAULT_TAX_RATES } from '../utils/business-constants'
 

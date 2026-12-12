@@ -1,5 +1,5 @@
 import type { ComponentType, RefObject } from 'react'
-import type { UserProfile } from '../../utils/profile-storage'
+import type { UserProfile } from '~/infrastructure/storage/profile-storage'
 import { ProfileManagementCard } from './ProfileManagementCard'
 import { ProfileDialogs } from './ProfileDialogs'
 import type { ProfileContentAreaProps } from './ProfileContentArea'
