@@ -8,8 +8,11 @@ const REPOSITORY_ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const DOMAIN_FILE = 'src/domain/boundary-probe.ts'
 const OUTSIDE_FILE = 'src/components/boundary-probe.ts'
 
+// One shared instance loads the config once. The first lint call parses the full config and is slow.
+const eslint = new ESLint({ cwd: REPOSITORY_ROOT })
+const FIRST_LINT_TIMEOUT_MS = 20000
+
 async function lintErrors(code: string, filePath: string) {
-  const eslint = new ESLint({ cwd: REPOSITORY_ROOT })
   const [result] = await eslint.lintText(code, { filePath: `${REPOSITORY_ROOT}${filePath}` })
   return result.messages.filter(message => message.severity === 2)
 }
@@ -19,7 +22,7 @@ async function lintRuleIds(code: string, filePath: string): Promise<string[]> {
   return errors.map(message => message.ruleId ?? 'parse-error')
 }
 
-describe('ESLint boundaries of src/domain', () => {
+describe('ESLint boundaries of src/domain', { timeout: FIRST_LINT_TIMEOUT_MS }, () => {
   test.each([
     ['react', `import { useState } from 'react'\nexport const a = useState\n`],
     ['react-dom', `import { render } from 'react-dom'\nexport const a = render\n`],
