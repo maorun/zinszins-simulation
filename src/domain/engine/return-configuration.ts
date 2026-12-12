@@ -2,7 +2,7 @@ import {
   buildReturnConfig,
   applyBlackSwanReturns,
   applyInflationScenarioModifiers,
-} from '../../helpers/simulation-helpers'
+} from './simulation-helpers'
 import type { ReturnMode, ReturnConfiguration } from '@domain/types/returns'
 
 export interface ReturnConfigParams {

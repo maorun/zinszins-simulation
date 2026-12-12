@@ -2,12 +2,13 @@ import { renderHook, waitFor } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { useSimulationExecution, type SimulationExecutionState } from './useSimulationExecution'
 import { createDefaultMultiAssetConfig } from '@domain/multi-asset-portfolio'
-import * as buildSimulationParams from './execution/buildSimulationParams'
-import * as runSimulation from './execution/runSimulation'
+import * as runPlanModule from '@domain/engine/run-plan'
 
-// Mock the execution modules
-vi.mock('./execution/buildSimulationParams')
-vi.mock('./execution/runSimulation')
+// Mock the engine entry point, keep createPlanConfig
+vi.mock('@domain/engine/run-plan', async importOriginal => ({
+  ...(await importOriginal<typeof import('@domain/engine/run-plan')>()),
+  runPlan: vi.fn(),
+}))
 
 describe('useSimulationExecution', () => {
   const mockSetIsLoading = vi.fn()
@@ -42,36 +43,11 @@ describe('useSimulationExecution', () => {
     personalTaxRate: 0,
   }
 
-  const mockReturnConfig = { mode: 'fixed' as const, fixedRate: 0.05 }
-  const mockVariableInflationRates = { 2024: 2.5 }
-  const mockSimulationParams = {
-    yearToday: 2024,
-    endYear: 2040,
-    elements: [],
-    returnConfig: mockReturnConfig,
-    simulationAnnual: 'yearly' as const,
-    steuerlast: 26.375,
-    teilfreistellungsquote: 30,
-    freibetragPerYear: { 2024: 2000 },
-    basiszinsConfiguration: { 2024: { year: 2024, rate: 2.5, source: 'manual' as const } },
-    steuerReduzierenEndkapitalSparphase: false,
-    inflationAktivSparphase: false,
-    inflationsrateSparphase: 2,
-    inflationAnwendungSparphase: 'sparplan' as const,
-    variableInflationRates: mockVariableInflationRates,
-    guenstigerPruefungAktiv: false,
-    personalTaxRate: 0,
-  }
   const mockSimulationResult = [{ year: 2024, value: 1000 }]
 
   beforeEach(() => {
     vi.clearAllMocks()
-    vi.mocked(buildSimulationParams.buildSimulationConfig).mockReturnValue({
-      returnConfig: mockReturnConfig,
-      variableInflationRates: mockVariableInflationRates,
-    })
-    vi.mocked(buildSimulationParams.buildRunSimulationParams).mockReturnValue(mockSimulationParams)
-    vi.mocked(runSimulation.runSimulation).mockReturnValue(mockSimulationResult as any)
+    vi.mocked(runPlanModule.runPlan).mockReturnValue({ savings: mockSimulationResult as any, withdrawal: null })
   })
 
   it('returns performSimulation function', () => {
@@ -88,14 +64,10 @@ describe('useSimulationExecution', () => {
 
     await waitFor(() => {
       expect(mockSetIsLoading).toHaveBeenCalledWith(true)
-      expect(buildSimulationParams.buildSimulationConfig).toHaveBeenCalledWith(mockState, {}, expect.any(Number))
-      expect(buildSimulationParams.buildRunSimulationParams).toHaveBeenCalledWith(
-        mockState,
-        expect.any(Number),
-        mockReturnConfig,
-        mockVariableInflationRates,
+      expect(runPlanModule.runPlan).toHaveBeenCalledWith(
+        expect.objectContaining({ startEnd: mockState.startEnd, steuerlast: 26.375 }),
+        expect.objectContaining({ elements: mockState.sparplanElemente, renditeOverride: undefined }),
       )
-      expect(runSimulation.runSimulation).toHaveBeenCalledWith(mockSimulationParams)
       expect(mockSetSimulationData).toHaveBeenCalledWith({
         sparplanElements: mockSimulationResult,
       })
@@ -110,7 +82,10 @@ describe('useSimulationExecution', () => {
     await result.current.performSimulation(overwrite)
 
     await waitFor(() => {
-      expect(buildSimulationParams.buildSimulationConfig).toHaveBeenCalledWith(mockState, overwrite, expect.any(Number))
+      expect(runPlanModule.runPlan).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.objectContaining({ renditeOverride: 8 }),
+      )
     })
   })
 
@@ -130,7 +105,7 @@ describe('useSimulationExecution', () => {
   it('handles simulation errors gracefully', async () => {
     const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
     const error = new Error('Simulation failed')
-    vi.mocked(runSimulation.runSimulation).mockImplementation(() => {
+    vi.mocked(runPlanModule.runPlan).mockImplementation(() => {
       throw error
     })
 
@@ -191,14 +166,9 @@ describe('useSimulationExecution', () => {
 
     await waitFor(() => {
       // Verify that the updated state is used in the simulation
-      expect(buildSimulationParams.buildSimulationConfig).toHaveBeenCalledWith(
-        expect.objectContaining({
-          rendite: 8,
-          returnMode: 'random',
-          averageReturn: 9,
-        }),
-        {},
-        expect.any(Number),
+      expect(runPlanModule.runPlan).toHaveBeenCalledWith(
+        expect.objectContaining({ rendite: 8, returnMode: 'random', averageReturn: 9 }),
+        expect.anything(),
       )
     })
   })

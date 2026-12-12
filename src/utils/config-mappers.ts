@@ -20,6 +20,7 @@ function extractTaxConfig(context: SimulationContextState) {
     freibetragPerYear: context.freibetragPerYear,
     basiszinsConfiguration: context.basiszinsConfiguration,
     steuerReduzierenEndkapitalSparphase: context.steuerReduzierenEndkapitalSparphase,
+    steuerReduzierenEndkapitalEntspharphase: context.steuerReduzierenEndkapitalEntspharphase,
     grundfreibetragAktiv: context.grundfreibetragAktiv,
     grundfreibetragBetrag: context.grundfreibetragBetrag,
     personalTaxRate: context.personalTaxRate,
@@ -44,6 +45,7 @@ function extractAssetAndReturnConfig(context: SimulationContextState) {
     variableReturns: context.variableReturns,
     historicalIndex: context.historicalIndex,
     multiAssetConfig: context.multiAssetConfig,
+    withdrawalMultiAssetConfig: context.withdrawalMultiAssetConfig,
   }
 }
 

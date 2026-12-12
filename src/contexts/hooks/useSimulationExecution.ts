@@ -1,8 +1,7 @@
 import { useCallback } from 'react'
 import type { BasiszinsConfiguration } from '../../services/bundesbank-api'
 import type { SimulationData } from '../helpers/config-types'
-import { buildSimulationConfig, buildRunSimulationParams } from './execution/buildSimulationParams'
-import { runSimulation } from './execution/runSimulation'
+import { createPlanConfig, runPlan } from '@domain/engine/run-plan'
 import type { SimulationAnnualType } from '@domain/types/simulation'
 import type { ReturnMode } from '@domain/types/returns'
 import type { SparplanElement } from '@domain/types/sparplan'
@@ -34,6 +33,35 @@ export interface SimulationExecutionState {
   personalTaxRate: number
 }
 
+/**
+ * Translate the execution state into the configuration of the engine.
+ * The savings elements are the elements of the state, because the screen edits them.
+ */
+export function buildPlanConfig(state: SimulationExecutionState) {
+  return createPlanConfig({
+    startEnd: state.startEnd,
+    rendite: state.rendite,
+    returnMode: state.returnMode,
+    averageReturn: state.averageReturn,
+    standardDeviation: state.standardDeviation,
+    randomSeed: state.randomSeed,
+    variableReturns: state.variableReturns,
+    historicalIndex: state.historicalIndex,
+    multiAssetConfig: state.multiAssetConfig,
+    simulationAnnual: state.simulationAnnual,
+    steuerlast: state.steuerlast,
+    teilfreistellungsquote: state.teilfreistellungsquote,
+    freibetragPerYear: state.freibetragPerYear,
+    basiszinsConfiguration: state.basiszinsConfiguration,
+    steuerReduzierenEndkapitalSparphase: state.steuerReduzierenEndkapitalSparphase,
+    inflationAktivSparphase: state.inflationAktivSparphase,
+    inflationsrateSparphase: state.inflationsrateSparphase,
+    inflationAnwendungSparphase: state.inflationAnwendungSparphase,
+    guenstigerPruefungAktiv: state.guenstigerPruefungAktiv,
+    personalTaxRate: state.personalTaxRate,
+  })
+}
+
 export function useSimulationExecution(
   state: SimulationExecutionState,
   setIsLoading: (loading: boolean) => void,
@@ -45,10 +73,15 @@ export function useSimulationExecution(
     async (overwrite: { rendite?: number } = {}) => {
       setIsLoading(true)
       try {
-        const { returnConfig, variableInflationRates } = buildSimulationConfig(state, overwrite, yearToday)
-        const simulationParams = buildRunSimulationParams(state, yearToday, returnConfig, variableInflationRates)
-        const result = runSimulation(simulationParams)
-        setSimulationData({ sparplanElements: result })
+        const { savings } = runPlan(buildPlanConfig(state), {
+          yearToday,
+          renditeOverride: overwrite.rendite,
+          elements: state.sparplanElemente,
+          blackSwanReturns: state.blackSwanReturns,
+          inflationScenarioRates: state.inflationScenarioRates,
+          inflationScenarioReturnModifiers: state.inflationScenarioReturnModifiers,
+        })
+        setSimulationData({ sparplanElements: savings })
       } catch (error) {
         console.error('Simulation error:', error)
       } finally {

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { updateFreibetragForPlanningMode } from '../../../utils/freibetrag-calculation'
+import { updateFreibetragForPlanningMode } from '@domain/freibetrag-calculation'
 
 export function useFreibetragSync(
   planningMode: 'individual' | 'couple',

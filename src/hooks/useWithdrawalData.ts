@@ -4,11 +4,7 @@ import type { WithdrawalConfiguration } from '~/infrastructure/storage/config-st
 import { useSimulation } from '../contexts/useSimulation'
 import type { StatutoryPensionConfig } from '@domain/statutory-pension'
 import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
-import {
-  buildSegmentedWithdrawalResult,
-  buildSingleStrategyWithdrawalResult,
-} from './useWithdrawalCalculations.helpers'
-import { getEffectiveLifeExpectancyTable } from './useWithdrawalCalculations'
+import { createPlanConfig, runPlan } from '@domain/engine/run-plan'
 import type { SparplanElement } from '@domain/types/sparplan'
 
 /**
@@ -43,18 +39,11 @@ function convertWithdrawalResultToArray(withdrawalResult: WithdrawalResult) {
  * Parameters for building withdrawal result
  */
 type BuildWithdrawalResultParams = {
-  useSegmentedWithdrawal: boolean
   elemente: SparplanElement[]
-  withdrawalSegments: WithdrawalConfiguration['withdrawalSegments']
+  currentConfig: WithdrawalConfiguration
   effectiveStatutoryPensionConfig: StatutoryPensionConfig | null | undefined
   startOfIndependence: number
   endOfLife: number
-  formValue: WithdrawalConfiguration['formValue']
-  withdrawalReturnMode: WithdrawalConfiguration['withdrawalReturnMode']
-  withdrawalVariableReturns: WithdrawalConfiguration['withdrawalVariableReturns']
-  withdrawalAverageReturn: number
-  withdrawalStandardDeviation: number
-  withdrawalRandomSeed: number | undefined
   withdrawalMultiAssetConfig: MultiAssetPortfolioConfig | undefined
   steuerlast: number
   teilfreistellungsquote: number
@@ -63,9 +52,10 @@ type BuildWithdrawalResultParams = {
   guenstigerPruefungAktiv: boolean
   personalTaxRate: number
   steuerReduzierenEndkapitalEntspharphase: boolean
-  otherIncomeConfig: WithdrawalConfiguration['otherIncomeConfig']
-  birthYear: number
-  effectiveTable: 'german_2020_22' | 'german_male_2020_22' | 'german_female_2020_22' | 'custom'
+  birthYear: number | undefined
+  lifeExpectancyTable: 'german_2020_22' | 'german_male_2020_22' | 'german_female_2020_22' | 'custom'
+  planningMode: 'individual' | 'couple'
+  gender: 'male' | 'female' | undefined
   customLifeExpectancy: number | undefined
 }
 
@@ -89,41 +79,31 @@ function computeWithdrawalData(
 }
 
 /**
- * Build withdrawal result based on configuration
+ * Build withdrawal result with the engine. The savings elements are already simulated.
+ * The hook gets the tax rates as fractions, the configuration holds them in percent.
  */
 function buildWithdrawalResult(params: BuildWithdrawalResultParams): WithdrawalResult {
-  if (params.useSegmentedWithdrawal) {
-    return buildSegmentedWithdrawalResult({
-      elemente: params.elemente,
-      withdrawalSegments: params.withdrawalSegments,
-      effectiveStatutoryPensionConfig: params.effectiveStatutoryPensionConfig,
-    })
-  }
-
-  return buildSingleStrategyWithdrawalResult({
-    elemente: params.elemente,
-    startOfIndependence: params.startOfIndependence,
+  const config = createPlanConfig({
+    startEnd: [params.startOfIndependence, params.endOfLife],
     endOfLife: params.endOfLife,
-    formValue: params.formValue,
-    withdrawalReturnMode: params.withdrawalReturnMode,
-    withdrawalVariableReturns: params.withdrawalVariableReturns,
-    withdrawalAverageReturn: params.withdrawalAverageReturn,
-    withdrawalStandardDeviation: params.withdrawalStandardDeviation,
-    withdrawalRandomSeed: params.withdrawalRandomSeed,
+    steuerlast: params.steuerlast * 100,
+    teilfreistellungsquote: params.teilfreistellungsquote * 100,
+    withdrawal: params.currentConfig,
     withdrawalMultiAssetConfig: params.withdrawalMultiAssetConfig,
-    steuerlast: params.steuerlast,
-    teilfreistellungsquote: params.teilfreistellungsquote,
+    statutoryPensionConfig: params.effectiveStatutoryPensionConfig || undefined,
     grundfreibetragAktiv: params.grundfreibetragAktiv,
     grundfreibetragBetrag: params.grundfreibetragBetrag,
     guenstigerPruefungAktiv: params.guenstigerPruefungAktiv,
     personalTaxRate: params.personalTaxRate,
     steuerReduzierenEndkapitalEntspharphase: params.steuerReduzierenEndkapitalEntspharphase,
-    effectiveStatutoryPensionConfig: params.effectiveStatutoryPensionConfig,
-    otherIncomeConfig: params.otherIncomeConfig,
     birthYear: params.birthYear,
-    getEffectiveLifeExpectancyTable: () => params.effectiveTable,
+    lifeExpectancyTable: params.lifeExpectancyTable,
+    planningMode: params.planningMode,
+    gender: params.gender,
     customLifeExpectancy: params.customLifeExpectancy,
   })
+
+  return runPlan(config, { simulatedElements: params.elemente }).withdrawal ?? {}
 }
 
 /**
@@ -186,72 +166,40 @@ function useWithdrawalCalculationParams(
   steuerlast: number,
   teilfreistellungsquote: number,
   effectiveStatutoryPensionConfig: StatutoryPensionConfig | null | undefined,
-) {
-  const simValues = useSimulationValuesForWithdrawal()
-  const {
-    formValue, withdrawalReturnMode, withdrawalVariableReturns,
-    withdrawalAverageReturn, withdrawalStandardDeviation, withdrawalRandomSeed,
-    useSegmentedWithdrawal, withdrawalSegments, otherIncomeConfig,
-  } = currentConfig
-  
-  return useMemo(() => ({
-    elemente,
-    startOfIndependence,
-    effectiveStatutoryPensionConfig,
-    steuerlast,
-    teilfreistellungsquote,
-    ...simValues,
-    formValue,
-    withdrawalReturnMode,
-    withdrawalVariableReturns,
-    withdrawalAverageReturn,
-    withdrawalStandardDeviation,
-    withdrawalRandomSeed,
-    useSegmentedWithdrawal,
-    withdrawalSegments,
-    otherIncomeConfig,
-  }), [
-    elemente, startOfIndependence, effectiveStatutoryPensionConfig,
-    steuerlast, teilfreistellungsquote, simValues,
-    formValue, withdrawalReturnMode, withdrawalVariableReturns,
-    withdrawalAverageReturn, withdrawalStandardDeviation, withdrawalRandomSeed,
-    useSegmentedWithdrawal, withdrawalSegments, otherIncomeConfig,
-  ])
-}
-
-/**
- * Build parameters for withdrawal result calculation
- */
-function buildWithdrawalResultParams(
-  params: ReturnType<typeof useWithdrawalCalculationParams>,
-  effectiveTable: 'german_2020_22' | 'german_male_2020_22' | 'german_female_2020_22' | 'custom',
 ): BuildWithdrawalResultParams {
-  return {
-    useSegmentedWithdrawal: params.useSegmentedWithdrawal,
-    elemente: params.elemente,
-    withdrawalSegments: params.withdrawalSegments,
-    effectiveStatutoryPensionConfig: params.effectiveStatutoryPensionConfig,
-    startOfIndependence: params.startOfIndependence,
-    endOfLife: params.endOfLife,
-    formValue: params.formValue,
-    withdrawalReturnMode: params.withdrawalReturnMode,
-    withdrawalVariableReturns: params.withdrawalVariableReturns,
-    withdrawalAverageReturn: params.withdrawalAverageReturn,
-    withdrawalStandardDeviation: params.withdrawalStandardDeviation,
-    withdrawalRandomSeed: params.withdrawalRandomSeed,
-    withdrawalMultiAssetConfig: params.withdrawalMultiAssetConfig,
-    steuerlast: params.steuerlast,
-    teilfreistellungsquote: params.teilfreistellungsquote,
-    grundfreibetragAktiv: params.grundfreibetragAktiv,
-    grundfreibetragBetrag: params.grundfreibetragBetrag,
-    guenstigerPruefungAktiv: params.guenstigerPruefungAktiv,
-    personalTaxRate: params.personalTaxRate,
-    steuerReduzierenEndkapitalEntspharphase: params.steuerReduzierenEndkapitalEntspharphase,
-    otherIncomeConfig: params.otherIncomeConfig,
-    birthYear: params.birthYear || 1990,
-    effectiveTable,
-    customLifeExpectancy: params.customLifeExpectancy,
-  }
+  const simValues = useSimulationValuesForWithdrawal()
+
+  return useMemo(
+    () => ({
+      elemente,
+      currentConfig,
+      effectiveStatutoryPensionConfig,
+      startOfIndependence,
+      endOfLife: simValues.endOfLife,
+      withdrawalMultiAssetConfig: simValues.withdrawalMultiAssetConfig,
+      steuerlast,
+      teilfreistellungsquote,
+      grundfreibetragAktiv: simValues.grundfreibetragAktiv,
+      grundfreibetragBetrag: simValues.grundfreibetragBetrag,
+      guenstigerPruefungAktiv: simValues.guenstigerPruefungAktiv,
+      personalTaxRate: simValues.personalTaxRate,
+      steuerReduzierenEndkapitalEntspharphase: simValues.steuerReduzierenEndkapitalEntspharphase,
+      birthYear: simValues.birthYear || 1990,
+      lifeExpectancyTable: simValues.lifeExpectancyTable,
+      planningMode: simValues.planningMode,
+      gender: simValues.gender,
+      customLifeExpectancy: simValues.customLifeExpectancy,
+    }),
+    [
+      elemente,
+      currentConfig,
+      effectiveStatutoryPensionConfig,
+      startOfIndependence,
+      steuerlast,
+      teilfreistellungsquote,
+      simValues,
+    ],
+  )
 }
 
 export function useWithdrawalData(
@@ -277,14 +225,7 @@ export function useWithdrawalData(
       return null
     }
 
-    const effectiveTable = getEffectiveLifeExpectancyTable(
-      params.lifeExpectancyTable,
-      params.planningMode,
-      params.gender,
-    )
-
-    const withdrawalResultParams = buildWithdrawalResultParams(params, effectiveTable)
-    const withdrawalResult = buildWithdrawalResult(withdrawalResultParams)
+    const withdrawalResult = buildWithdrawalResult(params)
 
     return computeWithdrawalData(withdrawalResult, startingCapital, params.startOfIndependence)
   }, [params])

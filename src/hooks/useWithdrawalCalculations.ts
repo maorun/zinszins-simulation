@@ -1,32 +1,12 @@
 import { useMemo } from 'react'
 import type { WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
 import { useSimulation } from '../contexts/useSimulation'
-import { convertCoupleToLegacyConfig } from './useWithdrawalCalculations.helpers'
+import { convertCoupleToLegacyConfig } from '@domain/engine/withdrawal-params'
 import { useWithdrawalData } from './useWithdrawalData'
 import { useComparisonResults } from './useComparisonResults'
 import { useSegmentedComparisonResults } from './useSegmentedComparisonResults'
 import type { SparplanElement } from '@domain/types/sparplan'
 
-/**
- * Helper to determine the effective life expectancy table based on planning mode and gender
- */
-export function getEffectiveLifeExpectancyTable(
-  lifeExpectancyTable: 'german_2020_22' | 'german_male_2020_22' | 'german_female_2020_22' | 'custom',
-  planningMode: 'individual' | 'couple',
-  gender?: 'male' | 'female',
-): 'german_2020_22' | 'german_male_2020_22' | 'german_female_2020_22' | 'custom' {
-  if (lifeExpectancyTable === 'custom') {
-    return 'custom'
-  }
-
-  // For individual planning with gender selection, use gender-specific table
-  if (planningMode === 'individual' && gender) {
-    return gender === 'male' ? 'german_male_2020_22' : 'german_female_2020_22'
-  }
-
-  // For couple planning or when no gender is selected, use the selected table
-  return lifeExpectancyTable
-}
 export function useWithdrawalCalculations(
   elemente: SparplanElement[],
   startOfIndependence: number,

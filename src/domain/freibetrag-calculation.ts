@@ -5,7 +5,7 @@
  * For couples, this means a combined allowance of 4000€.
  */
 
-import { FREIBETRAG_CONSTANTS } from './tax-constants'
+import { FREIBETRAG_CONSTANTS } from '@domain/tax-constants'
 
 export type PlanningMode = 'individual' | 'couple'
 

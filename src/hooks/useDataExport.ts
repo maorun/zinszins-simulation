@@ -1,7 +1,9 @@
 import { useCallback, useState } from 'react'
 import { useSimulation } from '../contexts/useSimulation'
 import type { SimulationContextState } from '../contexts/SimulationContext'
-import { calculateWithdrawal, type WithdrawalStrategy } from '@domain/withdrawal'
+import { runPlan } from '@domain/engine/run-plan'
+import { createFallbackWithdrawalConfiguration } from '@domain/engine/withdrawal-params'
+import { mapSimulationContextToConfig } from '../utils/config-mappers'
 import {
   exportSavingsDataToCSV,
   exportWithdrawalDataToCSV,
@@ -32,35 +34,21 @@ export interface DataExportState {
 }
 
 /**
- * Helper to generate withdrawal data from config
+ * Calculate the withdrawal with the engine, with the same configuration as the screen.
+ * Without a withdrawal form value, the 4 % rule with 5 % return and the global end year applies.
  */
-function generateWithdrawalFromConfig(
-  elements: SavingsData['sparplanElements'],
-  context: SimulationContextState,
-  strategy: WithdrawalStrategy,
-  returnRate: number,
-  endYear: number,
-  frequency: 'yearly' | 'monthly',
-) {
-  const { result } = calculateWithdrawal({
-    elements,
-    startYear: context.startEnd[0],
-    endYear,
-    strategy,
-    returnConfig: { mode: 'fixed', fixedRate: returnRate },
-    taxRate: context.steuerlast / 100,
-    teilfreistellungsquote: context.teilfreistellungsquote / 100,
-    freibetragPerYear: context.freibetragPerYear,
-    withdrawalFrequency: frequency,
-  })
-  return result
-}
+function generateWithdrawalFromConfig(elements: SavingsData['sparplanElements'], context: SimulationContextState) {
+  const config = mapSimulationContextToConfig(context)
+  const hasFormValue = Boolean(context.withdrawalConfig?.formValue)
+  const planConfig = hasFormValue
+    ? config
+    : {
+        ...config,
+        withdrawal: createFallbackWithdrawalConfiguration(5),
+        endOfLife: context.startEnd[1],
+      }
 
-/**
- * Helper to check if we can generate withdrawal data from config
- */
-function canGenerateWithdrawalData(savingsData: SavingsData | undefined, context: SimulationContextState): boolean {
-  return !!(savingsData?.sparplanElements && context.withdrawalConfig?.formValue)
+  return runPlan(planConfig, { simulatedElements: elements }).withdrawal ?? undefined
 }
 
 /**
@@ -72,30 +60,9 @@ function getWithdrawalDataForExport(savingsData: SavingsData | undefined, contex
     return context.withdrawalResults
   }
 
-  const hasSavings = savingsData?.sparplanElements
-
-  // Generate withdrawal data from explicit config
-  if (canGenerateWithdrawalData(savingsData, context)) {
-    return generateWithdrawalFromConfig(
-      savingsData!.sparplanElements,
-      context,
-      context.withdrawalConfig!.formValue.strategie,
-      context.withdrawalConfig!.formValue.rendite / 100,
-      context.endOfLife,
-      context.withdrawalConfig!.formValue.withdrawalFrequency,
-    )
-  }
-
-  // Generate default withdrawal data if we have savings and basic config
-  if (hasSavings && context.withdrawalConfig) {
-    return generateWithdrawalFromConfig(
-      savingsData!.sparplanElements,
-      context,
-      '4prozent',
-      0.05,
-      context.startEnd[1],
-      'yearly',
-    )
+  // Generate withdrawal data from the withdrawal config, or with the default strategy
+  if (savingsData?.sparplanElements && context.withdrawalConfig) {
+    return generateWithdrawalFromConfig(savingsData.sparplanElements, context)
   }
 
   return undefined
@@ -209,21 +176,14 @@ async function performSavingsCSVExport(context: SimulationContextState, updateSt
 }
 
 /**
- * Helper to generate withdrawal data from config
+ * Helper to generate withdrawal data from the simulated savings elements
  */
 function generateWithdrawalDataFromConfig(context: SimulationContextState) {
   if (!context.withdrawalConfig?.formValue || !context.simulationData?.sparplanElements) {
     return null
   }
 
-  return generateWithdrawalFromConfig(
-    context.simulationData.sparplanElements,
-    context,
-    context.withdrawalConfig.formValue.strategie,
-    context.withdrawalConfig.formValue.rendite / 100,
-    context.endOfLife,
-    context.withdrawalConfig.formValue.withdrawalFrequency,
-  )
+  return generateWithdrawalFromConfig(context.simulationData.sparplanElements, context) ?? null
 }
 
 /**
@@ -234,14 +194,7 @@ function generateWithdrawalDataWithDefault(context: SimulationContextState) {
     return null
   }
 
-  return generateWithdrawalFromConfig(
-    context.simulationData.sparplanElements,
-    context,
-    '4prozent',
-    0.05,
-    context.startEnd[1],
-    'yearly',
-  )
+  return generateWithdrawalFromConfig(context.simulationData.sparplanElements, context) ?? null
 }
 
 /**
@@ -560,14 +513,7 @@ function prepareMarkdownExportData(context: SimulationContextState) {
 
   // Generate withdrawal data if needed and possible
   if (!hasWithdrawalData && hasWithdrawalConfig && context.simulationData?.sparplanElements) {
-    withdrawalData = generateWithdrawalFromConfig(
-      context.simulationData.sparplanElements,
-      context,
-      context.withdrawalConfig!.formValue.strategie,
-      context.withdrawalConfig!.formValue.rendite / 100,
-      context.endOfLife,
-      context.withdrawalConfig!.formValue.withdrawalFrequency,
-    )
+    withdrawalData = generateWithdrawalDataFromConfig(context)
     hasWithdrawalData = true
   }
 

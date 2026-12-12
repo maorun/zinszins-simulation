@@ -1,4 +1,6 @@
-import { calculateWithdrawal, type WithdrawalResult } from '@domain/withdrawal'
+import type { WithdrawalResult } from '@domain/withdrawal'
+import { createPlanConfig, runPlan } from '@domain/engine/run-plan'
+import { createFallbackWithdrawalConfiguration } from '@domain/engine/withdrawal-params'
 import { getEnhancedSummary } from './summary-utils'
 import type { SimulationData } from '../contexts/helpers/config-types'
 import type { WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
@@ -56,16 +58,16 @@ export function getEnhancedOverviewSummary(
   } else {
     // Use endOfLife if provided, otherwise fall back to startEnd[1]
     const withdrawalEndYear = endOfLife || startEnd[1]
-    const { result } = calculateWithdrawal({
-      elements: simulationData.sparplanElements,
-      startYear: startEnd[0] + 1,
-      endYear: withdrawalEndYear,
-      strategy: '4prozent',
-      returnConfig: { mode: 'fixed', fixedRate: rendite / 100 },
-      taxRate: steuerlast / 100,
-      teilfreistellungsquote: teilfreistellungsquote / 100,
+    const config = createPlanConfig({
+      startEnd: [startEnd[0], withdrawalEndYear],
+      endOfLife: withdrawalEndYear,
+      rendite,
+      steuerlast,
+      teilfreistellungsquote,
+      withdrawal: createFallbackWithdrawalConfiguration(rendite),
     })
-    withdrawalResult = result
+    const result = runPlan(config, { simulatedElements: simulationData.sparplanElements }).withdrawal
+    withdrawalResult = result ?? undefined
   }
 
   return getEnhancedSummary(
