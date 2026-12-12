@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { EnhancedVisualizationSection } from './EnhancedVisualizationSection'
-import type { SimulationResult } from '../../utils/simulate'
+import type { SimulationResult } from '@domain/types/simulation'
 
 // Mock child components
 vi.mock('./CapitalCompositionAreaChart', () => ({

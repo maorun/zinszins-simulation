@@ -4,7 +4,7 @@ import {
   calculateYearlyInflationAdjustedValues,
   getCumulativeInflationFactor,
   formatInflationAdjustedValue,
-} from './inflation-adjustment'
+} from '@domain/inflation-adjustment'
 
 describe('inflation-adjustment utilities', () => {
   describe('calculateRealValue', () => {

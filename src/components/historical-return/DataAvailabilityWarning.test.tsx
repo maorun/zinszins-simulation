@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { DataAvailabilityWarning } from './DataAvailabilityWarning'
-import type { HistoricalIndex } from '../../utils/historical-data'
+import type { HistoricalIndex } from '@domain/historical-data'
 
 const mockIndex: HistoricalIndex = {
   id: 'dax',

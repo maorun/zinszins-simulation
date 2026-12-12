@@ -2,7 +2,6 @@
  * Helper functions for useWithdrawalCalculations hook
  */
 
-import type { ReturnConfiguration } from '../utils/random-returns'
 import type { StatutoryPensionConfig } from '@domain/statutory-pension'
 import type { ComparisonStrategy, SegmentedComparisonStrategy, WithdrawalConfiguration } from '../utils/config-storage'
 import {
@@ -19,11 +18,12 @@ import type {
   ComparisonStrategyResult,
   ConvertCoupleToLegacyConfigParams,
 } from './useWithdrawalCalculations.types'
-import type { SparplanElement } from '../utils/sparplan-utils'
-import type { SegmentedWithdrawalConfig, WithdrawalSegment } from '../utils/segmented-withdrawal'
 import type { HealthCareInsuranceConfig } from '@domain/health-care-insurance'
 import type { OtherIncomeConfiguration } from '@domain/other-income'
 import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
+import type { ReturnConfiguration } from '@domain/types/returns'
+import type { SparplanElement } from '@domain/types/sparplan'
+import type { SegmentedWithdrawalConfig, WithdrawalSegment } from '@domain/types/withdrawal'
 
 /**
  * Convert couple statutory pension config to legacy single config for backward compatibility

@@ -1,6 +1,6 @@
 import { Label } from './ui/label'
 import { Switch } from './ui/switch'
-import type { SimulationAnnualType } from '../utils/simulate'
+import type { SimulationAnnualType } from '@domain/types/simulation'
 
 interface CalculationModeSwitchProps {
   simulationAnnual: SimulationAnnualType

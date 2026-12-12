@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'vitest'
-import { simulate } from '~/utils/simulate'
-import type { ReturnConfiguration } from '~/utils/random-returns'
+import { simulate } from '@domain/simulate'
+import type { ReturnConfiguration } from '@domain/types/returns'
 
 function createSparplanElement(start: string, einzahlung: number) {
   return {

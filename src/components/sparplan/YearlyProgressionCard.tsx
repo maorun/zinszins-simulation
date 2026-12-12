@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
-import { formatInflationAdjustedValue } from '../../utils/inflation-adjustment'
+import { formatInflationAdjustedValue } from '@domain/inflation-adjustment'
 import { GlossaryTerm } from '../GlossaryTerm'
-import type { SparplanElement } from '../../utils/sparplan-utils'
-import type { VorabpauschaleDetails } from '../../utils/simulate'
 import type { PortfolioProgressionEntry } from '../../utils/summary-utils'
+import type { SparplanElement } from '@domain/types/sparplan'
+import type { VorabpauschaleDetails } from '@domain/types/simulation'
 
 // Helper to format numbers with thousands separators
 const thousands = (value: string | number) =>

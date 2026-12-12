@@ -1,8 +1,8 @@
-import type { Sparplan } from '../../utils/sparplan-utils'
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible'
 import { ChevronDown } from 'lucide-react'
 import { EventCard } from './EventCard'
+import type { Sparplan } from '@domain/types/sparplan'
 
 interface EventsListProps {
   sparplans: Sparplan[]

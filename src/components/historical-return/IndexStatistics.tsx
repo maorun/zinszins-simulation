@@ -1,6 +1,6 @@
 import { TrendingUp } from 'lucide-react'
 import { Card, CardContent } from '../ui/card'
-import type { HistoricalIndex } from '../../utils/historical-data'
+import type { HistoricalIndex } from '@domain/historical-data'
 
 interface IndexStatisticsProps {
   index: HistoricalIndex

@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest'
 import { calculateWithdrawal } from './withdrawal'
-import type { SparplanElement } from '~/utils/sparplan-utils'
 import { createDefaultStatutoryPensionConfig, type StatutoryPensionConfig } from './statutory-pension'
 import type { OtherIncomeConfiguration, OtherIncomeSource } from './other-income'
 import { createDefaultHealthCareInsuranceConfig, type HealthCareInsuranceConfig } from './health-care-insurance'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 describe('Centralized Taxable Income Calculation', () => {
   // Helper function to create test elements

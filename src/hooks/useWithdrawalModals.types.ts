@@ -1,8 +1,8 @@
+import type { VorabpauschaleDetails } from '@domain/types/simulation'
 /**
  * Shared type definitions for useWithdrawalModals hook and helpers
  */
 
-import type { VorabpauschaleDetails } from '../utils/simulate'
 
 export type { VorabpauschaleDetails }
 

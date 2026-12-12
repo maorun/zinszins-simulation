@@ -1,5 +1,5 @@
-import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
 import { SteueroptimierteEntnahmeConfiguration } from './SteueroptimierteEntnahmeConfiguration'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 interface Props {
   segment: WithdrawalSegment

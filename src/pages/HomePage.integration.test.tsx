@@ -12,7 +12,7 @@ vi.mock('@vercel/analytics/react', () => ({
 }))
 
 // Mock all expensive operations to prevent hanging
-vi.mock('../utils/simulate', () => ({
+vi.mock('@domain/simulate', () => ({
   SimulationAnnual: { yearly: 'yearly', monthly: 'monthly' },
   simulate: vi.fn(() => []),
 }))

@@ -5,8 +5,8 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collap
 import { ChevronDown } from 'lucide-react'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
 import { useNestingLevel } from '../lib/nesting-utils'
-import type { RandomReturnConfig } from '../utils/random-returns'
 import { VaRDisplay } from './VaRDisplay'
+import type { RandomReturnConfig } from '@domain/types/returns'
 
 interface MonteCarloResultsProps {
   years: number[]

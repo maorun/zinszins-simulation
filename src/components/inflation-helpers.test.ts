@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { calculateRealValue, formatValueWithInflation } from './inflation-helpers'
 import * as currencyModule from '../utils/currency'
-import * as inflationAdjustmentModule from '../utils/inflation-adjustment'
+import * as inflationAdjustmentModule from '@domain/inflation-adjustment'
 
 describe('inflation-helpers', () => {
   describe('calculateRealValue', () => {

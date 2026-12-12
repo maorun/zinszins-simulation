@@ -1,7 +1,8 @@
-import { simulate, type SimulationAnnualType } from '../../../utils/simulate'
-import type { ReturnConfiguration } from '../../../utils/random-returns'
-import type { SparplanElement } from '../../../utils/sparplan-utils'
+import { simulate } from '@domain/simulate'
 import type { BasiszinsConfiguration } from '../../../services/bundesbank-api'
+import type { SimulationAnnualType } from '@domain/types/simulation'
+import type { ReturnConfiguration } from '@domain/types/returns'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 export interface SimulationParams {
   yearToday: number

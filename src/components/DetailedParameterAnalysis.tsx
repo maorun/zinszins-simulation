@@ -1,4 +1,4 @@
-import { SENSITIVITY_PARAMETERS, type SensitivityResult } from '../utils/sensitivity-analysis'
+import { SENSITIVITY_PARAMETERS, type SensitivityResult } from '@domain/sensitivity-analysis'
 import SummaryStats from './SummaryStats'
 import SensitivityChart from './SensitivityChart'
 

@@ -4,7 +4,6 @@
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import type { SimulationData } from '../contexts/helpers/config-types'
-import type { SimulationResult } from './simulate'
 import {
   createCustomGoal,
   updateCustomGoal,
@@ -24,6 +23,7 @@ import {
   GOAL_CATEGORY_NAMES,
   PRIORITY_NAMES,
 } from './custom-goals'
+import type { SimulationResult } from '@domain/types/simulation'
 
 // Helper function to create mock simulation data
 function createMockSimulationData(endCapital: number, year = 2024): SimulationData {

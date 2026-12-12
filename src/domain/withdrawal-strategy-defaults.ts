@@ -5,8 +5,8 @@
  * ensuring new segments start with reasonable values that can be customized.
  */
 
-import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
 import type { WithdrawalStrategy, BucketSubStrategy, RMDConfig } from '@domain/withdrawal'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 /**
  * Parameters for initializing a withdrawal strategy with defaults

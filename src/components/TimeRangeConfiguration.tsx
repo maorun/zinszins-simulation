@@ -6,7 +6,7 @@ import { Plus, Minus } from 'lucide-react'
 import { useSimulation } from '../contexts/useSimulation'
 import { useNestingLevel } from '../lib/nesting-utils'
 import { Zeitspanne } from './Zeitspanne'
-import { convertSparplanToElements } from '../utils/sparplan-utils'
+import { convertSparplanToElements } from '@domain/sparplan-utils'
 import { useCallback } from 'react'
 
 /**

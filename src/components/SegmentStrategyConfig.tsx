@@ -1,10 +1,10 @@
-import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
 import { VariablePercentWithdrawalConfig } from './VariablePercentWithdrawalConfig'
 import { MonthlyWithdrawalConfig } from './MonthlyWithdrawalConfig'
 import { SegmentDynamicStrategyWrapper } from './SegmentDynamicStrategyWrapper'
 import { SegmentBucketStrategyWrapper } from './SegmentBucketStrategyWrapper'
 import { SegmentRMDStrategyWrapper } from './SegmentRMDStrategyWrapper'
 import { SegmentSteueroptimierteWrapper } from './SegmentSteueroptimierteWrapper'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 interface SegmentStrategyConfigProps {
   segment: WithdrawalSegment

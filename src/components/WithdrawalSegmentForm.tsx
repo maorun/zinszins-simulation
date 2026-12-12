@@ -2,9 +2,9 @@ import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible'
 import { Button } from './ui/button'
 import { Plus, ChevronDown } from 'lucide-react'
-import { type WithdrawalSegment } from '../utils/segmented-withdrawal'
 import { WithdrawalSegmentCard } from './WithdrawalSegmentCard'
 import { useWithdrawalSegments } from '../hooks/useWithdrawalSegments'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 interface WithdrawalSegmentFormProps {
   segments: WithdrawalSegment[]

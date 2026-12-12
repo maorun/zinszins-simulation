@@ -1,4 +1,4 @@
-import { formatRiskMetric, type RiskMetrics, type PortfolioData } from '../utils/risk-metrics'
+import { formatRiskMetric, type RiskMetrics, type PortfolioData } from '@domain/risk-metrics'
 import { CollapsibleCard, CollapsibleCardContent, CollapsibleCardHeader } from './ui/collapsible-card'
 
 interface DrawdownAnalysisProps {

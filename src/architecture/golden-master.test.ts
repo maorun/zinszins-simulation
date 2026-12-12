@@ -13,9 +13,9 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { getPredefinedScenarios } from '@domain/predefined-scenarios'
 import { calculateWithdrawal } from '@domain/withdrawal'
-import type { ReturnConfiguration } from '../utils/random-returns'
-import { simulate } from '../utils/simulate'
-import { convertSparplanToElements } from '../utils/sparplan-utils'
+import { simulate } from '@domain/simulate'
+import { convertSparplanToElements } from '@domain/sparplan-utils'
+import type { ReturnConfiguration } from '@domain/types/returns'
 
 const RANDOM_SEED = 42
 const WITHDRAWAL_YEARS = 25

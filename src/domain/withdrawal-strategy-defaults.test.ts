@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { getStrategyDefaults } from './withdrawal-strategy-defaults'
-import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
+import { getStrategyDefaults } from '@domain/withdrawal-strategy-defaults'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 // Helper to create a minimal segment for testing
 const createTestSegment = (overrides: Partial<WithdrawalSegment>): WithdrawalSegment => ({

@@ -5,7 +5,7 @@ import {
   getMostImpactfulParameters,
   SENSITIVITY_PARAMETERS,
   type SensitivityAnalysisConfig,
-} from './sensitivity-analysis'
+} from '@domain/sensitivity-analysis'
 
 describe('Sensitivity Analysis', () => {
   const baseConfig: SensitivityAnalysisConfig = {

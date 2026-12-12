@@ -1,7 +1,4 @@
 import { useMemo, type ReactNode } from 'react'
-import type { ReturnMode } from '../utils/random-returns'
-import type { Sparplan, SparplanElement } from '../utils/sparplan-utils'
-import type { SimulationAnnualType } from '../utils/simulate'
 import type { WithdrawalResult } from '@domain/withdrawal'
 import { SimulationContext } from './SimulationContextValue'
 import type { SavedConfiguration, WithdrawalConfiguration } from '../utils/config-storage'
@@ -19,6 +16,9 @@ import { useSimulationOrchestration } from './hooks/useSimulationOrchestration'
 import { useSimulationContextValue } from './hooks/useSimulationContextValue'
 import type { AssetClass } from '@domain/asset-class'
 import type { BankAccount } from '@domain/freistellungsauftrag-optimization'
+import type { ReturnMode } from '@domain/types/returns'
+import type { Sparplan, SparplanElement } from '@domain/types/sparplan'
+import type { SimulationAnnualType } from '@domain/types/simulation'
 
 export interface SimulationContextState {
   rendite: number

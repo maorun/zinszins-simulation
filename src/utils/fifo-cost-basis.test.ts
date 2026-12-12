@@ -1,7 +1,7 @@
 import { describe, test, expect } from 'vitest'
 import { calculateWithdrawal } from '@domain/withdrawal'
-import type { SparplanElement } from './sparplan-utils'
-import type { ReturnConfiguration } from './random-returns'
+import type { SparplanElement } from '@domain/types/sparplan'
+import type { ReturnConfiguration } from '@domain/types/returns'
 
 // Helper to create mock SparplanElement data
 const createMockElement = (

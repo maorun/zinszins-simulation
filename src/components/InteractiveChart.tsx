@@ -1,10 +1,10 @@
 import { Card, CardHeader, CardTitle, CardContent } from './ui/card'
-import type { SimulationResult } from '../utils/simulate'
 import { useState } from 'react'
 import { ChartControls, type ChartView } from './chart/ChartControls'
 import { ChartInterpretationGuide } from './chart/ChartInterpretationGuide'
 import { ChartVisualization } from './chart/ChartVisualization'
 import { useChartConfig } from './chart/useChartConfig'
+import type { SimulationResult } from '@domain/types/simulation'
 
 interface ChartDataPoint {
   year: number

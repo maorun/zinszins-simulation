@@ -2,10 +2,10 @@ import { Card, CardHeader, CardTitle, CardContent } from '../ui/card'
 import { Button } from '../ui/button'
 import { Play, Pause, RotateCcw, SkipForward, SkipBack } from 'lucide-react'
 import { useMemo } from 'react'
-import type { SimulationResult } from '../../utils/simulate'
 import { formatCurrency } from '../../utils/currency'
 import { Slider } from '../ui/slider'
 import { useTimelinePlayback } from './useTimelinePlayback'
+import type { SimulationResult } from '@domain/types/simulation'
 
 interface PortfolioTimelineProps {
   simulationData: SimulationResult

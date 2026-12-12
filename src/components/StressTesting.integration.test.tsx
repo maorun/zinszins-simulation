@@ -7,8 +7,8 @@ import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { RiskAnalysisPanels } from './RiskAnalysisPanels'
-import type { RandomReturnConfig } from '../utils/random-returns'
-import type { RiskMetrics, PortfolioData } from '../utils/risk-metrics'
+import type { RiskMetrics, PortfolioData } from '@domain/risk-metrics'
+import type { RandomReturnConfig } from '@domain/types/returns'
 
 describe('Stress Testing Integration', () => {
   const mockRiskConfig: RandomReturnConfig = {

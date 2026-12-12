@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import MonteCarloAnalysisDisplay from './MonteCarloAnalysisDisplay'
-import type { RandomReturnConfig } from '../utils/random-returns'
+import type { RandomReturnConfig } from '@domain/types/returns'
 
 describe('MonteCarloAnalysisDisplay', () => {
   const mockConfig: RandomReturnConfig = {

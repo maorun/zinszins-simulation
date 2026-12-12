@@ -1,5 +1,4 @@
-import { type SimulationAnnualType } from '../utils/simulate'
-import { initialSparplan, type Sparplan } from '../utils/sparplan-utils'
+import { initialSparplan } from '@domain/sparplan-utils'
 import { SparplanEingabeView } from './SparplanEingabeView'
 import { useSparplanManagement } from './useSparplanManagement'
 import {
@@ -9,6 +8,8 @@ import {
   isEditingSparplan,
   isEditingSinglePayment,
 } from './SparplanEingabe.utils'
+import type { SimulationAnnualType } from '@domain/types/simulation'
+import type { Sparplan } from '@domain/types/sparplan'
 
 export function SparplanEingabe({
   dispatch,

@@ -1,5 +1,4 @@
 import { useMemo } from 'react'
-import type { SparplanElement } from '../utils/sparplan-utils'
 import { getTotalCapitalAtYear, calculateWithdrawalDuration, type WithdrawalResult } from '@domain/withdrawal'
 import type { WithdrawalConfiguration } from '../utils/config-storage'
 import { useSimulation } from '../contexts/useSimulation'
@@ -10,6 +9,7 @@ import {
   buildSingleStrategyWithdrawalResult,
 } from './useWithdrawalCalculations.helpers'
 import { getEffectiveLifeExpectancyTable } from './useWithdrawalCalculations'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 /**
  * Calculate starting capital and return null if invalid

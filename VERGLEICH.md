@@ -53,7 +53,7 @@ Dieser Test validiert die Berechnung von laufenden Kosten.
 
 ### Analyse
 
-Es gab eine anfängliche Abweichung von ~84 €. Die Ursache war eine vereinfachte Kostenberechnung im Projekt, die nur das Kapital zu Jahresbeginn berücksichtigte. Die Logik in `src/utils/simulate.ts` wurde verbessert, um den Durchschnitt aus Start- und Endkapital des Jahres zu verwenden.
+Es gab eine anfängliche Abweichung von ~84 €. Die Ursache war eine vereinfachte Kostenberechnung im Projekt, die nur das Kapital zu Jahresbeginn berücksichtigte. Die Logik in `src/domain/simulate.ts` wurde verbessert, um den Durchschnitt aus Start- und Endkapital des Jahres zu verwenden.
 
 Die verbleibende kleine Differenz von ~36 € ist wahrscheinlich auf geringfügige methodische Unterschiede zurückzuführen (z.B. monatliche vs. jährliche Abzüge der TER), aber die Genauigkeit der Projekt-Berechnung ist nun sehr hoch.
 

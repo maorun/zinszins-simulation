@@ -10,7 +10,7 @@ vi.mock('../utils/currency', () => ({
 }))
 
 // Mock strategy display names
-vi.mock('../utils/withdrawal-strategy-utils', () => ({
+vi.mock('@domain/withdrawal-strategy-utils', () => ({
   getStrategyDisplayName: (strategy: string) => {
     const names: Record<string, string> = {
       '4prozent': '4% Regel',

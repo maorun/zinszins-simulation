@@ -5,7 +5,7 @@ import {
   isEditingSparplan,
   isEditingSinglePayment,
 } from './SparplanEingabe.utils'
-import type { Sparplan } from '../utils/sparplan-utils'
+import type { Sparplan } from '@domain/types/sparplan'
 
 describe('SparplanEingabe Utils', () => {
   describe('formatDateForInput', () => {

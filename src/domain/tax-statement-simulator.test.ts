@@ -9,7 +9,7 @@ import {
   exportForTaxFiling,
   type TaxStatementConfig,
 } from './tax-statement-simulator'
-import type { SimulationResult } from '~/utils/simulate'
+import type { SimulationResult } from '@domain/types/simulation'
 
 describe('Tax Statement Simulator', () => {
   const defaultConfig: TaxStatementConfig = {

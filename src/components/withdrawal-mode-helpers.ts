@@ -1,4 +1,5 @@
-import { createDefaultWithdrawalSegment, type WithdrawalSegment } from '../utils/segmented-withdrawal'
+import { createDefaultWithdrawalSegment } from '@domain/segmented-withdrawal'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 interface HandleModeChangeParams {
   mode: string

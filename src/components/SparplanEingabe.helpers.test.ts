@@ -9,8 +9,8 @@ import {
   populateSingleFormFromSparplan,
   populateSparplanFormFromSparplan,
 } from './SparplanEingabe.helpers'
-import { SimulationAnnual } from '../utils/simulate'
-import type { Sparplan } from '../utils/sparplan-utils'
+import { SimulationAnnual } from '@domain/types/simulation'
+import type { Sparplan } from '@domain/types/sparplan'
 
 describe('SparplanEingabe.helpers', () => {
   describe('createNewSparplan', () => {

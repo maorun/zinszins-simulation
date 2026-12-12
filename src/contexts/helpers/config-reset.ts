@@ -1,4 +1,4 @@
-import { convertSparplanToElements } from '../../utils/sparplan-utils'
+import { convertSparplanToElements } from '@domain/sparplan-utils'
 import { createDefaultCareCostConfiguration, type CareCostConfiguration } from '@domain/care-cost-simulation'
 import type { StatutoryPensionConfig, CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
 import type { FinancialGoal } from '@domain/financial-goals'

@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
-import { simulate } from './simulate'
+import { simulate } from '@domain/simulate'
 import { calculateWithdrawal } from '@domain/withdrawal'
-import type { SparplanElement } from './sparplan-utils'
-import type { ReturnConfiguration } from './random-returns'
+import type { SparplanElement } from '@domain/types/sparplan'
+import type { ReturnConfiguration } from '@domain/types/returns'
 
 describe('steuerReduzierenEndkapital functionality', () => {
   // Sample test data

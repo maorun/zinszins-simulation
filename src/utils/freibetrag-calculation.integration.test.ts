@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { calculateWithdrawal } from '@domain/withdrawal'
-import type { SparplanElement } from './sparplan-utils'
 import { createPlanningModeAwareFreibetragPerYear } from './freibetrag-calculation'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 describe('freibetrag-calculation integration tests', () => {
   // Helper to create mock SparplanElement data

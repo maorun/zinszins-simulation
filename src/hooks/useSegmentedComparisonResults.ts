@@ -1,10 +1,10 @@
 import { useMemo } from 'react'
-import type { SparplanElement } from '../utils/sparplan-utils'
 import type { SegmentedComparisonStrategy, WithdrawalConfiguration } from '../utils/config-storage'
 import { useSimulation } from '../contexts/useSimulation'
 import type { StatutoryPensionConfig } from '@domain/statutory-pension'
 import type { WithdrawalData } from './useWithdrawalCalculations.types'
 import { calculateSegmentedStrategyResult } from './useWithdrawalCalculations.helpers'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 function safelyCalculateSegmentedStrategy(
   strategy: SegmentedComparisonStrategy,

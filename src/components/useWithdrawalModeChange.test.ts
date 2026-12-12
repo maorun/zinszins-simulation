@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react'
 import { describe, test, expect, vi } from 'vitest'
 import { useWithdrawalModeChange } from './useWithdrawalModeChange'
-import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 describe('useWithdrawalModeChange', () => {
   test('returns a function', () => {

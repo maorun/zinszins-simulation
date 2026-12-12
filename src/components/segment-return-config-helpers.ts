@@ -1,6 +1,6 @@
 import { createDefaultMultiAssetConfig } from '@domain/multi-asset-portfolio'
-import type { ReturnConfiguration } from '../utils/random-returns'
 import type { WithdrawalReturnMode } from './SegmentReturnConfiguration'
+import type { ReturnConfiguration } from '@domain/types/returns'
 
 export function createReturnConfigForMode(
   mode: WithdrawalReturnMode,

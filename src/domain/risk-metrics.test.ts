@@ -10,7 +10,7 @@ import {
   calculateRiskMetrics,
   formatRiskMetric,
   type PortfolioData,
-} from './risk-metrics'
+} from '@domain/risk-metrics'
 
 describe('Risk Metrics Calculations', () => {
   describe('calculateReturns', () => {

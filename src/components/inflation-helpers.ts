@@ -1,5 +1,5 @@
 import { formatCurrency } from '../utils/currency'
-import { formatInflationAdjustedValue } from '../utils/inflation-adjustment'
+import { formatInflationAdjustedValue } from '@domain/inflation-adjustment'
 
 interface CalculateRealValueParams {
   nominalValue: number

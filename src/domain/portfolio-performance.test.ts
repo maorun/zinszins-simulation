@@ -1,5 +1,4 @@
 import { describe, it, expect } from 'vitest'
-import type { SimulationResult } from '~/utils/simulate'
 import {
   calculateAnnualReturns,
   calculateReturns,
@@ -11,6 +10,7 @@ import {
   findBestAndWorstYears,
   calculatePortfolioPerformance,
 } from './portfolio-performance'
+import type { SimulationResult } from '@domain/types/simulation'
 
 describe('Portfolio Performance Calculations', () => {
   describe('calculateAnnualReturns', () => {

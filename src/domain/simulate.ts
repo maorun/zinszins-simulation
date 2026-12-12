@@ -1,9 +1,8 @@
-import type { SparplanElement } from '../utils/sparplan-utils'
 import { getBasiszinsForYear, calculateVorabpauschaleDetailed, performGuenstigerPruefung } from '@domain/steuer'
-import { type ReturnConfiguration, generateRandomReturns } from './random-returns'
-import type { BasiszinsConfiguration } from '../services/bundesbank-api'
-import { getHistoricalReturns } from './historical-data'
-import { calculateRealValue } from './inflation-adjustment'
+import { generateRandomReturns } from '@domain/random-returns'
+import type { BasiszinsConfiguration } from '@domain/types/basiszins'
+import { getHistoricalReturns } from '@domain/historical-data'
+import { calculateRealValue } from '@domain/inflation-adjustment'
 import { generateMultiAssetReturns } from '@domain/multi-asset-calculations'
 import {
   type LossAccountState,
@@ -15,14 +14,13 @@ import {
 } from '@domain/loss-offset-accounts'
 import { calculateDynamicSavingsRate } from '@domain/dynamic-savings-rate'
 import {
-  SimulationAnnual,
   type VorabpauschaleDetails,
   type SimulationResultElement,
   type SimulationAnnualType,
-} from '../domain/types/simulation'
-export { SimulationAnnual }
-export type { VorabpauschaleDetails, SimulationResultElement, SimulationResult, SimulationAnnualType } from '../domain/types/simulation'
-import { FREIBETRAG_CONSTANTS } from './tax-constants'
+} from '@domain/types/simulation'
+import { FREIBETRAG_CONSTANTS } from '@domain/tax-constants'
+import type { SparplanElement } from '@domain/types/sparplan'
+import type { ReturnConfiguration } from '@domain/types/returns'
 
 /**
  * Default financial constants used throughout the simulation.

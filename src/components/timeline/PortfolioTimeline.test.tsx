@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { PortfolioTimeline } from './PortfolioTimeline'
-import type { SimulationResult } from '../../utils/simulate'
+import type { SimulationResult } from '@domain/types/simulation'
 
 // Mock simulation data
 const createMockSimulationData = (startYear: number, endYear: number): SimulationResult => {

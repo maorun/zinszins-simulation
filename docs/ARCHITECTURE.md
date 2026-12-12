@@ -6,8 +6,8 @@ Write this file in ASD-STE100 Simplified Technical English.
 
 ## Current state (December 2026)
 
-- `src/domain/` holds the calculation modules that moved from `helpers/`. The alias `@domain/*` points to this folder. Many of these modules still import from `src/utils/` and `src/services/`, for example `BasiszinsConfiguration` from `src/services/bundesbank-api.ts`. The two folders keep a circular dependency until step 5.
-- `src/utils/` mixes pure calculation (`simulate.ts`, `random-returns.tsx`), browser storage (`config-storage.ts`, `profile-storage.ts`), file export (`pdf-export.ts`, `excel-export.ts`) and UI helpers (`calculation-colors.ts`).
+- `src/domain/` holds the pure calculation modules, for example `simulate.ts`, `random-returns.ts` and `withdrawal-strategy-*.ts`. The alias `@domain/*` points to this folder. Three non-test files still import from outside: `value-at-risk.ts` and `sensitivity-analysis.ts` use `~/utils/business-constants`, and `withdrawal-strategy-utils.ts` uses `~/types`.
+- `src/utils/` mixes browser storage (`config-storage.ts`, `profile-storage.ts`), file export (`pdf-export.ts`, `excel-export.ts`) and UI helpers (`calculation-colors.ts`).
 - `src/components/` has 256 component files in one flat folder.
 - `SimulationContext` has approximately 70 values, each with its own setter. 66 files call `useSimulation()`. Each change of one value renders all consumers again.
 - Four types describe the same configuration: `SavedConfiguration`, `ExtendedSavedConfiguration`, `DefaultConfiguration` and `SimulationContextState`.

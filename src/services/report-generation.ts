@@ -5,7 +5,6 @@
 import type { SimulationContextState } from '../contexts/SimulationContext'
 import type { ReportConfiguration, ReportContentSelection, ReportGenerationResult } from '../types/automated-report'
 import type { WithdrawalResult } from '@domain/withdrawal'
-import type { SimulationResultElement } from '../utils/simulate'
 import { formatCurrency, formatPercentage, formatNumberGerman } from '../utils/currency'
 import { exportSavingsDataToExcel } from '../utils/excel-export'
 import {
@@ -15,6 +14,7 @@ import {
   downloadPDFBlob,
 } from '../utils/pdf-export'
 import { downloadTextAsFile, type ExportData } from '../utils/data-export'
+import type { SimulationResultElement } from '@domain/types/simulation'
 
 /**
  * Report data structure combining simulation data

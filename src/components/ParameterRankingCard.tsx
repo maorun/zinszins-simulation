@@ -1,4 +1,4 @@
-import { SENSITIVITY_PARAMETERS } from '../utils/sensitivity-analysis'
+import { SENSITIVITY_PARAMETERS } from '@domain/sensitivity-analysis'
 
 interface ParameterRanking {
   parameter: string

@@ -1,10 +1,6 @@
 import { describe, test, expect } from 'vitest'
-import {
-  generateRandomReturns,
-  generateMonteCarloReturns,
-  calculateMonteCarloStatistics,
-  type RandomReturnConfig,
-} from './random-returns'
+import { generateRandomReturns, generateMonteCarloReturns, calculateMonteCarloStatistics } from '@domain/random-returns'
+import type { RandomReturnConfig } from '@domain/types/returns'
 
 describe('Random Returns Utility', () => {
   describe('generateRandomReturns', () => {

@@ -1,8 +1,8 @@
 import type { ChangeEvent } from 'react'
-import type { SimulationAnnualType } from '../utils/simulate'
 import type { SingleFormValue, SparplanFormValue } from './SparplanEingabe.helpers'
 import { SparplanFormCard } from './SparplanFormCard'
 import { SinglePaymentFormCard } from './SinglePaymentFormCard'
+import type { SimulationAnnualType } from '@domain/types/simulation'
 
 interface SparplanFormProps {
   isOpen: boolean

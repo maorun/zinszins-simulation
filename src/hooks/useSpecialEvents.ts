@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { toast } from 'sonner'
-import type { Sparplan } from '../utils/sparplan-utils'
 import { calculateInheritanceTax } from '@domain/inheritance-tax'
 import { getDefaultCreditTerms } from '@domain/credit-calculation'
 import { calculateCareCostsForYear } from '@domain/care-cost-simulation'
 import { calculateBusinessSaleTax } from '@domain/business-sale'
 import { calculateBUCaseForYear } from '@domain/bu-case'
 import type { EventFormValues } from '../components/special-events/EventFormFields'
+import type { Sparplan } from '@domain/types/sparplan'
 
 const INITIAL_FORM_VALUES: EventFormValues = {
   date: new Date(),

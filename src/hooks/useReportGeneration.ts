@@ -14,7 +14,7 @@ import {
   generateAndDownloadReport,
   type ReportData,
 } from '../services/report-generation'
-import type { SimulationResultElement } from '../utils/simulate'
+import type { SimulationResultElement } from '@domain/types/simulation'
 
 export interface UseReportGenerationResult {
   /** Whether a report is currently being generated */

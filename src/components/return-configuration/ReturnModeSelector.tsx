@@ -1,6 +1,6 @@
-import type { ReturnMode } from '../../utils/random-returns'
 import { Label } from '../ui/label'
 import { RadioTile, RadioTileGroup } from '../ui/radio-tile'
+import type { ReturnMode } from '@domain/types/returns'
 
 interface ReturnModeSelectorProps {
   returnMode: ReturnMode

@@ -1,14 +1,14 @@
 import type { SimulationContextState } from '../contexts/SimulationContext'
 import type { WithdrawalResult, WithdrawalResultElement } from '@domain/withdrawal'
 import type { OtherIncomeSource } from '@domain/other-income'
-import type { WithdrawalSegment } from './segmented-withdrawal'
-import type { SparplanElement, Sparplan } from './sparplan-utils'
 import type { WithdrawalConfiguration } from './config-storage'
-import type { SimulationResultElement } from './simulate'
 import type { ReadonlyRecord } from '../types'
 import { formatCurrency, formatPercentage, formatNumberGerman } from './currency'
 import { isEmpty } from './array-utils'
 import { EXPORT_ERRORS } from './error-messages'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
+import type { SparplanElement, Sparplan } from '@domain/types/sparplan'
+import type { SimulationResultElement } from '@domain/types/simulation'
 
 /**
  * Utility functions for exporting simulation data in CSV and Markdown formats

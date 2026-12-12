@@ -5,7 +5,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { WithdrawalStrategyComparisonMatrix } from './WithdrawalStrategyComparisonMatrix'
-import type { StrategyComparisonResult } from '../utils/withdrawal-strategy-ranking'
+import type { StrategyComparisonResult } from '@domain/withdrawal-strategy-ranking'
 
 describe('WithdrawalStrategyComparisonMatrix', () => {
   const mockResults: StrategyComparisonResult[] = [

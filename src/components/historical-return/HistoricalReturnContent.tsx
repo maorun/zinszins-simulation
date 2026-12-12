@@ -4,7 +4,7 @@ import { IndexStatistics } from './IndexStatistics'
 import { DataAvailabilityWarning } from './DataAvailabilityWarning'
 import { HistoricalDataPreview } from './HistoricalDataPreview'
 import { IndexSelectionRadioGroup } from './IndexSelectionRadioGroup'
-import type { HistoricalIndex } from '../../utils/historical-data'
+import type { HistoricalIndex } from '@domain/historical-data'
 
 interface HistoricalReturnContentProps {
   nestingLevel: number

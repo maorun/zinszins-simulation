@@ -4,7 +4,7 @@
  */
 
 import type { ExtendedSavedConfiguration } from '../contexts/helpers/config-types'
-import type { SparplanElement } from '../utils/sparplan-utils'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 /**
  * A saved user scenario with metadata

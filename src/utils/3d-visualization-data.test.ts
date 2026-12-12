@@ -5,7 +5,7 @@ import {
   calculateVolatility,
   generateSurfaceGrid,
 } from './3d-visualization-data'
-import type { SimulationResult, SimulationResultElement } from './simulate'
+import type { SimulationResult, SimulationResultElement } from '@domain/types/simulation'
 
 describe('3d-visualization-data', () => {
   describe('prepareThreeDData', () => {

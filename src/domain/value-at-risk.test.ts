@@ -6,7 +6,7 @@ import {
   getVaRDescription,
   getVaRMethodDescription,
   type VaRConfidenceLevel,
-} from './value-at-risk'
+} from '@domain/value-at-risk'
 
 describe('Value at Risk (VaR) Calculations', () => {
   describe('calculateParametricVaR', () => {

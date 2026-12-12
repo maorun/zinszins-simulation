@@ -1,6 +1,6 @@
-import type { RandomReturnConfig } from '../utils/random-returns'
 import { formatPercent } from '../utils/currency'
 import { isEmpty } from '../utils/array-utils'
+import type { RandomReturnConfig } from '@domain/types/returns'
 
 export interface MonteCarloResult {
   scenario: string

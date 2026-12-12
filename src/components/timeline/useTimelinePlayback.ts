@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
-import type { SimulationResult } from '../../utils/simulate'
+import type { SimulationResult } from '@domain/types/simulation'
 
 interface TimelineState {
   currentYear: number

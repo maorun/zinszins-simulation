@@ -1,6 +1,6 @@
-import type { RandomReturnConfig } from '../utils/random-returns'
 import { useSimulation } from '../contexts/useSimulation'
 import MonteCarloAnalysisDisplay from './MonteCarloAnalysisDisplay'
+import type { RandomReturnConfig } from '@domain/types/returns'
 
 const SavingsPhaseMonteCarloAnalysis = () => {
   const { simulationData, averageReturn, standardDeviation, randomSeed } = useSimulation()

@@ -1,8 +1,8 @@
-import type { Sparplan } from '../../utils/sparplan-utils'
 import { getRelationshipTypeLabel, getExpenseTypeLabel } from '@domain/inheritance-tax'
 import { getCareLevelDisplayName, DEFAULT_CARE_LEVELS } from '@domain/care-cost-simulation'
 import { Button } from '../ui/button'
 import { Card } from '../ui/card'
+import type { Sparplan } from '@domain/types/sparplan'
 
 interface EventCardProps {
   sparplan: Sparplan

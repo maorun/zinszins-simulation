@@ -3,7 +3,7 @@ import { SegmentRandomReturnConfig } from './SegmentRandomReturnConfig'
 import { SegmentVariableReturnConfig } from './SegmentVariableReturnConfig'
 import { MultiAssetPortfolioConfiguration } from './MultiAssetPortfolioConfiguration'
 import { createDefaultMultiAssetConfig } from '@domain/multi-asset-portfolio'
-import type { ReturnConfiguration } from '../utils/random-returns'
+import type { ReturnConfiguration } from '@domain/types/returns'
 
 interface SegmentReturnConfigRendererProps {
   segmentId: string

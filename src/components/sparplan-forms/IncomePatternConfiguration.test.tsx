@@ -2,7 +2,7 @@ import { describe, expect, test, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { IncomePatternConfiguration } from './IncomePatternConfiguration'
-import type { IncomePattern } from '../../utils/sparplan-utils'
+import type { IncomePattern } from '@domain/types/sparplan'
 
 describe('IncomePatternConfiguration', () => {
   test('renders with default disabled state', () => {

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import type { VorabpauschaleDetails } from '../utils/simulate'
 import type { CalculationExplanation } from '../components/calculationHelpers'
+import type { VorabpauschaleDetails } from '@domain/types/simulation'
 
 export function useSimulationModals() {
   const [showVorabpauschaleModal, setShowVorabpauschaleModal] = useState(false)

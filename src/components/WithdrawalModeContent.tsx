@@ -4,12 +4,12 @@ import type {
   SegmentedComparisonStrategy,
   WithdrawalReturnMode,
 } from '../utils/config-storage'
-import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
 import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 import { WithdrawalSegmentForm } from './WithdrawalSegmentForm'
 import { ComparisonStrategyConfiguration } from './ComparisonStrategyConfiguration'
 import { SegmentedComparisonConfiguration } from './SegmentedComparisonConfiguration'
 import { SingleStrategyConfigSection } from './SingleStrategyConfigSection'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 interface WithdrawalModeContentProps {
   // Mode flags

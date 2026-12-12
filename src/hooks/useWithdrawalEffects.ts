@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import type { WithdrawalResult } from '@domain/withdrawal'
-import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 interface WithdrawalData {
   startingCapital: number

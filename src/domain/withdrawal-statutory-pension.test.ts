@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { calculateWithdrawal, type CalculateWithdrawalParams } from './withdrawal'
-import type { SparplanElement } from '~/utils/sparplan-utils'
 import { createDefaultStatutoryPensionConfig, type StatutoryPensionConfig } from './statutory-pension'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 // Helper function to create test elements
 function createTestElement(endkapital: number): SparplanElement {

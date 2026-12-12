@@ -1,8 +1,8 @@
 import { Label } from './ui/label'
 import { RadioTileGroup, RadioTile } from './ui/radio-tile'
-import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
 import type { WithdrawalStrategy } from '@domain/withdrawal'
-import { getStrategyDefaults } from '../utils/withdrawal-strategy-defaults'
+import { getStrategyDefaults } from '@domain/withdrawal-strategy-defaults'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 interface SegmentStrategySelectorProps {
   segment: WithdrawalSegment

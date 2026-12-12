@@ -1,5 +1,5 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
-import { calculateParametricVaR, getVaRDescription, type VaRResult } from '../utils/value-at-risk'
+import { calculateParametricVaR, getVaRDescription, type VaRResult } from '@domain/value-at-risk'
 import { formatCurrencyWhole, formatPercentGerman } from '../utils/currency'
 
 interface VaRDisplayProps {

@@ -1,8 +1,8 @@
 import type { WithdrawalResult } from '@domain/withdrawal'
-import type { SparplanElement } from '../utils/sparplan-utils'
 import { useWithdrawalCalculations } from './useWithdrawalCalculations'
 import { useEntnahmeConfigHooks } from './useEntnahmeConfigHooks'
 import { useEntnahmeModalsAndProps } from './useEntnahmeModalsAndProps'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 export function useEntnahmeSimulationData(
   elemente: SparplanElement[],

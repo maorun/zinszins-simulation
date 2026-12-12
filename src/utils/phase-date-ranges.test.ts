@@ -1,7 +1,7 @@
 /// <reference types="@testing-library/jest-dom" />
 import { describe, it, expect } from 'vitest'
 import { calculatePhaseDateRanges } from './phase-date-ranges'
-import type { Sparplan } from './sparplan-utils'
+import type { Sparplan } from '@domain/types/sparplan'
 
 describe('calculatePhaseDateRanges', () => {
   it('should calculate date ranges with savings plans', () => {

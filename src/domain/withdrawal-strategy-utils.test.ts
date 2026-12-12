@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { getStrategyDisplayName } from './withdrawal-strategy-utils'
+import { getStrategyDisplayName } from '@domain/withdrawal-strategy-utils'
 
 describe('getStrategyDisplayName', () => {
   it('returns correct display name for 4prozent', () => {

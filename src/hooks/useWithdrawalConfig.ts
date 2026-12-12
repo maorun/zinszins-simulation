@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react'
 import { useSimulation } from '../contexts/useSimulation'
-import { createDefaultWithdrawalSegment } from '../utils/segmented-withdrawal'
+import { createDefaultWithdrawalSegment } from '@domain/segmented-withdrawal'
 import type {
   WithdrawalReturnMode,
   WithdrawalFormValue,

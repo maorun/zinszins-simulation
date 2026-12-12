@@ -1,7 +1,7 @@
-import type { ExpenseType } from '../../utils/sparplan-utils'
 import type { EventFormValues } from './EventFormFields'
 import { Label } from '../ui/label'
 import { InfoIcon } from './InfoIcon'
+import type { ExpenseType } from '@domain/types/sparplan'
 
 interface ExpenseTypeSelectProps {
   formValues: EventFormValues

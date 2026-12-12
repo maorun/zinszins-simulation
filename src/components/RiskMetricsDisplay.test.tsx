@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { RiskMetricsDisplay } from './RiskMetricsDisplay'
-import type { RiskMetrics } from '../utils/risk-metrics'
+import type { RiskMetrics } from '@domain/risk-metrics'
 
 describe('RiskMetricsDisplay', () => {
   const mockRiskMetrics: RiskMetrics = {

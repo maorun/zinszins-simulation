@@ -2,7 +2,7 @@ import { useCallback } from 'react'
 import { Slider } from '../ui/slider'
 import { Label } from '../ui/label'
 import { useSimulation } from '../../contexts/useSimulation'
-import { convertSparplanToElements } from '../../utils/sparplan-utils'
+import { convertSparplanToElements } from '@domain/sparplan-utils'
 
 const MIN_YEAR = 2024
 const MAX_YEAR = 2100

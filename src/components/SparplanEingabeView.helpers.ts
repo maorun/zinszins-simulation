@@ -1,7 +1,7 @@
 import React from 'react'
-import type { Sparplan } from '../utils/sparplan-utils'
-import type { SimulationAnnualType } from '../utils/simulate'
 import type { SingleFormValue, SparplanFormValue } from './SparplanEingabe.helpers'
+import type { Sparplan } from '@domain/types/sparplan'
+import type { SimulationAnnualType } from '@domain/types/simulation'
 
 /**
  * Helper to compute sparplan form props for SparplanForms component

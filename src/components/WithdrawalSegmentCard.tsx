@@ -1,7 +1,6 @@
 import { Card, CardContent } from './ui/card'
 import { Collapsible, CollapsibleContent } from './ui/collapsible'
 import { Separator } from './ui/separator'
-import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
 import { SegmentCardHeader } from './SegmentCardHeader'
 import { SegmentBasicConfig } from './SegmentBasicConfig'
 import { SegmentStrategySelector } from './SegmentStrategySelector'
@@ -10,6 +9,7 @@ import { SegmentStrategyConfig } from './SegmentStrategyConfig'
 import { SegmentReturnConfiguration } from './SegmentReturnConfiguration'
 import { SegmentInflationConfig } from './SegmentInflationConfig'
 import { SegmentTaxReductionConfig } from './SegmentTaxReductionConfig'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 export type WithdrawalReturnMode = 'fixed' | 'random' | 'variable' | 'multiasset'
 

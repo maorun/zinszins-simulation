@@ -1,5 +1,5 @@
-import type { SparplanElement } from '../utils/sparplan-utils'
-import type { SimulationResult, SimulationResultElement, VorabpauschaleDetails } from '../utils/simulate'
+import type { SparplanElement } from '@domain/types/sparplan'
+import type { SimulationResult, SimulationResultElement, VorabpauschaleDetails } from '@domain/types/simulation'
 
 /**
  * Accumulate an optional numeric field from data into result for a given year

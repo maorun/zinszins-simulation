@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import type { ReturnMode } from '../../../utils/random-returns'
 import type { SavedConfiguration } from '../../../utils/config-storage'
 import type { ExtendedSavedConfiguration } from '../../helpers/config-types'
+import type { ReturnMode } from '@domain/types/returns'
 
 export interface ReturnConfigurationStateConfig {
   initialConfig: SavedConfiguration

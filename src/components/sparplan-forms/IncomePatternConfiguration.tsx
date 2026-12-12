@@ -6,7 +6,7 @@ import { Input } from '../ui/input'
 import { Button } from '../ui/button'
 import { Info } from 'lucide-react'
 import { generateFormId } from '../../utils/unique-id'
-import type { IncomePattern } from '../../utils/sparplan-utils'
+import type { IncomePattern } from '@domain/types/sparplan'
 
 interface IncomePatternConfigurationProps {
   incomePattern?: IncomePattern

@@ -5,10 +5,11 @@
  * This helps users understand which parameters have the most impact on their financial planning.
  */
 
-import { simulate, type SimulationAnnualType } from './simulate'
-import type { SparplanElement } from './sparplan-utils'
-import type { ReturnConfiguration } from './random-returns'
-import { DEFAULT_TAX_RATES } from './business-constants'
+import { simulate } from '@domain/simulate'
+import { DEFAULT_TAX_RATES } from '~/utils/business-constants'
+import type { SimulationAnnualType } from '@domain/types/simulation'
+import type { SparplanElement } from '@domain/types/sparplan'
+import type { ReturnConfiguration } from '@domain/types/returns'
 
 export interface SensitivityParameter {
   name: string

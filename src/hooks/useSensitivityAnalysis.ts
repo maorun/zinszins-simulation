@@ -5,8 +5,8 @@ import {
   SENSITIVITY_PARAMETERS,
   type SensitivityAnalysisConfig,
   type SensitivityResult,
-} from '../utils/sensitivity-analysis'
-import type { ReturnConfiguration } from '../utils/random-returns'
+} from '@domain/sensitivity-analysis'
+import type { ReturnConfiguration } from '@domain/types/returns'
 
 interface AnalysisResults {
   results: Map<string, SensitivityResult[]>

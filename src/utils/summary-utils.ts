@@ -1,8 +1,8 @@
-import type { SimulationResult } from './simulate'
-import type { SparplanElement } from '../utils/sparplan-utils'
 import type { WithdrawalResult } from '@domain/withdrawal'
-import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
-import { getStrategyDisplayName } from './withdrawal-strategy-utils'
+import { getStrategyDisplayName } from '@domain/withdrawal-strategy-utils'
+import type { SimulationResult } from '@domain/types/simulation'
+import type { SparplanElement } from '@domain/types/sparplan'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 export type Summary = {
   startkapital: number

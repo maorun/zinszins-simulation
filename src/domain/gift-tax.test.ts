@@ -1,5 +1,4 @@
 import { describe, it, expect } from 'vitest'
-import type { RelationshipType } from '~/utils/sparplan-utils'
 import {
   calculateGiftTax,
   groupGiftsByPeriod,
@@ -10,6 +9,7 @@ import {
   type Gift,
 } from './gift-tax'
 import { INHERITANCE_TAX_EXEMPTIONS } from './inheritance-tax'
+import type { RelationshipType } from '@domain/types/sparplan'
 
 describe('gift-tax', () => {
   describe('calculateGiftTax', () => {

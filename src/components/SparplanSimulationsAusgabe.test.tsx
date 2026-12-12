@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { vi, describe, it, expect, beforeEach } from 'vitest'
 import { SparplanSimulationsAusgabe } from './SparplanSimulationsAusgabe'
-import type { SparplanElement } from '../utils/sparplan-utils'
+import type { SparplanElement } from '@domain/types/sparplan'
 
 // Mock the simulation context
 const mockUseSimulation = vi.fn()

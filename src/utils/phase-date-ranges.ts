@@ -1,4 +1,4 @@
-import type { Sparplan } from './sparplan-utils'
+import type { Sparplan } from '@domain/types/sparplan'
 
 /**
  * Phase date ranges for financial planning

@@ -4,9 +4,9 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collap
 import { Button } from './ui/button'
 import { ChevronDown } from 'lucide-react'
 import { analyzeTaxBurden, identifyHighTaxYears } from '@domain/tax-burden-analysis'
-import type { SimulationResult } from '../utils/simulate'
 import { useMemo, useState } from 'react'
 import { formatCurrency } from '../utils/currency'
+import type { SimulationResult } from '@domain/types/simulation'
 
 interface TaxBurdenAnalysisCardProps {
   simulationResult: SimulationResult | undefined

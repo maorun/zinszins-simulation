@@ -9,7 +9,7 @@ import {
   HISTORICAL_STRESS_SCENARIOS,
   HYPOTHETICAL_STRESS_SCENARIOS,
   type StressScenario,
-} from './stress-test'
+} from '@domain/stress-test'
 
 describe('Stress Test Functionality', () => {
   describe('HISTORICAL_STRESS_SCENARIOS', () => {

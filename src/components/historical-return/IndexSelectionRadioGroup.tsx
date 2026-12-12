@@ -1,6 +1,6 @@
 import { Label } from '../ui/label'
 import { RadioTileGroup, RadioTile } from '../ui/radio-tile'
-import { HISTORICAL_INDICES } from '../../utils/historical-data'
+import { HISTORICAL_INDICES } from '@domain/historical-data'
 
 interface IndexSelectionRadioGroupProps {
   selectedIndexId: string

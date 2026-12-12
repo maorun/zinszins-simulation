@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
-import { convertSparplanToElements, initialSparplan, type Sparplan } from './sparplan-utils'
-import { SimulationAnnual } from './simulate'
+import { convertSparplanToElements, initialSparplan } from '@domain/sparplan-utils'
+import type { Sparplan } from '@domain/types/sparplan'
+import { SimulationAnnual } from '@domain/types/simulation'
 
 describe('sparplan-utils', () => {
   describe('convertSparplanToElements', () => {

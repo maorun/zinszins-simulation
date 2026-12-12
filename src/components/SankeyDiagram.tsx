@@ -5,8 +5,8 @@ import { SankeyController, Flow } from 'chartjs-chart-sankey'
 import { useMemo, useState } from 'react'
 import { Slider } from './ui/slider'
 import { Label } from './ui/label'
-import type { SimulationResult } from '../utils/simulate'
 import { formatCurrency } from '../utils/currency'
+import type { SimulationResult } from '@domain/types/simulation'
 
 // Register Sankey chart type
 ChartJS.register(SankeyController, Flow)

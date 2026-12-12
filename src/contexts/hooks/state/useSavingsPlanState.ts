@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { convertSparplanToElements, type Sparplan, type SparplanElement } from '../../../utils/sparplan-utils'
-import type { SimulationAnnualType } from '../../../utils/simulate'
+import { convertSparplanToElements } from '@domain/sparplan-utils'
 import type { SavedConfiguration } from '../../../utils/config-storage'
+import type { Sparplan, SparplanElement } from '@domain/types/sparplan'
+import type { SimulationAnnualType } from '@domain/types/simulation'
 
 export interface SavingsPlanStateConfig {
   initialConfig: SavedConfiguration

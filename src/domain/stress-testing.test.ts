@@ -9,7 +9,7 @@ import {
   runStressTests,
   calculateStressTestSummary,
   type StressTestConfiguration,
-} from './stress-testing'
+} from '@domain/stress-testing'
 
 describe('stress-testing', () => {
   describe('getStressTestScenarios', () => {

@@ -2,13 +2,13 @@ import { useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible'
 import { ChevronDown } from 'lucide-react'
-import type { SensitivityAnalysisConfig } from '../utils/sensitivity-analysis'
-import type { ReturnConfiguration } from '../utils/random-returns'
+import type { SensitivityAnalysisConfig } from '@domain/sensitivity-analysis'
 import IntroductionSection from './IntroductionSection'
 import ParameterRankingSection from './ParameterRankingSection'
 import DetailedParameterAnalysis from './DetailedParameterAnalysis'
 import ActionItemsSection from './ActionItemsSection'
 import { useSensitivityAnalysis } from '../hooks/useSensitivityAnalysis'
+import type { ReturnConfiguration } from '@domain/types/returns'
 
 interface SensitivityAnalysisDisplayProps {
   config: SensitivityAnalysisConfig

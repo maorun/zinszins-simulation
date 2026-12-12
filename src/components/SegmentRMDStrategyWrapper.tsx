@@ -1,6 +1,6 @@
-import type { WithdrawalSegment } from '../utils/segmented-withdrawal'
 import { RMDWithdrawalConfiguration } from './rmd-withdrawal/RMDWithdrawalConfiguration'
 import type { RMDConfig } from '@domain/withdrawal'
+import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 interface Props {
   segment: WithdrawalSegment

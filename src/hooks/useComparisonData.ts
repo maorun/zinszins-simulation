@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import type { WithdrawalFormValue } from '../utils/config-storage'
-import { getStrategyDisplayName } from '../utils/withdrawal-strategy-utils'
+import { getStrategyDisplayName } from '@domain/withdrawal-strategy-utils'
 
 // Type for withdrawal array elements
 type WithdrawalArrayElement = {
