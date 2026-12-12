@@ -25,14 +25,7 @@ No open entry.
 
 ## Priority 2
 
-### Cash flow statement
-
-- **Rank:** Feature model. Total 28/40 (use 8, tax 6, harmony 8, safety 6). Effort M. Estimate.
-- **Area:** feature, visualization, planning.
-- **Code:** new file `src/utils/cash-flow.ts`, `src/components/chart/`, `src/utils/chart-data-preparation.ts`.
-- **Problem:** The app shows the capital by year. It shows no view of the money flows: savings, withdrawals, taxes and other income.
-- **Goal:** Build a yearly cash flow table and a chart. Color each category. Show the cumulative amount and mark each year with a negative balance.
-- **Acceptance test:** A unit test checks that the sum of all flows of a year equals the change of the capital of that year. A component test checks that a year with a shortfall has the mark.
+No open entry.
 
 ## Priority 3
 
