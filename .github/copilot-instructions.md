@@ -155,7 +155,7 @@ After making changes, ALWAYS test the complete user workflow:
 - **`src/components/EntnahmeSimulationsAusgabe.tsx`** - Withdrawal phase planning interface
 - **`src/components/Zeitspanne.tsx`** - Time range selection component
 - **`src/components/StickyOverview.tsx`** - Navigation overview component with key metrics
-- **`src/components/DataExport.tsx`** - Comprehensive data export functionality
+- **`src/features/export/DataExport.tsx`** - Comprehensive data export functionality
 - **`src/components/ui/`** - Modern shadcn/ui components (cards, buttons, inputs, etc.)
 
 ### Configuration Files

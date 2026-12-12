@@ -5,10 +5,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, act, waitFor } from '@testing-library/react'
 import { useReportGeneration } from './useReportGeneration'
-import type { SimulationContextState } from '../contexts/SimulationContext'
+import type { SimulationContextState } from '~/contexts/SimulationContext'
 
 // Mock the simulation context
-vi.mock('../contexts/useSimulation', () => ({
+vi.mock('~/contexts/useSimulation', () => ({
   useSimulation: vi.fn(() => ({
     simulationData: {
       results: [
@@ -173,7 +173,7 @@ describe('useReportGeneration', () => {
   })
 
   it('should include withdrawal data if available', async () => {
-    const { useSimulation } = await import('../contexts/useSimulation')
+    const { useSimulation } = await import('~/contexts/useSimulation')
     vi.mocked(useSimulation).mockReturnValueOnce({
       simulationData: { sparplanElements: [] },
       withdrawalResults: {

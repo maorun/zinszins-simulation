@@ -3,7 +3,7 @@ import { useAnalysisConfig } from '../hooks/useAnalysisConfig'
 import { Card, CardContent } from './ui/card'
 
 // Lazy load large components for better initial load performance
-const DataExport = lazy(() => import('./DataExport'))
+const DataExport = lazy(() => import('~/features/export/DataExport'))
 const SimulationModeSelector = lazy(() => import('./SimulationModeSelector'))
 const SensitivityAnalysisDisplay = lazy(() => import('./SensitivityAnalysisDisplay'))
 const PortfolioPerformanceDashboard = lazy(() => import('./PortfolioPerformanceDashboard').then(m => ({ default: m.PortfolioPerformanceDashboard })))

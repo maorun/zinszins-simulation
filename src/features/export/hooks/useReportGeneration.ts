@@ -3,8 +3,8 @@
  */
 
 import { useState, useCallback } from 'react'
-import { useSimulation } from '../contexts/useSimulation'
-import { DEFAULT_REPORT_CONFIG, type ReportConfiguration, type ReportGenerationResult } from '../types/automated-report'
+import { useSimulation } from '~/contexts/useSimulation'
+import { DEFAULT_REPORT_CONFIG, type ReportConfiguration, type ReportGenerationResult } from '~/types/automated-report'
 import {
   loadReportConfig,
   saveReportConfig,

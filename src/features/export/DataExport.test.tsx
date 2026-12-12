@@ -50,19 +50,19 @@ const mockUseReportGeneration = {
   resetConfig: vi.fn(),
 }
 
-vi.mock('../hooks/useParameterExport', () => ({
+vi.mock('./hooks/useParameterExport', () => ({
   useParameterExport: () => mockUseParameterExport,
 }))
 
-vi.mock('../hooks/useDataExport', () => ({
+vi.mock('./hooks/useDataExport', () => ({
   useDataExport: () => mockUseDataExport,
 }))
 
-vi.mock('../hooks/useDataAvailability', () => ({
+vi.mock('./hooks/useDataAvailability', () => ({
   useDataAvailability: () => mockUseDataAvailability,
 }))
 
-vi.mock('../hooks/useReportGeneration', () => ({
+vi.mock('./hooks/useReportGeneration', () => ({
   useReportGeneration: () => mockUseReportGeneration,
 }))
 

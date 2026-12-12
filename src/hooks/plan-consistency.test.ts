@@ -8,7 +8,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
 import { useWithdrawalData } from '../features/withdrawal/hooks/useWithdrawalData'
-import { useDataExport } from './useDataExport'
+import { useDataExport } from '~/features/export/hooks/useDataExport'
 import { exportWithdrawalDataToCSV } from '~/infrastructure/export/data-export'
 import type { SparplanElement } from '@domain/types/sparplan'
 import type { WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
