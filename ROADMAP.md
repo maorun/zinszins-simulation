@@ -43,16 +43,6 @@ No open entry.
 - **Goal:** Build a yearly cash flow table and a chart. Color each category. Show the cumulative amount and mark each year with a negative balance.
 - **Acceptance test:** A unit test checks that the sum of all flows of a year equals the change of the capital of that year. A component test checks that a year with a shortfall has the mark.
 
-### Fix the open Dependabot alerts
-
-- **Rank:** Maintenance model. Total 26/40 (reach 8, safety 9, speed 4, unblocks 5). Effort S. Estimate.
-- **Area:** security, dependencies, tech-debt.
-- **Code:** `package.json`, `package-lock.json`, `renovate.json`.
-- **Problem:** GitHub reports 72 open Dependabot alerts on `master`: 1 critical, 21 high, 36 medium and 14 low. All alerts are for transitive dependencies. The critical alert is for `cross-spawn`. The packages `dompurify` and `react-router` have alerts in the runtime bundle. Renovate changes a transitive version only in the weekly lock file maintenance.
-- **Decision needed:** Choose how to fix a transitive alert: the `overrides` field in `package.json` or a faster Renovate schedule for `vulnerabilityAlerts`.
-- **Goal:** Update the packages with a patched version. Set `vulnerabilityAlerts` in `renovate.json` so that Renovate opens a pull request at once for a new alert. Start with the runtime packages and the critical alert.
-- **Acceptance test:** `npm audit --omit=dev` reports no critical and no high finding. `npm run build`, `npm run lint`, `npm run typecheck` and `npm test` pass. The Dependabot page shows no open critical alert.
-
 ## Priority 3
 
 ### Crypto tax rules

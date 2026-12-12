@@ -1,4 +1,5 @@
 {
   "extends": ["config:recommended", ":automergeAll", "schedule:weekly", ":disableDependencyDashboard"],
-  "lockFileMaintenance": { "enabled": true }
+  "lockFileMaintenance": { "enabled": true },
+  "vulnerabilityAlerts": { "enabled": true, "schedule": ["at any time"] }
 }
