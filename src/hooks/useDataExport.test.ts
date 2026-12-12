@@ -68,7 +68,7 @@ vi.mock('../contexts/useSimulation', () => ({
 }))
 
 // Mock the export utility functions
-vi.mock('../utils/data-export', () => ({
+vi.mock('~/infrastructure/export/data-export', () => ({
   exportSavingsDataToCSV: vi.fn().mockReturnValue('savings,csv,data'),
   exportWithdrawalDataToCSV: vi.fn().mockReturnValue('withdrawal,csv,data'),
   exportDataToMarkdown: vi.fn().mockReturnValue('# Markdown Data'),
@@ -151,7 +151,7 @@ describe('useDataExport', () => {
   })
 
   it('should handle export errors', async () => {
-    const { exportSavingsDataToCSV } = await import('../utils/data-export')
+    const { exportSavingsDataToCSV } = await import('~/infrastructure/export/data-export')
     ;(exportSavingsDataToCSV as any).mockImplementationOnce(() => {
       throw new Error('Export failed')
     })

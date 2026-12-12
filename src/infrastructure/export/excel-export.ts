@@ -11,10 +11,19 @@
  * For future improvements, consider upgrading to xlsx from https://cdn.sheetjs.com when available in npm.
  */
 
-import * as XLSX from '@e965/xlsx'
-import type { SimulationContextState } from '../contexts/SimulationContext'
+import type { WorkBook, WorkSheet } from '@e965/xlsx'
+import type { SimulationContextState } from '~/contexts/SimulationContext'
 import type { SavingsData } from './data-export'
-import { formatNumberGerman, formatPercentageGerman } from './currency'
+import { formatNumberGerman, formatPercentageGerman } from '~/utils/currency'
+
+type XLSXModule = typeof import('@e965/xlsx')
+
+/**
+ * Load the xlsx library on demand, so that the main bundle does not contain it
+ */
+async function loadXLSX(): Promise<XLSXModule> {
+  return await import('@e965/xlsx')
+}
 
 /**
  * Generate summary sheet data
@@ -54,7 +63,7 @@ function generateSparplanRows(elements: SavingsData['sparplanElements']): unknow
 /**
  * Apply German currency format to worksheet columns
  */
-function applyCurrencyFormat(sheet: XLSX.WorkSheet, columns: number[], startRow = 1): void {
+function applyCurrencyFormat(XLSX: XLSXModule, sheet: WorkSheet, columns: number[], startRow = 1): void {
   const range = XLSX.utils.decode_range(sheet['!ref'] || 'A1')
   for (let R = startRow; R <= range.e.r; R++) {
     for (const col of columns) {
@@ -69,7 +78,8 @@ function applyCurrencyFormat(sheet: XLSX.WorkSheet, columns: number[], startRow 
 /**
  * Generate Excel workbook with formulas for savings phase
  */
-export function generateSavingsExcelWithFormulas(savingsData: SavingsData, context: SimulationContextState): XLSX.WorkBook {
+export async function generateSavingsExcelWithFormulas(savingsData: SavingsData, context: SimulationContextState): Promise<WorkBook> {
+  const XLSX = await loadXLSX()
   const wb = XLSX.utils.book_new()
 
   // Sheet 1: Summary
@@ -84,7 +94,7 @@ export function generateSavingsExcelWithFormulas(savingsData: SavingsData, conte
     const wsSparplan = XLSX.utils.aoa_to_sheet([headers, ...rows])
 
     // Format currency columns B and D
-    applyCurrencyFormat(wsSparplan, [1, 3])
+    applyCurrencyFormat(XLSX, wsSparplan, [1, 3])
 
     XLSX.utils.book_append_sheet(wb, wsSparplan, 'Sparpläne')
   }
@@ -95,18 +105,19 @@ export function generateSavingsExcelWithFormulas(savingsData: SavingsData, conte
 /**
  * Download Excel workbook as file
  */
-export function downloadExcelFile(wb: XLSX.WorkBook, filename: string): void {
+export async function downloadExcelFile(wb: WorkBook, filename: string): Promise<void> {
+  const XLSX = await loadXLSX()
   XLSX.writeFile(wb, filename)
 }
 
 /**
  * Export savings data as Excel file with formulas
  */
-export function exportSavingsDataToExcel(savingsData: SavingsData, context: SimulationContextState): void {
+export async function exportSavingsDataToExcel(savingsData: SavingsData, context: SimulationContextState): Promise<void> {
   try {
-    const wb = generateSavingsExcelWithFormulas(savingsData, context)
+    const wb = await generateSavingsExcelWithFormulas(savingsData, context)
     const filename = `Sparphase_${context.startEnd[0]}-${context.startEnd[1]}.xlsx`
-    downloadExcelFile(wb, filename)
+    await downloadExcelFile(wb, filename)
   } catch (error) {
     console.error('Excel export failed:', error)
     throw new Error('Excel-Export fehlgeschlagen')
@@ -183,10 +194,11 @@ function generateWithdrawalYearlyRows(years: WithdrawalDataForExcel['years']): n
 /**
  * Generate Excel workbook with formulas for withdrawal phase
  */
-export function generateWithdrawalExcelWithFormulas(
+export async function generateWithdrawalExcelWithFormulas(
   withdrawalData: WithdrawalDataForExcel,
   context: SimulationContextState,
-): XLSX.WorkBook {
+): Promise<WorkBook> {
+  const XLSX = await loadXLSX()
   const wb = XLSX.utils.book_new()
 
   // Sheet 1: Summary
@@ -201,7 +213,7 @@ export function generateWithdrawalExcelWithFormulas(
     const wsData = XLSX.utils.aoa_to_sheet([headers, ...dataRows])
 
     // Format currency columns B through F
-    applyCurrencyFormat(wsData, [1, 2, 3, 4, 5])
+    applyCurrencyFormat(XLSX, wsData, [1, 2, 3, 4, 5])
 
     XLSX.utils.book_append_sheet(wb, wsData, 'Jahres-Aufschlüsselung')
   }
@@ -212,12 +224,12 @@ export function generateWithdrawalExcelWithFormulas(
 /**
  * Export withdrawal data as Excel file with formulas
  */
-export function exportWithdrawalDataToExcel(withdrawalData: WithdrawalDataForExcel, context: SimulationContextState): void {
+export async function exportWithdrawalDataToExcel(withdrawalData: WithdrawalDataForExcel, context: SimulationContextState): Promise<void> {
   try {
-    const wb = generateWithdrawalExcelWithFormulas(withdrawalData, context)
+    const wb = await generateWithdrawalExcelWithFormulas(withdrawalData, context)
     const [startYear, endYear] = getWithdrawalYearRange(withdrawalData, context)
     const filename = `Entnahmephase_${startYear}-${endYear}.xlsx`
-    downloadExcelFile(wb, filename)
+    await downloadExcelFile(wb, filename)
   } catch (error) {
     console.error('Excel export failed:', error)
     throw new Error('Excel-Export fehlgeschlagen')
@@ -227,30 +239,31 @@ export function exportWithdrawalDataToExcel(withdrawalData: WithdrawalDataForExc
 /**
  * Export complete simulation (savings + withdrawal) as Excel file
  */
-export function exportCompleteDataToExcel(
+export async function exportCompleteDataToExcel(
   savingsData: SavingsData,
   withdrawalData: WithdrawalDataForExcel,
   context: SimulationContextState,
-): void {
+): Promise<void> {
   try {
+    const XLSX = await loadXLSX()
     const wb = XLSX.utils.book_new()
 
     // Add savings sheets
-    const wbSavings = generateSavingsExcelWithFormulas(savingsData, context)
+    const wbSavings = await generateSavingsExcelWithFormulas(savingsData, context)
     wbSavings.SheetNames.forEach(sheetName => {
       const sheet = wbSavings.Sheets[sheetName]
       XLSX.utils.book_append_sheet(wb, sheet, `Sparphase_${sheetName}`)
     })
 
     // Add withdrawal sheets
-    const wbWithdrawal = generateWithdrawalExcelWithFormulas(withdrawalData, context)
+    const wbWithdrawal = await generateWithdrawalExcelWithFormulas(withdrawalData, context)
     wbWithdrawal.SheetNames.forEach(sheetName => {
       const sheet = wbWithdrawal.Sheets[sheetName]
       XLSX.utils.book_append_sheet(wb, sheet, `Entnahme_${sheetName}`)
     })
 
     const filename = `Komplett_${context.startEnd[0]}-${context.endOfLife}.xlsx`
-    downloadExcelFile(wb, filename)
+    await downloadExcelFile(wb, filename)
   } catch (error) {
     console.error('Excel export failed:', error)
     throw new Error('Excel-Export fehlgeschlagen')

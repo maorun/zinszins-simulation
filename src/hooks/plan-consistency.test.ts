@@ -9,7 +9,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
 import { useWithdrawalData } from './useWithdrawalData'
 import { useDataExport } from './useDataExport'
-import { exportWithdrawalDataToCSV } from '../utils/data-export'
+import { exportWithdrawalDataToCSV } from '~/infrastructure/export/data-export'
 import type { SparplanElement } from '@domain/types/sparplan'
 import type { WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
 import type { WithdrawalResult } from '@domain/withdrawal'
@@ -20,7 +20,7 @@ vi.mock('../contexts/useSimulation', () => ({
   useSimulation: () => mocks.context,
 }))
 
-vi.mock('../utils/data-export', () => ({
+vi.mock('~/infrastructure/export/data-export', () => ({
   exportSavingsDataToCSV: vi.fn().mockReturnValue(''),
   exportWithdrawalDataToCSV: vi.fn().mockReturnValue(''),
   exportDataToMarkdown: vi.fn().mockReturnValue(''),

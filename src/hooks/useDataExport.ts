@@ -13,18 +13,18 @@ import {
   copyTextToClipboard,
   type ExportData,
   type SavingsData,
-} from '../utils/data-export'
+} from '~/infrastructure/export/data-export'
 import {
   exportSavingsDataToExcel,
   exportWithdrawalDataToExcel,
   exportCompleteDataToExcel,
-} from '../utils/excel-export'
+} from '~/infrastructure/export/excel-export'
 import {
   exportSavingsDataToPDF,
   exportWithdrawalDataToPDF,
   exportAllDataToPDF,
   downloadPDFBlob,
-} from '../utils/pdf-export'
+} from '~/infrastructure/export/pdf-export'
 import { EXPORT_ERRORS } from '../utils/error-messages'
 
 export interface DataExportState {
@@ -337,7 +337,7 @@ async function performSavingsExcelExport(context: SimulationContextState, update
       throw new Error(EXPORT_ERRORS.NO_SAVINGS_DATA_WITH_INSTRUCTION)
     }
 
-    exportSavingsDataToExcel(context.simulationData, context)
+    await exportSavingsDataToExcel(context.simulationData, context)
     setResultStateHelper(updateState, true, 'excel')
     return true
   } catch (error) {
@@ -360,7 +360,7 @@ async function performWithdrawalExcelExport(context: SimulationContextState, upd
       throw new Error(EXPORT_ERRORS.NO_WITHDRAWAL_DATA)
     }
 
-    exportWithdrawalDataToExcel(withdrawalData, context)
+    await exportWithdrawalDataToExcel(withdrawalData, context)
     setResultStateHelper(updateState, true, 'excel')
     return true
   } catch (error) {
@@ -387,7 +387,7 @@ async function performAllDataExcelExport(context: SimulationContextState, update
       throw new Error(EXPORT_ERRORS.NO_WITHDRAWAL_DATA)
     }
 
-    exportCompleteDataToExcel(context.simulationData, withdrawalData, context)
+    await exportCompleteDataToExcel(context.simulationData, withdrawalData, context)
     setResultStateHelper(updateState, true, 'excel')
     return true
   } catch (error) {
@@ -413,7 +413,7 @@ async function performSavingsPDFExport(context: SimulationContextState, updateSt
       context,
     }
 
-    const pdfBlob = exportSavingsDataToPDF(exportData)
+    const pdfBlob = await exportSavingsDataToPDF(exportData)
     const dateStr = new Date().toISOString().slice(0, 10)
     const filename = `sparphase_${context.startEnd[0]}-${context.startEnd[1]}_${dateStr}.pdf`
 
@@ -445,7 +445,7 @@ async function performWithdrawalPDFExport(context: SimulationContextState, updat
       context,
     }
 
-    const pdfBlob = exportWithdrawalDataToPDF(exportData)
+    const pdfBlob = await exportWithdrawalDataToPDF(exportData)
     const startYear = context.startEnd[0]
     const endYear = context.endOfLife
     const dateStr = new Date().toISOString().slice(0, 10)
@@ -484,7 +484,7 @@ async function performAllDataPDFExport(context: SimulationContextState, updateSt
       context,
     }
 
-    const pdfBlob = exportAllDataToPDF(exportData)
+    const pdfBlob = await exportAllDataToPDF(exportData)
     const dateStr = new Date().toISOString().slice(0, 10)
     const filename = `simulation_komplett_${context.startEnd[0]}-${context.endOfLife}_${dateStr}.pdf`
 

@@ -35,7 +35,7 @@ vi.mock('../contexts/useSimulation', () => ({
 }))
 
 // Mock the report generation service
-vi.mock('../services/report-generation', () => ({
+vi.mock('~/infrastructure/export/report-generation', () => ({
   generateAndDownloadReport: vi.fn(async () => ({
     success: true,
     generatedAt: new Date().toISOString(),
@@ -129,7 +129,7 @@ describe('useReportGeneration', () => {
 
   it('should handle report generation errors', async () => {
     const { result } = renderHook(() => useReportGeneration())
-    const { generateAndDownloadReport } = await import('../services/report-generation')
+    const { generateAndDownloadReport } = await import('~/infrastructure/export/report-generation')
 
     vi.mocked(generateAndDownloadReport).mockRejectedValueOnce(new Error('Test error'))
 

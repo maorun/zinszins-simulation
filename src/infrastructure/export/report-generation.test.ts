@@ -11,20 +11,20 @@ import {
   generateAndDownloadReport,
   type ReportData,
 } from './report-generation'
-import type { SimulationContextState } from '../contexts/SimulationContext'
-import { DEFAULT_REPORT_CONFIG, type ReportConfiguration } from '../types/automated-report'
+import type { SimulationContextState } from '~/contexts/SimulationContext'
+import { DEFAULT_REPORT_CONFIG, type ReportConfiguration } from '~/types/automated-report'
 import type { SimulationResultElement } from '@domain/types/simulation'
 
 // Mock the utility functions
-vi.mock('../utils/data-export', () => ({
+vi.mock('./data-export', () => ({
   downloadTextAsFile: vi.fn(),
 }))
 
-vi.mock('../utils/excel-export', () => ({
+vi.mock('./excel-export', () => ({
   exportSavingsDataToExcel: vi.fn(),
 }))
 
-vi.mock('../utils/pdf-export', () => ({
+vi.mock('./pdf-export', () => ({
   exportSavingsDataToPDF: vi.fn(() => new Blob(['pdf'], { type: 'application/pdf' })),
   exportWithdrawalDataToPDF: vi.fn(() => new Blob(['pdf'], { type: 'application/pdf' })),
   exportAllDataToPDF: vi.fn(() => new Blob(['pdf'], { type: 'application/pdf' })),
@@ -310,7 +310,7 @@ describe('report-generation', () => {
     })
 
     it('should handle errors gracefully', async () => {
-      const { downloadTextAsFile } = await import('../utils/data-export')
+      const { downloadTextAsFile } = await import('./data-export')
       vi.mocked(downloadTextAsFile).mockImplementation(() => {
         throw new Error('Test error')
       })

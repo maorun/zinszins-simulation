@@ -2,18 +2,18 @@
  * Service for generating automated reports from simulation data
  */
 
-import type { SimulationContextState } from '../contexts/SimulationContext'
-import type { ReportConfiguration, ReportContentSelection, ReportGenerationResult } from '../types/automated-report'
+import type { SimulationContextState } from '~/contexts/SimulationContext'
+import type { ReportConfiguration, ReportContentSelection, ReportGenerationResult } from '~/types/automated-report'
 import type { WithdrawalResult } from '@domain/withdrawal'
-import { formatCurrency, formatPercentage, formatNumberGerman } from '../utils/currency'
-import { exportSavingsDataToExcel } from '../utils/excel-export'
+import { formatCurrency, formatPercentage, formatNumberGerman } from '~/utils/currency'
+import { exportSavingsDataToExcel } from './excel-export'
 import {
   exportSavingsDataToPDF,
   exportWithdrawalDataToPDF,
   exportAllDataToPDF,
   downloadPDFBlob,
-} from '../utils/pdf-export'
-import { downloadTextAsFile, type ExportData } from '../utils/data-export'
+} from './pdf-export'
+import { downloadTextAsFile, type ExportData } from './data-export'
 import type { SimulationResultElement } from '@domain/types/simulation'
 
 /**
@@ -403,21 +403,21 @@ function generateMarkdownReport(
 /**
  * Generates and downloads PDF report
  */
-function generatePDFReport(
+async function generatePDFReport(
   data: ReportData,
   config: ReportConfiguration,
   filenameBase: string,
   timestamp: string,
-): ReportGenerationResult {
+): Promise<ReportGenerationResult> {
   const exportData = createExportData(data)
 
   let pdfBlob: Blob
   if (config.content.savingsBreakdown && config.content.withdrawalProjections && data.withdrawalData) {
-    pdfBlob = exportAllDataToPDF(exportData)
+    pdfBlob = await exportAllDataToPDF(exportData)
   } else if (config.content.withdrawalProjections && data.withdrawalData) {
-    pdfBlob = exportWithdrawalDataToPDF(exportData)
+    pdfBlob = await exportWithdrawalDataToPDF(exportData)
   } else {
-    pdfBlob = exportSavingsDataToPDF(exportData)
+    pdfBlob = await exportSavingsDataToPDF(exportData)
   }
 
   downloadPDFBlob(pdfBlob, `${filenameBase}.pdf`)
@@ -433,16 +433,16 @@ function generatePDFReport(
 /**
  * Generates and downloads Excel report
  */
-function generateExcelReport(
+async function generateExcelReport(
   data: ReportData,
   filenameBase: string,
   timestamp: string,
-): ReportGenerationResult {
+): Promise<ReportGenerationResult> {
   const exportData = createExportData(data)
 
   // Excel export only supports savings data with the current API
   if (exportData.savingsData) {
-    exportSavingsDataToExcel(exportData.savingsData, data.context)
+    await exportSavingsDataToExcel(exportData.savingsData, data.context)
   }
 
   return {
@@ -470,11 +470,11 @@ export async function generateAndDownloadReport(
     }
 
     if (config.format === 'pdf') {
-      return generatePDFReport(data, config, filenameBase, timestamp)
+      return await generatePDFReport(data, config, filenameBase, timestamp)
     }
 
     if (config.format === 'excel') {
-      return generateExcelReport(data, filenameBase, timestamp)
+      return await generateExcelReport(data, filenameBase, timestamp)
     }
 
     return {

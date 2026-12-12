@@ -83,15 +83,6 @@ No open entry.
 - **Goal:** Add a CI job that runs `npm run test:coverage`. Set a minimum threshold in `vitest.config.ts` that equals the current value.
 - **Acceptance test:** A pull request that removes a test file and lowers the coverage below the threshold fails the CI job.
 
-### Architecture step 11: Move the export code into `src/infrastructure/export/`
-
-- **Rank:** Maintenance model. Total 21/40 (reach 5, safety 5, speed 4, unblocks 4). Effort S. Estimate.
-- **Area:** architecture, performance, tech-debt.
-- **Code:** `src/utils/pdf-export.ts`, `src/utils/excel-export.ts`, `src/utils/data-export.ts`, `src/utils/parameter-export.ts`, `src/services/report-generation.ts`, `src/components/DataExport.tsx`.
-- **Problem:** `jspdf` and `@e965/xlsx` are large. The main bundle loads them, also when the user does not export.
-- **Goal:** Move the files to `src/infrastructure/export/`. Load `jspdf` and `@e965/xlsx` with `await import(...)` inside the export function.
-- **Acceptance test:** `npm run build` shows `jspdf` and `xlsx` in separate chunks. A test exports a PDF and an Excel file and checks that the function returns data.
-
 ### Architecture step 12: Feature folders for the components
 
 - **Rank:** Maintenance model. Total 21/40 (reach 8, safety 2, speed 7, unblocks 4). Effort L. Estimate.
