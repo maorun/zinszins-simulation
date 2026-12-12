@@ -10,7 +10,7 @@ import {
 import { WithdrawalYearCard } from './WithdrawalYearCard'
 import { WithdrawalStrategySummary } from './WithdrawalStrategySummary'
 import { formatDuration } from '../../utils/duration-formatter'
-import { PensionGapAnalysis } from '../../components/PensionGapAnalysis'
+import { PensionGapAnalysis } from '~/features/pension'
 import { calculatePensionGapFromWithdrawal } from '../../utils/pension-gap-converter'
 import { createDefaultRetirementLifestyleConfig } from '@domain/pension-gap-analysis'
 

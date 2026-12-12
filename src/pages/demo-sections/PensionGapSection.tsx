@@ -1,7 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card';
 import { Input } from '../../components/ui/input';
 import { Label } from '../../components/ui/label';
-import { PensionGapKPI } from '../../components/PensionGapKPI';
+import { PensionGapKPI } from '~/features/pension';
 
 interface PensionGapSectionProps {
   desiredMonthlyIncome: number;
