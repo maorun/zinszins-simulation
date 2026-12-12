@@ -1,6 +1,6 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest'
-import { SimulationProvider } from '../contexts/SimulationContext'
+import { SimulationProvider } from '../../contexts/SimulationContext'
 import SavingsPlan from './SavingsPlan'
 import type { SavedConfiguration } from '~/infrastructure/storage/config-storage'
 

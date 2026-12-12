@@ -1,4 +1,4 @@
-import { CollapsibleCardHeader } from './ui/collapsible-card'
+import { CollapsibleCardHeader } from '../../components/ui/collapsible-card'
 
 /**
  * Collapsible header for SavedSparplansList

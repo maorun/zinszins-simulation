@@ -1,10 +1,10 @@
-import { Card, CardHeader, CardTitle, CardContent } from './ui/card'
-import { Button } from './ui/button'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible'
+import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/card'
+import { Button } from '../../components/ui/button'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../../components/ui/collapsible'
 import { ChevronDown } from 'lucide-react'
 import { SparplanSimulationsAusgabe } from './SparplanSimulationsAusgabe'
-import { useSimulation } from '../contexts/useSimulation'
-import { useNestingLevel } from '../lib/nesting-utils'
+import { useSimulation } from '../../contexts/useSimulation'
+import { useNestingLevel } from '../../lib/nesting-utils'
 
 const SavingsPlanSimulation = () => {
   const { simulationData } = useSimulation()

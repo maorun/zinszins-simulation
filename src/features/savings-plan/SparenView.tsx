@@ -1,12 +1,12 @@
 import { useMemo } from 'react'
 import SavingsPlan from './SavingsPlan'
-import { EmergencyFundSection } from './emergency-fund/EmergencyFundSection'
-import { ScenarioManagement } from './ScenarioManagement'
-import { MilestoneTrackerCard } from './MilestoneTrackerCard'
-import { CustomGoalTrackerCard } from './CustomGoalTrackerCard'
-import { useCurrentConfiguration } from '../hooks/useCurrentConfiguration'
-import { useLoadSavedScenario } from '../hooks/useLoadSavedScenario'
-import { useSimulation } from '../contexts/useSimulation'
+import { EmergencyFundSection } from '../../components/emergency-fund/EmergencyFundSection'
+import { ScenarioManagement } from '../../components/ScenarioManagement'
+import { MilestoneTrackerCard } from '../../components/MilestoneTrackerCard'
+import { CustomGoalTrackerCard } from '../../components/CustomGoalTrackerCard'
+import { useCurrentConfiguration } from '../../hooks/useCurrentConfiguration'
+import { useLoadSavedScenario } from '../../hooks/useLoadSavedScenario'
+import { useSimulation } from '../../contexts/useSimulation'
 
 /**
  * Sparen View - Core savings functionality

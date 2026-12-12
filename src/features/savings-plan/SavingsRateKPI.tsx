@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-import { Progress } from './ui/progress';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card';
+import { Progress } from '../../components/ui/progress';
 import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
-import { calculateSavingsRate, evaluateSavingsRate, getSavingsRateColor } from '../utils/kpi-calculations';
-import { generateFormId } from '../utils/unique-id';
+import { calculateSavingsRate, evaluateSavingsRate, getSavingsRateColor } from '../../utils/kpi-calculations';
+import { generateFormId } from '../../utils/unique-id';
 
 interface SavingsRateKPIProps {
   monthlySavings: number;

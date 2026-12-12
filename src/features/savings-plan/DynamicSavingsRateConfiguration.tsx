@@ -6,15 +6,15 @@
  */
 
 import { useMemo } from 'react'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card'
-import { Label } from './ui/label'
-import { Switch } from './ui/switch'
-import { Input } from './ui/input'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card'
+import { Label } from '../../components/ui/label'
+import { Switch } from '../../components/ui/switch'
+import { Input } from '../../components/ui/input'
 import {
   validateDynamicSavingsConfig,
   type DynamicSavingsRateConfig,
 } from '@domain/dynamic-savings-rate'
-import { generateFormId } from '../utils/unique-id'
+import { generateFormId } from '../../utils/unique-id'
 import { TrendingUp, AlertCircle } from 'lucide-react'
 
 interface DynamicSavingsRateConfigurationProps {

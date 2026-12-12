@@ -1,10 +1,10 @@
 import { SparplanEingabe } from './SparplanEingabe'
 import { SparplanSimulationsAusgabe } from './SparplanSimulationsAusgabe'
-import RiskAssessment from './RiskAssessment'
-import ReturnConfiguration from './ReturnConfiguration'
-import { useSimulation } from '../contexts/useSimulation'
+import RiskAssessment from '../../components/RiskAssessment'
+import ReturnConfiguration from '../../components/ReturnConfiguration'
+import { useSimulation } from '../../contexts/useSimulation'
 import { convertSparplanToElements } from '@domain/sparplan-utils'
-import { CollapsibleCard, CollapsibleCardContent, CollapsibleCardHeader } from './ui/collapsible-card'
+import { CollapsibleCard, CollapsibleCardContent, CollapsibleCardHeader } from '../../components/ui/collapsible-card'
 
 const SavingsPlan = () => {
   const { setSparplan, sparplan, startEnd, simulationAnnual, setSparplanElemente, simulationData } = useSimulation()

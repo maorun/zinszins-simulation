@@ -1,5 +1,5 @@
-import { useSimulation } from '../contexts/useSimulation'
-import MonteCarloAnalysisDisplay from './MonteCarloAnalysisDisplay'
+import { useSimulation } from '../../contexts/useSimulation'
+import MonteCarloAnalysisDisplay from '../../components/MonteCarloAnalysisDisplay'
 import type { RandomReturnConfig } from '@domain/types/returns'
 
 const SavingsPhaseMonteCarloAnalysis = () => {

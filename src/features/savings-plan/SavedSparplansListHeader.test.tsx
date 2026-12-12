@@ -2,7 +2,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import { SavedSparplansListHeader } from './SavedSparplansListHeader'
-import { Collapsible } from './ui/collapsible'
+import { Collapsible } from '../../components/ui/collapsible'
 
 describe('SavedSparplansListHeader', () => {
   it('should render header with correct title', () => {

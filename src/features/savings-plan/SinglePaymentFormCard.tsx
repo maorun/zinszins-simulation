@@ -2,10 +2,10 @@ import type { ChangeEvent } from 'react'
 import { type SingleFormValue } from './SparplanEingabe.helpers'
 import { SinglePaymentFormFields } from './sparplan-forms/SinglePaymentFormFields'
 import { CostFactorFields } from './sparplan-forms/CostFactorFields'
-import { Button } from './ui/button'
-import { Card, CardContent } from './ui/card'
-import { Collapsible, CollapsibleContent } from './ui/collapsible'
-import { CollapsibleCardHeader } from './ui/collapsible-card'
+import { Button } from '../../components/ui/button'
+import { Card, CardContent } from '../../components/ui/card'
+import { Collapsible, CollapsibleContent } from '../../components/ui/collapsible'
+import { CollapsibleCardHeader } from '../../components/ui/collapsible-card'
 
 interface SinglePaymentFormCardProps {
   isOpen: boolean
