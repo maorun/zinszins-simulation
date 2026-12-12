@@ -28,7 +28,7 @@ vi.mock('../contexts/useSimulation', () => ({
 }))
 
 // Mock the withdrawal config hook
-vi.mock('../hooks/useWithdrawalConfig', () => ({
+vi.mock('~/features/withdrawal', () => ({
   useWithdrawalConfig: vi.fn(() => ({
     currentConfig: {
       formValue: {

@@ -1,6 +1,6 @@
 import { Tabs, TabsList, TabsTrigger, TabsContent } from './ui/tabs'
 import { SparenView } from './SparenView'
-import { EntnahmeView } from './EntnahmeView'
+import { EntnahmeView } from '~/features/withdrawal'
 import { SonstigesView } from './SonstigesView'
 import type { FinancialScenario } from '../data/scenarios'
 import type { SensitivityAnalysisConfig } from '@domain/sensitivity-analysis'

@@ -3,7 +3,7 @@ import { Card, CardContent } from './ui/card'
 import { Collapsible, CollapsibleContent } from './ui/collapsible'
 import { CollapsibleCardHeader } from './ui/collapsible-card'
 import { useSimulation } from '../contexts/useSimulation'
-import { useWithdrawalConfig } from '../hooks/useWithdrawalConfig'
+import { useWithdrawalConfig } from '~/features/withdrawal'
 import { formatCurrency } from '../utils/currency'
 import {
   calculateInsuranceCostSummary,

@@ -7,7 +7,7 @@
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
-import { useWithdrawalData } from './useWithdrawalData'
+import { useWithdrawalData } from '../features/withdrawal/hooks/useWithdrawalData'
 import { useDataExport } from './useDataExport'
 import { exportWithdrawalDataToCSV } from '~/infrastructure/export/data-export'
 import type { SparplanElement } from '@domain/types/sparplan'
