@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card'
-import { Label } from '../ui/label'
-import { Switch } from '../ui/switch'
-import { Input } from '../ui/input'
-import { Button } from '../ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../components/ui/card'
+import { Label } from '../../../components/ui/label'
+import { Switch } from '../../../components/ui/switch'
+import { Input } from '../../../components/ui/input'
+import { Button } from '../../../components/ui/button'
 import { Info } from 'lucide-react'
-import { generateFormId } from '../../utils/unique-id'
+import { generateFormId } from '../../../utils/unique-id'
 import type { IncomePattern } from '@domain/types/sparplan'
 
 interface IncomePatternConfigurationProps {

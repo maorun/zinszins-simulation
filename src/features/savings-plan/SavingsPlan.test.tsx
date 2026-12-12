@@ -2,7 +2,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import SavingsPlan from './SavingsPlan'
-import { SimulationProvider } from '../contexts/SimulationContext'
+import { SimulationProvider } from '../../contexts/SimulationContext'
 
 describe('SavingsPlan', () => {
   it('renders the savings plan section', () => {

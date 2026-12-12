@@ -1,5 +1,5 @@
 import { Tabs, TabsList, TabsTrigger, TabsContent } from './ui/tabs'
-import SavingsPlan from './SavingsPlan'
+import { SavingsPlan } from '~/features/savings-plan'
 import { WithdrawalPlan } from '~/features/withdrawal'
 
 interface SimulationModeSelectorProps {

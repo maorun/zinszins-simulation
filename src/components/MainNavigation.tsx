@@ -1,5 +1,5 @@
 import { Tabs, TabsList, TabsTrigger, TabsContent } from './ui/tabs'
-import { SparenView } from './SparenView'
+import { SparenView } from '~/features/savings-plan'
 import { EntnahmeView } from '~/features/withdrawal'
 import { SonstigesView } from './SonstigesView'
 import type { FinancialScenario } from '../data/scenarios'

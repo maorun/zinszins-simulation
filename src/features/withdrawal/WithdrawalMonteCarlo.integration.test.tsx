@@ -4,7 +4,7 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { SimulationProvider } from '../../contexts/SimulationContext'
 import WithdrawalPlan from './WithdrawalPlan'
 import MonteCarloAnalysis from '../../components/MonteCarloAnalysis'
-import SavingsPhaseMonteCarloAnalysis from '../../components/SavingsPhaseMonteCarloAnalysis'
+import { SavingsPhaseMonteCarloAnalysis } from '~/features/savings-plan'
 import WithdrawalPhaseMonteCarloAnalysis from './WithdrawalPhaseMonteCarloAnalysis'
 
 describe('Withdrawal and Monte Carlo Integration Tests', () => {

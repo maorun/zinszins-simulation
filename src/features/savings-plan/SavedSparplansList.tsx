@@ -3,8 +3,8 @@ import type { SingleFormValue, SparplanFormValue } from './SparplanEingabe.helpe
 import { SavedSparplansListHeader } from './SavedSparplansListHeader'
 import { SavedSparplansListDescription } from './SavedSparplansListDescription'
 import { SavedSparplansListContent } from './SavedSparplansListContent'
-import { Card, CardContent } from './ui/card'
-import { Collapsible, CollapsibleContent } from './ui/collapsible'
+import { Card, CardContent } from '../../components/ui/card'
+import { Collapsible, CollapsibleContent } from '../../components/ui/collapsible'
 import type { Sparplan } from '@domain/types/sparplan'
 import type { SimulationAnnualType } from '@domain/types/simulation'
 

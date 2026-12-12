@@ -1,10 +1,10 @@
 import { render, screen } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
 import SavingsPhaseMonteCarloAnalysis from './SavingsPhaseMonteCarloAnalysis'
-import { SimulationProvider } from '../contexts/SimulationContext'
+import { SimulationProvider } from '../../contexts/SimulationContext'
 
 // Mock the useSimulation hook
-vi.mock('../contexts/useSimulation', () => ({
+vi.mock('../../contexts/useSimulation', () => ({
   useSimulation: () => ({
     simulationData: {
       sparplanElements: [],

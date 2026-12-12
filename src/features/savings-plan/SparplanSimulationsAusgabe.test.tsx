@@ -5,7 +5,7 @@ import type { SparplanElement } from '@domain/types/sparplan'
 
 // Mock the simulation context
 const mockUseSimulation = vi.fn()
-vi.mock('../contexts/useSimulation', () => ({
+vi.mock('../../contexts/useSimulation', () => ({
   useSimulation: () => mockUseSimulation(),
 }))
 
