@@ -1,9 +1,9 @@
 import { formatCurrency } from '../../utils/currency'
 import type { WithdrawalResult } from '@domain/withdrawal'
 import type { WithdrawalFormValue, ComparisonStrategy } from '~/infrastructure/storage/config-storage'
-import { useComparisonData } from '../../hooks/useComparisonData'
-import { ComparisonMetrics } from '../../components/ComparisonMetrics'
-import { ComparisonTable } from '../../components/ComparisonTable'
+import { useComparisonData } from '../comparison/hooks/useComparisonData'
+import { ComparisonMetrics } from '../comparison/ComparisonMetrics'
+import { ComparisonTable } from '../comparison/ComparisonTable'
 
 // Type for comparison results
 type ComparisonResult = {

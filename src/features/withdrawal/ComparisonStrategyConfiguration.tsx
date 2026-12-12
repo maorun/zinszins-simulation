@@ -1,6 +1,6 @@
 import type { ComparisonStrategy, WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
-import { BaseStrategyConfiguration } from '../../components/comparison/BaseStrategyConfiguration'
-import { ComparisonStrategyCard } from '../../components/comparison/ComparisonStrategyCard'
+import { BaseStrategyConfiguration } from '../comparison/strategy/BaseStrategyConfiguration'
+import { ComparisonStrategyCard } from '../comparison/strategy/ComparisonStrategyCard'
 
 interface ComparisonStrategyConfigurationProps {
   formValue: WithdrawalFormValue

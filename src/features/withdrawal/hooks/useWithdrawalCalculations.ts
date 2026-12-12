@@ -3,8 +3,8 @@ import type { WithdrawalConfiguration } from '~/infrastructure/storage/config-st
 import { useSimulation } from '~/contexts/useSimulation'
 import { convertCoupleToLegacyConfig } from '@domain/engine/withdrawal-params'
 import { useWithdrawalData } from './useWithdrawalData'
-import { useComparisonResults } from '~/hooks/useComparisonResults'
-import { useSegmentedComparisonResults } from '~/hooks/useSegmentedComparisonResults'
+import { useComparisonResults } from '~/features/comparison/hooks/useComparisonResults'
+import { useSegmentedComparisonResults } from '~/features/comparison/hooks/useSegmentedComparisonResults'
 import type { SparplanElement } from '@domain/types/sparplan'
 
 export function useWithdrawalCalculations(

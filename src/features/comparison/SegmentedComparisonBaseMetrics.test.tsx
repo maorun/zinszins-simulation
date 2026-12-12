@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { SegmentedComparisonBaseMetrics } from './SegmentedComparisonBaseMetrics'
 
 // Mock currency formatting
-vi.mock('../utils/currency', () => ({
+vi.mock('../../utils/currency', () => ({
   formatCurrency: (amount: number) => `${amount.toLocaleString('de-DE')} €`,
 }))
 

@@ -2,11 +2,11 @@ import { describe, it, expect, vi } from 'vitest'
 import { renderHook } from '@testing-library/react'
 import { useComparisonResults } from './useComparisonResults'
 import type { WithdrawalConfiguration, ComparisonStrategy } from '~/infrastructure/storage/config-storage'
-import type { WithdrawalData } from '../features/withdrawal/hooks/useWithdrawalCalculations.types'
+import type { WithdrawalData } from '../../withdrawal/hooks/useWithdrawalCalculations.types'
 import type { SparplanElement } from '@domain/types/sparplan'
 
 // Mock the simulation context
-vi.mock('../contexts/useSimulation', () => ({
+vi.mock('../../../contexts/useSimulation', () => ({
   useSimulation: vi.fn(() => ({
     steuerReduzierenEndkapitalEntspharphase: false,
     grundfreibetragAktiv: false,

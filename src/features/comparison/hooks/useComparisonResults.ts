@@ -1,9 +1,9 @@
 import { useMemo } from 'react'
 import type { StatutoryPensionConfig } from '@domain/statutory-pension'
 import type { WithdrawalConfiguration, ComparisonStrategy } from '~/infrastructure/storage/config-storage'
-import { useSimulation } from '../contexts/useSimulation'
+import { useSimulation } from '../../../contexts/useSimulation'
 import { calculateComparisonStrategy } from '@domain/engine/comparison'
-import type { WithdrawalData, CalculateComparisonStrategyParams } from '../features/withdrawal/hooks/useWithdrawalCalculations.types'
+import type { WithdrawalData, CalculateComparisonStrategyParams } from '../../withdrawal/hooks/useWithdrawalCalculations.types'
 import { getEffectiveLifeExpectancyTable } from '@domain/engine/withdrawal-params'
 import type { SparplanElement } from '@domain/types/sparplan'
 

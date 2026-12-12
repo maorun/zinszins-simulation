@@ -16,12 +16,12 @@ import {
   Legend,
   type ChartOptions,
 } from 'chart.js'
-import { formatCurrency } from '../utils/currency'
+import { formatCurrency } from '../../utils/currency'
 import type {
   CapitalGrowthComparison,
   ScenarioSimulationResult,
   ComparisonScenario,
-} from '../types/capital-growth-comparison'
+} from '../../types/capital-growth-comparison'
 
 // Register Chart.js components
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend)

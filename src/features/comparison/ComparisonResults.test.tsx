@@ -6,7 +6,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { ComparisonResults } from './ComparisonResults'
-import type { CapitalGrowthComparison } from '../types/capital-growth-comparison'
+import type { CapitalGrowthComparison } from '../../types/capital-growth-comparison'
 
 // Helper to create a test comparison with results
 function createTestComparison(scenarioCount = 3): CapitalGrowthComparison {

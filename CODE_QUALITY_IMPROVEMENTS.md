@@ -16,12 +16,12 @@ All improvements follow the principle of **minimal, surgical changes** focused o
 
 - `src/utils/config-mappers.ts` - Centralized configuration mapping utilities
 - `src/utils/config-mappers.test.ts` - Comprehensive test coverage (8 tests)
-- `src/components/ComparisonScenarioCard.tsx` - Reusable scenario card component
-- `src/components/ComparisonResults.tsx` - Results display component
+- `src/features/comparison/ComparisonScenarioCard.tsx` - Reusable scenario card component
+- `src/features/comparison/ComparisonResults.tsx` - Results display component
 
 **Files Modified:**
 
-- `src/components/CapitalGrowthScenarioComparison.tsx` - Refactored to use extracted components
+- `src/features/comparison/CapitalGrowthScenarioComparison.tsx` - Refactored to use extracted components
 
 **Improvements:**
 
@@ -80,7 +80,7 @@ All improvements follow the principle of **minimal, surgical changes** focused o
 
 - `src/utils/capital-growth-comparison.ts` - Refactored complex aggregation and simulation functions
 - `src/services/report-generation.ts` - Extracted report section builders and format handlers
-- `src/components/ScenarioComparisonChart.tsx` - Separated chart configuration into helper functions
+- `src/features/comparison/ScenarioComparisonChart.tsx` - Separated chart configuration into helper functions
 - `src/hooks/useReportGeneration.ts` - Extracted data preparation and error handling logic
 
 **Improvements:**

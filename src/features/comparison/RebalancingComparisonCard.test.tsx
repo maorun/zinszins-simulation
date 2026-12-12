@@ -7,7 +7,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { RebalancingComparisonCard } from './RebalancingComparisonCard'
 
 // Mock the simulation context
-vi.mock('../contexts/useSimulation', () => ({
+vi.mock('../../contexts/useSimulation', () => ({
   useSimulation: () => ({
     steuerlast: 0.26375,
     teilfreistellungsquote: 0.3,
@@ -15,7 +15,7 @@ vi.mock('../contexts/useSimulation', () => ({
 }))
 
 // Mock nesting utils
-vi.mock('../lib/nesting-utils', () => ({
+vi.mock('../../lib/nesting-utils', () => ({
   useNestingLevel: () => 0,
 }))
 

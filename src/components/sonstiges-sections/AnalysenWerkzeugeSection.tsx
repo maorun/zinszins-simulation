@@ -8,7 +8,7 @@ import type { ReturnConfiguration } from '@domain/types/returns'
 const DataExport = lazy(() => import('../DataExport'))
 const SensitivityAnalysisDisplay = lazy(() => import('../SensitivityAnalysisDisplay'))
 const ProfileManagement = lazy(() => import('../ProfileManagement'))
-const CapitalGrowthScenarioComparison = lazy(() => import('../CapitalGrowthScenarioComparison').then(m => ({ default: m.CapitalGrowthScenarioComparison })))
+const CapitalGrowthScenarioComparison = lazy(() => import('../../features/comparison/CapitalGrowthScenarioComparison').then(m => ({ default: m.CapitalGrowthScenarioComparison })))
 
 interface AnalysenWerkzeugeSectionProps {
   sensitivityConfig: SensitivityAnalysisConfig

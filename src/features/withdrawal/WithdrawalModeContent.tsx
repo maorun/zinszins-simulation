@@ -7,7 +7,7 @@ import type {
 import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 import { WithdrawalSegmentForm } from './WithdrawalSegmentForm'
 import { ComparisonStrategyConfiguration } from './ComparisonStrategyConfiguration'
-import { SegmentedComparisonConfiguration } from '../../components/SegmentedComparisonConfiguration'
+import { SegmentedComparisonConfiguration } from '../comparison/SegmentedComparisonConfiguration'
 import { SingleStrategyConfigSection } from './SingleStrategyConfigSection'
 import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
