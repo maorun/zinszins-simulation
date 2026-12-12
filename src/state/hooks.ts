@@ -33,16 +33,20 @@ export function useSimulationSelector<T>(
   isEqual: (a: T, b: T) => boolean = shallowEqual,
 ): T {
   const store = useSimulationStore()
-  const cache = useRef<{ state: SimulationStoreState; selection: T } | null>(null)
+  // The cache is a pure memo of (state, selector, isEqual) -> selection. A write during render is safe,
+  // because each render that reads the same inputs gets the same value, and a discarded render loses nothing.
+  const cache = useRef<{ state: SimulationStoreState; selector: typeof selector; isEqual: typeof isEqual; selection: T } | null>(null)
 
   const getSnapshot = useCallback(() => {
     const state = store.getState()
     const cached = cache.current
-    if (cached !== null && cached.state === state) return cached.selection
+    if (cached !== null && cached.state === state && cached.selector === selector && cached.isEqual === isEqual) {
+      return cached.selection
+    }
     const selection = selector(state)
     // Keep the old reference when the selection is equal. useSyncExternalStore then skips the render.
     const stable = cached !== null && isEqual(cached.selection, selection) ? cached.selection : selection
-    cache.current = { state, selection: stable }
+    cache.current = { state, selector, isEqual, selection: stable }
     return stable
   }, [store, selector, isEqual])
 

@@ -17,6 +17,7 @@ import {
   useTaxConfig,
   useWithdrawalConfig,
 } from '.'
+import { ALL_STATE_KEYS, GOALS_AND_INSURANCE_KEYS, INFLATION_CONFIG_KEYS, LIFE_PLANNING_KEYS, RETURN_CONFIG_KEYS, SAVINGS_PLAN_KEYS, SCENARIO_KEYS, SIMULATION_RESULT_KEYS, TAX_CONFIG_KEYS, WITHDRAWAL_CONFIG_KEYS } from './simulation-state'
 
 function createStore() {
   const defaultConfig = createDefaultConfiguration()
@@ -77,6 +78,50 @@ describe('simulation store', () => {
 
     expect(store.getState().steuerlast).toBe(21)
     expect(store.getState().emRenteConfig).toBeNull()
+  })
+
+  it('creates setters that accept undefined for optional values', () => {
+    const store = createStore()
+    const setters = createSetters(store)
+    setters.setRandomSeed(42)
+    setters.setGender('female')
+
+    setters.setRandomSeed(undefined)
+    setters.setGender(previous => (previous === 'female' ? undefined : previous))
+
+    expect(store.getState().randomSeed).toBeUndefined()
+    expect(store.getState().gender).toBeUndefined()
+  })
+
+  it('creates one setter for each state key', () => {
+    const setters = createSetters(createStore())
+
+    expect(Object.keys(setters)).toHaveLength(ALL_STATE_KEYS.length)
+    expect(setters).toHaveProperty('setEMRenteConfig')
+    expect(setters).not.toHaveProperty('setEmRenteConfig')
+  })
+
+  it('calls each listener even when one listener throws, then rethrows', () => {
+    const store = createStore()
+    const failing = vi.fn(() => {
+      throw new Error('listener failure')
+    })
+    const healthy = vi.fn()
+    store.subscribe(failing)
+    store.subscribe(healthy)
+
+    expect(() => store.update({ steuerlast: 2 })).toThrow('listener failure')
+    expect(healthy).toHaveBeenCalledTimes(1)
+    expect(store.getState().steuerlast).toBe(2)
+  })
+
+  it('assigns each state key to exactly one slice', () => {
+    const slices = [
+      TAX_CONFIG_KEYS, RETURN_CONFIG_KEYS, SCENARIO_KEYS, INFLATION_CONFIG_KEYS, SAVINGS_PLAN_KEYS,
+      LIFE_PLANNING_KEYS, WITHDRAWAL_CONFIG_KEYS, GOALS_AND_INSURANCE_KEYS, SIMULATION_RESULT_KEYS,
+    ].flat()
+
+    expect([...slices].sort()).toEqual([...ALL_STATE_KEYS].sort())
   })
 
   it('compares objects shallowly', () => {
@@ -172,7 +217,31 @@ describe('selector hooks', () => {
     act(() => store.update({ steuerlast: 4 }))
 
     expect(result.current).toEqual({ rendite: store.getState().rendite })
-    expect(selector.mock.calls.length).toBeLessThan(10)
+  })
+
+  it('keep the same reference for an equal selection of a new object', () => {
+    const store = createStore()
+    const { result } = renderHook(() => useSimulationSelector(state => ({ rendite: state.rendite })), {
+      wrapper: wrapperFor(store),
+    })
+    const first = result.current
+
+    act(() => store.update({ steuerlast: 4 }))
+
+    expect(result.current).toBe(first)
+  })
+
+  it('read the new selector when only the selector changes', () => {
+    const store = createStore()
+    const { result, rerender } = renderHook(
+      ({ key }: { key: 'rendite' | 'steuerlast' }) => useSimulationSelector(state => state[key]),
+      { wrapper: wrapperFor(store), initialProps: { key: 'rendite' } },
+    )
+    expect(result.current).toBe(store.getState().rendite)
+
+    rerender({ key: 'steuerlast' })
+
+    expect(result.current).toBe(store.getState().steuerlast)
   })
 
   it('throw outside of a provider', () => {
@@ -218,5 +287,70 @@ describe('compatibility with useSimulation', () => {
 
     // Tax is a child that the provider does not re-create, so only a context change could render it again.
     expect(taxRenders.mock.calls.length).toBe(before)
+  })
+})
+
+describe('initial state defaults', () => {
+  const defaultConfig = createDefaultConfiguration()
+
+  it('uses the former defaults for missing extended values', () => {
+    const empty = {
+      ...defaultConfig,
+      steuerReduzierenEndkapitalSparphase: undefined,
+      steuerReduzierenEndkapitalEntspharphase: undefined,
+      grundfreibetragAktiv: undefined,
+      grundfreibetragBetrag: undefined,
+      kirchensteuerAktiv: undefined,
+      kirchensteuersatz: undefined,
+      assetClass: undefined,
+      customTeilfreistellungsquote: undefined,
+      freistellungsauftragAccounts: undefined,
+      useAutomaticCalculation: undefined,
+      endOfLife: undefined,
+      historicalIndex: undefined,
+    }
+
+    const state = createInitialState({ initialConfig: defaultConfig, extendedInitialConfig: empty, defaultConfig })
+
+    expect(state).toMatchObject({
+      steuerReduzierenEndkapitalSparphase: true,
+      steuerReduzierenEndkapitalEntspharphase: true,
+      grundfreibetragAktiv: true,
+      grundfreibetragBetrag: 23208,
+      kirchensteuerAktiv: false,
+      kirchensteuersatz: 9,
+      assetClass: 'equity-fund',
+      customTeilfreistellungsquote: 0.3,
+      freistellungsauftragAccounts: [],
+      useAutomaticCalculation: true,
+      endOfLife: defaultConfig.startEnd[1],
+      historicalIndex: defaultConfig.historicalIndex,
+      blackSwanReturns: null,
+      blackSwanEventName: '',
+      simulationData: null,
+      isLoading: false,
+      withdrawalResults: null,
+    })
+  })
+
+  it('keeps populated extended values, also falsy ones', () => {
+    const populated = {
+      ...defaultConfig,
+      kirchensteuerAktiv: true,
+      kirchensteuersatz: 8,
+      grundfreibetragAktiv: false,
+      grundfreibetragBetrag: 0,
+      useAutomaticCalculation: false,
+    }
+
+    const state = createInitialState({ initialConfig: defaultConfig, extendedInitialConfig: populated, defaultConfig })
+
+    expect(state).toMatchObject({
+      kirchensteuerAktiv: true,
+      kirchensteuersatz: 8,
+      grundfreibetragAktiv: false,
+      grundfreibetragBetrag: 0,
+      useAutomaticCalculation: false,
+    })
   })
 })

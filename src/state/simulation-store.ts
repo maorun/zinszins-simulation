@@ -47,13 +47,26 @@ export function createSimulationStore(initialState: SimulationStoreState): Simul
     }
   }
 
+  /** Call each listener. One failing listener must not stop the others. Rethrow the first error at the end. */
+  const notify = () => {
+    const errors: unknown[] = []
+    // Copy the listeners. A listener can unsubscribe while this loop runs.
+    Array.from(listeners).forEach(listener => {
+      try {
+        listener()
+      } catch (error) {
+        errors.push(error)
+      }
+    })
+    if (errors.length > 0) throw errors[0]
+  }
+
   const update = (patch: Partial<SimulationStoreState>) => {
     const keys = Object.keys(patch) as StateKey[]
     const changed = keys.some(key => !Object.is(state[key], patch[key]))
     if (!changed) return
     state = { ...state, ...patch }
-    // Copy the listeners. A listener can unsubscribe while this loop runs.
-    Array.from(listeners).forEach(listener => listener())
+    notify()
   }
 
   const set: SimulationStore['set'] = (key, value) => {
