@@ -1,5 +1,5 @@
 import { useSimulation } from '../../contexts/useSimulation'
-import MonteCarloAnalysisDisplay from '../../components/MonteCarloAnalysisDisplay'
+import { MonteCarloAnalysisDisplay } from '~/features/risk'
 import type { RandomReturnConfig } from '@domain/types/returns'
 
 const WithdrawalPhaseMonteCarloAnalysis = () => {

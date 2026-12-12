@@ -1,4 +1,4 @@
-import MonteCarloAnalysis from './MonteCarloAnalysis'
+import { MonteCarloAnalysis } from '~/features/risk'
 
 const SimulationResults = () => {
   return <MonteCarloAnalysis />

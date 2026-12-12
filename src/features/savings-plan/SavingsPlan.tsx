@@ -1,6 +1,6 @@
 import { SparplanEingabe } from './SparplanEingabe'
 import { SparplanSimulationsAusgabe } from './SparplanSimulationsAusgabe'
-import RiskAssessment from '../../components/RiskAssessment'
+import { RiskAssessment } from '~/features/risk'
 import ReturnConfiguration from '../../components/ReturnConfiguration'
 import { useSimulation } from '../../contexts/useSimulation'
 import { convertSparplanToElements } from '@domain/sparplan-utils'
