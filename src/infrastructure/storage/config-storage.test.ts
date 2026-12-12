@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import {
   saveConfiguration,
   loadConfiguration,
@@ -6,6 +6,8 @@ import {
   hasConfiguration,
   type SavedConfiguration,
 } from './config-storage'
+import { createDefaultConfiguration } from '~/contexts/helpers/default-config'
+import { CONFIGURATION_VERSION } from './migrations'
 
 // Mock localStorage
 const localStorageMock = (() => {
@@ -138,14 +140,17 @@ describe('config-storage', () => {
     expect(loadConfiguration()).toBeNull()
   })
 
-  it('should return null for data without startEnd, as before', () => {
+  it('should fill a missing startEnd with the default value', () => {
     const { startEnd: _omitted, endOfLife: _endOfLife, ...configWithoutStartEnd } = mockConfig
     localStorageMock.setItem(
       'zinszins-simulation-config',
       JSON.stringify({ version: 0, config: configWithoutStartEnd })
     )
 
-    expect(loadConfiguration()).toBeNull()
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    expect(loadConfiguration()?.startEnd).toEqual(createDefaultConfiguration().startEnd)
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('startEnd'))
+    warn.mockRestore()
   })
 
   it('should return null for data from a newer version', () => {
@@ -155,5 +160,19 @@ describe('config-storage', () => {
     )
 
     expect(loadConfiguration()).toBeNull()
+  })
+
+  it('should replace one invalid field with the default value on load', () => {
+    localStorage.setItem(
+      'zinszins-simulation-config',
+      JSON.stringify({
+        version: CONFIGURATION_VERSION,
+        timestamp: new Date().toISOString(),
+        config: { ...mockConfig, rendite: 'viel', steuerlast: 20 },
+      }),
+    )
+    const loaded = loadConfiguration()
+    expect(loaded?.rendite).toBe(createDefaultConfiguration().rendite)
+    expect(loaded?.steuerlast).toBe(20)
   })
 })

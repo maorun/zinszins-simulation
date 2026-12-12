@@ -1,80 +1,14 @@
-import type { BasiszinsConfiguration } from '~/services/bundesbank-api'
-import type { StatutoryPensionConfig, CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
-import type { OtherIncomeConfiguration } from '@domain/other-income'
-import type { CareCostConfiguration } from '@domain/care-cost-simulation'
-import type { FinancialGoal } from '@domain/financial-goals'
-
-import type { WithdrawalFormValue, WithdrawalConfiguration } from '~/domain/types/withdrawal'
-import type { ReturnMode } from '@domain/types/returns'
-import type { Sparplan } from '@domain/types/sparplan'
-import type { SimulationAnnualType } from '@domain/types/simulation'
+import type { WithdrawalFormValue } from '~/domain/types/withdrawal'
+import { parseSimulationConfig, type SimulationConfig } from '@domain/types/simulation-config'
+import { createDefaultConfiguration } from '~/contexts/helpers/default-config'
 import { getStorageItem, setStorageItem, removeStorageItem } from './storage-helpers'
 import { CONFIGURATION_VERSION, migrateData } from './migrations'
 export type { WithdrawalReturnMode, WithdrawalFrequency, WithdrawalFormValue, ComparisonStrategy, SegmentedComparisonStrategy, WithdrawalConfiguration } from '~/domain/types/withdrawal'
 
 /**
- * Configuration interface for values that should be persisted
+ * Alias of SimulationConfig. Kept for existing imports.
  */
-export interface SavedConfiguration {
-  rendite: number
-  steuerlast: number
-  teilfreistellungsquote: number
-  freibetragPerYear: { [year: number]: number }
-  // Basiszins configuration for Vorabpauschale calculation
-  basiszinsConfiguration?: BasiszinsConfiguration
-  // Legacy single setting for backward compatibility
-  steuerReduzierenEndkapital?: boolean
-  // New phase-specific settings
-  steuerReduzierenEndkapitalSparphase?: boolean
-  steuerReduzierenEndkapitalEntspharphase?: boolean
-  // Grundfreibetrag settings
-  grundfreibetragAktiv?: boolean
-  grundfreibetragBetrag?: number
-  // Personal income tax settings for Günstigerprüfung
-  personalTaxRate?: number
-  guenstigerPruefungAktiv?: boolean
-  returnMode: ReturnMode
-  averageReturn: number
-  standardDeviation: number
-  randomSeed?: number
-  variableReturns: Record<number, number>
-  historicalIndex?: string
-  // Inflation settings for savings phase
-  inflationAktivSparphase?: boolean
-  inflationsrateSparphase?: number
-  inflationAnwendungSparphase?: 'sparplan' | 'gesamtmenge'
-  startEnd: [number, number]
-  sparplan: Sparplan[]
-  simulationAnnual: SimulationAnnualType
-  // Global End of Life and Life Expectancy configuration
-  endOfLife?: number
-  lifeExpectancyTable?: 'german_2020_22' | 'german_male_2020_22' | 'german_female_2020_22' | 'custom'
-  customLifeExpectancy?: number
-  // Gender and couple planning configuration
-  planningMode?: 'individual' | 'couple'
-  gender?: 'male' | 'female'
-  // Couple planning fields
-  spouse?: {
-    birthYear?: number
-    gender: 'male' | 'female'
-  }
-  // Birth year helper for end of life calculation
-  birthYear?: number
-  expectedLifespan?: number
-  useAutomaticCalculation?: boolean
-  // Withdrawal configuration
-  withdrawal?: WithdrawalConfiguration
-  // Statutory pension configuration
-  statutoryPensionConfig?: StatutoryPensionConfig
-  // Couple statutory pension configuration (new enhanced version)
-  coupleStatutoryPensionConfig?: CoupleStatutoryPensionConfig
-  // Other income sources configuration
-  otherIncome?: OtherIncomeConfiguration
-  // Care cost configuration
-  careCostConfiguration?: CareCostConfiguration
-  // Financial goals configuration
-  financialGoals?: FinancialGoal[]
-}
+export type SavedConfiguration = SimulationConfig
 
 const STORAGE_KEY = 'zinszins-simulation-config'
 const STORAGE_VERSION = CONFIGURATION_VERSION
@@ -181,8 +115,17 @@ export function loadConfiguration(): SavedConfiguration | null {
       return null
     }
 
+    // Validate with zod. Replace missing or invalid fields with the defaults.
+    const validatedConfig = parseSimulationConfig(parsedData.config, createDefaultConfiguration(), (fields) =>
+      console.warn(`Configuration fields replaced with defaults: ${fields.join(', ')}`),
+    )
+    if (!validatedConfig) {
+      console.warn('Configuration is invalid, using defaults')
+      return null
+    }
+
     // Migrate legacy settings
-    let migratedConfig = migrateTaxSettings(parsedData.config)
+    let migratedConfig = migrateTaxSettings(validatedConfig)
     migratedConfig = migrateEndOfLifeSettings(migratedConfig)
     return migratedConfig
   } catch (error) {
