@@ -81,7 +81,7 @@ All improvements follow the principle of **minimal, surgical changes** focused o
 - `src/utils/capital-growth-comparison.ts` - Refactored complex aggregation and simulation functions
 - `src/services/report-generation.ts` - Extracted report section builders and format handlers
 - `src/features/comparison/ScenarioComparisonChart.tsx` - Separated chart configuration into helper functions
-- `src/hooks/useReportGeneration.ts` - Extracted data preparation and error handling logic
+- `src/features/export/hooks/useReportGeneration.ts` - Extracted data preparation and error handling logic
 
 **Improvements:**
 
@@ -230,7 +230,7 @@ All improvements follow the principle of **minimal, surgical changes** focused o
 **Files Modified:**
 
 - `src/hooks/useWithdrawalCalculations.ts` - Added useMemo optimization comment
-- `src/hooks/useDataExport.ts` - Enhanced documentation for useCallback usage
+- `src/features/export/hooks/useDataExport.ts` - Enhanced documentation for useCallback usage
 
 **Improvements:**
 

@@ -1,9 +1,9 @@
 import { useCallback, useState } from 'react'
-import { useSimulation } from '../contexts/useSimulation'
-import type { SimulationContextState } from '../contexts/SimulationContext'
+import { useSimulation } from '~/contexts/useSimulation'
+import type { SimulationContextState } from '~/contexts/SimulationContext'
 import { runPlan } from '@domain/engine/run-plan'
 import { createFallbackWithdrawalConfiguration } from '@domain/engine/withdrawal-params'
-import { mapSimulationContextToConfig } from '../utils/config-mappers'
+import { mapSimulationContextToConfig } from '~/utils/config-mappers'
 import {
   exportSavingsDataToCSV,
   exportWithdrawalDataToCSV,
@@ -25,7 +25,7 @@ import {
   exportAllDataToPDF,
   downloadPDFBlob,
 } from '~/infrastructure/export/pdf-export'
-import { EXPORT_ERRORS } from '../utils/error-messages'
+import { EXPORT_ERRORS } from '~/utils/error-messages'
 
 export interface DataExportState {
   isExporting: boolean

@@ -1,9 +1,9 @@
 import { renderHook } from '@testing-library/react'
 import { describe, test, expect, vi, beforeEach } from 'vitest'
 import { useDataAvailability } from './useDataAvailability'
-import * as useSimulationModule from '../contexts/useSimulation'
+import * as useSimulationModule from '~/contexts/useSimulation'
 
-vi.mock('../contexts/useSimulation')
+vi.mock('~/contexts/useSimulation')
 
 describe('useDataAvailability', () => {
   beforeEach(() => {

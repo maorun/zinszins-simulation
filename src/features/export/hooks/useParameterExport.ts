@@ -1,8 +1,8 @@
 import { useCallback, useState } from 'react'
-import { useSimulation } from '../contexts/useSimulation'
+import { useSimulation } from '~/contexts/useSimulation'
 import { createParameterExport, copyParametersToClipboard, parseParameterImport } from '~/infrastructure/export/parameter-export'
-import { loadAllConfigurations } from '../contexts/hooks/config/loadConfigurationHelpers'
-import { createDefaultConfiguration } from '../contexts/helpers/default-config'
+import { loadAllConfigurations } from '~/contexts/hooks/config/loadConfigurationHelpers'
+import { createDefaultConfiguration } from '~/contexts/helpers/default-config'
 
 export interface ParameterExportState {
   isExporting: boolean
