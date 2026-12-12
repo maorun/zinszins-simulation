@@ -1,5 +1,5 @@
-import type { SimulationContextState } from '../contexts/SimulationContext'
-import { formatCurrency } from './currency'
+import type { SimulationContextState } from '~/contexts/SimulationContext'
+import { formatCurrency } from '~/utils/currency'
 import type { SavedConfiguration } from '~/infrastructure/storage/config-storage'
 import type { SpecialEventData, Sparplan } from '@domain/types/sparplan'
 

@@ -136,6 +136,30 @@ export default [
       ],
     },
   },
+  // Architecture boundary: jspdf and @e965/xlsx load only with a dynamic import() in src/infrastructure/export/ (see docs/ARCHITECTURE.md)
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/**/*.test.{ts,tsx}', 'src/test/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'jspdf',
+              allowTypeImports: true,
+              message: 'Load jspdf with await import("jspdf") in src/infrastructure/export/. A static import adds it to the main bundle.',
+            },
+            {
+              name: '@e965/xlsx',
+              allowTypeImports: true,
+              message: 'Load @e965/xlsx with await import("@e965/xlsx") in src/infrastructure/export/. A static import adds it to the main bundle.',
+            },
+          ],
+        },
+      ],
+    },
+  },
   // Architecture boundary: src/domain/ stays pure (see docs/ARCHITECTURE.md)
   {
     files: ['src/domain/**/*.{ts,tsx}'],

@@ -13,7 +13,7 @@ import {
 import {
   generateAndDownloadReport,
   type ReportData,
-} from '../services/report-generation'
+} from '~/infrastructure/export/report-generation'
 import type { SimulationResultElement } from '@domain/types/simulation'
 
 export interface UseReportGenerationResult {

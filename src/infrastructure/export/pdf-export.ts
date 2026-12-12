@@ -1,9 +1,9 @@
-import { jsPDF } from 'jspdf'
-import type { SimulationContextState } from '../contexts/SimulationContext'
+import type { jsPDF } from 'jspdf'
+import type { SimulationContextState } from '~/contexts/SimulationContext'
 import type { WithdrawalResult } from '@domain/withdrawal'
 import type { ExportData } from './data-export'
-import { formatCurrency, formatPercentage } from './currency'
-import { isEmpty } from './array-utils'
+import { formatCurrency, formatPercentage } from '~/utils/currency'
+import { isEmpty } from '~/utils/array-utils'
 import type { SparplanElement } from '@domain/types/sparplan'
 
 /**
@@ -355,10 +355,18 @@ function addFooter(doc: jsPDF): void {
 }
 
 /**
+ * Create a new PDF document. Load jspdf on demand, so that the main bundle does not contain it.
+ */
+async function createPdfDocument(): Promise<jsPDF> {
+  const { jsPDF: JsPdfConstructor } = await import('jspdf')
+  return new JsPdfConstructor()
+}
+
+/**
  * Export savings phase data to PDF
  */
-export function exportSavingsDataToPDF(data: ExportData): Blob {
-  const doc = new jsPDF()
+export async function exportSavingsDataToPDF(data: ExportData): Promise<Blob> {
+  const doc = await createPdfDocument()
   
   let yPos = addHeader(doc, 'Sparphase - Simulationsbericht')
   
@@ -377,8 +385,8 @@ export function exportSavingsDataToPDF(data: ExportData): Blob {
 /**
  * Export withdrawal phase data to PDF
  */
-export function exportWithdrawalDataToPDF(data: ExportData): Blob {
-  const doc = new jsPDF()
+export async function exportWithdrawalDataToPDF(data: ExportData): Promise<Blob> {
+  const doc = await createPdfDocument()
   
   let yPos = addHeader(doc, 'Entnahmephase - Simulationsbericht')
   
@@ -396,8 +404,8 @@ export function exportWithdrawalDataToPDF(data: ExportData): Blob {
 /**
  * Export complete simulation data to PDF (both phases)
  */
-export function exportAllDataToPDF(data: ExportData): Blob {
-  const doc = new jsPDF()
+export async function exportAllDataToPDF(data: ExportData): Promise<Blob> {
+  const doc = await createPdfDocument()
   
   let yPos = addHeader(doc, 'Vollständiger Simulationsbericht')
   

@@ -6,7 +6,7 @@ import {
   downloadPDFBlob,
 } from './pdf-export'
 import type { ExportData } from './data-export'
-import type { SimulationContextState } from '../contexts/SimulationContext'
+import type { SimulationContextState } from '~/contexts/SimulationContext'
 
 // Mock jsPDF
 vi.mock('jspdf', () => ({
@@ -79,19 +79,19 @@ describe('PDF Export', () => {
   }
 
   describe('exportSavingsDataToPDF', () => {
-    it('should generate a PDF blob for savings data', () => {
+    it('should generate a PDF blob for savings data', async () => {
       const exportData: ExportData = {
         savingsData: mockSavingsData,
         context: mockContext as SimulationContextState,
       }
 
-      const result = exportSavingsDataToPDF(exportData)
+      const result = await exportSavingsDataToPDF(exportData)
 
       expect(result).toBeInstanceOf(Blob)
       expect(result.type).toBe('application/pdf')
     })
 
-    it('should handle savings data with multiple years', () => {
+    it('should handle savings data with multiple years', async () => {
       const exportData: ExportData = {
         savingsData: {
           sparplanElements: [
@@ -125,26 +125,26 @@ describe('PDF Export', () => {
         context: mockContext as SimulationContextState,
       }
 
-      const result = exportSavingsDataToPDF(exportData)
+      const result = await exportSavingsDataToPDF(exportData)
 
       expect(result).toBeInstanceOf(Blob)
     })
   })
 
   describe('exportWithdrawalDataToPDF', () => {
-    it('should generate a PDF blob for withdrawal data', () => {
+    it('should generate a PDF blob for withdrawal data', async () => {
       const exportData: ExportData = {
         withdrawalData: mockWithdrawalData,
         context: mockContext as SimulationContextState,
       }
 
-      const result = exportWithdrawalDataToPDF(exportData)
+      const result = await exportWithdrawalDataToPDF(exportData)
 
       expect(result).toBeInstanceOf(Blob)
       expect(result.type).toBe('application/pdf')
     })
 
-    it('should handle withdrawal data with multiple years', () => {
+    it('should handle withdrawal data with multiple years', async () => {
       const exportData: ExportData = {
         withdrawalData: {
           2041: {
@@ -167,21 +167,21 @@ describe('PDF Export', () => {
         context: mockContext as SimulationContextState,
       }
 
-      const result = exportWithdrawalDataToPDF(exportData)
+      const result = await exportWithdrawalDataToPDF(exportData)
 
       expect(result).toBeInstanceOf(Blob)
     })
   })
 
   describe('exportAllDataToPDF', () => {
-    it('should generate a PDF blob for both savings and withdrawal data', () => {
+    it('should generate a PDF blob for both savings and withdrawal data', async () => {
       const exportData: ExportData = {
         savingsData: mockSavingsData,
         withdrawalData: mockWithdrawalData,
         context: mockContext as SimulationContextState,
       }
 
-      const result = exportAllDataToPDF(exportData)
+      const result = await exportAllDataToPDF(exportData)
 
       expect(result).toBeInstanceOf(Blob)
       expect(result.type).toBe('application/pdf')
@@ -189,7 +189,7 @@ describe('PDF Export', () => {
   })
 
   describe('downloadPDFBlob', () => {
-    it('should trigger a download with the correct filename', () => {
+    it('should trigger a download with the correct filename', async () => {
       const mockBlob = new Blob(['test'], { type: 'application/pdf' })
       const filename = 'test.pdf'
 

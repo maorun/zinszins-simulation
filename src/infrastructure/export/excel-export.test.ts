@@ -12,7 +12,7 @@ import {
   exportCompleteDataToExcel,
   downloadExcelFile,
 } from './excel-export'
-import type { SimulationContextState } from '../contexts/SimulationContext'
+import type { SimulationContextState } from '~/contexts/SimulationContext'
 import type { SavingsData } from './data-export'
 import type { SparplanElement } from '@domain/types/sparplan'
 import type { SimulationResult } from '@domain/types/simulation'
@@ -96,16 +96,16 @@ describe('excel-export', () => {
   })
 
   describe('generateSavingsExcelWithFormulas', () => {
-    it('should generate a workbook with multiple sheets', () => {
-      const wb = generateSavingsExcelWithFormulas(mockSavingsData, mockContext)
+    it('should generate a workbook with multiple sheets', async () => {
+      const wb = await generateSavingsExcelWithFormulas(mockSavingsData, mockContext)
 
       expect(wb).toBeDefined()
       expect(wb.SheetNames).toBeDefined()
       expect(wb.SheetNames.length).toBeGreaterThan(0)
     })
 
-    it('should include Übersicht sheet with summary data', () => {
-      const wb = generateSavingsExcelWithFormulas(mockSavingsData, mockContext)
+    it('should include Übersicht sheet with summary data', async () => {
+      const wb = await generateSavingsExcelWithFormulas(mockSavingsData, mockContext)
 
       expect(wb.SheetNames).toContain('Übersicht')
       const sheet = wb.Sheets['Übersicht']
@@ -117,8 +117,8 @@ describe('excel-export', () => {
       expect(data.length).toBeGreaterThan(0)
     })
 
-    it('should include Sparpläne sheet when sparplan elements exist', () => {
-      const wb = generateSavingsExcelWithFormulas(mockSavingsData, mockContext)
+    it('should include Sparpläne sheet when sparplan elements exist', async () => {
+      const wb = await generateSavingsExcelWithFormulas(mockSavingsData, mockContext)
 
       expect(wb.SheetNames).toContain('Sparpläne')
       const sheet = wb.Sheets['Sparpläne']
@@ -129,20 +129,20 @@ describe('excel-export', () => {
       expect(data.length).toBe(3) // Header + 2 sparplan rows
     })
 
-    it('should handle empty simulation data gracefully', () => {
+    it('should handle empty simulation data gracefully', async () => {
       const emptyData: SavingsData = {
         sparplanElements: [],
       }
 
-      const wb = generateSavingsExcelWithFormulas(emptyData, mockContext)
+      const wb = await generateSavingsExcelWithFormulas(emptyData, mockContext)
 
       expect(wb).toBeDefined()
       expect(wb.SheetNames).toContain('Übersicht')
       // Should not crash, but may not include data sheets
     })
 
-    it('should format currency columns with German format', () => {
-      const wb = generateSavingsExcelWithFormulas(mockSavingsData, mockContext)
+    it('should format currency columns with German format', async () => {
+      const wb = await generateSavingsExcelWithFormulas(mockSavingsData, mockContext)
       const sheet = wb.Sheets['Sparpläne']
 
       // Check that currency formatting is applied
@@ -194,24 +194,24 @@ describe('excel-export', () => {
       }
     })
 
-    it('should generate a workbook with withdrawal data', () => {
-      const wb = generateWithdrawalExcelWithFormulas(mockWithdrawalData, mockContext)
+    it('should generate a workbook with withdrawal data', async () => {
+      const wb = await generateWithdrawalExcelWithFormulas(mockWithdrawalData, mockContext)
 
       expect(wb).toBeDefined()
       expect(wb.SheetNames).toBeDefined()
       expect(wb.SheetNames.length).toBeGreaterThan(0)
     })
 
-    it('should include Übersicht sheet with withdrawal summary', () => {
-      const wb = generateWithdrawalExcelWithFormulas(mockWithdrawalData, mockContext)
+    it('should include Übersicht sheet with withdrawal summary', async () => {
+      const wb = await generateWithdrawalExcelWithFormulas(mockWithdrawalData, mockContext)
 
       expect(wb.SheetNames).toContain('Übersicht')
       const sheet = wb.Sheets['Übersicht']
       expect(sheet).toBeDefined()
     })
 
-    it('should include Jahres-Aufschlüsselung sheet with yearly data', () => {
-      const wb = generateWithdrawalExcelWithFormulas(mockWithdrawalData, mockContext)
+    it('should include Jahres-Aufschlüsselung sheet with yearly data', async () => {
+      const wb = await generateWithdrawalExcelWithFormulas(mockWithdrawalData, mockContext)
 
       expect(wb.SheetNames).toContain('Jahres-Aufschlüsselung')
       const sheet = wb.Sheets['Jahres-Aufschlüsselung']
@@ -221,13 +221,13 @@ describe('excel-export', () => {
       expect(data.length).toBe(3) // Header + 2 data rows
     })
 
-    it('should handle empty withdrawal data gracefully', () => {
+    it('should handle empty withdrawal data gracefully', async () => {
       const emptyData = {
         strategy: 'Unknown',
         years: [],
       }
 
-      const wb = generateWithdrawalExcelWithFormulas(emptyData, mockContext)
+      const wb = await generateWithdrawalExcelWithFormulas(emptyData, mockContext)
 
       expect(wb).toBeDefined()
       expect(wb.SheetNames).toContain('Übersicht')
@@ -235,41 +235,37 @@ describe('excel-export', () => {
   })
 
   describe('downloadExcelFile', () => {
-    it('should call XLSX.writeFile with correct parameters', () => {
+    it('should call XLSX.writeFile with correct parameters', async () => {
       const wb = XLSX.utils.book_new()
       const filename = 'test.xlsx'
 
-      downloadExcelFile(wb, filename)
+      await downloadExcelFile(wb, filename)
 
       expect(XLSX.writeFile).toHaveBeenCalledWith(wb, filename)
     })
   })
 
   describe('exportSavingsDataToExcel', () => {
-    it('should export savings data successfully', () => {
-      expect(() => {
-        exportSavingsDataToExcel(mockSavingsData, mockContext)
-      }).not.toThrow()
+    it('should export savings data successfully', async () => {
+      await expect(exportSavingsDataToExcel(mockSavingsData, mockContext)).resolves.toBeUndefined()
 
       expect(XLSX.writeFile).toHaveBeenCalled()
     })
 
-    it('should generate correct filename', () => {
-      exportSavingsDataToExcel(mockSavingsData, mockContext)
+    it('should generate correct filename', async () => {
+      await exportSavingsDataToExcel(mockSavingsData, mockContext)
 
       const calls = vi.mocked(XLSX.writeFile).mock.calls
       expect(calls.length).toBe(1)
       expect(calls[0][1]).toBe('Sparphase_2023-2040.xlsx')
     })
 
-    it('should throw error on Excel generation failure', () => {
+    it('should throw error on Excel generation failure', async () => {
       vi.mocked(XLSX.writeFile).mockImplementationOnce(() => {
         throw new Error('Write failed')
       })
 
-      expect(() => {
-        exportSavingsDataToExcel(mockSavingsData, mockContext)
-      }).toThrow('Excel-Export fehlgeschlagen')
+      await expect(exportSavingsDataToExcel(mockSavingsData, mockContext)).rejects.toThrow('Excel-Export fehlgeschlagen')
     })
   })
 
@@ -294,30 +290,26 @@ describe('excel-export', () => {
       }
     })
 
-    it('should export withdrawal data successfully', () => {
-      expect(() => {
-        exportWithdrawalDataToExcel(mockWithdrawalData, mockContext)
-      }).not.toThrow()
+    it('should export withdrawal data successfully', async () => {
+      await expect(exportWithdrawalDataToExcel(mockWithdrawalData, mockContext)).resolves.toBeUndefined()
 
       expect(XLSX.writeFile).toHaveBeenCalled()
     })
 
-    it('should generate correct filename with year range', () => {
-      exportWithdrawalDataToExcel(mockWithdrawalData, mockContext)
+    it('should generate correct filename with year range', async () => {
+      await exportWithdrawalDataToExcel(mockWithdrawalData, mockContext)
 
       const calls = vi.mocked(XLSX.writeFile).mock.calls
       expect(calls.length).toBe(1)
       expect(calls[0][1]).toMatch(/Entnahmephase_\d{4}-\d{4}\.xlsx/)
     })
 
-    it('should throw error on Excel generation failure', () => {
+    it('should throw error on Excel generation failure', async () => {
       vi.mocked(XLSX.writeFile).mockImplementationOnce(() => {
         throw new Error('Write failed')
       })
 
-      expect(() => {
-        exportWithdrawalDataToExcel(mockWithdrawalData, mockContext)
-      }).toThrow('Excel-Export fehlgeschlagen')
+      await expect(exportWithdrawalDataToExcel(mockWithdrawalData, mockContext)).rejects.toThrow('Excel-Export fehlgeschlagen')
     })
   })
 
@@ -342,24 +334,22 @@ describe('excel-export', () => {
       }
     })
 
-    it('should export complete data successfully', () => {
-      expect(() => {
-        exportCompleteDataToExcel(mockSavingsData, mockWithdrawalData, mockContext)
-      }).not.toThrow()
+    it('should export complete data successfully', async () => {
+      await expect(exportCompleteDataToExcel(mockSavingsData, mockWithdrawalData, mockContext)).resolves.toBeUndefined()
 
       expect(XLSX.writeFile).toHaveBeenCalled()
     })
 
-    it('should generate filename with complete year range', () => {
-      exportCompleteDataToExcel(mockSavingsData, mockWithdrawalData, mockContext)
+    it('should generate filename with complete year range', async () => {
+      await exportCompleteDataToExcel(mockSavingsData, mockWithdrawalData, mockContext)
 
       const calls = vi.mocked(XLSX.writeFile).mock.calls
       expect(calls.length).toBe(1)
       expect(calls[0][1]).toBe('Komplett_2023-2050.xlsx')
     })
 
-    it('should include sheets from both savings and withdrawal phases', () => {
-      exportCompleteDataToExcel(mockSavingsData, mockWithdrawalData, mockContext)
+    it('should include sheets from both savings and withdrawal phases', async () => {
+      await exportCompleteDataToExcel(mockSavingsData, mockWithdrawalData, mockContext)
 
       const calls = vi.mocked(XLSX.writeFile).mock.calls
       expect(calls.length).toBe(1)
@@ -368,20 +358,18 @@ describe('excel-export', () => {
       expect(wb.SheetNames.length).toBeGreaterThan(2) // At least savings + withdrawal sheets
     })
 
-    it('should throw error on Excel generation failure', () => {
+    it('should throw error on Excel generation failure', async () => {
       vi.mocked(XLSX.writeFile).mockImplementationOnce(() => {
         throw new Error('Write failed')
       })
 
-      expect(() => {
-        exportCompleteDataToExcel(mockSavingsData, mockWithdrawalData, mockContext)
-      }).toThrow('Excel-Export fehlgeschlagen')
+      await expect(exportCompleteDataToExcel(mockSavingsData, mockWithdrawalData, mockContext)).rejects.toThrow('Excel-Export fehlgeschlagen')
     })
   })
 
   describe('German formatting', () => {
-    it('should format currency values with German locale', () => {
-      const wb = generateSavingsExcelWithFormulas(mockSavingsData, mockContext)
+    it('should format currency values with German locale', async () => {
+      const wb = await generateSavingsExcelWithFormulas(mockSavingsData, mockContext)
       const sheet = wb.Sheets['Sparpläne']
 
       // Check that values are numbers (not formatted strings)
@@ -390,8 +378,8 @@ describe('excel-export', () => {
       expect(typeof cellB2.v).toBe('number')
     })
 
-    it('should use German date format for summary', () => {
-      const wb = generateSavingsExcelWithFormulas(mockSavingsData, mockContext)
+    it('should use German date format for summary', async () => {
+      const wb = await generateSavingsExcelWithFormulas(mockSavingsData, mockContext)
       const sheet = wb.Sheets['Übersicht']
 
       const data = XLSX.utils.sheet_to_json(sheet, { header: 1 }) as string[][]

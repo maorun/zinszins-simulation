@@ -1,7 +1,7 @@
 /// <reference types="@testing-library/jest-dom" />
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { createParameterExport, formatParametersForExport, copyParametersToClipboard, parseParameterImport } from './parameter-export'
-import type { SimulationContextState } from '../contexts/SimulationContext'
+import type { SimulationContextState } from '~/contexts/SimulationContext'
 
 // Mock the navigator.clipboard API
 const mockClipboard = {

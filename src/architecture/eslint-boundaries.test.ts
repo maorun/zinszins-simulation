@@ -71,3 +71,29 @@ describe('ESLint boundaries of src/domain', { timeout: FIRST_LINT_TIMEOUT_MS }, 
     expect(ruleIds).not.toContain('no-restricted-globals')
   })
 })
+
+describe('ESLint boundary of the export libraries', { timeout: FIRST_LINT_TIMEOUT_MS }, () => {
+  const EXPORT_FILE = 'src/infrastructure/export/boundary-probe.ts'
+
+  test.each([
+    ['jspdf', `import { jsPDF } from 'jspdf'\nexport const a = jsPDF\n`],
+    ['@e965/xlsx', `import * as XLSX from '@e965/xlsx'\nexport const a = XLSX\n`],
+  ])('forbids a static import of %s outside tests', async (_name, code) => {
+    for (const filePath of [EXPORT_FILE, 'src/hooks/boundary-probe.ts']) {
+      const rules = await lintRuleIds(code, filePath)
+      expect(rules).toContain('no-restricted-imports')
+    }
+  })
+
+  test.each([
+    ['jspdf', `import type { jsPDF } from 'jspdf'\nexport type A = jsPDF\n`],
+    ['@e965/xlsx', `import type { WorkBook } from '@e965/xlsx'\nexport type A = WorkBook\n`],
+  ])('allows a type import of %s', async (_name, code) => {
+    expect(await lintRuleIds(code, EXPORT_FILE)).not.toContain('no-restricted-imports')
+  })
+
+  test('allows a dynamic import of jspdf', async () => {
+    const code = `export async function load() {\n  return await import('jspdf')\n}\n`
+    expect(await lintRuleIds(code, EXPORT_FILE)).not.toContain('no-restricted-imports')
+  })
+})
