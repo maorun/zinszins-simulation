@@ -25,15 +25,6 @@ No open entry.
 
 ## Priority 2
 
-### Automatic tax optimization suggestions
-
-- **Rank:** Feature model. Total 31/40 (use 9, tax 9, harmony 8, safety 5). Effort L. Estimate.
-- **Area:** feature, tax, optimization.
-- **Code:** `src/features/tax/FreistellungsauftragOptimizer.tsx`, `src/features/tax/KirchensteuerOptimizationCard.tsx`, `src/features/tax/MultiYearFreibetragOptimizationCard.tsx`, new file `src/utils/tax-suggestions.ts`.
-- **Problem:** The optimizer cards work alone. The user must find each saving by hand. No view shows all savings together.
-- **Goal:** Add a rule-based function that reads the current configuration and returns a list of suggestions. Each suggestion has a title, an action and an estimated tax saving. Show the list in one card. Use no machine learning (see `FEATURES.md`).
-- **Acceptance test:** A unit test gives a configuration with an unused allowance and checks that a suggestion with a saving above 0 exists. A second test gives a fully used allowance and checks that the list is empty.
-
 ### Cash flow statement
 
 - **Rank:** Feature model. Total 28/40 (use 8, tax 6, harmony 8, safety 6). Effort M. Estimate.
