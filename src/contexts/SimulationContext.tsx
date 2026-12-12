@@ -1,6 +1,7 @@
-import { useMemo, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import type { WithdrawalResult } from '@domain/withdrawal'
 import { SimulationContext } from './SimulationContextValue'
+import { createInitialState, createSimulationStore, SimulationStoreContext } from '~/state'
 import type { SavedConfiguration, WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
 import type { BasiszinsConfiguration } from '../services/bundesbank-api'
 import type { StatutoryPensionConfig, CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
@@ -182,12 +183,11 @@ export const SimulationProvider = ({ children }: { children: ReactNode }) => {
   const initialConfig = useInitialConfiguration(defaultConfig)
   const extendedInitialConfig = initialConfig as ExtendedSavedConfiguration
 
-  // Initialize all state using custom hook
-  const state = useSimulationState({
-    initialConfig,
-    extendedInitialConfig,
-    defaultConfig,
-  })
+  // One store for each provider. The store holds the whole state. The slice hooks in `~/state` read it directly.
+  const [store] = useState(() =>
+    createSimulationStore(createInitialState({ initialConfig, extendedInitialConfig, defaultConfig })),
+  )
+  const state = useSimulationState(store)
 
   // Use orchestration hook to manage configuration, simulation, and effects
   const { configManagement, performSimulation, setEndOfLifeRounded } = useSimulationOrchestration(defaultConfig, state)
@@ -195,5 +195,11 @@ export const SimulationProvider = ({ children }: { children: ReactNode }) => {
   // Build context value using custom hook
   const value = useSimulationContextValue(state, configManagement, performSimulation, setEndOfLifeRounded)
 
-  return <SimulationContext.Provider value={value}>{children}</SimulationContext.Provider>
+  // `useSimulation()` is the compatibility wrapper: it reads the context value and renders on each change.
+  // The slice hooks read the store context. The store does not change, so a slice consumer renders only for its slice.
+  return (
+    <SimulationStoreContext.Provider value={store}>
+      <SimulationContext.Provider value={value}>{children}</SimulationContext.Provider>
+    </SimulationStoreContext.Provider>
+  )
 }

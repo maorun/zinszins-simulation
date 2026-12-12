@@ -1,0 +1,94 @@
+import { useCallback, useContext, useRef, useSyncExternalStore } from 'react'
+import { SimulationStoreContext } from './SimulationStoreContext'
+import { shallowEqual, type SimulationStore } from './simulation-store'
+import {
+  GOALS_AND_INSURANCE_KEYS,
+  INFLATION_CONFIG_KEYS,
+  LIFE_PLANNING_KEYS,
+  RETURN_CONFIG_KEYS,
+  SAVINGS_PLAN_KEYS,
+  SCENARIO_KEYS,
+  SIMULATION_RESULT_KEYS,
+  TAX_CONFIG_KEYS,
+  WITHDRAWAL_CONFIG_KEYS,
+  type SimulationStoreState,
+  type StateKey,
+} from './simulation-state'
+
+export function useSimulationStore(): SimulationStore {
+  const store = useContext(SimulationStoreContext)
+  if (store === undefined) {
+    throw new Error('Simulation store hooks must be used within a SimulationProvider')
+  }
+  return store
+}
+
+/**
+ * Select a part of the state. The component renders again only when the selected part changes.
+ * `isEqual` compares the previous and the new selection. The default is a shallow comparison,
+ * so a selector that builds a new object each time does not cause an endless loop.
+ */
+export function useSimulationSelector<T>(
+  selector: (state: SimulationStoreState) => T,
+  isEqual: (a: T, b: T) => boolean = shallowEqual,
+): T {
+  const store = useSimulationStore()
+  const cache = useRef<{ state: SimulationStoreState; selection: T } | null>(null)
+
+  const getSnapshot = useCallback(() => {
+    const state = store.getState()
+    const cached = cache.current
+    if (cached !== null && cached.state === state) return cached.selection
+    const selection = selector(state)
+    // Keep the old reference when the selection is equal. useSyncExternalStore then skips the render.
+    const stable = cached !== null && isEqual(cached.selection, selection) ? cached.selection : selection
+    cache.current = { state, selection: stable }
+    return stable
+  }, [store, selector, isEqual])
+
+  return useSyncExternalStore(store.subscribe, getSnapshot, getSnapshot)
+}
+
+function pick<K extends StateKey>(keys: readonly K[]) {
+  return (state: SimulationStoreState): Pick<SimulationStoreState, K> => {
+    const slice = {} as Pick<SimulationStoreState, K>
+    keys.forEach(key => {
+      slice[key] = state[key]
+    })
+    return slice
+  }
+}
+
+const selectTaxConfig = pick(TAX_CONFIG_KEYS)
+const selectReturnConfig = pick(RETURN_CONFIG_KEYS)
+const selectScenarios = pick(SCENARIO_KEYS)
+const selectInflationConfig = pick(INFLATION_CONFIG_KEYS)
+const selectSavingsPlan = pick(SAVINGS_PLAN_KEYS)
+const selectLifePlanning = pick(LIFE_PLANNING_KEYS)
+const selectWithdrawalConfig = pick(WITHDRAWAL_CONFIG_KEYS)
+const selectGoalsAndInsurance = pick(GOALS_AND_INSURANCE_KEYS)
+const selectSimulationResults = pick(SIMULATION_RESULT_KEYS)
+
+/** Tax settings: tax rates, allowances, church tax and asset class. */
+export const useTaxConfig = () => useSimulationSelector(selectTaxConfig)
+/** Return settings: return mode, rates, historical index and multi-asset portfolios. */
+export const useReturnConfig = () => useSimulationSelector(selectReturnConfig)
+/** Black swan and inflation scenarios. */
+export const useScenarioConfig = () => useSimulationSelector(selectScenarios)
+/** Inflation settings of the savings phase. */
+export const useInflationConfig = () => useSimulationSelector(selectInflationConfig)
+/** Savings plan: period, plans and the yearly or monthly elements. */
+export const useSavingsPlan = () => useSimulationSelector(selectSavingsPlan)
+/** End of life, life expectancy, planning mode and the personal data. */
+export const useLifePlanning = () => useSimulationSelector(selectLifePlanning)
+/** Withdrawal, pension, care cost, alimony and EM-Rente settings. */
+export const useWithdrawalConfig = () => useSimulationSelector(selectWithdrawalConfig)
+/** Financial goals, emergency fund, insurances and benchmark. */
+export const useGoalsAndInsurance = () => useSimulationSelector(selectGoalsAndInsurance)
+/** Simulation data, loading flag and withdrawal results. */
+export const useSimulationResults = () => useSimulationSelector(selectSimulationResults)
+
+/** Return the `update(patch)` action. The function stays the same between renders. */
+export function useSimulationUpdate(): SimulationStore['update'] {
+  return useSimulationStore().update
+}
