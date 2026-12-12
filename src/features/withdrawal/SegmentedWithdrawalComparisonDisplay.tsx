@@ -1,8 +1,8 @@
 import { formatCurrency } from '../../utils/currency'
 import type { WithdrawalResult } from '@domain/withdrawal'
-import { SegmentedComparisonBaseMetrics } from '../../components/SegmentedComparisonBaseMetrics'
-import { SegmentedComparisonCard, type SegmentedComparisonResult } from '../../components/SegmentedComparisonCard'
-import { SegmentedComparisonTable } from '../../components/SegmentedComparisonTable'
+import { SegmentedComparisonBaseMetrics } from '../comparison/SegmentedComparisonBaseMetrics'
+import { SegmentedComparisonCard, type SegmentedComparisonResult } from '../comparison/SegmentedComparisonCard'
+import { SegmentedComparisonTable } from '../comparison/SegmentedComparisonTable'
 
 // Type for withdrawal array elements (year-indexed object with withdrawal result data)
 // Using a flexible type that allows dynamic properties

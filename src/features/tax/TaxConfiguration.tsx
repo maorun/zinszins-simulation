@@ -24,8 +24,7 @@ import { FreistellungsauftragOptimizer } from './FreistellungsauftragOptimizer'
 import { PortfolioTeilfreistellungCard } from './tax-config/PortfolioTeilfreistellungCard'
 import { SozialversicherungsOptimierungCard } from '~/components/SozialversicherungsOptimierungCard'
 import { KirchensteuerOptimizationCard } from './KirchensteuerOptimizationCard'
-import { AccountTypeComparisonCard } from '~/components/AccountTypeComparisonCard'
-
+import { AccountTypeComparisonCard, RebalancingComparisonCard } from '~/features/comparison'
 import { TaxDeferralCalculatorCard } from './TaxDeferralCalculatorCard'
 import { MultiYearLossTrackingDashboard } from './MultiYearLossTrackingDashboard'
 import { LossCarryforwardSimulator } from './tax-config/LossCarryforwardSimulator'
@@ -33,7 +32,6 @@ import { ImmobilienSteueroptimierungCard } from '~/components/ImmobilienSteuerop
 import { SellingStrategyCard } from '~/components/SellingStrategyCard'
 import { MultiYearFreibetragOptimizationCard } from './MultiYearFreibetragOptimizationCard'
 import { FinancialEducationQuiz } from '~/components/FinancialEducationQuiz'
-import { RebalancingComparisonCard } from '~/components/RebalancingComparisonCard'
 import { TaxStatementSimulatorCard } from './TaxStatementSimulatorCard'
 
 interface TaxConfigurationProps {

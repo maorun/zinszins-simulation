@@ -11,7 +11,7 @@ vi.mock('./ComparisonStrategyConfiguration', () => ({
   ComparisonStrategyConfiguration: () => <div>Comparison Strategy Config</div>,
 }))
 
-vi.mock('../../components/SegmentedComparisonConfiguration', () => ({
+vi.mock('../comparison/SegmentedComparisonConfiguration', () => ({
   SegmentedComparisonConfiguration: () => <div>Segmented Comparison Config</div>,
 }))
 

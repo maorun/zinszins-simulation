@@ -1,4 +1,4 @@
-import { formatCurrency } from '../utils/currency'
+import { formatCurrency } from '../../utils/currency'
 import { getStrategyDisplayName } from '@domain/withdrawal-strategy-utils'
 import type { WithdrawalResult } from '@domain/withdrawal'
 import type { SegmentedComparisonStrategy } from '~/infrastructure/storage/config-storage'

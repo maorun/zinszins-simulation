@@ -1,11 +1,11 @@
 import { useState, useMemo, type ReactNode } from 'react'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card'
-import { Label } from './ui/label'
-import { Input } from './ui/input'
-import { Button } from './ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card'
+import { Label } from '../../components/ui/label'
+import { Input } from '../../components/ui/input'
+import { Button } from '../../components/ui/button'
 import { Calculator, Users, User, Info, TrendingDown, Check } from 'lucide-react'
-import { formatCurrency } from '../utils/currency'
-import { generateFormId } from '../utils/unique-id'
+import { formatCurrency } from '../../utils/currency'
+import { generateFormId } from '../../utils/unique-id'
 import {
   compareAccountStructures,
   calculateOptimalDistribution,
@@ -13,7 +13,7 @@ import {
   type PartnerCapitalGains,
   type AccountStructure,
 } from '@domain/account-type-comparison'
-import { Alert, AlertDescription } from './ui/alert'
+import { Alert, AlertDescription } from '../../components/ui/alert'
 
 interface AccountTypeComparisonCardProps {
   kapitalertragsteuer: number

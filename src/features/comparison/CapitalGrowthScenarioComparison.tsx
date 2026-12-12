@@ -6,25 +6,25 @@
  */
 
 import { useState, useMemo, type Dispatch, type SetStateAction } from 'react'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card'
-import { Button } from './ui/button'
-import { Label } from './ui/label'
-import { Alert, AlertDescription } from './ui/alert'
-import { Switch } from './ui/switch'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card'
+import { Button } from '../../components/ui/button'
+import { Label } from '../../components/ui/label'
+import { Alert, AlertDescription } from '../../components/ui/alert'
+import { Switch } from '../../components/ui/switch'
 import { Plus, Play, Info } from 'lucide-react'
 import {
   type CapitalGrowthComparison,
   type ComparisonScenario,
   DEFAULT_COMPARISON_CONFIG,
-} from '../types/capital-growth-comparison'
+} from '../../types/capital-growth-comparison'
 import {
   simulateComparison,
   createComparison,
   createScenario,
-} from '../utils/capital-growth-comparison'
-import { useSimulation } from '../contexts/useSimulation'
+} from '../../utils/capital-growth-comparison'
+import { useSimulation } from '../../contexts/useSimulation'
 import { ScenarioComparisonChart } from './ScenarioComparisonChart'
-import { mapSimulationContextToConfig } from '../utils/config-mappers'
+import { mapSimulationContextToConfig } from '../../utils/config-mappers'
 import { ComparisonScenarioCard } from './ComparisonScenarioCard'
 import { ComparisonResults } from './ComparisonResults'
 

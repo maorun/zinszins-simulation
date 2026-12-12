@@ -6,10 +6,10 @@ import { render, screen, waitFor, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { vi, describe, it, expect, beforeEach } from 'vitest'
 import { CapitalGrowthScenarioComparison } from './CapitalGrowthScenarioComparison'
-import { SimulationProvider } from '../contexts/SimulationContext'
+import { SimulationProvider } from '../../contexts/SimulationContext'
 
 // Mock the useSimulation hook
-vi.mock('../contexts/useSimulation', () => ({
+vi.mock('../../contexts/useSimulation', () => ({
   useSimulation: () => ({
     rendite: 0.05,
     steuerlast: 0.26375,

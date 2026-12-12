@@ -5,7 +5,7 @@
 import { render, screen } from '@testing-library/react'
 import { vi, describe, it, expect, beforeAll } from 'vitest'
 import { ScenarioComparisonChart } from './ScenarioComparisonChart'
-import { createComparison, createScenario, simulateComparison } from '../utils/capital-growth-comparison'
+import { createComparison, createScenario, simulateComparison } from '../../utils/capital-growth-comparison'
 
 // Mock Chart.js
 vi.mock('react-chartjs-2', () => ({

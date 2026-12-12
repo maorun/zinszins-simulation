@@ -6,13 +6,13 @@
  */
 
 import { useMemo } from 'react'
-import { Input } from './ui/input'
-import { Label } from './ui/label'
-import { Button } from './ui/button'
+import { Input } from '../../components/ui/input'
+import { Label } from '../../components/ui/label'
+import { Button } from '../../components/ui/button'
 import { Trash2 } from 'lucide-react'
-import { formatCurrency } from '../utils/currency'
-import { generateUniqueId } from '../utils/unique-id'
-import type { ComparisonScenario, ScenarioSimulationResult } from '../types/capital-growth-comparison'
+import { formatCurrency } from '../../utils/currency'
+import { generateUniqueId } from '../../utils/unique-id'
+import type { ComparisonScenario, ScenarioSimulationResult } from '../../types/capital-growth-comparison'
 
 interface ComparisonScenarioCardProps {
   /** The scenario configuration and metadata */

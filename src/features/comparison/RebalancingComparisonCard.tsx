@@ -1,11 +1,11 @@
 import { useState, useMemo } from 'react'
-import { Card, CardContent } from './ui/card'
-import { Collapsible, CollapsibleContent } from './ui/collapsible'
-import { CollapsibleCardHeader } from './ui/collapsible-card'
-import { Button } from './ui/button'
-import { Label } from './ui/label'
-import { Slider } from './ui/slider'
-import { Input } from './ui/input'
+import { Card, CardContent } from '../../components/ui/card'
+import { Collapsible, CollapsibleContent } from '../../components/ui/collapsible'
+import { CollapsibleCardHeader } from '../../components/ui/collapsible-card'
+import { Button } from '../../components/ui/button'
+import { Label } from '../../components/ui/label'
+import { Slider } from '../../components/ui/slider'
+import { Input } from '../../components/ui/input'
 import { TrendingUp, BarChart3, Target, AlertTriangle } from 'lucide-react'
 import {
   createDefaultStrategyConfigs,
@@ -15,8 +15,8 @@ import {
 } from '@domain/rebalancing-comparison'
 import { createDefaultRebalancingTaxConfig, createDefaultTransactionCostConfig } from '@domain/rebalancing'
 import type { AssetClass } from '@domain/multi-asset-portfolio'
-import { formatCurrency, formatPercentage } from '../utils/currency'
-import { useNestingLevel } from '../lib/nesting-utils'
+import { formatCurrency, formatPercentage } from '../../utils/currency'
+import { useNestingLevel } from '../../lib/nesting-utils'
 
 interface ComparisonConfig {
   initialValue: number

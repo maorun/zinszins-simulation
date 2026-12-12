@@ -11,9 +11,9 @@
  */
 
 import { useMemo } from 'react'
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
-import { formatCurrency } from '../utils/currency'
-import type { CapitalGrowthComparison } from '../types/capital-growth-comparison'
+import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card'
+import { formatCurrency } from '../../utils/currency'
+import type { CapitalGrowthComparison } from '../../types/capital-growth-comparison'
 
 interface ComparisonResultsProps {
   /** Comparison data including results and statistics */

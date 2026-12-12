@@ -1,9 +1,9 @@
 import { useMemo } from 'react'
 import type { SegmentedComparisonStrategy, WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
-import { useSimulation } from '../contexts/useSimulation'
+import { useSimulation } from '../../../contexts/useSimulation'
 import type { StatutoryPensionConfig } from '@domain/statutory-pension'
-import type { WithdrawalData } from '../features/withdrawal/hooks/useWithdrawalCalculations.types'
-import { calculateSegmentedStrategyResult } from '../features/withdrawal/hooks/useWithdrawalCalculations.helpers'
+import type { WithdrawalData } from '../../withdrawal/hooks/useWithdrawalCalculations.types'
+import { calculateSegmentedStrategyResult } from '../../withdrawal/hooks/useWithdrawalCalculations.helpers'
 import type { SparplanElement } from '@domain/types/sparplan'
 
 function safelyCalculateSegmentedStrategy(

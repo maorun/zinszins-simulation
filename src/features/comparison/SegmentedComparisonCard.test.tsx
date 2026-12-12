@@ -5,7 +5,7 @@ import type { SegmentedComparisonStrategy } from '~/infrastructure/storage/confi
 import type { WithdrawalStrategy } from '@domain/withdrawal'
 
 // Mock currency formatting
-vi.mock('../utils/currency', () => ({
+vi.mock('../../utils/currency', () => ({
   formatCurrency: (amount: number) => `${amount.toLocaleString('de-DE')} €`,
 }))
 
