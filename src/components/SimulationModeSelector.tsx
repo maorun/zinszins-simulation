@@ -1,6 +1,6 @@
 import { Tabs, TabsList, TabsTrigger, TabsContent } from './ui/tabs'
 import SavingsPlan from './SavingsPlan'
-import WithdrawalPlan from './WithdrawalPlan'
+import { WithdrawalPlan } from '~/features/withdrawal'
 
 interface SimulationModeSelectorProps {
   onTabChange?: (value: 'ansparen' | 'entnehmen') => void
