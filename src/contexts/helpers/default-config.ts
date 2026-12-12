@@ -1,42 +1,22 @@
-import { type BasiszinsConfiguration } from '../../services/bundesbank-api'
+import type { BasiszinsConfiguration } from '../../services/bundesbank-api'
+import type { DefaultConfiguration } from './config-types'
 import { initialSparplan } from '@domain/sparplan-utils'
 import { DEFAULT_TAX_RATES } from '../../utils/business-constants'
-import { SimulationAnnual } from '@domain/types/simulation'
+import { SimulationAnnual, type SimulationAnnualType } from '@domain/types/simulation'
 import type { ReturnMode } from '@domain/types/returns'
 
-export interface DefaultConfigType {
-  rendite: number
-  steuerlast: number
-  teilfreistellungsquote: number
-  freibetragPerYear: { [year: number]: number }
-  basiszinsConfiguration: BasiszinsConfiguration
-  steuerReduzierenEndkapitalSparphase: boolean
-  steuerReduzierenEndkapitalEntspharphase: boolean
-  grundfreibetragAktiv: boolean
-  grundfreibetragBetrag: number
-  personalTaxRate: number
-  guenstigerPruefungAktiv: boolean
-  returnMode: ReturnMode
-  averageReturn: number
-  standardDeviation: number
+export type DefaultConfigType = DefaultConfiguration & {
   randomSeed: undefined
-  variableReturns: Record<number, number>
-  historicalIndex: string
-  inflationAktivSparphase: boolean
-  inflationsrateSparphase: number
-  inflationAnwendungSparphase: 'sparplan' | 'gesamtmenge'
-  startEnd: [number, number]
-  sparplan: Array<typeof initialSparplan>
-  simulationAnnual: typeof SimulationAnnual.monthly
-  endOfLife: number
-  lifeExpectancyTable: 'german_2020_22' | 'german_male_2020_22' | 'german_female_2020_22' | 'custom'
   customLifeExpectancy: undefined
-  planningMode: 'individual' | 'couple'
   gender: 'male' | 'female'
   spouse: { birthYear: number; gender: 'male' | 'female' }
   birthYear: number
+  endOfLife: number
   expectedLifespan: number
   useAutomaticCalculation: boolean
+  sparplan: Array<typeof initialSparplan>
+  startEnd: [number, number]
+  simulationAnnual: SimulationAnnualType
 }
 
 /**

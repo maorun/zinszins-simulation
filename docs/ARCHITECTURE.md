@@ -11,7 +11,7 @@ Write this file in ASD-STE100 Simplified Technical English.
 - `src/utils/` mixes file export (`pdf-export.ts`, `excel-export.ts`) and UI helpers (`calculation-colors.ts`).
 - `src/components/` has 256 component files in one flat folder.
 - `SimulationContext` has approximately 70 values, each with its own setter. 66 files call `useSimulation()`. Each change of one value renders all consumers again.
-- Four types describe the same configuration: `SavedConfiguration`, `ExtendedSavedConfiguration`, `DefaultConfiguration` and `SimulationContextState`.
+- `src/domain/types/simulation-config.ts` holds `SimulationConfigSchema` (zod) and the derived type `SimulationConfig`. `SavedConfiguration` and `ExtendedSavedConfiguration` are aliases of it. `DefaultConfiguration` adds the fields that `createDefaultConfiguration()` always sets. `loadConfiguration` validates stored data with `safeParse` and replaces each invalid field with its default. `SimulationContextState` is still a separate type.
 - Four call sites start `calculateWithdrawal` with their own parameter assembly: `useWithdrawalCalculations.helpers.ts` (two times), `useDataExport.ts` and `enhanced-summary.ts`.
 
 ## Target layers

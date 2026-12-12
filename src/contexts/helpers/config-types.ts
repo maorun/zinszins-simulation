@@ -10,6 +10,7 @@ import type { EMRenteConfig } from '@domain/em-rente'
 import type { ReturnMode } from '@domain/types/returns'
 import type { Sparplan, SparplanElement } from '@domain/types/sparplan'
 import type { SimulationAnnualType } from '@domain/types/simulation'
+import type { SimulationConfig } from '@domain/types/simulation-config'
 
 /**
  * Extended SparplanElement with additional fields for simulation results
@@ -31,20 +32,29 @@ export interface SimulationData {
 export type { ExtendedSavedConfiguration } from '../../domain/types/configuration'
 
 /**
- * Default configuration interface
+ * SimulationConfig with the fields that createDefaultConfiguration() always sets.
+ * The type derives from SimulationConfig. It adds no new field.
  */
-export interface DefaultConfiguration {
-  basiszinsConfiguration: BasiszinsConfiguration
-  personalTaxRate: number
-  guenstigerPruefungAktiv: boolean
-  historicalIndex: string
-  inflationAktivSparphase: boolean
-  inflationsrateSparphase: number
-  inflationAnwendungSparphase: 'sparplan' | 'gesamtmenge'
-  lifeExpectancyTable: 'german_2020_22' | 'german_male_2020_22' | 'german_female_2020_22' | 'custom'
-  planningMode: 'individual' | 'couple'
-  expectedLifespan: number
-}
+export type DefaultConfiguration = SimulationConfig &
+  Required<
+    Pick<
+      SimulationConfig,
+      | 'basiszinsConfiguration'
+      | 'steuerReduzierenEndkapitalSparphase'
+      | 'steuerReduzierenEndkapitalEntspharphase'
+      | 'grundfreibetragAktiv'
+      | 'grundfreibetragBetrag'
+      | 'personalTaxRate'
+      | 'guenstigerPruefungAktiv'
+      | 'historicalIndex'
+      | 'inflationAktivSparphase'
+      | 'inflationsrateSparphase'
+      | 'inflationAnwendungSparphase'
+      | 'lifeExpectancyTable'
+      | 'planningMode'
+      | 'expectedLifespan'
+    >
+  >
 
 /**
  * State setters interface for configuration loading

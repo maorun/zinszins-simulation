@@ -53,15 +53,6 @@ No open entry.
 - **Goal:** Update the packages with a patched version. Set `vulnerabilityAlerts` in `renovate.json` so that Renovate opens a pull request at once for a new alert. Start with the runtime packages and the critical alert.
 - **Acceptance test:** `npm audit --omit=dev` reports no critical and no high finding. `npm run build`, `npm run lint`, `npm run typecheck` and `npm test` pass. The Dependabot page shows no open critical alert.
 
-### Architecture step 8: One configuration type with zod
-
-- **Rank:** Maintenance model. Total 26/40 (reach 8, safety 8, speed 4, unblocks 6). Effort M. Estimate.
-- **Area:** architecture, persistence, tech-debt.
-- **Code:** new file `src/domain/types/simulation-config.ts`, `src/utils/config-storage.ts`, `src/contexts/helpers/config-types.ts`, `src/contexts/helpers/default-config.ts`, `src/domain/predefined-scenarios.ts`.
-- **Problem:** `SavedConfiguration`, `ExtendedSavedConfiguration` and `DefaultConfiguration` describe the same data. Each new setting needs changes in many files. Loaded data has no runtime check.
-- **Goal:** Do step 7 first. Write one zod schema `SimulationConfigSchema` and derive the type `SimulationConfig` with `z.infer`. Make the three old types aliases of `SimulationConfig`. Validate loaded data with `safeParse`. Fill missing fields from `createDefaultConfiguration()`.
-- **Acceptance test:** A test loads data with one invalid field and checks that the result has the default value for this field. A test checks that `createDefaultConfiguration()` passes `SimulationConfigSchema.parse`.
-
 ### Architecture step 9: One engine entry point `runPlan`
 
 - **Rank:** Maintenance model. Total 27/40 (reach 8, safety 9, speed 4, unblocks 6). Effort M. Estimate.
