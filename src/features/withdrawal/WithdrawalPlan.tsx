@@ -1,6 +1,6 @@
 import { useSimulation } from '../../contexts/useSimulation'
 import { EntnahmeSimulationsAusgabe } from './EntnahmeSimulationsAusgabe'
-import RiskAssessment from '../../components/RiskAssessment'
+import { RiskAssessment } from '~/features/risk'
 
 const WithdrawalPlan = () => {
   const { startEnd, simulationData, setStartEnd, setWithdrawalResults, steuerlast, teilfreistellungsquote, endOfLife } =
