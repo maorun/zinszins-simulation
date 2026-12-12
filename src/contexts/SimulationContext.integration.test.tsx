@@ -1,8 +1,8 @@
 /// <reference types="@testing-library/jest-dom" />
 import { render, screen, waitFor } from '@testing-library/react'
 import { describe, it, expect, beforeEach } from 'vitest'
-import { SimulationProvider } from '../contexts/SimulationContext'
-import { useSimulation } from '../contexts/useSimulation'
+import { SimulationProvider } from './SimulationContext'
+import { useSimulation } from './useSimulation'
 import { useEffect } from 'react'
 import type { SimulationContextTestData } from '../test-utils/types'
 

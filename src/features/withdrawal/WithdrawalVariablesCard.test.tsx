@@ -31,7 +31,7 @@ vi.mock('./SingleStrategyConfigSection', () => ({
   SingleStrategyConfigSection: () => <div>Single Strategy Config</div>,
 }))
 
-vi.mock('../../components/HealthCareInsuranceConfiguration', () => ({
+vi.mock('../insurance/HealthCareInsuranceConfiguration', () => ({
   HealthCareInsuranceConfiguration: () => <div>Health Care Insurance Config</div>,
 }))
 

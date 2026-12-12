@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { BrowserRouter } from 'react-router-dom'
 import { ReactElement } from 'react'
-import HomePage from '../pages/HomePage'
+import HomePage from './HomePage'
 
 // Mock Vercel Analytics
 vi.mock('@vercel/analytics/react', () => ({

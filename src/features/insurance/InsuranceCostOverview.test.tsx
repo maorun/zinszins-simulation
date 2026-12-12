@@ -8,7 +8,7 @@ import userEvent from '@testing-library/user-event'
 import { InsuranceCostOverview } from './InsuranceCostOverview'
 
 // Mock the simulation context
-vi.mock('../contexts/useSimulation', () => ({
+vi.mock('../../contexts/useSimulation', () => ({
   useSimulation: vi.fn(() => ({
     startEnd: [2024, 2040],
     termLifeInsuranceConfig: {

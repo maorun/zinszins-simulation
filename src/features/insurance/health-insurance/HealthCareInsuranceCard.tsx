@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { CollapsibleCard, CollapsibleCardContent, CollapsibleCardHeader } from '../ui/collapsible-card'
+import { CollapsibleCard, CollapsibleCardContent, CollapsibleCardHeader } from '../../../components/ui/collapsible-card'
 import { InsuranceTypeSelection } from './InsuranceTypeSelection'
 import { RetirementStartYearDisplay } from './RetirementStartYearDisplay'
 import { CoupleModeBanner } from './CoupleModeBanner'

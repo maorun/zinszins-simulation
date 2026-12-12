@@ -1,7 +1,7 @@
 import { Info } from 'lucide-react'
-import { Input } from '../ui/input'
-import { Label } from '../ui/label'
-import { Switch } from '../ui/switch'
+import { Input } from '../../../components/ui/input'
+import { Label } from '../../../components/ui/label'
+import { Switch } from '../../../components/ui/switch'
 
 interface StatutoryInsuranceConfigProps {
   includeEmployerContribution: boolean

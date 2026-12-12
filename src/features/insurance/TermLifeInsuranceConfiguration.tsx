@@ -1,15 +1,15 @@
 import { useMemo, useState } from 'react'
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
-import { Switch } from './ui/switch'
-import { Label } from './ui/label'
-import { Button } from './ui/button'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible'
+import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card'
+import { Switch } from '../../components/ui/switch'
+import { Label } from '../../components/ui/label'
+import { Button } from '../../components/ui/button'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../../components/ui/collapsible'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 import {
   type TermLifeInsuranceConfig,
   createDefaultTermLifeInsuranceConfig,
 } from '@domain/term-life-insurance'
-import { generateFormId } from '../utils/unique-id'
+import { generateFormId } from '../../utils/unique-id'
 
 interface TermLifeInsuranceConfigurationProps {
   /** Current term life insurance configuration */

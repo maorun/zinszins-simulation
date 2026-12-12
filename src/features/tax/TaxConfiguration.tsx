@@ -18,7 +18,7 @@ import { useWithdrawalConfig } from '~/features/withdrawal/hooks/useWithdrawalCo
 import { ProgressionsvorbehaltConfiguration } from '~/components/ProgressionsvorbehaltConfiguration'
 import { DEFAULT_PROGRESSIONSVORBEHALT_CONFIG, type ProgressionsvorbehaltConfig } from '@domain/progressionsvorbehalt'
 import { TaxProgressionVisualization } from './TaxProgressionVisualization'
-import { InsuranceCostOverview } from '~/components/InsuranceCostOverview'
+import { InsuranceCostOverview } from '~/features/insurance/InsuranceCostOverview'
 import { PensionComparisonTool, PensionTopUpCard, RuerupVsEtfComparisonCard } from '~/features/pension'
 import { QuellensteuerconfigCard } from './QuellensteuerconfigCard'
 import { FreistellungsauftragOptimizer } from './FreistellungsauftragOptimizer'

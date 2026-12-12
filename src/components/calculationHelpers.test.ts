@@ -8,7 +8,7 @@ import {
   createWithdrawalInterestExplanation,
   createTaxableIncomeExplanation,
   createStatutoryPensionExplanation,
-} from '../components/calculationHelpers'
+} from './calculationHelpers'
 
 // Import helper functions for testing (they are not exported but we can test them through the main function)
 
