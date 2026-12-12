@@ -1,0 +1,414 @@
+/// <reference types="@testing-library/jest-dom" />
+import { act, render, renderHook, screen } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import type { ReactNode } from 'react'
+import { createDefaultConfiguration } from '~/contexts/helpers/default-config'
+import { SimulationProvider } from '~/contexts/SimulationContext'
+import { useSimulation } from '~/contexts/useSimulation'
+import {
+  SimulationStoreContext,
+  createInitialState,
+  createSetters,
+  createSimulationStore,
+  shallowEqual,
+  useSavingsPlan,
+  useSimulationSelector,
+  useSimulationStore,
+  useTaxConfig,
+  useWithdrawalConfig,
+} from '.'
+import { ALL_STATE_KEYS, GOALS_AND_INSURANCE_KEYS, INFLATION_CONFIG_KEYS, LIFE_PLANNING_KEYS, RETURN_CONFIG_KEYS, SAVINGS_PLAN_KEYS, SCENARIO_KEYS, SIMULATION_RESULT_KEYS, TAX_CONFIG_KEYS, WITHDRAWAL_CONFIG_KEYS } from './simulation-state'
+
+function createStore() {
+  const defaultConfig = createDefaultConfiguration()
+  return createSimulationStore(
+    createInitialState({ initialConfig: defaultConfig, extendedInitialConfig: defaultConfig, defaultConfig }),
+  )
+}
+
+function wrapperFor(store: ReturnType<typeof createStore>) {
+  return ({ children }: { children: ReactNode }) => (
+    <SimulationStoreContext.Provider value={store}>{children}</SimulationStoreContext.Provider>
+  )
+}
+
+describe('simulation store', () => {
+  it('notifies listeners only when a value changes', () => {
+    const store = createStore()
+    const listener = vi.fn()
+    store.subscribe(listener)
+
+    store.update({ steuerlast: store.getState().steuerlast })
+    expect(listener).not.toHaveBeenCalled()
+
+    store.update({ steuerlast: 12.5 })
+    expect(listener).toHaveBeenCalledTimes(1)
+    expect(store.getState().steuerlast).toBe(12.5)
+  })
+
+  it('ignores keys that are not part of the state', () => {
+    const store = createStore()
+    const listener = vi.fn()
+    store.subscribe(listener)
+
+    store.update({ unknownKey: 1 } as never)
+
+    expect(listener).not.toHaveBeenCalled()
+    expect(store.getState()).not.toHaveProperty('unknownKey')
+  })
+
+  it('merges a patch of several values in one notification', () => {
+    const store = createStore()
+    const listener = vi.fn()
+    store.subscribe(listener)
+
+    store.update({ steuerlast: 10, kirchensteuerAktiv: true })
+
+    expect(listener).toHaveBeenCalledTimes(1)
+    expect(store.getState()).toMatchObject({ steuerlast: 10, kirchensteuerAktiv: true })
+  })
+
+  it('stops notifying after unsubscribe', () => {
+    const store = createStore()
+    const listener = vi.fn()
+    const unsubscribe = store.subscribe(listener)
+    unsubscribe()
+
+    store.update({ steuerlast: 1 })
+
+    expect(listener).not.toHaveBeenCalled()
+  })
+
+  it('creates setters that accept a value or an updater function', () => {
+    const store = createStore()
+    const setters = createSetters(store)
+
+    setters.setSteuerlast(20)
+    setters.setSteuerlast(previous => previous + 1)
+    setters.setEMRenteConfig(null)
+
+    expect(store.getState().steuerlast).toBe(21)
+    expect(store.getState().emRenteConfig).toBeNull()
+  })
+
+  it('creates setters that accept undefined for optional values', () => {
+    const store = createStore()
+    const setters = createSetters(store)
+    setters.setRandomSeed(42)
+    setters.setGender('female')
+
+    setters.setRandomSeed(undefined)
+    setters.setGender(previous => (previous === 'female' ? undefined : previous))
+
+    expect(store.getState().randomSeed).toBeUndefined()
+    expect(store.getState().gender).toBeUndefined()
+  })
+
+  it('creates one setter for each state key', () => {
+    const setters = createSetters(createStore())
+
+    expect(Object.keys(setters)).toHaveLength(ALL_STATE_KEYS.length)
+    expect(setters).toHaveProperty('setEMRenteConfig')
+    expect(setters).not.toHaveProperty('setEmRenteConfig')
+  })
+
+  it('calls each listener even when one listener throws, then rethrows', () => {
+    const store = createStore()
+    const failing = vi.fn(() => {
+      throw new Error('listener failure')
+    })
+    const healthy = vi.fn()
+    store.subscribe(failing)
+    store.subscribe(healthy)
+
+    expect(() => store.update({ steuerlast: 2 })).toThrow('listener failure')
+    expect(healthy).toHaveBeenCalledTimes(1)
+    expect(store.getState().steuerlast).toBe(2)
+  })
+
+  it('throws an AggregateError when several listeners fail', () => {
+    const store = createStore()
+    store.subscribe(() => {
+      throw new Error('first')
+    })
+    store.subscribe(() => {
+      throw new Error('second')
+    })
+
+    expect(() => store.update({ steuerlast: 5 })).toThrow(AggregateError)
+  })
+
+  it('handles a listener that unsubscribes itself and a nested update', () => {
+    const store = createStore()
+    const later = vi.fn()
+    const unsubscribe = store.subscribe(() => {
+      unsubscribe()
+      store.update({ kirchensteuersatz: 7 })
+    })
+    store.subscribe(later)
+
+    store.update({ steuerlast: 6 })
+
+    expect(store.getState()).toMatchObject({ steuerlast: 6, kirchensteuersatz: 7 })
+    expect(later).toHaveBeenCalled()
+
+    later.mockClear()
+    store.update({ steuerlast: 8 })
+    expect(later).toHaveBeenCalledTimes(1)
+  })
+
+  it('assigns each state key to exactly one slice', () => {
+    const slices = [
+      TAX_CONFIG_KEYS, RETURN_CONFIG_KEYS, SCENARIO_KEYS, INFLATION_CONFIG_KEYS, SAVINGS_PLAN_KEYS,
+      LIFE_PLANNING_KEYS, WITHDRAWAL_CONFIG_KEYS, GOALS_AND_INSURANCE_KEYS, SIMULATION_RESULT_KEYS,
+    ].flat()
+
+    expect([...slices].sort()).toEqual([...ALL_STATE_KEYS].sort())
+  })
+
+  it('compares objects shallowly', () => {
+    expect(shallowEqual({ a: 1, b: [1] }, { a: 1, b: [1] })).toBe(false)
+    const shared = [1]
+    expect(shallowEqual({ a: 1, b: shared }, { a: 1, b: shared })).toBe(true)
+    expect(shallowEqual({ a: 1 }, { a: 1, b: 2 })).toBe(false)
+  })
+})
+
+describe('slice isolation', () => {
+  function setup(selectTax: () => unknown = useTaxConfig) {
+    const store = createStore()
+    const taxRenders = vi.fn()
+    const savingsRenders = vi.fn()
+
+    const TaxComponent = () => {
+      const slice = selectTax() as { steuerlast: number }
+      taxRenders()
+      return <div data-testid="tax">{slice.steuerlast}</div>
+    }
+    const SavingsComponent = () => {
+      const { startEnd } = useSavingsPlan()
+      savingsRenders()
+      return <div data-testid="savings">{startEnd[1]}</div>
+    }
+
+    render(
+      <>
+        <TaxComponent />
+        <SavingsComponent />
+      </>,
+      { wrapper: wrapperFor(store) },
+    )
+    return { store, taxRenders, savingsRenders }
+  }
+
+  it('renders again only the component of the changed slice', () => {
+    const { store, taxRenders, savingsRenders } = setup()
+    expect(taxRenders).toHaveBeenCalledTimes(1)
+    expect(savingsRenders).toHaveBeenCalledTimes(1)
+
+    act(() => store.update({ steuerlast: 11 }))
+
+    expect(screen.getByTestId('tax')).toHaveTextContent('11')
+    expect(taxRenders).toHaveBeenCalledTimes(2)
+    expect(savingsRenders).toHaveBeenCalledTimes(1)
+
+    const [start, end] = store.getState().startEnd
+    act(() => store.update({ startEnd: [start, end + 1] }))
+
+    expect(screen.getByTestId('savings')).toHaveTextContent(String(end + 1))
+    expect(savingsRenders).toHaveBeenCalledTimes(2)
+    expect(taxRenders).toHaveBeenCalledTimes(2)
+  })
+
+  it('does not render a slice again for a value outside the slice', () => {
+    const { store, taxRenders, savingsRenders } = setup()
+
+    act(() => store.update({ simulationData: { sparplanElements: [] }, isLoading: true }))
+
+    expect(taxRenders).toHaveBeenCalledTimes(1)
+    expect(savingsRenders).toHaveBeenCalledTimes(1)
+  })
+
+  it('renders again when a selector reads a key outside of its slice (leak control)', () => {
+    // A slice hook with an extra foreign key renders again for that key. This proves the test detects leaks.
+    const store = createStore()
+    const renders = vi.fn()
+    const Leaky = () => {
+      useSimulationSelector(state => ({ steuerlast: state.steuerlast, startEnd: state.startEnd }))
+      renders()
+      return null
+    }
+    render(<Leaky />, { wrapper: wrapperFor(store) })
+
+    act(() => store.update({ startEnd: [2020, 2051] }))
+
+    expect(renders).toHaveBeenCalledTimes(2)
+  })
+
+  it('detects missing isolation: a whole-state selector renders again for each change', () => {
+    // Control case. Without slice selection, a change of the savings value would render the tax component.
+    const { store, taxRenders } = setup(() => useSimulationSelector(state => state))
+
+    act(() => store.update({ startEnd: [2020, 2050] }))
+
+    expect(taxRenders).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('selector hooks', () => {
+  it('return a stable object when the slice does not change', () => {
+    const store = createStore()
+    const { result, rerender } = renderHook(() => useWithdrawalConfig(), { wrapper: wrapperFor(store) })
+    const first = result.current
+
+    rerender()
+    act(() => store.update({ steuerlast: 3 }))
+
+    expect(result.current).toBe(first)
+  })
+
+  it('do not loop with a selector that builds a new object', () => {
+    const store = createStore()
+    const selector = vi.fn((state: ReturnType<typeof store.getState>) => ({ rendite: state.rendite }))
+    const { result } = renderHook(() => useSimulationSelector(selector), { wrapper: wrapperFor(store) })
+
+    act(() => store.update({ steuerlast: 4 }))
+
+    expect(result.current).toEqual({ rendite: store.getState().rendite })
+  })
+
+  it('keep the same reference for an equal selection of a new object', () => {
+    const store = createStore()
+    const { result } = renderHook(() => useSimulationSelector(state => ({ rendite: state.rendite })), {
+      wrapper: wrapperFor(store),
+    })
+    const first = result.current
+
+    act(() => store.update({ steuerlast: 4 }))
+
+    expect(result.current).toBe(first)
+  })
+
+  it('read the new selector when only the selector changes', () => {
+    const store = createStore()
+    const { result, rerender } = renderHook(
+      ({ key }: { key: 'rendite' | 'steuerlast' }) => useSimulationSelector(state => state[key]),
+      { wrapper: wrapperFor(store), initialProps: { key: 'rendite' } },
+    )
+    expect(result.current).toBe(store.getState().rendite)
+
+    rerender({ key: 'steuerlast' })
+
+    expect(result.current).toBe(store.getState().steuerlast)
+  })
+
+  it('throw outside of a provider', () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    expect(() => renderHook(() => useSimulationStore())).toThrow(/SimulationProvider/)
+    spy.mockRestore()
+  })
+})
+
+describe('compatibility with useSimulation', () => {
+  it('shares one state between useSimulation and the slice hooks', () => {
+    localStorage.clear()
+    const wrapper = ({ children }: { children: ReactNode }) => <SimulationProvider>{children}</SimulationProvider>
+    const { result } = renderHook(() => ({ legacy: useSimulation(), tax: useTaxConfig() }), { wrapper })
+
+    act(() => result.current.legacy.setSteuerlast(17))
+
+    expect(result.current.legacy.steuerlast).toBe(17)
+    expect(result.current.tax.steuerlast).toBe(17)
+  })
+
+  it('does not render a slice consumer again for a change of another slice', () => {
+    localStorage.clear()
+    const taxRenders = vi.fn()
+    const Tax = () => {
+      useTaxConfig()
+      taxRenders()
+      return null
+    }
+    const Writer = () => {
+      const { setStartEnd, startEnd } = useSimulation()
+      return <button onClick={() => setStartEnd([startEnd[0], startEnd[1] + 1])}>go</button>
+    }
+    render(
+      <SimulationProvider>
+        <Tax />
+        <Writer />
+      </SimulationProvider>,
+    )
+    const before = taxRenders.mock.calls.length
+
+    act(() => screen.getByText('go').click())
+
+    // Tax is a child that the provider does not re-create, so only a context change could render it again.
+    expect(taxRenders.mock.calls.length).toBe(before)
+  })
+})
+
+describe('initial state defaults', () => {
+  const defaultConfig = createDefaultConfiguration()
+
+  it('uses the former defaults for missing extended values', () => {
+    const empty = {
+      ...defaultConfig,
+      steuerReduzierenEndkapitalSparphase: undefined,
+      steuerReduzierenEndkapitalEntspharphase: undefined,
+      grundfreibetragAktiv: undefined,
+      grundfreibetragBetrag: undefined,
+      kirchensteuerAktiv: undefined,
+      kirchensteuersatz: undefined,
+      assetClass: undefined,
+      customTeilfreistellungsquote: undefined,
+      freistellungsauftragAccounts: undefined,
+      useAutomaticCalculation: undefined,
+      endOfLife: undefined,
+      historicalIndex: undefined,
+    }
+
+    const state = createInitialState({ initialConfig: defaultConfig, extendedInitialConfig: empty, defaultConfig })
+
+    expect(state).toMatchObject({
+      steuerReduzierenEndkapitalSparphase: true,
+      steuerReduzierenEndkapitalEntspharphase: true,
+      grundfreibetragAktiv: true,
+      grundfreibetragBetrag: 23208,
+      kirchensteuerAktiv: false,
+      kirchensteuersatz: 9,
+      assetClass: 'equity-fund',
+      customTeilfreistellungsquote: 0.3,
+      freistellungsauftragAccounts: [],
+      useAutomaticCalculation: true,
+      endOfLife: defaultConfig.startEnd[1],
+      historicalIndex: defaultConfig.historicalIndex,
+      blackSwanReturns: null,
+      blackSwanEventName: '',
+      simulationData: null,
+      isLoading: false,
+      withdrawalResults: null,
+    })
+  })
+
+  it('keeps populated extended values, also falsy ones', () => {
+    const populated = {
+      ...defaultConfig,
+      kirchensteuerAktiv: true,
+      kirchensteuersatz: 8,
+      grundfreibetragAktiv: false,
+      grundfreibetragBetrag: 0,
+      useAutomaticCalculation: false,
+    }
+
+    const state = createInitialState({ initialConfig: defaultConfig, extendedInitialConfig: populated, defaultConfig })
+
+    expect(state).toMatchObject({
+      kirchensteuerAktiv: true,
+      kirchensteuersatz: 8,
+      grundfreibetragAktiv: false,
+      grundfreibetragBetrag: 0,
+      useAutomaticCalculation: false,
+    })
+  })
+})

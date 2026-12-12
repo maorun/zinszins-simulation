@@ -83,16 +83,6 @@ No open entry.
 - **Goal:** Add a CI job that runs `npm run test:coverage`. Set a minimum threshold in `vitest.config.ts` that equals the current value.
 - **Acceptance test:** A pull request that removes a test file and lowers the coverage below the threshold fails the CI job.
 
-### Architecture step 10: Split `SimulationContext` into a store with slices
-
-- **Rank:** Maintenance model. Total 24/40 (reach 9, safety 5, speed 6, unblocks 4). Effort L. Estimate.
-- **Area:** architecture, performance, tech-debt.
-- **Code:** `src/contexts/SimulationContext.tsx`, `src/contexts/hooks/state/`, `src/contexts/useSimulation.ts`, new folder `src/state/`.
-- **Problem:** `SimulationContext` has approximately 70 values with one setter each. 66 files call `useSimulation()`. Each change renders all these components again.
-- **Decision needed:** Choose a store: `useSyncExternalStore` with a small own store, or the library `zustand`.
-- **Goal:** Do step 9 first. Keep the store state as one `SimulationConfig` object. Add one `update(patch)` action. Add selector hooks for each slice, for example `useTaxConfig()`, `useSavingsPlan()` and `useWithdrawalConfig()`. Keep `useSimulation()` as a compatibility wrapper. Move the consumers to selector hooks in later pull requests, one feature folder for each pull request.
-- **Acceptance test:** A test renders two components that read different slices. A change of one slice renders only its component again. All existing tests pass.
-
 ### Architecture step 11: Move the export code into `src/infrastructure/export/`
 
 - **Rank:** Maintenance model. Total 21/40 (reach 5, safety 5, speed 4, unblocks 4). Effort S. Estimate.
