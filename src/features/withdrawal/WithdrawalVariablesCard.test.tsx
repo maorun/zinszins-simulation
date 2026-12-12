@@ -7,7 +7,7 @@ vi.mock('../../components/OtherIncomeConfiguration', () => ({
   OtherIncomeConfigurationComponent: () => <div>Other Income Config</div>,
 }))
 
-vi.mock('../../components/StatutoryPensionConfiguration', () => ({
+vi.mock('~/features/pension', () => ({
   CoupleStatutoryPensionConfiguration: () => <div>Statutory Pension Config</div>,
 }))
 
