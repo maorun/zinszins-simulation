@@ -115,6 +115,37 @@ describe('simulation store', () => {
     expect(store.getState().steuerlast).toBe(2)
   })
 
+  it('throws an AggregateError when several listeners fail', () => {
+    const store = createStore()
+    store.subscribe(() => {
+      throw new Error('first')
+    })
+    store.subscribe(() => {
+      throw new Error('second')
+    })
+
+    expect(() => store.update({ steuerlast: 5 })).toThrow(AggregateError)
+  })
+
+  it('handles a listener that unsubscribes itself and a nested update', () => {
+    const store = createStore()
+    const later = vi.fn()
+    const unsubscribe = store.subscribe(() => {
+      unsubscribe()
+      store.update({ kirchensteuersatz: 7 })
+    })
+    store.subscribe(later)
+
+    store.update({ steuerlast: 6 })
+
+    expect(store.getState()).toMatchObject({ steuerlast: 6, kirchensteuersatz: 7 })
+    expect(later).toHaveBeenCalled()
+
+    later.mockClear()
+    store.update({ steuerlast: 8 })
+    expect(later).toHaveBeenCalledTimes(1)
+  })
+
   it('assigns each state key to exactly one slice', () => {
     const slices = [
       TAX_CONFIG_KEYS, RETURN_CONFIG_KEYS, SCENARIO_KEYS, INFLATION_CONFIG_KEYS, SAVINGS_PLAN_KEYS,
@@ -185,6 +216,22 @@ describe('slice isolation', () => {
 
     expect(taxRenders).toHaveBeenCalledTimes(1)
     expect(savingsRenders).toHaveBeenCalledTimes(1)
+  })
+
+  it('isolates a slice hook that reads a key outside of its slice only through a failing control', () => {
+    // A slice hook with an extra foreign key renders again for that key. This proves the test detects leaks.
+    const store = createStore()
+    const renders = vi.fn()
+    const Leaky = () => {
+      useSimulationSelector(state => ({ steuerlast: state.steuerlast, startEnd: state.startEnd }))
+      renders()
+      return null
+    }
+    render(<Leaky />, { wrapper: wrapperFor(store) })
+
+    act(() => store.update({ startEnd: [2020, 2051] }))
+
+    expect(renders).toHaveBeenCalledTimes(2)
   })
 
   it('detects missing isolation: a whole-state selector renders again for each change', () => {

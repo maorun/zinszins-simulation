@@ -85,7 +85,10 @@ export const useInflationConfig = () => useSimulationSelector(selectInflationCon
 export const useSavingsPlan = () => useSimulationSelector(selectSavingsPlan)
 /** End of life, life expectancy, planning mode and the personal data. */
 export const useLifePlanning = () => useSimulationSelector(selectLifePlanning)
-/** Withdrawal, pension, care cost, alimony and EM-Rente settings. */
+/**
+ * Withdrawal, pension, care cost, alimony and EM-Rente settings (store slice).
+ * Not the same as `useWithdrawalConfig` in `~/hooks/useWithdrawalConfig`, which builds the withdrawal form handlers.
+ */
 export const useWithdrawalConfig = () => useSimulationSelector(selectWithdrawalConfig)
 /** Financial goals, emergency fund, insurances and benchmark. */
 export const useGoalsAndInsurance = () => useSimulationSelector(selectGoalsAndInsurance)

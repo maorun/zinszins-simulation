@@ -47,7 +47,7 @@ export function createSimulationStore(initialState: SimulationStoreState): Simul
     }
   }
 
-  /** Call each listener. One failing listener must not stop the others. Rethrow the first error at the end. */
+  /** Call each listener. One failing listener must not stop the others. Throw all errors at the end. */
   const notify = () => {
     const errors: unknown[] = []
     // Copy the listeners. A listener can unsubscribe while this loop runs.
@@ -58,7 +58,8 @@ export function createSimulationStore(initialState: SimulationStoreState): Simul
         errors.push(error)
       }
     })
-    if (errors.length > 0) throw errors[0]
+    if (errors.length === 1) throw errors[0]
+    if (errors.length > 1) throw new AggregateError(errors, 'Several store listeners failed')
   }
 
   const update = (patch: Partial<SimulationStoreState>) => {

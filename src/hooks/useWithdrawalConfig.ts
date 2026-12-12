@@ -218,6 +218,7 @@ function createDefaultFormValue(): WithdrawalFormValue {
 
 /**
  * Custom hook for managing withdrawal configuration state
+ * Not the same as `useWithdrawalConfig` in `~/state`, which returns the withdrawal slice of the store.
  */
 export function useWithdrawalConfig() {
   const { withdrawalConfig, setWithdrawalConfig } = useSimulation()
