@@ -81,6 +81,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Teilfreistellung** - Für Aktien- und Immobilienfonds
 - **Verlusttopf** - Verlustverrechnung und Tax Loss Harvesting
 - **Kirchensteuer** - Optional mit Bundesland-spezifischen Sätzen
+- **Steueroptimierungsvorschläge** - Regelbasierte Liste mit Titel, Handlungsempfehlung und geschätzter Jahresersparnis (ungenutzter Sparerpauschbetrag, Umverteilung der Freistellungsaufträge), ohne Machine Learning
 - **Progressionsvorbehalt** - Für Rentner mit ausländischen Einkünften
 - **Grenzfälle** - Sozialversicherungsoptimierung
 - **Einzel- vs. Gemeinschaftsdepot** - Steuervergleich für Ehepaare zwischen getrennten Depots (2 × 2.000€) und Gemeinschaftsdepot (1 × 4.000€)

@@ -21,6 +21,7 @@ import { InsuranceCostOverview } from '~/features/insurance/InsuranceCostOvervie
 import { PensionComparisonTool, PensionTopUpCard, RuerupVsEtfComparisonCard } from '~/features/pension'
 import { QuellensteuerconfigCard } from './QuellensteuerconfigCard'
 import { FreistellungsauftragOptimizer } from './FreistellungsauftragOptimizer'
+import { TaxSuggestionsCard } from './TaxSuggestionsCard'
 import { PortfolioTeilfreistellungCard } from './tax-config/PortfolioTeilfreistellungCard'
 import { SozialversicherungsOptimierungCard } from '~/components/SozialversicherungsOptimierungCard'
 import { KirchensteuerOptimizationCard } from './KirchensteuerOptimizationCard'
@@ -112,6 +113,12 @@ interface TaxConfigurationCardsProps {
   handleEinkommensteuersatzChange: (v: number) => void
 }
 
+const NO_ACCOUNTS: Array<import('@domain/freistellungsauftrag-optimization').BankAccount> = []
+
+function getTotalFreibetrag(planningMode: 'individual' | 'couple'): number {
+  return planningMode === 'couple' ? 2000 : 1000
+}
+
 function FreistellungsauftragSection({
   planningMode,
   simulation,
@@ -119,7 +126,7 @@ function FreistellungsauftragSection({
   planningMode: 'individual' | 'couple'
   simulation: ReturnType<typeof useSimulation>
 }) {
-  const totalFreibetrag = planningMode === 'couple' ? 2000 : 1000
+  const totalFreibetrag = getTotalFreibetrag(planningMode)
 
   const handleAccountsChange = (accounts: Array<import('@domain/freistellungsauftrag-optimization').BankAccount>) => {
     if (simulation.setFreistellungsauftragAccounts) {
@@ -132,6 +139,23 @@ function FreistellungsauftragSection({
       totalFreibetrag={totalFreibetrag}
       accounts={simulation.freistellungsauftragAccounts || []}
       onAccountsChange={handleAccountsChange}
+      steuerlast={simulation.steuerlast}
+      teilfreistellungsquote={simulation.teilfreistellungsquote}
+    />
+  )
+}
+
+function TaxSuggestionsSection({
+  simulation,
+  planningMode,
+}: {
+  simulation: ReturnType<typeof useSimulation>
+  planningMode: 'individual' | 'couple'
+}) {
+  return (
+    <TaxSuggestionsCard
+      totalFreibetrag={getTotalFreibetrag(planningMode)}
+      accounts={simulation.freistellungsauftragAccounts || NO_ACCOUNTS}
       steuerlast={simulation.steuerlast}
       teilfreistellungsquote={simulation.teilfreistellungsquote}
     />
@@ -224,6 +248,7 @@ function TaxConfigurationCards({
       <PensionComparisonTool />
       <PensionTopUpCard />
       <FinancialEducationQuiz />
+      <TaxSuggestionsSection simulation={simulation} planningMode={planningMode} />
       <TaxOptimizationCards simulation={simulation} />
     </div>
   )
