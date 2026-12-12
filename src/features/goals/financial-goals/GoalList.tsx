@@ -1,5 +1,5 @@
 import { updateMilestoneAchievements } from '@domain/financial-goals'
-import { Alert, AlertDescription } from '../ui/alert'
+import { Alert, AlertDescription } from '../../../components/ui/alert'
 import { GoalItem } from './GoalItem'
 
 interface GoalListProps {

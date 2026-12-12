@@ -10,14 +10,14 @@
  */
 
 import { useState, useMemo } from 'react'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card'
-import { Button } from './ui/button'
-import { Input } from './ui/input'
-import { Label } from './ui/label'
-import { Progress } from './ui/progress'
-import { Badge } from './ui/badge'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card'
+import { Button } from '../../components/ui/button'
+import { Input } from '../../components/ui/input'
+import { Label } from '../../components/ui/label'
+import { Progress } from '../../components/ui/progress'
+import { Badge } from '../../components/ui/badge'
 import { Plus, Trash2, Edit2, Check, X } from 'lucide-react'
-import { formatCurrency } from '../utils/currency'
+import { formatCurrency } from '../../utils/currency'
 import {
   loadCustomGoals,
   addCustomGoal,
@@ -33,7 +33,7 @@ import {
   type GoalPriority,
   type CustomGoalProgress,
 } from '~/infrastructure/storage/custom-goals'
-import type { SimulationData } from '../contexts/helpers/config-types'
+import type { SimulationData } from '../../contexts/helpers/config-types'
 
 interface CustomGoalTrackerCardProps {
   simulationData: SimulationData | null

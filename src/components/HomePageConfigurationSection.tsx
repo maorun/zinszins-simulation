@@ -11,7 +11,7 @@ import { Card, CardContent } from './ui/card'
 const GlobalPlanningConfiguration = lazy(() =>
   import('./GlobalPlanningConfiguration').then(m => ({ default: m.GlobalPlanningConfiguration })),
 )
-const FinancialGoalsConfiguration = lazy(() => import('./FinancialGoalsConfiguration'))
+const FinancialGoalsConfiguration = lazy(() => import('../features/goals/FinancialGoalsConfiguration'))
 const EmergencyFundConfiguration = lazy(() => import('./EmergencyFundConfiguration'))
 const AlimonyConfiguration = lazy(() => import('./AlimonyConfiguration'))
 const GiftTaxPlanningConfiguration = lazy(() => import('./GiftTaxPlanningConfiguration'))

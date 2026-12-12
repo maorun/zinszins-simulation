@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Target, TrendingUp, Award } from 'lucide-react'
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
-import { useSimulation } from '../contexts/useSimulation'
+import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card'
+import { useSimulation } from '../../contexts/useSimulation'
 import {
   type FinancialGoal,
   calculateGoalProgress,
@@ -10,7 +10,7 @@ import {
   updateMilestoneAchievements,
   calculateAmountRemaining,
 } from '@domain/financial-goals'
-import { formatCurrency } from '../utils/currency'
+import { formatCurrency } from '../../utils/currency'
 
 /**
  * Progress bar component for goal progress visualization

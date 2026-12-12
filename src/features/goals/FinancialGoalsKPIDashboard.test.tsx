@@ -4,7 +4,7 @@ import { FinancialGoalsKPIDashboard } from './FinancialGoalsKPIDashboard'
 import type { FinancialGoal } from '@domain/financial-goals'
 
 const mockUseSimulation = vi.hoisted(() => vi.fn())
-vi.mock('../contexts/useSimulation', () => ({
+vi.mock('../../contexts/useSimulation', () => ({
   useSimulation: mockUseSimulation,
 }))
 

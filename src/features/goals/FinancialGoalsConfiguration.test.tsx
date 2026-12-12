@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import FinancialGoalsConfiguration from './FinancialGoalsConfiguration'
-import { SimulationProvider } from '../contexts/SimulationContext'
+import { SimulationProvider } from '../../contexts/SimulationContext'
 
 // Mock the simulation context with default values
-vi.mock('../contexts/useSimulation', () => ({
+vi.mock('../../contexts/useSimulation', () => ({
   useSimulation: () => ({
     financialGoals: [],
     setFinancialGoals: vi.fn(),

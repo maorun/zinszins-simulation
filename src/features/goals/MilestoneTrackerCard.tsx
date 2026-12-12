@@ -6,10 +6,10 @@
  */
 
 import { useMemo } from 'react'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card'
-import { Progress } from './ui/progress'
-import { Badge } from './ui/badge'
-import { formatCurrency } from '../utils/currency'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card'
+import { Progress } from '../../components/ui/progress'
+import { Badge } from '../../components/ui/badge'
+import { formatCurrency } from '../../utils/currency'
 import {
   calculateAllMilestones,
   getNextMilestone,
@@ -17,8 +17,8 @@ import {
   MILESTONE_TEMPLATES,
   type FinancialMilestone,
   type MilestoneProgress,
-} from '../utils/milestone-tracker'
-import type { SimulationData } from '../contexts/helpers/config-types'
+} from '../../utils/milestone-tracker'
+import type { SimulationData } from '../../contexts/helpers/config-types'
 
 interface MilestoneTrackerCardProps {
   simulationData: SimulationData | null
