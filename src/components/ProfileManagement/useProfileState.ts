@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { getAllProfiles, getActiveProfile, type UserProfile } from '../../utils/profile-storage'
+import { getAllProfiles, getActiveProfile, type UserProfile } from '~/infrastructure/storage/profile-storage'
 
 interface ProfileFormData {
   name: string

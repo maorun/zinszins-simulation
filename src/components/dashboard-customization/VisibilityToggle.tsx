@@ -1,7 +1,7 @@
 import { Switch } from '../ui/switch'
 import { Label } from '../ui/label'
 import { generateFormId } from '../../utils/unique-id'
-import type { DashboardSectionId } from '../../utils/dashboard-preferences'
+import type { DashboardSectionId } from '~/infrastructure/storage/dashboard-preferences'
 
 interface VisibilityToggleProps {
   sectionId: DashboardSectionId

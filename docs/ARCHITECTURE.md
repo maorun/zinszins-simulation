@@ -7,12 +7,12 @@ Write this file in ASD-STE100 Simplified Technical English.
 ## Current state (December 2026)
 
 - `src/domain/` holds the pure calculation modules, for example `simulate.ts`, `random-returns.ts` and `withdrawal-strategy-*.ts`. The alias `@domain/*` points to this folder. Three non-test files still import from outside: `value-at-risk.ts` and `sensitivity-analysis.ts` use `~/utils/business-constants`, and `withdrawal-strategy-utils.ts` uses `~/types`.
-- `src/utils/` mixes browser storage (`config-storage.ts`, `profile-storage.ts`), file export (`pdf-export.ts`, `excel-export.ts`) and UI helpers (`calculation-colors.ts`).
+- `src/infrastructure/storage/` holds all `localStorage` access. `storage-helpers.ts` is the only file that calls `localStorage`. `migrations.ts` holds one migration function for each storage version. `loadConfiguration` applies them before the version check.
+- `src/utils/` mixes file export (`pdf-export.ts`, `excel-export.ts`) and UI helpers (`calculation-colors.ts`).
 - `src/components/` has 256 component files in one flat folder.
 - `SimulationContext` has approximately 70 values, each with its own setter. 66 files call `useSimulation()`. Each change of one value renders all consumers again.
 - Four types describe the same configuration: `SavedConfiguration`, `ExtendedSavedConfiguration`, `DefaultConfiguration` and `SimulationContextState`.
 - Four call sites start `calculateWithdrawal` with their own parameter assembly: `useWithdrawalCalculations.helpers.ts` (two times), `useDataExport.ts` and `enhanced-summary.ts`.
-- `config-storage.ts` replaces a saved configuration with the defaults when the storage version changes. The user loses the data.
 
 ## Target layers
 
@@ -43,7 +43,7 @@ state -> infrastructure/storage
 ```
 
 - `domain/` imports only from `domain/`. It does not import `react`, `window`, `document` or `localStorage`.
-- Only `infrastructure/storage/` uses `localStorage`.
+- Only `infrastructure/storage/` uses `localStorage`, and only `storage-helpers.ts` calls it. Each storage version change needs one function in `migrations.ts`.
 - Only `infrastructure/export/` imports `jspdf` and `@e965/xlsx`. It loads them with a dynamic `import()`.
 - `features/` calls `domain/engine/` or a selector hook. It does not assemble the parameters of `simulate` or `calculateWithdrawal` itself.
 - ESLint enforces the rules for `domain/` as errors. The block for `src/domain/**` in `eslint.config.js` uses `no-restricted-imports` and `no-restricted-globals`. It also applies to test files in `src/domain/`.

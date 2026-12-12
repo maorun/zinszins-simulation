@@ -53,15 +53,6 @@ No open entry.
 - **Goal:** Update the packages with a patched version. Set `vulnerabilityAlerts` in `renovate.json` so that Renovate opens a pull request at once for a new alert. Start with the runtime packages and the critical alert.
 - **Acceptance test:** `npm audit --omit=dev` reports no critical and no high finding. `npm run build`, `npm run lint`, `npm run typecheck` and `npm test` pass. The Dependabot page shows no open critical alert.
 
-### Architecture step 7: One storage layer with migrations
-
-- **Rank:** Maintenance model. Total 27/40 (reach 7, safety 9, speed 4, unblocks 7). Effort M. Estimate.
-- **Area:** architecture, persistence, tech-debt.
-- **Code:** new folder `src/infrastructure/storage/`, `src/utils/storage-helpers.ts`, `src/utils/config-storage.ts`, `src/utils/profile-storage.ts`, `src/utils/scenario-storage.ts`, `src/utils/custom-goals.ts`, `src/utils/report-config-storage.ts`, `src/utils/tutorial-progress.ts`, `src/utils/dashboard-preferences.ts`.
-- **Problem:** Eight files use `localStorage` directly. `config-storage.ts` returns the defaults when the version does not match. The user loses the saved configuration.
-- **Goal:** Move the eight files to `src/infrastructure/storage/`. Change each file to use `storage-helpers.ts` only. Add `migrations.ts` with a list of functions `(data: unknown) => unknown`, one for each version step. Apply the migrations in `loadConfiguration` before the version check. Keep all storage keys.
-- **Acceptance test:** A test saves data with version 0 and a missing field. `loadConfiguration` returns the data with the default value for the field. `rg -l localStorage src -g '!*.test.*'` finds files in `src/infrastructure/storage/` only.
-
 ### Architecture step 8: One configuration type with zod
 
 - **Rank:** Maintenance model. Total 26/40 (reach 8, safety 8, speed 4, unblocks 6). Effort M. Estimate.

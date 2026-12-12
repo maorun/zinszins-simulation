@@ -9,7 +9,7 @@ import {
   loadReportConfig,
   saveReportConfig,
   updateLastGenerated,
-} from '../utils/report-config-storage'
+} from '~/infrastructure/storage/report-config-storage'
 import {
   generateAndDownloadReport,
   type ReportData,

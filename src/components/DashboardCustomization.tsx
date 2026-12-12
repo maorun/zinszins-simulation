@@ -1,7 +1,7 @@
 import { Settings } from 'lucide-react'
 import { Button } from './ui/button'
 import { Dialog, DialogContent, DialogTrigger } from './ui/dialog'
-import type { DashboardSectionId, SectionPreference } from '../utils/dashboard-preferences'
+import type { DashboardSectionId, SectionPreference } from '~/infrastructure/storage/dashboard-preferences'
 import { DialogContentInner } from './dashboard-customization/DialogContentInner'
 import { useDashboardCustomization } from './dashboard-customization/useDashboardCustomization'
 

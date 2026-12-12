@@ -1,6 +1,6 @@
 import type { SimulationContextState } from '../contexts/SimulationContext'
 import { formatCurrency } from './currency'
-import type { SavedConfiguration } from './config-storage'
+import type { SavedConfiguration } from '~/infrastructure/storage/config-storage'
 import type { SpecialEventData, Sparplan } from '@domain/types/sparplan'
 
 export const PARAMETER_EXPORT_VERSION = 1

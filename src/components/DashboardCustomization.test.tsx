@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent, within } from '@testing-library/react'
 import { DashboardCustomization } from './DashboardCustomization'
-import type { SectionPreference, DashboardSectionId } from '../utils/dashboard-preferences'
+import type { SectionPreference, DashboardSectionId } from '~/infrastructure/storage/dashboard-preferences'
 
 describe('DashboardCustomization', () => {
   const mockPreferences: SectionPreference[] = [

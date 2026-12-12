@@ -3,7 +3,7 @@
  */
 
 import type { StatutoryPensionConfig } from '@domain/statutory-pension'
-import type { ComparisonStrategy, SegmentedComparisonStrategy, WithdrawalConfiguration } from '../utils/config-storage'
+import type { ComparisonStrategy, SegmentedComparisonStrategy, WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
 import {
   calculateSegmentedWithdrawal,
   calculateWithdrawal,

@@ -14,7 +14,7 @@ import {
   getCompletedTutorialIds,
   markTutorialCompleted,
   areTutorialsDismissed,
-} from '../utils/tutorial-progress'
+} from '~/infrastructure/storage/tutorial-progress'
 import { GraduationCap, ChevronDown } from 'lucide-react'
 
 /**

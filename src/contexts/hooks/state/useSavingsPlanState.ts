@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { convertSparplanToElements } from '@domain/sparplan-utils'
-import type { SavedConfiguration } from '../../../utils/config-storage'
+import type { SavedConfiguration } from '~/infrastructure/storage/config-storage'
 import type { Sparplan, SparplanElement } from '@domain/types/sparplan'
 import type { SimulationAnnualType } from '@domain/types/simulation'
 

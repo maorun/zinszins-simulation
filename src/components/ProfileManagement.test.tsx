@@ -3,11 +3,11 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 import React from 'react'
 import ProfileManagement from './ProfileManagement'
 import { SimulationProvider } from '../contexts/SimulationContext'
-import * as profileStorage from '../utils/profile-storage'
+import * as profileStorage from '~/infrastructure/storage/profile-storage'
 import { toast } from 'sonner'
 
 // Mock the profile storage module
-vi.mock('../utils/profile-storage', () => ({
+vi.mock('~/infrastructure/storage/profile-storage', () => ({
   getAllProfiles: vi.fn(),
   getActiveProfile: vi.fn(),
   setActiveProfile: vi.fn(),

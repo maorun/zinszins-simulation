@@ -3,7 +3,7 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
-import type { SimulationData } from '../contexts/helpers/config-types'
+import type { SimulationData } from '~/contexts/helpers/config-types'
 import {
   createCustomGoal,
   updateCustomGoal,

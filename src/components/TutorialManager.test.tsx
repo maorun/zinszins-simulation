@@ -1,11 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { TutorialManager } from './TutorialManager'
-import * as tutorialProgress from '../utils/tutorial-progress'
+import * as tutorialProgress from '~/infrastructure/storage/tutorial-progress'
 import * as tutorialsData from '../data/tutorials'
 
 // Mock the tutorial progress functions
-vi.mock('../utils/tutorial-progress', () => ({
+vi.mock('~/infrastructure/storage/tutorial-progress', () => ({
   getCompletedTutorialIds: vi.fn(() => []),
   markTutorialCompleted: vi.fn(),
   areTutorialsDismissed: vi.fn(() => false),

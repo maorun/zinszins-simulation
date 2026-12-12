@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import type { WithdrawalConfiguration } from '../utils/config-storage'
+import type { WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
 
 /**
  * Hook to extract and memoize withdrawal configuration values

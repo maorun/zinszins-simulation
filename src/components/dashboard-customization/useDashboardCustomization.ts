@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import type { DashboardSectionId, SectionPreference } from '../../utils/dashboard-preferences'
+import type { DashboardSectionId, SectionPreference } from '~/infrastructure/storage/dashboard-preferences'
 import { useDragAndDrop } from './useDragAndDrop'
 import { useReordering } from './useReordering'
 

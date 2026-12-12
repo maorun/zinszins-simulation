@@ -1,14 +1,16 @@
-import type { BasiszinsConfiguration } from '../services/bundesbank-api'
+import type { BasiszinsConfiguration } from '~/services/bundesbank-api'
 import type { StatutoryPensionConfig, CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
 import type { OtherIncomeConfiguration } from '@domain/other-income'
 import type { CareCostConfiguration } from '@domain/care-cost-simulation'
 import type { FinancialGoal } from '@domain/financial-goals'
 
-import type { WithdrawalFormValue, WithdrawalConfiguration } from '../domain/types/withdrawal'
+import type { WithdrawalFormValue, WithdrawalConfiguration } from '~/domain/types/withdrawal'
 import type { ReturnMode } from '@domain/types/returns'
 import type { Sparplan } from '@domain/types/sparplan'
 import type { SimulationAnnualType } from '@domain/types/simulation'
-export type { WithdrawalReturnMode, WithdrawalFrequency, WithdrawalFormValue, ComparisonStrategy, SegmentedComparisonStrategy, WithdrawalConfiguration } from '../domain/types/withdrawal'
+import { getStorageItem, setStorageItem, removeStorageItem } from './storage-helpers'
+import { CONFIGURATION_VERSION, migrateData } from './migrations'
+export type { WithdrawalReturnMode, WithdrawalFrequency, WithdrawalFormValue, ComparisonStrategy, SegmentedComparisonStrategy, WithdrawalConfiguration } from '~/domain/types/withdrawal'
 
 /**
  * Configuration interface for values that should be persisted
@@ -75,7 +77,7 @@ export interface SavedConfiguration {
 }
 
 const STORAGE_KEY = 'zinszins-simulation-config'
-const STORAGE_VERSION = 1
+const STORAGE_VERSION = CONFIGURATION_VERSION
 
 /**
  * Save configuration to localStorage
@@ -87,7 +89,7 @@ export function saveConfiguration(config: SavedConfiguration): void {
       timestamp: new Date().toISOString(),
       config,
     }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave))
+    setStorageItem(STORAGE_KEY, JSON.stringify(dataToSave))
   } catch (error) {
     console.error('Failed to save configuration to localStorage:', error)
   }
@@ -165,16 +167,17 @@ function migrateTaxSettings(config: SavedConfiguration): SavedConfiguration {
  */
 export function loadConfiguration(): SavedConfiguration | null {
   try {
-    const savedData = localStorage.getItem(STORAGE_KEY)
+    const savedData = getStorageItem(STORAGE_KEY)
     if (!savedData) {
       return null
     }
 
-    const parsedData = JSON.parse(savedData)
+    // Migrate old storage versions before the version check
+    const parsedData = migrateData(JSON.parse(savedData)) as { version: number; config?: SavedConfiguration } | null
 
     // Check version compatibility
-    if (parsedData.version !== STORAGE_VERSION) {
-      console.warn('Configuration version mismatch, using defaults')
+    if (!parsedData || parsedData.version !== STORAGE_VERSION || !parsedData.config) {
+      console.warn('Configuration version unknown, using defaults')
       return null
     }
 
@@ -193,7 +196,7 @@ export function loadConfiguration(): SavedConfiguration | null {
  */
 export function clearConfiguration(): void {
   try {
-    localStorage.removeItem(STORAGE_KEY)
+    removeStorageItem(STORAGE_KEY)
   } catch (error) {
     console.error('Failed to clear configuration from localStorage:', error)
   }
@@ -204,7 +207,7 @@ export function clearConfiguration(): void {
  */
 export function hasConfiguration(): boolean {
   try {
-    return localStorage.getItem(STORAGE_KEY) !== null
+    return getStorageItem(STORAGE_KEY) !== null
   } catch (_error) {
     return false
   }

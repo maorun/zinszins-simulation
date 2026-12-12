@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render } from '@testing-library/react'
 import { ComparisonTableRow } from './ComparisonTableRow'
-import type { ComparisonStrategy } from '../utils/config-storage'
+import type { ComparisonStrategy } from '~/infrastructure/storage/config-storage'
 
 describe('ComparisonTableRow', () => {
   it('renders comparison strategy data correctly', () => {

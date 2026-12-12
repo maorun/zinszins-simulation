@@ -1,5 +1,5 @@
 import React from 'react'
-import type { DashboardSectionId, SectionPreference } from '../../utils/dashboard-preferences'
+import type { DashboardSectionId, SectionPreference } from '~/infrastructure/storage/dashboard-preferences'
 import { SectionItem } from './SectionItem'
 import { SECTION_LABELS, SECTION_DESCRIPTIONS } from './section-labels'
 

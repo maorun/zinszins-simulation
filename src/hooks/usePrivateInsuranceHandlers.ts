@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { createDefaultHealthCareInsuranceConfig } from '@domain/health-care-insurance'
-import type { WithdrawalFormValue } from '../utils/config-storage'
+import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 
 /**
  * Custom hook for private health insurance configuration handlers

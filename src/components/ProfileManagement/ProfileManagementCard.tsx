@@ -2,7 +2,7 @@ import type { ComponentType, RefObject } from 'react'
 import { Card, CardHeader, CardTitle, CardContent } from '../ui/card'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible'
 import { ChevronDown } from 'lucide-react'
-import type { UserProfile } from '../../utils/profile-storage'
+import type { UserProfile } from '~/infrastructure/storage/profile-storage'
 import type { ProfileContentAreaProps } from './ProfileContentArea'
 
 interface ProfileListProps {

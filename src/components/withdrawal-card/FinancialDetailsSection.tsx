@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Info } from 'lucide-react'
 import { formatCurrency } from '../../utils/currency'
-import type { WithdrawalFormValue } from '../../utils/config-storage'
+import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 
 interface FinancialDetailsSectionProps {
   rowData: {

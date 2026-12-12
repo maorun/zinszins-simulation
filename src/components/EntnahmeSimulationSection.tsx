@@ -1,5 +1,5 @@
 import type { WithdrawalResult } from '@domain/withdrawal'
-import type { WithdrawalFormValue, ComparisonStrategy, SegmentedComparisonStrategy } from '../utils/config-storage'
+import type { WithdrawalFormValue, ComparisonStrategy, SegmentedComparisonStrategy } from '~/infrastructure/storage/config-storage'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible'
 import { Card, CardHeader, CardTitle, CardContent } from './ui/card'
 import { ChevronDown } from 'lucide-react'

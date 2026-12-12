@@ -108,4 +108,52 @@ describe('config-storage', () => {
     const loaded = loadConfiguration()
     expect(loaded).toBeNull()
   })
+
+  it('should accept version 0 data and let the loader fill the missing field with its default', () => {
+    const {
+      steuerReduzierenEndkapitalSparphase: _sparphase,
+      steuerReduzierenEndkapitalEntspharphase: _entspharphase,
+      endOfLife: _endOfLife,
+      lifeExpectancyTable: _table,
+      ...configWithoutField
+    } = mockConfig
+    localStorageMock.setItem(
+      'zinszins-simulation-config',
+      JSON.stringify({ version: 0, timestamp: new Date().toISOString(), config: configWithoutField })
+    )
+
+    const loaded = loadConfiguration()
+
+    expect(loaded).not.toBeNull()
+    expect(loaded?.rendite).toBe(mockConfig.rendite)
+    expect(loaded?.steuerReduzierenEndkapitalSparphase).toBe(true)
+    expect(loaded?.steuerReduzierenEndkapitalEntspharphase).toBe(true)
+    expect(loaded?.lifeExpectancyTable).toBe('german_2020_22')
+    expect(loaded?.endOfLife).toBe(mockConfig.startEnd[1])
+  })
+
+  it('should return null for data without a version stamp', () => {
+    localStorageMock.setItem('zinszins-simulation-config', JSON.stringify({ config: mockConfig }))
+
+    expect(loadConfiguration()).toBeNull()
+  })
+
+  it('should return null for data without startEnd, as before', () => {
+    const { startEnd: _omitted, endOfLife: _endOfLife, ...configWithoutStartEnd } = mockConfig
+    localStorageMock.setItem(
+      'zinszins-simulation-config',
+      JSON.stringify({ version: 0, config: configWithoutStartEnd })
+    )
+
+    expect(loadConfiguration()).toBeNull()
+  })
+
+  it('should return null for data from a newer version', () => {
+    localStorageMock.setItem(
+      'zinszins-simulation-config',
+      JSON.stringify({ version: 2, config: mockConfig })
+    )
+
+    expect(loadConfiguration()).toBeNull()
+  })
 })

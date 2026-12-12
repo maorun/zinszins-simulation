@@ -62,7 +62,7 @@ export interface ComparisonMetrics {
 }
 
 /**
- * Storage key for scenarios in localStorage
+ * Storage key for scenarios in browser storage
  */
 export const SCENARIOS_STORAGE_KEY = 'zinszins-saved-scenarios'
 

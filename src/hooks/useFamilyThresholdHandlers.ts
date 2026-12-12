@@ -3,7 +3,7 @@ import {
   createDefaultCoupleHealthInsuranceConfig,
   createDefaultFamilyInsuranceThresholds,
 } from '@domain/health-care-insurance'
-import type { WithdrawalFormValue } from '../utils/config-storage'
+import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 import { createHealthCareConfigUpdate } from './health-care-config-helpers'
 
 /**

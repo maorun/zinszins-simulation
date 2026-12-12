@@ -9,7 +9,7 @@ import {
   resetToDefaults,
   type DashboardPreferences,
   type DashboardSectionId,
-} from '../utils/dashboard-preferences'
+} from '~/infrastructure/storage/dashboard-preferences'
 
 interface DashboardPreferencesProviderProps {
   children: ReactNode

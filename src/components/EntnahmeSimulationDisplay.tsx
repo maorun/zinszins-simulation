@@ -1,5 +1,5 @@
 import type { WithdrawalResult } from '@domain/withdrawal'
-import type { WithdrawalFormValue, ComparisonStrategy, SegmentedComparisonStrategy } from '../utils/config-storage'
+import type { WithdrawalFormValue, ComparisonStrategy, SegmentedComparisonStrategy } from '~/infrastructure/storage/config-storage'
 import { WithdrawalComparisonDisplay } from './WithdrawalComparisonDisplay'
 import { SegmentedWithdrawalComparisonDisplay } from './SegmentedWithdrawalComparisonDisplay'
 import { lazy, Suspense, useMemo } from 'react'

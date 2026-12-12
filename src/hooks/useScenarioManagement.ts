@@ -11,7 +11,7 @@ import {
   updateScenario as updateScenarioInStorage,
   deleteScenario as deleteScenarioFromStorage,
   getScenarioById,
-} from '../utils/scenario-storage'
+} from '~/infrastructure/storage/scenario-storage'
 import type { ExtendedSavedConfiguration } from '../contexts/helpers/config-types'
 
 function useSaveScenario(refreshScenarios: () => void, setIsLoading: (v: boolean) => void, setError: (v: string | null) => void) {

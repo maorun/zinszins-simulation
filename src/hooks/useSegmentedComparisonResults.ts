@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import type { SegmentedComparisonStrategy, WithdrawalConfiguration } from '../utils/config-storage'
+import type { SegmentedComparisonStrategy, WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
 import { useSimulation } from '../contexts/useSimulation'
 import type { StatutoryPensionConfig } from '@domain/statutory-pension'
 import type { WithdrawalData } from './useWithdrawalCalculations.types'

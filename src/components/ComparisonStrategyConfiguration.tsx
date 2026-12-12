@@ -1,4 +1,4 @@
-import type { ComparisonStrategy, WithdrawalFormValue } from '../utils/config-storage'
+import type { ComparisonStrategy, WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 import { BaseStrategyConfiguration } from './comparison/BaseStrategyConfiguration'
 import { ComparisonStrategyCard } from './comparison/ComparisonStrategyCard'
 

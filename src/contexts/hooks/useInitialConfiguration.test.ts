@@ -1,12 +1,12 @@
 import { renderHook } from '@testing-library/react'
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { useInitialConfiguration } from './useInitialConfiguration'
-import * as configStorage from '../../utils/config-storage'
-import * as profileStorage from '../../utils/profile-storage'
+import * as configStorage from '~/infrastructure/storage/config-storage'
+import * as profileStorage from '~/infrastructure/storage/profile-storage'
 
 // Mock the storage utilities
-vi.mock('../../utils/config-storage')
-vi.mock('../../utils/profile-storage')
+vi.mock('~/infrastructure/storage/config-storage')
+vi.mock('~/infrastructure/storage/profile-storage')
 
 describe('useInitialConfiguration', () => {
   const mockDefaultConfig = {

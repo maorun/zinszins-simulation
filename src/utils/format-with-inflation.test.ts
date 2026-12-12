@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'vitest'
 import { formatWithInflation } from './format-with-inflation'
-import type { WithdrawalFormValue } from './config-storage'
+import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 
 const createMockFormValue = (overrides?: Partial<WithdrawalFormValue>): WithdrawalFormValue => ({
   strategie: '4prozent',

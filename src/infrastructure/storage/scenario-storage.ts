@@ -3,8 +3,9 @@
  * Provides localStorage-based persistence for scenario comparison
  */
 
-import { SCENARIOS_STORAGE_KEY, COMPARISONS_STORAGE_KEY, type SavedScenario, type ScenarioComparison } from '../types/scenario-comparison'
-import type { ExtendedSavedConfiguration } from '../contexts/helpers/config-types'
+import { SCENARIOS_STORAGE_KEY, COMPARISONS_STORAGE_KEY, type SavedScenario, type ScenarioComparison } from '~/types/scenario-comparison'
+import type { ExtendedSavedConfiguration } from '~/contexts/helpers/config-types'
+import { getStorageItem, setStorageItem } from './storage-helpers'
 
 /**
  * Generate a unique ID for a scenario
@@ -25,7 +26,7 @@ function generateComparisonId(): string {
  */
 export function loadSavedScenarios(): SavedScenario[] {
   try {
-    const stored = localStorage.getItem(SCENARIOS_STORAGE_KEY)
+    const stored = getStorageItem(SCENARIOS_STORAGE_KEY)
     if (!stored) return []
     
     const scenarios = JSON.parse(stored) as SavedScenario[]
@@ -56,7 +57,7 @@ export function saveScenario(
   }
   
   scenarios.push(newScenario)
-  localStorage.setItem(SCENARIOS_STORAGE_KEY, JSON.stringify(scenarios))
+  setStorageItem(SCENARIOS_STORAGE_KEY, JSON.stringify(scenarios))
   
   return newScenario
 }
@@ -79,7 +80,7 @@ export function updateScenario(
     updatedAt: new Date().toISOString(),
   }
   
-  localStorage.setItem(SCENARIOS_STORAGE_KEY, JSON.stringify(scenarios))
+  setStorageItem(SCENARIOS_STORAGE_KEY, JSON.stringify(scenarios))
   return scenarios[index]
 }
 
@@ -92,7 +93,7 @@ export function deleteScenario(id: string): boolean {
   
   if (filtered.length === scenarios.length) return false
   
-  localStorage.setItem(SCENARIOS_STORAGE_KEY, JSON.stringify(filtered))
+  setStorageItem(SCENARIOS_STORAGE_KEY, JSON.stringify(filtered))
   return true
 }
 
@@ -109,7 +110,7 @@ export function getScenarioById(id: string): SavedScenario | null {
  */
 export function loadSavedComparisons(): ScenarioComparison[] {
   try {
-    const stored = localStorage.getItem(COMPARISONS_STORAGE_KEY)
+    const stored = getStorageItem(COMPARISONS_STORAGE_KEY)
     if (!stored) return []
     
     const comparisons = JSON.parse(stored) as ScenarioComparison[]
@@ -145,7 +146,7 @@ export function saveComparison(name: string, scenarioIds: string[]): ScenarioCom
   }
   
   comparisons.push(newComparison)
-  localStorage.setItem(COMPARISONS_STORAGE_KEY, JSON.stringify(comparisons))
+  setStorageItem(COMPARISONS_STORAGE_KEY, JSON.stringify(comparisons))
   
   return newComparison
 }
@@ -159,7 +160,7 @@ export function deleteComparison(id: string): boolean {
   
   if (filtered.length === comparisons.length) return false
   
-  localStorage.setItem(COMPARISONS_STORAGE_KEY, JSON.stringify(filtered))
+  setStorageItem(COMPARISONS_STORAGE_KEY, JSON.stringify(filtered))
   return true
 }
 
@@ -210,7 +211,7 @@ export function importScenariosFromJSON(json: string): SavedScenario[] {
     }))
     
     scenarios.push(...newScenarios)
-    localStorage.setItem(SCENARIOS_STORAGE_KEY, JSON.stringify(scenarios))
+    setStorageItem(SCENARIOS_STORAGE_KEY, JSON.stringify(scenarios))
     
     return newScenarios
   } catch (error) {

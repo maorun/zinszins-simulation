@@ -1,4 +1,4 @@
-import type { WithdrawalFormValue } from '../utils/config-storage'
+import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 import { useBaseHealthCareHandlers } from './useBaseHealthCareHandlers'
 import { useStatutoryInsuranceHandlers } from './useStatutoryInsuranceHandlers'
 import { usePrivateInsuranceHandlers } from './usePrivateInsuranceHandlers'

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { ComparisonTable } from './ComparisonTable'
-import type { ComparisonStrategy } from '../utils/config-storage'
+import type { ComparisonStrategy } from '~/infrastructure/storage/config-storage'
 
 const mockComparisonResults = [
   {

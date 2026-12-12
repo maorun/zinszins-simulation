@@ -1,5 +1,5 @@
 /**
- * Hook to handle loading saved scenarios from localStorage
+ * Hook to handle loading saved scenarios from browser storage
  */
 
 import { useCallback } from 'react'

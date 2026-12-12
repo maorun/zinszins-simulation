@@ -1,6 +1,6 @@
 import React from 'react'
 import { Card, CardHeader } from '../ui/card'
-import type { DashboardSectionId, SectionPreference } from '../../utils/dashboard-preferences'
+import type { DashboardSectionId, SectionPreference } from '~/infrastructure/storage/dashboard-preferences'
 import { DragHandle } from './DragHandle'
 import { SectionInfo } from './SectionInfo'
 import { VisibilityToggle } from './VisibilityToggle'

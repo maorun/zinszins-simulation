@@ -6,7 +6,7 @@ import {
   clearAllProfiles,
   getProfileCount,
   type UserProfile,
-} from '../../utils/profile-storage'
+} from '~/infrastructure/storage/profile-storage'
 
 interface ProfileActionHandlersParams {
   loadSavedConfiguration: () => void

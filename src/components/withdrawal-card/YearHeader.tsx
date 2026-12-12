@@ -1,5 +1,5 @@
 import { Info } from 'lucide-react'
-import type { WithdrawalFormValue } from '../../utils/config-storage'
+import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 
 interface YearHeaderProps {
   year: number

@@ -2,7 +2,7 @@ import { renderHook, act } from '@testing-library/react'
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { useWithdrawalConfig } from './useWithdrawalConfig'
 import { SimulationProvider } from '../contexts/SimulationContext'
-import type { SegmentedComparisonStrategy } from '../utils/config-storage'
+import type { SegmentedComparisonStrategy } from '~/infrastructure/storage/config-storage'
 
 // Mock the simulation context
 const mockSetWithdrawalConfig = vi.fn()

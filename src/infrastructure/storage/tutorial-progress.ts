@@ -5,6 +5,8 @@
  * Progress includes which tutorials have been completed and which steps were reached.
  */
 
+import { getStorageItem, setStorageItem, removeStorageItem } from './storage-helpers'
+
 const TUTORIAL_PROGRESS_KEY = 'tutorial-progress'
 
 export interface TutorialProgress {
@@ -25,7 +27,7 @@ export interface TutorialProgress {
  */
 export function getTutorialProgress(): TutorialProgress {
   try {
-    const stored = localStorage.getItem(TUTORIAL_PROGRESS_KEY)
+    const stored = getStorageItem(TUTORIAL_PROGRESS_KEY)
     if (!stored) {
       return {
         completedTutorials: [],
@@ -53,7 +55,7 @@ export function saveTutorialProgress(progress: TutorialProgress): void {
       ...progress,
       lastUpdated: Date.now(),
     }
-    localStorage.setItem(TUTORIAL_PROGRESS_KEY, JSON.stringify(updatedProgress))
+    setStorageItem(TUTORIAL_PROGRESS_KEY, JSON.stringify(updatedProgress))
   } catch (error) {
     console.error('Error saving tutorial progress:', error)
   }
@@ -93,7 +95,7 @@ export function saveTutorialPosition(tutorialId: string, stepIndex: number): voi
  * Reset tutorial progress (useful for testing or restarting tutorials)
  */
 export function resetTutorialProgress(): void {
-  localStorage.removeItem(TUTORIAL_PROGRESS_KEY)
+  removeStorageItem(TUTORIAL_PROGRESS_KEY)
 }
 
 /**

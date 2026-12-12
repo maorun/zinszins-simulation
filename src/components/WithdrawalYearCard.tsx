@@ -1,5 +1,5 @@
 import { formatWithInflation } from '../utils/format-with-inflation'
-import type { WithdrawalFormValue } from '../utils/config-storage'
+import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 import { OtherIncomeSection, HealthCareInsuranceSection, StatutoryPensionSection } from './withdrawal-card-sections'
 import { YearHeader } from './withdrawal-card/YearHeader'
 import { FinancialDetailsSection } from './withdrawal-card/FinancialDetailsSection'

@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import type { SimulationData } from '../contexts/helpers/config-types'
 import type { WithdrawalResult } from '@domain/withdrawal'
-import type { WithdrawalConfiguration } from '../utils/config-storage'
+import type { WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
 import { getEnhancedOverviewSummary } from '../utils/enhanced-summary'
 import { calculateWithdrawalEndYear } from '../utils/overview-calculations'
 

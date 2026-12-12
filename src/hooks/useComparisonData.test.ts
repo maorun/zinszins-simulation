@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { renderHook } from '@testing-library/react'
 import { useComparisonData } from './useComparisonData'
 import { getStrategyDisplayName } from '@domain/withdrawal-strategy-utils'
-import type { WithdrawalFormValue } from '../utils/config-storage'
+import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 
 const mockWithdrawalData = {
   startingCapital: 500000,

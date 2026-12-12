@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { renderHook } from '@testing-library/react'
 import { useComparisonResults } from './useComparisonResults'
-import type { WithdrawalConfiguration, ComparisonStrategy } from '../utils/config-storage'
+import type { WithdrawalConfiguration, ComparisonStrategy } from '~/infrastructure/storage/config-storage'
 import type { WithdrawalData } from './useWithdrawalCalculations.types'
 import type { SparplanElement } from '@domain/types/sparplan'
 

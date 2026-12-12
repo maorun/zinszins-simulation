@@ -1,4 +1,4 @@
-import type { ComparisonStrategy } from '../utils/config-storage'
+import type { ComparisonStrategy } from '~/infrastructure/storage/config-storage'
 import { ComparisonTableHeader } from './ComparisonTableHeader'
 import { ComparisonTableBaseRow } from './ComparisonTableBaseRow'
 import { ComparisonTableRow } from './ComparisonTableRow'

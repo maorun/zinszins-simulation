@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
 import { SegmentedComparisonCard } from './SegmentedComparisonCard'
-import type { SegmentedComparisonStrategy } from '../utils/config-storage'
+import type { SegmentedComparisonStrategy } from '~/infrastructure/storage/config-storage'
 import type { WithdrawalStrategy } from '@domain/withdrawal'
 
 // Mock currency formatting

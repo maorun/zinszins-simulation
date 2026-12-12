@@ -2,7 +2,7 @@
  * Type definitions for useWithdrawalCalculations hook
  */
 
-import type { WithdrawalConfiguration } from '../utils/config-storage'
+import type { WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
 import type { CoupleStatutoryPensionConfig, StatutoryPensionConfig } from '@domain/statutory-pension'
 
 /**
