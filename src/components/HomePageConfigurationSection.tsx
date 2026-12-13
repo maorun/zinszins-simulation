@@ -1,7 +1,6 @@
 import { lazy, Suspense } from 'react'
 import SimulationParameters from './SimulationParameters'
-import { ScenarioManagement } from './ScenarioManagement'
-import { ScenarioLibrary } from './ScenarioLibrary'
+import { ScenarioLibrary, ScenarioManagement } from '~/features/scenarios'
 import { useCurrentConfiguration } from '../hooks/useCurrentConfiguration'
 import { useLoadSavedScenario } from '../hooks/useLoadSavedScenario'
 import type { FinancialScenario } from '../data/scenarios'
@@ -13,13 +12,13 @@ const GlobalPlanningConfiguration = lazy(() =>
 )
 const FinancialGoalsConfiguration = lazy(() => import('../features/goals/FinancialGoalsConfiguration'))
 const EmergencyFundConfiguration = lazy(() => import('./EmergencyFundConfiguration'))
-const AlimonyConfiguration = lazy(() => import('./AlimonyConfiguration'))
-const GiftTaxPlanningConfiguration = lazy(() => import('./GiftTaxPlanningConfiguration'))
+const AlimonyConfiguration = lazy(() => import('../features/sonstiges/AlimonyConfiguration'))
+const GiftTaxPlanningConfiguration = lazy(() => import('../features/sonstiges/GiftTaxPlanningConfiguration'))
 const EigenheimVsMieteComparison = lazy(() =>
   import('../features/real-estate/EigenheimVsMieteComparison').then(m => ({ default: m.EigenheimVsMieteComparison })),
 )
-const ProfileManagement = lazy(() => import('./ProfileManagement'))
-const ScenarioSelector = lazy(() => import('./ScenarioSelector'))
+const ProfileManagement = lazy(() => import('../features/scenarios/ProfileManagement'))
+const ScenarioSelector = lazy(() => import('../features/scenarios/ScenarioSelector'))
 
 /**
  * Loading fallback component

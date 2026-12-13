@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react'
 import { WithdrawalVariablesCard } from './WithdrawalVariablesCard'
 
 // Mock the child components
-vi.mock('../../components/OtherIncomeConfiguration', () => ({
+vi.mock('../sonstiges/OtherIncomeConfiguration', () => ({
   OtherIncomeConfigurationComponent: () => <div>Other Income Config</div>,
 }))
 

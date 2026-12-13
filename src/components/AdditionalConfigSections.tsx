@@ -1,5 +1,5 @@
 import { CoupleStatutoryPensionConfiguration, EMRenteConfiguration } from '~/features/pension'
-import { CareCostConfiguration } from './CareCostConfiguration'
+import { CareCostConfiguration } from '~/features/sonstiges'
 import { TermLifeInsuranceConfiguration, CareInsuranceConfiguration } from '~/features/insurance'
 import type { CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
 import type { CareCostConfiguration as CareCostConfig } from '@domain/care-cost-simulation'
