@@ -5,6 +5,7 @@
  * deterministic list of suggestions. No machine learning is used.
  */
 import { optimizeFreistellungsauftrag, type BankAccount } from '@domain/freistellungsauftrag-optimization'
+import { roundCents } from './currency'
 
 export type TaxSuggestionId = 'unused-freibetrag' | 'redistribute-freistellungsauftrag'
 
@@ -30,10 +31,6 @@ const EPSILON = 0.005
 
 function safe(value: number): number {
   return Number.isFinite(value) && value > 0 ? value : 0
-}
-
-function roundCents(value: number): number {
-  return Math.round(value * 100) / 100
 }
 
 function sanitizeAccounts(accounts: BankAccount[]): BankAccount[] {

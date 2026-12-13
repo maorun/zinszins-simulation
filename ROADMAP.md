@@ -29,16 +29,6 @@ No open entry.
 
 ## Priority 3
 
-### Crypto tax rules
-
-- **Rank:** Feature model. Total 25/40 (use 6, tax 8, harmony 6, safety 5). Effort M. Estimate.
-- **Area:** feature, tax.
-- **Code:** `src/utils/tax-constants.ts`, new file `src/utils/crypto-tax.ts`, `src/utils/fifo-cost-basis.test.ts` (existing FIFO tests).
-- **Problem:** The app has no rule for the holding period of one year and no limit of 600 EUR for private sales.
-- **Decision needed:** Name the tax year for the limit. The law changes the limit over time.
-- **Goal:** Calculate the tax of a crypto sale with FIFO. Show a warning when the user sells inside the holding period. Show the income tax that applies.
-- **Acceptance test:** A test sells after 364 days and after 366 days and checks the tax. A test checks the result at, below and above the limit.
-
 ### Donation optimization
 
 - **Rank:** Feature model. Total 22/40 (use 5, tax 7, harmony 5, safety 5). Effort M. Estimate.

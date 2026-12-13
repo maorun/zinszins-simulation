@@ -36,3 +36,24 @@ export const FREIBETRAG_CONSTANTS = {
    */
   LEGACY_COUPLE: 2000,
 } as const
+
+/**
+ * Private sales (§ 23 EStG) constants, used for crypto assets.
+ *
+ * § 23 Abs. 1 Satz 1 Nr. 2 EStG: A sale is taxable when the holding period is one year or less.
+ * § 23 Abs. 3 Satz 5 EStG: Freigrenze (not an allowance). When the total gain of the calendar
+ * year reaches the limit, the full gain is taxable.
+ */
+export const PRIVATE_SALE_CONSTANTS = {
+  /** Holding period in years. A sale after more than this period is tax-free. */
+  HOLDING_PERIOD_YEARS: 1,
+
+  /** Freigrenze for tax years up to and including 2023 */
+  FREIGRENZE_UNTIL_2023: 600,
+
+  /** Freigrenze for tax years 2024 and later (Jahressteuergesetz 2022) */
+  FREIGRENZE_FROM_2024: 1000,
+
+  /** Last tax year with the old Freigrenze */
+  LAST_YEAR_OLD_FREIGRENZE: 2023,
+} as const

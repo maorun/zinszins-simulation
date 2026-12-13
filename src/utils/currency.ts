@@ -93,3 +93,10 @@ export function formatPercentageGerman(value: number): string {
     maximumFractionDigits: CURRENCY_DECIMAL_PLACES,
   }).format(value / 100)
 }
+
+/**
+ * Round a euro amount to whole cents (Math.round: halves round up, so -0.005 gives 0).
+ */
+export function roundCents(value: number): number {
+  return Math.round(value * 100) / 100
+}
