@@ -8,11 +8,9 @@ Diese Dokumentation listet potenzielle zukünftige Erweiterungen und explizit ni
 
 #### Steueroptimierung & Finanzplanung
 
-(Einzel- vs. Gemeinschaftsdepot Vergleich, Kapitalertragsteuer-Vorauszahlungen, Progressionsvorbehalt, Verlusttopf-Management, Unternehmensverkauf-Simulation, Sozialversicherungs-Optimierung für Grenzfälle, Tax Loss Harvesting Tracker, Kirchensteuer-Optimierung, Freistellungsauftrag-Management, Automatische Steueroptimierungsvorschläge bereits implementiert)
+(Einzel- vs. Gemeinschaftsdepot Vergleich, Kapitalertragsteuer-Vorauszahlungen, Progressionsvorbehalt, Verlusttopf-Management, Unternehmensverkauf-Simulation, Sozialversicherungs-Optimierung für Grenzfälle, Tax Loss Harvesting Tracker, Kirchensteuer-Optimierung, Freistellungsauftrag-Management, Automatische Steueroptimierungsvorschläge, Kryptowährung-Steuerregeln als Rechenmodul `src/utils/crypto-tax.ts` (FIFO, 1-Jahres-Haltefrist mit Warnung, Freigrenze 600 € bis 2023 und 1.000 € ab 2024, Einkommensteuer) bereits implementiert)
 
 ##### Neue implementierbare Features
-
-- **Kryptowährung-Steueroptimierung** - Berücksichtigung deutscher Steuerbesonderheiten für Kryptowährungen: 1-Jahres-Haltefrist für Steuerfreiheit, FIFO-Verrechnung, Freigrenze von 600€ für private Veräußerungsgeschäfte, und Dokumentation für Steuererklärung. Warnung bei vorzeitigem Verkauf innerhalb der Haltefrist mit Berechnung der anfallenden Einkommensteuer.
 
 - **Spenden-Optimierung** - Steueroptimierung durch Spenden mit Berechnung der maximalen Abzugsfähigkeit (20% des Gesamtbetrags der Einkünfte), Vergleich von Einzelspenden vs. kumulierten Spenden über mehrere Jahre, und Berücksichtigung von erhöhten Grenzen für gemeinnützige Zwecke. Integration mit Steuerlastberechnung zur Maximierung der Steuerersparnis.
 

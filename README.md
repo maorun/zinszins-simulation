@@ -116,6 +116,15 @@ Vollständige Integration deutscher Steuervorschriften:
 
 ### 💰 Spezielle Planungsszenarien
 
+#### Kryptowährungen: private Veräußerungsgeschäfte (§ 23 EStG)
+
+- Rechenmodul `src/utils/crypto-tax.ts` (`calculateCryptoSaleTax`), deterministisch und nur nach deutschem Steuerrecht
+- FIFO-Verrechnung: Die ältesten Käufe werden zuerst verkauft
+- Haltefrist von einem Jahr: Verkäufe nach mehr als einem Jahr sind steuerfrei, Verkäufe bis zum Jahrestag sind steuerpflichtig
+- Warnung bei Verkauf innerhalb der Haltefrist
+- Freigrenze nach Steuerjahr (§ 23 Abs. 3 Satz 5 EStG): 600 € bis einschließlich 2023, 1.000 € ab 2024; ohne Jahresangabe gilt 1.000 €. Ab der Grenze ist der gesamte Gewinn steuerpflichtig
+- Berechnung der anfallenden Einkommensteuer mit dem persönlichen Steuersatz. Das Ergebnis `yearIncomeTax` gilt für das ganze Kalenderjahr; frühere Gewinne und Verluste des Jahres gehen über `priorTaxableGainsInYear` ein
+
 #### Liquiditätsreserve / Notfallfonds
 
 - Bedarfsermittlung basierend auf monatlichen Ausgaben

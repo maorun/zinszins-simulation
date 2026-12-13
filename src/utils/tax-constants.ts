@@ -5,7 +5,7 @@
  * All amounts are in euros (€).
  */
 
-import { FREIBETRAG_CONSTANTS } from '../domain/tax-constants'
+import { FREIBETRAG_CONSTANTS, PRIVATE_SALE_CONSTANTS } from '../domain/tax-constants'
 export { FREIBETRAG_CONSTANTS }
 
 /**
@@ -30,4 +30,19 @@ export function isStandardFreibetragValue(amount: number): boolean {
     amount === FREIBETRAG_CONSTANTS.LEGACY_INDIVIDUAL ||
     amount === FREIBETRAG_CONSTANTS.LEGACY_COUPLE
   )
+}
+
+export { PRIVATE_SALE_CONSTANTS } from '../domain/tax-constants'
+
+/**
+ * Freigrenze for private sales (§ 23 Abs. 3 Satz 5 EStG) by tax year.
+ * 600 EUR up to and including 2023, 1000 EUR from 2024.
+ * Without a year, the current rule (1000 EUR) applies. The function reads no clock.
+ * @param taxYear - Optional tax year
+ */
+export function getPrivateSaleFreigrenze(taxYear?: number): number {
+  if (taxYear !== undefined && taxYear <= PRIVATE_SALE_CONSTANTS.LAST_YEAR_OLD_FREIGRENZE) {
+    return PRIVATE_SALE_CONSTANTS.FREIGRENZE_UNTIL_2023
+  }
+  return PRIVATE_SALE_CONSTANTS.FREIGRENZE_FROM_2024
 }
