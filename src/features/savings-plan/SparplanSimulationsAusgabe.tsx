@@ -3,13 +3,13 @@ import { Card, CardContent } from '../../components/ui/card'
 import { Collapsible, CollapsibleContent } from '../../components/ui/collapsible'
 import { CollapsibleCardHeader } from '../../components/ui/collapsible-card'
 import { fullSummary, getYearlyPortfolioProgression, type Summary } from '../../utils/summary-utils'
-import CalculationExplanationModal from '../../components/CalculationExplanationModal'
+import CalculationExplanationModal from '../planning/CalculationExplanationModal'
 import {
   createInterestExplanation,
   createTaxExplanation,
   createEndkapitalExplanation,
   type CalculationExplanation,
-} from '../../components/calculationHelpers'
+} from '../planning/calculationHelpers'
 import {
   EnhancedVisualizationSection,
   InteractiveChart,

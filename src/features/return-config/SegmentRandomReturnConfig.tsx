@@ -1,7 +1,7 @@
 import { AverageReturnSlider } from './segment-return-config/AverageReturnSlider'
 import { StandardDeviationSlider } from './segment-return-config/StandardDeviationSlider'
 import { RandomSeedInput } from './segment-return-config/RandomSeedInput'
-import { useSegmentRandomReturnHandlers } from '../../components/hooks/useSegmentRandomReturnHandlers'
+import { useSegmentRandomReturnHandlers } from './hooks/useSegmentRandomReturnHandlers'
 import type { RandomReturnConfig } from '@domain/types/returns'
 
 interface RandomReturnConfigProps {

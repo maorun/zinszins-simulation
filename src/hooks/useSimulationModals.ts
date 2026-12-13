@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { CalculationExplanation } from '../components/calculationHelpers'
+import type { CalculationExplanation } from '~/features/planning'
 import type { VorabpauschaleDetails } from '@domain/types/simulation'
 
 export function useSimulationModals() {

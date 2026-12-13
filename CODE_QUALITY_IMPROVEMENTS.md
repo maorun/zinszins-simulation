@@ -183,7 +183,7 @@ All improvements follow the principle of **minimal, surgical changes** focused o
 
 **Files Modified:**
 
-- `src/components/calculationHelpers.ts` - Updated to import colors from new module
+- `src/features/planning/calculationHelpers.ts` - Updated to import colors from new module
 
 **Benefits:**
 

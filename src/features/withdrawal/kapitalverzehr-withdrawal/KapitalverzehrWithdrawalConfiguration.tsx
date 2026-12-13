@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { ConfigurableSlider } from '~/components/ConfigurableSlider'
+import { ConfigurableSlider } from '~/components/ui/ConfigurableSlider'
 import { Label } from '~/components/ui/label'
 import { generateFormId } from '~/utils/unique-id'
 

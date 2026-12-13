@@ -4,8 +4,8 @@ import { ConfigurationSection } from './ConfigurationSection'
 import { useSimulation } from '../../../contexts/useSimulation'
 
 // Lazy load configuration components
-const SimulationConfiguration = lazy(() => import('../../../components/SimulationConfiguration'))
-const TimeRangeConfiguration = lazy(() => import('../../../components/TimeRangeConfiguration'))
+const SimulationConfiguration = lazy(() => import('../../planning/SimulationConfiguration'))
+const TimeRangeConfiguration = lazy(() => import('../../planning/TimeRangeConfiguration'))
 const BenchmarkConfiguration = lazy(() =>
   import('../../return-config/BenchmarkConfiguration').then(m => ({ default: m.BenchmarkConfiguration })),
 )

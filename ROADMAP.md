@@ -16,7 +16,7 @@ Rules for this file:
 - Put each entry in the priority that matches its total score. Order the entries inside a priority by total score, highest first. For equal scores, put the smaller effort first. Put a dependency above the entry that needs it.
 - Priority 1 is the exception. It holds faults that give a wrong calculation result and has no score band.
 - Do not propose a feature that `FEATURES.md` lists under "Explizit NICHT zu entwickelnde Features". This includes foreign tax systems, user accounts, cloud storage, PWA functions and machine learning.
-- The entries "Architecture step 1" to "Architecture step 12" form one chain. Do them in the step order. Read `docs/ARCHITECTURE.md` before each step.
+- The entries "Architecture step 1" to "Architecture step 11" form one chain. Do them in the step order. Read `docs/ARCHITECTURE.md` before each step.
 - Do not record review findings in this file. Name them in the review report and in the pull request description.
 
 ## Priority 1: Faults that give a wrong result
@@ -56,15 +56,6 @@ No open entry.
 - **Problem:** The script `test:coverage` exists, but the CI workflow does not run it. A pull request can lower the coverage without a signal.
 - **Goal:** Add a CI job that runs `npm run test:coverage`. Set a minimum threshold in `vitest.config.ts` that equals the current value.
 - **Acceptance test:** A pull request that removes a test file and lowers the coverage below the threshold fails the CI job.
-
-### Architecture step 12: Feature folders for the components
-
-- **Rank:** Maintenance model. Total 21/40 (reach 8, safety 2, speed 7, unblocks 4). Effort L. Estimate.
-- **Area:** architecture, tech-debt.
-- **Code:** `src/components/` (256 files), `src/hooks/` (102 files), new folder `src/features/`.
-- **Problem:** `src/components/` is one flat folder. A maintainer cannot see which files belong to one feature.
-- **Goal:** Do step 10 first. Make one pull request for each feature: `tax`, `withdrawal`, `savings-plan`, `pension`, `insurance`, `real-estate`, `risk`, `goals`, `comparison`, `export`, `education`. Move the components and their hooks with `git mv` to `src/features/<name>/`. Keep `src/components/ui/` for shared primitives. Add one `index.ts` for each feature that exports only the public components.
-- **Acceptance test:** For each pull request, lint, typecheck, test and build pass with the same test count. After the last pull request, `src/components/` holds only `ui/`.
 
 ## Priority 4
 

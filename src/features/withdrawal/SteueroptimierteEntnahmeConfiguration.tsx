@@ -1,6 +1,6 @@
 import { Label } from '../../components/ui/label'
-import { PercentageSlider } from '../../components/PercentageSlider'
-import { OptimizationModeRadioGroup } from '../../components/OptimizationModeRadioGroup'
+import { PercentageSlider } from '../../components/ui/PercentageSlider'
+import { OptimizationModeRadioGroup } from '../../components/ui/OptimizationModeRadioGroup'
 import { TaxOptimizationInfo } from '~/features/tax'
 
 interface SteueroptimierteEntnahmeFormValues {

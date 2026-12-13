@@ -138,7 +138,7 @@ describe('Comprehensive Test Coverage Summary', () => {
       'App Integration': ['src/App.integration.test.tsx'],
       'Page Integration': ['src/pages/HomePage.integration.test.tsx'],
       'Component Integration': [
-        'src/components/UserInteraction.integration.test.tsx',
+        'src/features/shell/UserInteraction.integration.test.tsx',
         'src/features/withdrawal/WithdrawalMonteCarlo.integration.test.tsx',
       ],
       'Context Integration': ['src/contexts/SimulationContext.integration.test.tsx'],

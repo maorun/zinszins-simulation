@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import SavingsPlan from './SavingsPlan'
-import { EmergencyFundSection } from '../../components/emergency-fund/EmergencyFundSection'
+import { EmergencyFundSection } from '../planning/emergency-fund/EmergencyFundSection'
 import { ScenarioManagement } from '../scenarios/ScenarioManagement'
 import { MilestoneTrackerCard, CustomGoalTrackerCard } from '~/features/goals'
 import { useCurrentConfiguration } from '../../hooks/useCurrentConfiguration'
