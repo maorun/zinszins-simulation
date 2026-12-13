@@ -1,6 +1,6 @@
 import { lazy } from 'react'
-import { CollapsibleCategory } from '../../components/sonstiges-sections/CollapsibleCategory'
-import { ConfigurationSection } from '../../components/sonstiges-sections/ConfigurationSection'
+import { CollapsibleCategory } from '../sonstiges/sonstiges-sections/CollapsibleCategory'
+import { ConfigurationSection } from '../sonstiges/sonstiges-sections/ConfigurationSection'
 
 // Lazy load real estate configuration components
 const EigenheimVsMieteComparison = lazy(() =>

@@ -11,16 +11,16 @@ import {
   type PartTimeRetirementWorkConfig,
   createDefaultPartTimeRetirementWorkConfig,
 } from '@domain/part-time-retirement-work'
-import { OtherIncomeConfigurationComponent } from '../../components/OtherIncomeConfiguration'
+import { OtherIncomeConfigurationComponent } from '../sonstiges/OtherIncomeConfiguration'
 import { WithdrawalModeSelector } from './WithdrawalModeSelector'
 import { WithdrawalModeContent } from './WithdrawalModeContent'
 import { HealthCareInsuranceContent } from '../insurance/HealthCareInsuranceContent'
 import type { HealthCareInsuranceChangeHandlers } from '../insurance/HealthCareInsuranceConfiguration'
 import { CollapsibleCard, CollapsibleCardContent, CollapsibleCardHeader } from '../../components/ui/collapsible-card'
 import { CoupleStatutoryPensionConfiguration } from '~/features/pension'
-import { PartTimeRetirementWorkConfiguration } from '../../components/PartTimeRetirementWorkConfiguration'
+import { PartTimeRetirementWorkConfiguration } from '../sonstiges/PartTimeRetirementWorkConfiguration'
 import { useWithdrawalModeChange } from './useWithdrawalModeChange'
-import { AusgabenTrackerCard } from '../../components/AusgabenTrackerCard'
+import { AusgabenTrackerCard } from '../sonstiges/AusgabenTrackerCard'
 import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 interface WithdrawalVariablesCardProps {

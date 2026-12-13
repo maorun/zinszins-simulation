@@ -1,4 +1,4 @@
-import { SpecialEvents } from './SpecialEvents'
+import { SpecialEvents } from '~/features/sonstiges/SpecialEvents'
 import { useSimulation } from '../contexts/useSimulation'
 import { useHomePageRecalculation } from '../hooks/useHomePageRecalculation'
 import { calculatePhaseDateRanges } from '../utils/phase-date-ranges'
