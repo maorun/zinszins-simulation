@@ -30,6 +30,15 @@ export default defineConfig({
       include: ['src/**/*.{ts,tsx}'],
       exclude: ['src/**/*.d.ts', '**/*.test.*', '**/*.config.{ts,js}', '**/node_modules/**', 'coverage/**'],
       reporter: ['text', 'lcov', 'html'],
+      // Minimum coverage, rounded down from the measured values (December 2026:
+      // statements 83.31, branches 73.13, functions 78.93, lines 83.68).
+      // Raise these values when the coverage grows. Do not lower them.
+      thresholds: {
+        statements: 83,
+        branches: 72,
+        functions: 78,
+        lines: 83,
+      },
     },
   },
   resolve: {
