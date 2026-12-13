@@ -6,7 +6,7 @@ import { Card, CardContent } from './ui/card'
 const DataExport = lazy(() => import('~/features/export/DataExport'))
 const SimulationModeSelector = lazy(() => import('./SimulationModeSelector'))
 const SensitivityAnalysisDisplay = lazy(() => import('./SensitivityAnalysisDisplay'))
-const PortfolioPerformanceDashboard = lazy(() => import('./PortfolioPerformanceDashboard').then(m => ({ default: m.PortfolioPerformanceDashboard })))
+const PortfolioPerformanceDashboard = lazy(() => import('../features/return-config/PortfolioPerformanceDashboard').then(m => ({ default: m.PortfolioPerformanceDashboard })))
 
 /**
  * Loading fallback component

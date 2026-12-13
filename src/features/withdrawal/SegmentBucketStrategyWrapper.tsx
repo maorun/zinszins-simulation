@@ -1,4 +1,4 @@
-import { BucketStrategyConfiguration } from '../../components/bucket-strategy/BucketStrategyConfiguration'
+import { BucketStrategyConfiguration } from '~/features/return-config'
 import type { BucketSubStrategy } from '@domain/withdrawal'
 import type { WithdrawalSegment } from '@domain/types/withdrawal'
 

@@ -3,8 +3,7 @@ import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storag
 import { OtherIncomeSection, HealthCareInsuranceSection, StatutoryPensionSection } from './withdrawal-card-sections'
 import { YearHeader } from './withdrawal-card/YearHeader'
 import { FinancialDetailsSection } from './withdrawal-card/FinancialDetailsSection'
-import { TaxSection } from '../../components/withdrawal-card/TaxSection'
-import { IncomeTaxSection } from '../../components/withdrawal-card/IncomeTaxSection'
+import { TaxSection, IncomeTaxSection } from '~/features/return-config'
 
 interface WithdrawalYearCardProps {
   rowData: {
