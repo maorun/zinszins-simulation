@@ -1,9 +1,9 @@
-import { Card, CardHeader, CardTitle, CardContent } from '../ui/card'
-import { Button } from '../ui/button'
+import { Card, CardHeader, CardTitle, CardContent } from '../../../components/ui/card'
+import { Button } from '../../../components/ui/button'
 import { Play, Pause, RotateCcw, SkipForward, SkipBack } from 'lucide-react'
 import { useMemo } from 'react'
-import { formatCurrency } from '../../utils/currency'
-import { Slider } from '../ui/slider'
+import { formatCurrency } from '../../../utils/currency'
+import { Slider } from '../../../components/ui/slider'
 import { useTimelinePlayback } from './useTimelinePlayback'
 import type { SimulationResult } from '@domain/types/simulation'
 

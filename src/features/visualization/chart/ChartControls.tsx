@@ -1,7 +1,7 @@
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible'
-import { Button } from '../ui/button'
-import { Switch } from '../ui/switch'
-import { Label } from '../ui/label'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../../../components/ui/collapsible'
+import { Button } from '../../../components/ui/button'
+import { Switch } from '../../../components/ui/switch'
+import { Label } from '../../../components/ui/label'
 import { ChevronDown } from 'lucide-react'
 
 export type ChartView = 'overview' | 'detailed'

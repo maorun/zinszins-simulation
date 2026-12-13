@@ -1,7 +1,7 @@
-import { formatCurrency } from '../utils/currency'
+import { formatCurrency } from '../../utils/currency'
 import { Line } from 'react-chartjs-2'
 import { ChartOptions, TooltipItem } from 'chart.js'
-import '../utils/chart-setup' // Ensure Chart.js is registered
+import '../../utils/chart-setup' // Ensure Chart.js is registered
 
 interface ChartData {
   name: string

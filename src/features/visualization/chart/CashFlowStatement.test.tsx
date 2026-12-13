@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
 import { CashFlowStatement } from './CashFlowStatement'
-import { buildCashFlowStatement, type CashFlowInput } from '../../utils/cash-flow'
+import { buildCashFlowStatement, type CashFlowInput } from '../../../utils/cash-flow'
 
 const barProps = vi.hoisted(() => ({ last: undefined as undefined | { data: { datasets: Array<Record<string, unknown>> } } }))
 

@@ -1,4 +1,4 @@
-import { Card, CardHeader, CardTitle, CardContent } from './ui/card'
+import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/card'
 import { useState } from 'react'
 import { ChartControls, type ChartView } from './chart/ChartControls'
 import { ChartInterpretationGuide } from './chart/ChartInterpretationGuide'

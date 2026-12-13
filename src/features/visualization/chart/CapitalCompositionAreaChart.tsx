@@ -6,10 +6,10 @@
 import { useMemo } from 'react'
 import { Line } from 'react-chartjs-2'
 import { type ChartOptions, type ChartData, type TooltipItem } from 'chart.js'
-import { formatCurrency } from '../../utils/currency'
+import { formatCurrency } from '../../../utils/currency'
 import { Download } from 'lucide-react'
-import { Button } from '../ui/button'
-import '../../utils/chart-setup'
+import { Button } from '../../../components/ui/button'
+import '../../../utils/chart-setup'
 
 interface ChartDataPoint {
   year: number

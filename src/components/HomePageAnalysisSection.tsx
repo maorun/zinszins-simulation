@@ -5,7 +5,7 @@ import { Card, CardContent } from './ui/card'
 // Lazy load large components for better initial load performance
 const DataExport = lazy(() => import('~/features/export/DataExport'))
 const SimulationModeSelector = lazy(() => import('./SimulationModeSelector'))
-const SensitivityAnalysisDisplay = lazy(() => import('./SensitivityAnalysisDisplay'))
+const SensitivityAnalysisDisplay = lazy(() => import('~/features/visualization/SensitivityAnalysisDisplay'))
 const PortfolioPerformanceDashboard = lazy(() => import('../features/return-config/PortfolioPerformanceDashboard').then(m => ({ default: m.PortfolioPerformanceDashboard })))
 
 /**

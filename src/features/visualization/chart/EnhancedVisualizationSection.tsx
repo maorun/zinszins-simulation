@@ -3,16 +3,16 @@
  * Provides multiple chart views: Line Chart (existing), Area Chart, and Bar Chart
  */
 
-import { Card, CardHeader, CardTitle, CardContent } from '../ui/card'
+import { Card, CardHeader, CardTitle, CardContent } from '../../../components/ui/card'
 import { useState, useMemo } from 'react'
-import { Button } from '../ui/button'
-import { Label } from '../ui/label'
-import { Switch } from '../ui/switch'
+import { Button } from '../../../components/ui/button'
+import { Label } from '../../../components/ui/label'
+import { Switch } from '../../../components/ui/switch'
 import { CapitalCompositionAreaChart } from './CapitalCompositionAreaChart'
 import { YearOverYearBarChart } from './YearOverYearBarChart'
 import { CashFlowStatement } from './CashFlowStatement'
-import { buildSavingsCashFlow } from '../../utils/cash-flow'
-import { prepareAreaChartData, prepareBarChartData } from '../../utils/chart-data-preparation'
+import { buildSavingsCashFlow } from '../../../utils/cash-flow'
+import { prepareAreaChartData, prepareBarChartData } from '../../../utils/chart-data-preparation'
 import type { SimulationResult } from '@domain/types/simulation'
 
 interface EnhancedVisualizationSectionProps {

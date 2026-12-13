@@ -1,11 +1,11 @@
-import { Card, CardHeader, CardTitle, CardContent } from './ui/card'
+import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/card'
 import { Chart as ChartJS } from 'chart.js'
 import { Chart } from 'react-chartjs-2'
 import { SankeyController, Flow } from 'chartjs-chart-sankey'
 import { useMemo, useState } from 'react'
-import { Slider } from './ui/slider'
-import { Label } from './ui/label'
-import { formatCurrency } from '../utils/currency'
+import { Slider } from '../../components/ui/slider'
+import { Label } from '../../components/ui/label'
+import { formatCurrency } from '../../utils/currency'
 import type { SimulationResult } from '@domain/types/simulation'
 
 // Register Sankey chart type

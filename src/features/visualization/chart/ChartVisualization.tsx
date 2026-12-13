@@ -1,7 +1,7 @@
 import { Line } from 'react-chartjs-2'
 import { ChartOptions, TooltipItem, ChartDataset } from 'chart.js'
-import { formatCurrency } from '../../utils/currency'
-import '../../utils/chart-setup' // Ensure Chart.js is registered
+import { formatCurrency } from '../../../utils/currency'
+import '../../../utils/chart-setup' // Ensure Chart.js is registered
 
 interface ChartDataPoint {
   year: number

@@ -10,9 +10,12 @@ import {
   createEndkapitalExplanation,
   type CalculationExplanation,
 } from '../../components/calculationHelpers'
-import InteractiveChart from '../../components/InteractiveChart'
-import { EnhancedVisualizationSection } from '../../components/chart/EnhancedVisualizationSection'
-import { SankeyDiagram } from '../../components/SankeyDiagram'
+import {
+  EnhancedVisualizationSection,
+  InteractiveChart,
+  PortfolioTimeline,
+  SankeyDiagram,
+} from '~/features/visualization'
 import { convertSparplanElementsToSimulationResult, hasInflationAdjustedValues } from '../../utils/chart-data-converter'
 import { TooltipProvider } from '../../components/ui/tooltip'
 import { YearlyProgressionCard } from './sparplan/YearlyProgressionCard'
@@ -20,7 +23,6 @@ import { SummaryCard } from './sparplan/SummaryCard'
 import { useSimulationModals } from '../../hooks/useSimulationModals'
 import { useCallback, useMemo } from 'react'
 import { FinancialGoalsKPIDashboard } from '~/features/goals'
-import { PortfolioTimeline } from '../../components/timeline/PortfolioTimeline'
 import { TaxBurdenAnalysisCard, VorabpauschaleExplanationModal } from '~/features/tax'
 import type { SparplanElement } from '@domain/types/sparplan'
 import type { SimulationResultElement, VorabpauschaleDetails } from '@domain/types/simulation'

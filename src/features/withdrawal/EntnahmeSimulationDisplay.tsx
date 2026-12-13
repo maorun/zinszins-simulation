@@ -7,7 +7,7 @@ import {
   convertWithdrawalResultToSimulationResult,
   hasWithdrawalInflationAdjustedValues,
 } from '../../utils/chart-data-converter'
-import { CashFlowStatement } from '../../components/chart/CashFlowStatement'
+import { CashFlowStatement } from '~/features/visualization'
 import { buildWithdrawalCashFlow } from '../../utils/cash-flow'
 import { WithdrawalYearCard } from './WithdrawalYearCard'
 import { WithdrawalStrategySummary } from './WithdrawalStrategySummary'
@@ -17,7 +17,7 @@ import { calculatePensionGapFromWithdrawal } from '../../utils/pension-gap-conve
 import { createDefaultRetirementLifestyleConfig } from '@domain/pension-gap-analysis'
 
 // Lazy load the InteractiveChart to prevent Recharts from initializing during collapsible mount
-const InteractiveChart = lazy(() => import('../../components/InteractiveChart'))
+const InteractiveChart = lazy(() => import('~/features/visualization/InteractiveChart'))
 
 // Type for segmented comparison results
 type SegmentedComparisonResult = {

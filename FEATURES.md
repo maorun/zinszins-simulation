@@ -57,7 +57,7 @@ Diese Dokumentation listet potenzielle zukünftige Erweiterungen und explizit ni
 
 (3D-Visualisierungen für Zeit-Rendite-Kapital-Zusammenhänge bereits implementiert)
 
-- **Kapitalflussrechnung (Cash Flow Statement)** - Jährliche Tabelle und Diagramm der Geldflüsse mit Einzahlungen, Erträgen, Steuern, Entnahmen und sonstigen Einnahmen (gesetzliche Rente, andere Einkünfte). Jede Kategorie hat eine eigene Farbe. Der Saldo eines Jahres entspricht der Kapitalveränderung des Jahres. Die Ansicht zeigt den kumulierten Betrag und markiert jedes Jahr mit negativem Saldo. Sie ist in der Ansparphase (Tab „Kapitalfluss“ bei den erweiterten Visualisierungen) und in der Entnahmephase verfügbar. Berechnung in `src/utils/cash-flow.ts`, Darstellung in `src/components/chart/CashFlowStatement.tsx`.
+- **Kapitalflussrechnung (Cash Flow Statement)** - Jährliche Tabelle und Diagramm der Geldflüsse mit Einzahlungen, Erträgen, Steuern, Entnahmen und sonstigen Einnahmen (gesetzliche Rente, andere Einkünfte). Jede Kategorie hat eine eigene Farbe. Der Saldo eines Jahres entspricht der Kapitalveränderung des Jahres. Die Ansicht zeigt den kumulierten Betrag und markiert jedes Jahr mit negativem Saldo. Sie ist in der Ansparphase (Tab „Kapitalfluss“ bei den erweiterten Visualisierungen) und in der Entnahmephase verfügbar. Berechnung in `src/utils/cash-flow.ts`, Darstellung in `src/features/visualization/chart/CashFlowStatement.tsx`.
 
 ### Beratungs- & Bildungsfeatures
 
