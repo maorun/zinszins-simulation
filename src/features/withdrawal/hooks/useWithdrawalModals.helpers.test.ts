@@ -13,7 +13,7 @@ import {
 } from './useWithdrawalModals.helpers'
 
 // Mock the calculation helpers
-vi.mock('~/components/calculationHelpers', () => ({
+vi.mock('~/features/planning/calculationHelpers', () => ({
   createInflationExplanation: vi.fn((_base, _rate, _years, amount) => ({
     title: 'Inflation',
     introduction: 'Test',

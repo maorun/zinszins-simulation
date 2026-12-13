@@ -5,7 +5,7 @@ import { SimulationProvider } from '../../contexts/SimulationContext'
 import type { SparplanElement } from '@domain/types/sparplan'
 
 // Mock the calculation helpers
-vi.mock('../../components/calculationHelpers', () => ({
+vi.mock('../planning/calculationHelpers', () => ({
   createInflationExplanation: vi.fn(() => ({
     title: 'Inflation',
     introduction: 'Test',

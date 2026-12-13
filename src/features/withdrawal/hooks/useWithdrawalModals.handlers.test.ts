@@ -7,7 +7,7 @@ import {
 import type { HandlerContext, RowData, WithdrawalSegment } from './useWithdrawalModals.types'
 
 // Mock the calculation helpers
-vi.mock('~/components/calculationHelpers', () => ({
+vi.mock('~/features/planning/calculationHelpers', () => ({
   createInflationExplanation: vi.fn(() => ({
     title: 'Inflation',
     introduction: 'Test',

@@ -3,10 +3,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/ca
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../../components/ui/collapsible'
 import { ChevronDown } from 'lucide-react'
 import type { SensitivityAnalysisConfig } from '@domain/sensitivity-analysis'
-import IntroductionSection from '../../components/IntroductionSection'
+import { IntroductionSection, ActionItemsSection } from '~/features/planning'
 import ParameterRankingSection from './ParameterRankingSection'
 import DetailedParameterAnalysis from './DetailedParameterAnalysis'
-import ActionItemsSection from '../../components/ActionItemsSection'
 import { useSensitivityAnalysis } from '../../hooks/useSensitivityAnalysis'
 import type { ReturnConfiguration } from '@domain/types/returns'
 

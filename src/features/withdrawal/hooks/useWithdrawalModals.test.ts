@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest'
 import { useWithdrawalModals } from './useWithdrawalModals'
 
 // Mock the calculation helpers
-vi.mock('~/components/calculationHelpers', () => ({
+vi.mock('~/features/planning/calculationHelpers', () => ({
   createInflationExplanation: vi.fn(() => ({
     title: 'Inflation',
     introduction: 'Test',

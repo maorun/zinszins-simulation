@@ -1,4 +1,4 @@
-import { ConfigurableSlider } from '../../components/ConfigurableSlider'
+import { ConfigurableSlider } from '../../components/ui/ConfigurableSlider'
 
 interface DynamicWithdrawalFormValues {
   dynamischBasisrate: number

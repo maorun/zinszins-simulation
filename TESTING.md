@@ -254,7 +254,7 @@ describe('array-utils', () => {
 Komponenten-Tests verwenden React Testing Library, um UI-Komponenten zu testen.
 
 ```typescript
-// src/components/Header.test.tsx
+// src/features/shell/Header.test.tsx
 import { render, screen } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import Header from './Header'

@@ -1,0 +1,100 @@
+import { lazy, Suspense } from 'react'
+import SimulationParameters from '../planning/SimulationParameters'
+import { ScenarioLibrary, ScenarioManagement } from '~/features/scenarios'
+import { useCurrentConfiguration } from '../../hooks/useCurrentConfiguration'
+import { useLoadSavedScenario } from '../../hooks/useLoadSavedScenario'
+import type { FinancialScenario } from '../../data/scenarios'
+import { Card, CardContent } from '../../components/ui/card'
+
+// Lazy load large configuration components
+const GlobalPlanningConfiguration = lazy(() =>
+  import('../planning/GlobalPlanningConfiguration').then(m => ({ default: m.GlobalPlanningConfiguration })),
+)
+const FinancialGoalsConfiguration = lazy(() => import('../goals/FinancialGoalsConfiguration'))
+const EmergencyFundConfiguration = lazy(() => import('../planning/EmergencyFundConfiguration'))
+const AlimonyConfiguration = lazy(() => import('../sonstiges/AlimonyConfiguration'))
+const GiftTaxPlanningConfiguration = lazy(() => import('../sonstiges/GiftTaxPlanningConfiguration'))
+const EigenheimVsMieteComparison = lazy(() =>
+  import('../real-estate/EigenheimVsMieteComparison').then(m => ({ default: m.EigenheimVsMieteComparison })),
+)
+const ProfileManagement = lazy(() => import('../scenarios/ProfileManagement'))
+const ScenarioSelector = lazy(() => import('../scenarios/ScenarioSelector'))
+
+/**
+ * Loading fallback component
+ */
+function LoadingCard() {
+  return (
+    <Card className="mb-3 sm:mb-4">
+      <CardContent className="py-4 text-center text-gray-500 text-sm">Lädt Konfiguration...</CardContent>
+    </Card>
+  )
+}
+
+interface HomePageConfigurationSectionProps {
+  handleApplyScenario: (scenario: FinancialScenario) => void
+  startOfIndependence: number
+}
+
+/**
+ * Configuration section of the HomePage
+ * Includes simulation parameters and configuration sections
+ */
+export function HomePageConfigurationSection({
+  handleApplyScenario,
+  startOfIndependence,
+}: HomePageConfigurationSectionProps) {
+  const getCurrentConfiguration = useCurrentConfiguration()
+  const { handleLoadScenario } = useLoadSavedScenario()
+  const currentConfig = getCurrentConfiguration()
+
+  return (
+    <>
+      <SimulationParameters />
+
+      {/* Scenario Management - Save and Load Configurations */}
+      <ScenarioManagement currentConfiguration={currentConfig} onLoadScenario={handleLoadScenario} />
+
+      {/* Scenario Library - Predefined Life Scenarios */}
+      <ScenarioLibrary onImportScenario={handleLoadScenario} />
+
+      {/* Global Planning Configuration - Available for all calculations including Vorabpauschale */}
+      <Suspense fallback={<LoadingCard />}>
+        <GlobalPlanningConfiguration startOfIndependence={startOfIndependence} />
+      </Suspense>
+
+      {/* Financial Goals Configuration */}
+      <Suspense fallback={<LoadingCard />}>
+        <FinancialGoalsConfiguration />
+      </Suspense>
+
+      {/* Emergency Fund / Liquidity Reserve Configuration */}
+      <Suspense fallback={<LoadingCard />}>
+        <EmergencyFundConfiguration />
+      </Suspense>
+
+      {/* Alimony / Child Support Configuration */}
+      <Suspense fallback={<LoadingCard />}>
+        <AlimonyConfiguration />
+      </Suspense>
+
+      {/* Gift Tax Planning Configuration */}
+      <Suspense fallback={<LoadingCard />}>
+        <GiftTaxPlanningConfiguration />
+      </Suspense>
+
+      {/* Eigenheim vs. Miete Comparison */}
+      <Suspense fallback={<LoadingCard />}>
+        <EigenheimVsMieteComparison />
+      </Suspense>
+
+      <Suspense fallback={<LoadingCard />}>
+        <ProfileManagement />
+      </Suspense>
+
+      <Suspense fallback={<LoadingCard />}>
+        <ScenarioSelector onApplyScenario={handleApplyScenario} />
+      </Suspense>
+    </>
+  )
+}

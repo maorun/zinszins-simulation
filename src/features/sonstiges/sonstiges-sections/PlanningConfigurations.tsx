@@ -4,10 +4,10 @@ import { ConfigurationSection } from './ConfigurationSection'
 
 // Lazy load planning and lifestyle configuration components
 const GlobalPlanningConfiguration = lazy(() =>
-  import('../../../components/GlobalPlanningConfiguration').then(m => ({ default: m.GlobalPlanningConfiguration })),
+  import('../../planning/GlobalPlanningConfiguration').then(m => ({ default: m.GlobalPlanningConfiguration })),
 )
 const FinancialGoalsConfiguration = lazy(() => import('../../goals/FinancialGoalsConfiguration'))
-const EmergencyFundConfiguration = lazy(() => import('../../../components/EmergencyFundConfiguration'))
+const EmergencyFundConfiguration = lazy(() => import('../../planning/EmergencyFundConfiguration'))
 const AlimonyConfiguration = lazy(() => import('../AlimonyConfiguration'))
 const GiftTaxPlanningConfiguration = lazy(() => import('../GiftTaxPlanningConfiguration'))
 const GenerationalWealthTransferConfiguration = lazy(() => import('../GenerationalWealthTransferConfiguration'))

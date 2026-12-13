@@ -7,7 +7,7 @@ import type { VorabpauschaleDetails } from '@domain/types/simulation'
 export type { VorabpauschaleDetails }
 
 // Re-export from canonical source instead of duplicating
-export type { CalculationStep, CalculationExplanation } from '~/components/calculationHelpers'
+export type { CalculationStep, CalculationExplanation } from '~/features/planning/calculationHelpers'
 
 export interface ModalWithdrawalFormValue extends Record<string, unknown> {
   inflationsrate?: number

@@ -13,7 +13,7 @@ import {
   createStatutoryPensionExplanation,
   createEndkapitalExplanation,
   createHealthCareInsuranceExplanation,
-} from '~/components/calculationHelpers'
+} from '~/features/planning/calculationHelpers'
 import type { CalculationExplanation, WithdrawalSegment, RowData, HandlerContext } from './useWithdrawalModals.types'
 
 /**

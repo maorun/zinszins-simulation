@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { HomePageLayout } from '../components/HomePageLayout'
+import { HomePageLayout } from '~/features/shell'
 
 import { SimulationProvider } from '../contexts/SimulationContext'
 import { NavigationProvider } from '../contexts/NavigationContext'

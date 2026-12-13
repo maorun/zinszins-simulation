@@ -1,5 +1,5 @@
 import { SENSITIVITY_PARAMETERS, type SensitivityResult } from '@domain/sensitivity-analysis'
-import SummaryStats from '../../components/SummaryStats'
+import { SummaryStats } from '~/features/planning'
 import SensitivityChart from './SensitivityChart'
 
 interface ParameterRanking {

@@ -12,7 +12,7 @@ import { PfaendungsfreibetragCard } from '~/features/sonstiges/Pfaendungsfreibet
 import { SequenceRiskAnalysisCard, TailRiskHedgingCard } from '~/features/risk'
 import { SolidaritaetszuschlagCard } from './SolidaritaetszuschlagCard'
 import { SeveranceCalculatorCard } from '~/features/sonstiges/SeveranceCalculatorCard'
-import { ReverseCalculatorCard } from '~/components/ReverseCalculatorCard'
+import { ReverseCalculatorCard } from '~/features/planning/ReverseCalculatorCard'
 import { useWithdrawalConfig } from '~/features/withdrawal/hooks/useWithdrawalConfig'
 import { ProgressionsvorbehaltConfiguration } from '~/features/sonstiges/ProgressionsvorbehaltConfiguration'
 import { DEFAULT_PROGRESSIONSVORBEHALT_CONFIG, type ProgressionsvorbehaltConfig } from '@domain/progressionsvorbehalt'

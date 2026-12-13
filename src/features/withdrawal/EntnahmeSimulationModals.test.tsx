@@ -4,7 +4,7 @@ import { EntnahmeSimulationModals } from './EntnahmeSimulationModals'
 import type { CalculationExplanation } from './hooks/useWithdrawalModals.types'
 
 // Mock the modal components
-vi.mock('../../components/CalculationExplanationModal', () => ({
+vi.mock('../planning/CalculationExplanationModal', () => ({
   default: ({ open, title }: { open: boolean; title: string }) =>
     open ? <div data-testid="calculation-modal">{title}</div> : null,
 }))

@@ -1,4 +1,4 @@
-import CalculationExplanationModal from '../../components/CalculationExplanationModal'
+import CalculationExplanationModal from '../planning/CalculationExplanationModal'
 import { VorabpauschaleExplanationModal } from '~/features/tax'
 import type { CalculationExplanation } from './hooks/useWithdrawalModals.types'
 import type { VorabpauschaleDetails } from '@domain/types/simulation'
