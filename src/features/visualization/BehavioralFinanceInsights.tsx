@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Brain, ChevronDown, ChevronUp, Search } from 'lucide-react'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card'
-import { CollapsibleCard, CollapsibleCardHeader, CollapsibleCardContent } from './ui/collapsible-card'
-import { Input } from './ui/input'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible'
-import { behavioralBiases, getAllCategories, getBiasesByCategory, searchBiases, type BehavioralBias } from '../data/behavioral-finance'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card'
+import { CollapsibleCard, CollapsibleCardHeader, CollapsibleCardContent } from '../../components/ui/collapsible-card'
+import { Input } from '../../components/ui/input'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../../components/ui/collapsible'
+import { behavioralBiases, getAllCategories, getBiasesByCategory, searchBiases, type BehavioralBias } from '../../data/behavioral-finance'
 
 /**
  * Get color classes for bias category badge

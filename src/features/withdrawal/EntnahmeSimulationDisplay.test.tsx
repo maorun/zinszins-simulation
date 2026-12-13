@@ -63,13 +63,13 @@ const mockComparisonResults = [
   },
 ]
 
-vi.mock('../../components/chart/CashFlowStatement', () => ({
+vi.mock('~/features/visualization/chart/CashFlowStatement', () => ({
   CashFlowStatement: vi.fn(({ statement }) => (
     <div data-testid="cash-flow">Cash Flow {statement.length} Jahre</div>
   )),
 }))
 
-vi.mock('../../components/InteractiveChart', () => ({
+vi.mock('~/features/visualization/InteractiveChart', () => ({
   default: () => <div data-testid="interactive-chart" />,
 }))
 

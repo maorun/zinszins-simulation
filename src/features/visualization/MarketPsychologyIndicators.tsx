@@ -1,14 +1,14 @@
 import { useState, useMemo } from 'react'
 import { TrendingUp, Search, AlertCircle } from 'lucide-react'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card'
-import { CollapsibleCard, CollapsibleCardHeader, CollapsibleCardContent } from './ui/collapsible-card'
-import { Input } from './ui/input'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card'
+import { CollapsibleCard, CollapsibleCardHeader, CollapsibleCardContent } from '../../components/ui/collapsible-card'
+import { Input } from '../../components/ui/input'
 import {
   getMarketPsychologyState,
   getSentimentColor,
   getSentimentLabel,
   type MarketIndicator,
-} from '../data/market-psychology'
+} from '../../data/market-psychology'
 
 /**
  * Format indicator value for display with visual indicator

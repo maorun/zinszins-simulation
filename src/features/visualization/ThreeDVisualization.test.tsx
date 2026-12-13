@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { ThreeDVisualization } from './ThreeDVisualization'
-import type { ThreeDDataPoint } from '../utils/3d-visualization-data'
+import type { ThreeDDataPoint } from '../../utils/3d-visualization-data'
 
 describe('ThreeDVisualization', () => {
   const mockDataPoints: ThreeDDataPoint[] = [

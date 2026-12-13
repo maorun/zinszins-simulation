@@ -7,11 +7,11 @@
 import { useId, useMemo } from 'react'
 import { Bar } from 'react-chartjs-2'
 import type { ChartData, ChartOptions, TooltipItem } from 'chart.js'
-import { formatCurrency } from '../../utils/currency'
-import type { CashFlowYear } from '../../utils/cash-flow'
-import { prepareCashFlowChartData } from '../../utils/chart-data-preparation'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table'
-import '../../utils/chart-setup'
+import { formatCurrency } from '../../../utils/currency'
+import type { CashFlowYear } from '../../../utils/cash-flow'
+import { prepareCashFlowChartData } from '../../../utils/chart-data-preparation'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../components/ui/table'
+import '../../../utils/chart-setup'
 
 interface CashFlowStatementProps {
   statement: CashFlowYear[]

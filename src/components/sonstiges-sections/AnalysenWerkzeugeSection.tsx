@@ -6,7 +6,7 @@ import type { ReturnConfiguration } from '@domain/types/returns'
 
 // Lazy load analysis and tool components
 const DataExport = lazy(() => import('~/features/export/DataExport'))
-const SensitivityAnalysisDisplay = lazy(() => import('../SensitivityAnalysisDisplay'))
+const SensitivityAnalysisDisplay = lazy(() => import('~/features/visualization/SensitivityAnalysisDisplay'))
 const ProfileManagement = lazy(() => import('../ProfileManagement'))
 const CapitalGrowthScenarioComparison = lazy(() => import('../../features/comparison/CapitalGrowthScenarioComparison').then(m => ({ default: m.CapitalGrowthScenarioComparison })))
 

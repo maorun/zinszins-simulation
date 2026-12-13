@@ -1,7 +1,7 @@
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls, Grid, Text, Line } from '@react-three/drei'
 import { useMemo, useState } from 'react'
-import type { ThreeDDataPoint } from '../utils/3d-visualization-data'
+import type { ThreeDDataPoint } from '../../utils/3d-visualization-data'
 
 /**
  * Props for the ThreeDVisualization component

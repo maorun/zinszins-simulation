@@ -1,10 +1,10 @@
 import { Suspense, useMemo } from 'react'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card'
-import { Label } from './ui/label'
-import { Switch } from './ui/switch'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card'
+import { Label } from '../../components/ui/label'
+import { Switch } from '../../components/ui/switch'
 import { ThreeDVisualization } from './ThreeDVisualization'
-import { prepareThreeDData } from '../utils/3d-visualization-data'
-import { generateUniqueId } from '../utils/unique-id'
+import { prepareThreeDData } from '../../utils/3d-visualization-data'
+import { generateUniqueId } from '../../utils/unique-id'
 import { Box, Info } from 'lucide-react'
 
 /**
