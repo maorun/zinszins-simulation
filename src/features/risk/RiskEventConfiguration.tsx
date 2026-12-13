@@ -1,5 +1,5 @@
 import BlackSwanEventConfiguration from './BlackSwanEventConfiguration'
-import InflationScenarioConfiguration from '../../components/InflationScenarioConfiguration'
+import InflationScenarioConfiguration from '../return-config/InflationScenarioConfiguration'
 
 interface RiskEventConfigurationProps {
   simulationStartYear: number

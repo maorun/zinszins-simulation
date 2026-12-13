@@ -27,7 +27,7 @@ vi.mock('./BlackSwanEventConfiguration', () => ({
   ),
 }))
 
-vi.mock('../../components/InflationScenarioConfiguration', () => ({
+vi.mock('../return-config/InflationScenarioConfiguration', () => ({
   default: ({ simulationStartYear, onScenarioChange }: MockInflationScenarioProps) => (
     <div data-testid="inflation-config">
       Inflation Config - Start Year: {simulationStartYear}

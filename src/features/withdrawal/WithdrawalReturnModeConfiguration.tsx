@@ -1,4 +1,4 @@
-import { MultiAssetPortfolioConfiguration } from '../../components/MultiAssetPortfolioConfiguration'
+import { MultiAssetPortfolioConfiguration } from '~/features/return-config'
 import type { WithdrawalReturnMode } from '~/infrastructure/storage/config-storage'
 import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 import {

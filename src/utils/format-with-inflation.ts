@@ -1,4 +1,4 @@
-import { formatValueWithInflation } from '../components/inflation-helpers'
+import { formatValueWithInflation } from '../features/return-config/inflation-helpers'
 import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 
 /**

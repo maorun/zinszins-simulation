@@ -7,7 +7,7 @@ import { useSimulation } from '../../contexts/useSimulation'
 const SimulationConfiguration = lazy(() => import('../SimulationConfiguration'))
 const TimeRangeConfiguration = lazy(() => import('../TimeRangeConfiguration'))
 const BenchmarkConfiguration = lazy(() =>
-  import('../BenchmarkConfiguration').then(m => ({ default: m.BenchmarkConfiguration })),
+  import('../../features/return-config/BenchmarkConfiguration').then(m => ({ default: m.BenchmarkConfiguration })),
 )
 
 /**

@@ -3,13 +3,11 @@ import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 import { WithdrawalReturnModeConfiguration } from './WithdrawalReturnModeConfiguration'
 import { WithdrawalStrategySelector } from './WithdrawalStrategySelector'
 import { WithdrawalFrequencyConfiguration } from './WithdrawalFrequencyConfiguration'
-import { InflationConfiguration } from '../../components/InflationConfiguration'
+import { InflationConfiguration, KapitalerhaltConfiguration, BucketStrategyConfigurationForm } from '~/features/return-config'
 import { VariablePercentWithdrawalConfiguration } from './VariablePercentWithdrawalConfiguration'
 import { MonthlyFixedWithdrawalConfiguration } from './MonthlyFixedWithdrawalConfiguration'
 import { DynamicWithdrawalConfiguration } from './DynamicWithdrawalConfiguration'
 import { RMDWithdrawalConfiguration } from './rmd-withdrawal/RMDWithdrawalConfiguration'
-import { KapitalerhaltConfiguration } from '../../components/KapitalerhaltConfiguration'
-import { BucketStrategyConfigurationForm } from '../../components/bucket-strategy/BucketStrategyConfigurationForm'
 
 interface SingleStrategyConfigParams {
   formValue: WithdrawalFormValue

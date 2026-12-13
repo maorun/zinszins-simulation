@@ -7,7 +7,7 @@ import { useNavigationItem } from '../hooks/useNavigationItem'
 import TimeRangeConfiguration from './TimeRangeConfiguration'
 import { TaxConfiguration } from '~/features/tax'
 import SimulationConfiguration from './SimulationConfiguration'
-import { BenchmarkConfiguration } from './BenchmarkConfiguration'
+import { BenchmarkConfiguration } from '~/features/return-config'
 
 const SimulationParameters = () => {
   const { planningMode, benchmarkConfig, setBenchmarkConfig } = useSimulation()
