@@ -48,15 +48,6 @@ No open entry.
 - **Goal:** Calculate the maximum deduction of 20 % of the total income. Compare one large donation with the same total over several years.
 - **Acceptance test:** A test checks that a donation above the limit gives the limit as deduction. A test checks the carry-forward into the next year.
 
-### Test coverage check in CI
-
-- **Rank:** Maintenance model. Total 24/40 (reach 8, safety 7, speed 5, unblocks 4). Effort S. Estimate.
-- **Area:** ci, tests, tech-debt.
-- **Code:** `.github/workflows/ci.yml`, `vitest.config.ts`, `package.json` (script `test:coverage`).
-- **Problem:** The script `test:coverage` exists, but the CI workflow does not run it. A pull request can lower the coverage without a signal.
-- **Goal:** Add a CI job that runs `npm run test:coverage`. Set a minimum threshold in `vitest.config.ts` that equals the current value.
-- **Acceptance test:** A pull request that removes a test file and lowers the coverage below the threshold fails the CI job.
-
 ## Priority 4
 
 ### Typecheck job in CI
