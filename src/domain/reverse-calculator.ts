@@ -15,6 +15,8 @@
  * - Sensitivity analysis for different return scenarios
  */
 
+import { OFFICIAL_BASISZINSEN } from './basiszins-table'
+
 /**
  * Configuration for reverse calculator
  */
@@ -360,7 +362,7 @@ export function getDefaultReverseCalculatorConfig(): ReverseCalculatorConfig {
     taxRate: 0.26375, // German Abgeltungssteuer with Soli
     teilfreistellung: 0.3, // 30% for equity funds
     freibetrag: 2000, // €2,000 annual tax-free allowance (2024)
-    basiszins: 0.0255, // 2.55% for 2024
+    basiszins: OFFICIAL_BASISZINSEN[2024], // 2.29% for 2024
     ter: 0.002, // 0.2% TER
   }
 }

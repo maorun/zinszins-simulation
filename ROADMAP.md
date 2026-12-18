@@ -21,15 +21,6 @@ Rules for this file:
 
 ## Priority 1: Faults that give a wrong result
 
-### Official Basiszins for 2024 and later
-
-- **Rank:** Feature model. Total 31/40 (use 7, tax 10, harmony 7, safety 7). Effort S. Estimate.
-- **Area:** bug, tax, data.
-- **Code:** `src/domain/steuer.ts` (`basiszinsen`, `getBasiszinsForYear`), `src/services/bundesbank-api.ts` (`getHistoricalBasiszinsFallback`), `src/contexts/helpers/default-config.ts`.
-- **Problem:** The table gives 2.55 % for 2024 and 2025 and marks the values as estimates. The official Basiszins is 2.29 % for 2024 and 2.53 % for 2025. The Vorabpauschale for these years is wrong. The three files hold three separate copies of the table.
-- **Goal:** Use the official values from the BMF letters for 2024, 2025 and 2026. Keep one table in `src/domain/` and import it in the other two files.
-- **Acceptance test:** A test checks that `getBasiszinsForYear(2024)` returns 0.0229 and `getBasiszinsForYear(2025)` returns 0.0253. A test checks the Vorabpauschale of one fund for 2024 against a hand calculation.
-
 ### Grundfreibetrag per year in the withdrawal phase
 
 - **Rank:** Feature model. Total 30/40 (use 8, tax 9, harmony 6, safety 7). Effort S. Estimate.

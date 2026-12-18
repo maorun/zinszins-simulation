@@ -19,7 +19,7 @@ describe('reverse-calculator', () => {
       expect(config.taxRate).toBe(0.26375)
       expect(config.teilfreistellung).toBe(0.3)
       expect(config.freibetrag).toBe(2000)
-      expect(config.basiszins).toBe(0.0255)
+      expect(config.basiszins).toBe(0.0229)
       expect(config.ter).toBe(0.002)
     })
   })
