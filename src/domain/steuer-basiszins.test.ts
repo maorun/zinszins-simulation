@@ -1,8 +1,31 @@
 import { describe, it, expect } from 'vitest'
-import { getBasiszinsForYear } from './steuer'
+import { getBasiszinsForYear, calculateVorabpauschale } from './steuer'
+import { OFFICIAL_BASISZINSEN } from './basiszins-table'
 import type { BasiszinsConfiguration } from '~/services/bundesbank-api'
 
 describe('Steuer Helper - Basiszins Configuration', () => {
+  describe('official BMF values', () => {
+    it('returns the official rates for 2024, 2025 and 2026', () => {
+      expect(getBasiszinsForYear(2024)).toBe(0.0229)
+      expect(getBasiszinsForYear(2025)).toBe(0.0253)
+      expect(getBasiszinsForYear(2026)).toBe(0.032)
+    })
+
+    it('uses the official 2024 rate for the Vorabpauschale of one fund', () => {
+      // Basisertrag = 10000 * 0.0229 * 0.7 = 160.3; the fund gain of 1000 is higher
+      const vorabpauschale = calculateVorabpauschale(10000, 11000, getBasiszinsForYear(2024))
+      expect(vorabpauschale).toBeCloseTo(160.3, 6)
+    })
+
+    it('keeps one table: the default configuration matches the official table', async () => {
+      const { createDefaultConfiguration } = await import('../contexts/helpers/default-config')
+      const config = createDefaultConfiguration().basiszinsConfiguration
+      for (const [year, rate] of Object.entries(OFFICIAL_BASISZINSEN)) {
+        expect(config[Number(year)].rate).toBe(rate)
+      }
+    })
+  })
+
   describe('getBasiszinsForYear', () => {
     it('should use configurable basiszins when provided', () => {
       const config: BasiszinsConfiguration = {
@@ -45,7 +68,7 @@ describe('Steuer Helper - Basiszins Configuration', () => {
 
     it('should use ultimate fallback for unknown years without config', () => {
       // Test future year without config
-      expect(getBasiszinsForYear(2030)).toBe(0.0255) // Latest hardcoded rate
+      expect(getBasiszinsForYear(2030)).toBe(OFFICIAL_BASISZINSEN[2026]) // Latest official rate
     })
 
     it('should handle empty configuration gracefully', () => {
@@ -53,7 +76,7 @@ describe('Steuer Helper - Basiszins Configuration', () => {
 
       // Should fallback to hardcoded data
       expect(getBasiszinsForYear(2023, emptyConfig)).toBe(0.0255)
-      expect(getBasiszinsForYear(2030, emptyConfig)).toBe(0.0255)
+      expect(getBasiszinsForYear(2030, emptyConfig)).toBe(OFFICIAL_BASISZINSEN[2026])
     })
 
     it('should prioritize configuration over hardcoded data', () => {

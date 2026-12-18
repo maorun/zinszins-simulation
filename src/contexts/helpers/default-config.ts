@@ -1,5 +1,6 @@
 import type { BasiszinsConfiguration } from '../../services/bundesbank-api'
 import type { DefaultConfiguration } from './config-types'
+import { OFFICIAL_BASISZINSEN } from '@domain/basiszins-table'
 import { initialSparplan } from '@domain/sparplan-utils'
 import { DEFAULT_TAX_RATES } from '../../utils/business-constants'
 import { SimulationAnnual, type SimulationAnnualType } from '@domain/types/simulation'
@@ -30,13 +31,12 @@ export function createDefaultConfiguration(): DefaultConfigType {
     freibetragPerYear: { 2023: 2000 },
     // Default Basiszins configuration with historical rates
     basiszinsConfiguration: {
-      2018: { year: 2018, rate: 0.0087, source: 'fallback' as const, lastUpdated: new Date().toISOString() },
-      2019: { year: 2019, rate: 0.0087, source: 'fallback' as const, lastUpdated: new Date().toISOString() },
-      2020: { year: 2020, rate: 0.007, source: 'fallback' as const, lastUpdated: new Date().toISOString() },
-      2021: { year: 2021, rate: 0.007, source: 'fallback' as const, lastUpdated: new Date().toISOString() },
-      2022: { year: 2022, rate: 0.018, source: 'fallback' as const, lastUpdated: new Date().toISOString() },
-      2023: { year: 2023, rate: 0.0255, source: 'fallback' as const, lastUpdated: new Date().toISOString() },
-      2024: { year: 2024, rate: 0.0255, source: 'fallback' as const, lastUpdated: new Date().toISOString() },
+      ...Object.fromEntries(
+        Object.entries(OFFICIAL_BASISZINSEN).map(([year, rate]) => [
+          year,
+          { year: Number(year), rate, source: 'fallback' as const, lastUpdated: new Date().toISOString() },
+        ]),
+      ),
     } as BasiszinsConfiguration,
     // Default: taxes reduce capital for savings and withdrawal phases
     steuerReduzierenEndkapitalSparphase: true,

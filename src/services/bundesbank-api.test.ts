@@ -187,7 +187,7 @@ describe('Deutsche Bundesbank API Service', () => {
       const emptyConfig: BasiszinsConfiguration = {}
 
       const estimate = estimateFutureBasiszins(emptyConfig)
-      expect(estimate).toBe(0.0255) // Default fallback
+      expect(estimate).toBe(0.032) // Default fallback: latest official rate (2026)
     })
 
     it('should handle single year configuration', () => {

@@ -4,6 +4,7 @@
  */
 
 import type { BasiszinsData, BasiszinsConfiguration } from '../domain/types/basiszins'
+import { OFFICIAL_BASISZINSEN, LATEST_OFFICIAL_BASISZINS_YEAR } from '../domain/basiszins-table'
 export type { BasiszinsData, BasiszinsConfiguration } from '../domain/types/basiszins'
 
 /**
@@ -169,7 +170,7 @@ function getEnhancedFallbackData(fromYear: number, toYear: number): BasiszinsDat
     // For future years, provide deterministic estimates based on economic trends
     if (rate === null && year > currentYear) {
       // Use the last known rate as base for future estimates
-      const lastKnownRate = getHistoricalBasiszinsFallback(currentYear) || 0.0255
+      const lastKnownRate = getHistoricalBasiszinsFallback(currentYear) || OFFICIAL_BASISZINSEN[LATEST_OFFICIAL_BASISZINS_YEAR]
 
       // Apply deterministic variations for future years based on year difference
       const yearDiff = year - currentYear
@@ -313,22 +314,11 @@ function parseSDMXCSVData(csvData: string, source: 'api' | 'manual' | 'fallback'
 }
 
 /**
- * Historical Basiszins rates as fallback when API is not available
- * These are the official rates published by the German Ministry of Finance
- * Updated as of December 2024
+ * Official Basiszins rates as fallback when the API is not available.
+ * The values come from the single table in `basiszins-table.ts`.
  */
 function getHistoricalBasiszinsFallback(year: number): number | null {
-  const historicalRates: { [year: number]: number } = {
-    2018: 0.0087, // 0.87%
-    2019: 0.0087, // 0.87%
-    2020: 0.007, // 0.70%
-    2021: 0.007, // 0.70%
-    2022: 0.018, // 1.80%
-    2023: 0.0255, // 2.55%
-    2024: 0.0255, // 2.55% (current rate)
-  }
-
-  return historicalRates[year] || null
+  return OFFICIAL_BASISZINSEN[year] ?? null
 }
 
 /**
@@ -358,6 +348,10 @@ export async function refreshBasiszinsFromAPI(config: BasiszinsConfiguration): P
       // 2. It's from an API source
       // 3. We don't have manual data for this year, or it's historical
       const existingEntry = updatedConfig[item.year]
+      // Fallback data must never replace a value that the user entered by hand
+      if (existingEntry?.source === 'manual' && item.source === 'fallback') {
+        return
+      }
       const shouldUpdate =
         item.year <= currentYear || // Historical or current year
         !existingEntry || // No existing data
@@ -401,7 +395,7 @@ export function estimateFutureBasiszins(historicalRates: BasiszinsConfiguration)
     .sort((a, b) => b - a)
 
   if (years.length === 0) {
-    return 0.0255 // Default to 2023 rate
+    return OFFICIAL_BASISZINSEN[LATEST_OFFICIAL_BASISZINS_YEAR] // Default to latest official rate
   }
 
   // Use the most recent rate as estimate
