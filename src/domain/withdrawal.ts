@@ -40,6 +40,7 @@ import {
   type ProgressionsvorbehaltConfig,
 } from './progressionsvorbehalt'
 import { FREIBETRAG_CONSTANTS } from '@domain/tax-constants'
+import { getGrundfreibetragForYear as getTableGrundfreibetrag } from '@domain/grundfreibetrag'
 
 export type WithdrawalStrategy =
   | '4prozent'
@@ -233,7 +234,7 @@ function createGrundfreibetragAccessor(grundfreibetragPerYear?: { [year: number]
     if (grundfreibetragPerYear && grundfreibetragPerYear[year] !== undefined) {
       return grundfreibetragPerYear[year]
     }
-    return grundfreibetrag[2023] || 10908
+    return getTableGrundfreibetrag(year)
   }
 }
 
@@ -2282,6 +2283,7 @@ function calculateYearIncomeTax(params: YearIncomeTaxParams): YearIncomeTaxResul
       kirchensteuerAktiv,
       kirchensteuersatz,
       progressionRelevantIncome,
+      year,
     )
     genutzterGrundfreibetrag = Math.min(totalTaxableIncome, yearlyGrundfreibetrag)
     taxableIncome = Math.max(0, totalTaxableIncome - yearlyGrundfreibetrag)
@@ -2666,13 +2668,6 @@ const freibetrag: {
   2023: 2000,
 }
 
-// German basic tax allowance (Grundfreibetrag) for income tax during withdrawal
-const grundfreibetrag: {
-  [year: number]: number
-} = {
-  2023: 10908, // € per year
-}
-
 type MutableLayer = SparplanElement & {
   currentValue: number
   costBasis: number
@@ -2863,27 +2858,35 @@ export function calculateSegmentedWithdrawal(
   return result
 }
 
+function resolveGrundfreibetrag(userValue: number | undefined, year: number | undefined): number {
+  return userValue ?? getTableGrundfreibetrag(year ?? 2023)
+}
+
 export function calculateIncomeTax(
   withdrawalAmount: number,
-  grundfreibetragYear = grundfreibetrag[2023],
+  grundfreibetragYear?: number,
   incomeTaxRate = 0.18,
   kirchensteuerAktiv = false,
   kirchensteuersatz = 9,
   progressionRelevantIncome = 0,
+  year?: number,
 ): number {
+  // Without a user value, use the Grundfreibetrag of the tax year (2023 when no year is given)
+  const effectiveGrundfreibetrag = resolveGrundfreibetrag(grundfreibetragYear, year)
+
   // If Progressionsvorbehalt is enabled (progression income > 0), use the special calculation
   if (progressionRelevantIncome > 0) {
     return calculateIncomeTaxWithProgressionsvorbehalt(
       withdrawalAmount,
       progressionRelevantIncome,
-      grundfreibetragYear,
+      effectiveGrundfreibetrag,
       kirchensteuerAktiv,
       kirchensteuersatz,
     )
   }
 
   // Standard calculation without Progressionsvorbehalt
-  const taxableIncome = Math.max(0, withdrawalAmount - grundfreibetragYear)
+  const taxableIncome = Math.max(0, withdrawalAmount - effectiveGrundfreibetrag)
   const baseIncomeTax = taxableIncome * incomeTaxRate
 
   // Calculate Kirchensteuer as percentage of income tax

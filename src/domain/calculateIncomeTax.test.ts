@@ -72,4 +72,19 @@ describe('calculateIncomeTax', () => {
 
     expect(result).toBe(0)
   })
+
+  it('should deduct the Grundfreibetrag of 2026 when no user value is given', () => {
+    const result = calculateIncomeTax(20000, undefined, 0.18, false, 9, 0, 2026)
+
+    expect(result).toBeCloseTo((20000 - 12348) * 0.18, 6)
+  })
+
+  it('should deduct the Grundfreibetrag of 2024 and 2025 when no user value is given', () => {
+    expect(calculateIncomeTax(20000, undefined, 0.18, false, 9, 0, 2024)).toBeCloseTo((20000 - 11784) * 0.18, 6)
+    expect(calculateIncomeTax(20000, undefined, 0.18, false, 9, 0, 2025)).toBeCloseTo((20000 - 12096) * 0.18, 6)
+  })
+
+  it('should prefer an explicit user value over the table value', () => {
+    expect(calculateIncomeTax(20000, 5000, 0.18, false, 9, 0, 2026)).toBeCloseTo((20000 - 5000) * 0.18, 6)
+  })
 })
