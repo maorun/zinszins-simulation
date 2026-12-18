@@ -150,7 +150,7 @@ export const DEFAULT_SOCIAL_SECURITY_RATES: SocialSecurityRates = {
  *
  * @param grossIncome - Annual gross income in EUR
  * @param otherIncome - Other taxable income (pension, capital gains, etc.) in EUR
- * @param basicAllowance - Tax-free basic allowance (Grundfreibetrag) in EUR
+ * @param _basicAllowance - Not used. The tariff of the year gives the Grundfreibetrag.
  * @param socialSecurityRates - Social security contribution rates
  * @param isChildless - Whether the person is childless (for care insurance surcharge)
  * @param year - Tax year for the income tax tariff. Without a value, the latest known tariff applies.
@@ -159,7 +159,7 @@ export const DEFAULT_SOCIAL_SECURITY_RATES: SocialSecurityRates = {
 export function calculatePartTimeNetIncome(
   grossIncome: number,
   otherIncome: number,
-  basicAllowance: number,
+  _basicAllowance: number,
   socialSecurityRates: SocialSecurityRates,
   isChildless: boolean,
   year?: number
@@ -184,8 +184,8 @@ export function calculatePartTimeNetIncome(
   const totalTaxableIncome = incomeAfterSocialSecurity + otherIncome
 
   // Calculate income tax with the exact § 32a EStG tariff.
-  // The tariff already applies the Grundfreibetrag. A different basicAllowance shifts the tariff.
-  const incomeTax = calculateIncomeTax(totalTaxableIncome, year, basicAllowance)
+  // The tariff of the year already applies the Grundfreibetrag.
+  const incomeTax = calculateIncomeTax(totalTaxableIncome, year)
 
   // Calculate net income
   const netIncome = grossIncome - socialSecurityTotal - incomeTax

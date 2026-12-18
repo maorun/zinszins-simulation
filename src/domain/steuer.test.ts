@@ -5,7 +5,9 @@ import {
   calculateVorabpauschaleDetailed,
   calculateProgressiveTax,
   calculateProgressiveTaxOnVorabpauschale,
+  performGuenstigerPruefung,
 } from './steuer'
+import { calculateIncomeTax } from './income-tax-tariff'
 
 describe('Steuer (Tax) Calculations - New', () => {
   describe('calculateVorabpauschale', () => {
@@ -207,6 +209,35 @@ describe('Steuer (Tax) Calculations - New', () => {
       // Should show which bracket the income falls into
       const lastBracket = result.bracketBreakdown[result.bracketBreakdown.length - 1]
       expect(lastBracket.bracket.marginalRate).toBe(0.2397) // Zone 3
+    })
+  })
+
+  describe('tariff of the tax year', () => {
+    test('calculateProgressiveTaxOnVorabpauschale gives different tax for 2024 and 2026', () => {
+      // 30,000 EUR Vorabpauschale, no Teilfreistellung: taxable income 30,000 EUR
+      const result2024 = calculateProgressiveTaxOnVorabpauschale(30000, 0, 0, 0, false, 9, 2024)
+      const result2026 = calculateProgressiveTaxOnVorabpauschale(30000, 0, 0, 0, false, 9, 2026)
+
+      expect(result2024.totalTax).toBe(calculateIncomeTax(30000, 2024))
+      expect(result2026.totalTax).toBe(calculateIncomeTax(30000, 2026))
+      expect(result2024.totalTax).toBeGreaterThan(result2026.totalTax)
+    })
+
+    test('performGuenstigerPruefung passes the year to the progressive tariff', () => {
+      const pruefung2024 = performGuenstigerPruefung(30000, 0.26375, undefined, 0, 0, 0, false, 9, true, 2024)
+      const pruefung2026 = performGuenstigerPruefung(30000, 0.26375, undefined, 0, 0, 0, false, 9, true, 2026)
+
+      expect(pruefung2024.personalTaxAmount).toBe(calculateIncomeTax(30000, 2024))
+      expect(pruefung2026.personalTaxAmount).toBe(calculateIncomeTax(30000, 2026))
+      expect(pruefung2024.personalTaxAmount).toBeGreaterThan(pruefung2026.personalTaxAmount)
+    })
+
+    test('uses the same floored income for the zone and the tax', () => {
+      // 17,799.9 EUR is floored to 17,799 EUR, the upper limit of zone 2 in 2026
+      const result = calculateProgressiveTax(17799.9, 0, 0, 2026)
+      expect(result.totalTax).toBe(calculateIncomeTax(17799, 2026))
+      expect(result.marginalRate).toBe(0.14)
+      expect(result.bracketBreakdown[0].taxableAmount).toBe(17799 - 12348)
     })
   })
 

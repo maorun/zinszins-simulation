@@ -43,17 +43,14 @@ export const DEFAULT_PROGRESSIONSVORBEHALT_CONFIG: ProgressionsvorbehaltConfig =
  * German income tax according to § 32a EStG (exact tariff formula).
  * Delegates to the single tariff function in `income-tax-tariff.ts`.
  *
+ * The Grundfreibetrag comes from the tariff of the year.
+ *
  * @param taxableIncome - The taxable income amount in euros
- * @param grundfreibetrag - Optional basic tax allowance. Without a value, the tariff value of the year applies.
  * @param year - Tax year. Without a value, the latest known tariff applies.
  * @returns The calculated income tax amount in euros
  */
-export function calculateGermanIncomeTax(
-  taxableIncome: number,
-  grundfreibetrag?: number,
-  year?: number,
-): number {
-  return calculateTariffIncomeTax(taxableIncome, year, grundfreibetrag)
+export function calculateGermanIncomeTax(taxableIncome: number, year?: number): number {
+  return calculateTariffIncomeTax(taxableIncome, year)
 }
 
 /**
@@ -61,19 +58,18 @@ export function calculateGermanIncomeTax(
  *
  * @param taxableIncome - The actual taxable income (e.g., withdrawals from investments)
  * @param progressionRelevantIncome - Tax-exempt income that affects the tax rate
- * @param grundfreibetrag - The basic tax allowance (Grundfreibetrag)
+ * @param year - Tax year. Without a value, the latest known tariff applies.
  * @returns The effective tax rate as a decimal (0.0 - 1.0)
  */
 export function calculateProgressionRate(
   taxableIncome: number,
   progressionRelevantIncome: number,
-  grundfreibetrag?: number,
   year?: number,
 ): number {
   // If there's no progression-relevant income or no taxable income, return the normal rate
   if (progressionRelevantIncome <= 0 || taxableIncome <= 0) {
     if (taxableIncome <= 0) return 0
-    const normalTax = calculateGermanIncomeTax(taxableIncome, grundfreibetrag, year)
+    const normalTax = calculateGermanIncomeTax(taxableIncome, year)
     return normalTax / taxableIncome
   }
 
@@ -86,10 +82,10 @@ export function calculateProgressionRate(
   // without taxing the progression income itself
   
   // Calculate tax on total income (hypothetically, as if all were taxable)
-  const taxOnTotalIncome = calculateGermanIncomeTax(totalIncome, grundfreibetrag, year)
+  const taxOnTotalIncome = calculateGermanIncomeTax(totalIncome, year)
   
   // Calculate tax on just the progression-relevant income (hypothetically)
-  const taxOnProgressionIncome = calculateGermanIncomeTax(progressionRelevantIncome, grundfreibetrag, year)
+  const taxOnProgressionIncome = calculateGermanIncomeTax(progressionRelevantIncome, year)
   
   // The effective tax for the taxable income is the difference
   const effectiveTaxForTaxableIncome = Math.max(0, taxOnTotalIncome - taxOnProgressionIncome)
@@ -105,15 +101,14 @@ export function calculateProgressionRate(
  *
  * @param taxableIncome - The actual taxable income (e.g., withdrawals from investments)
  * @param progressionRelevantIncome - Tax-exempt income that affects the tax rate
- * @param grundfreibetrag - The basic tax allowance (Grundfreibetrag)
  * @param kirchensteuerAktiv - Whether Kirchensteuer is active
  * @param kirchensteuersatz - Kirchensteuer rate (typically 8% or 9%)
+ * @param year - Tax year. Without a value, the latest known tariff applies.
  * @returns The calculated income tax amount in euros
  */
 export function calculateIncomeTaxWithProgressionsvorbehalt(
   taxableIncome: number,
   progressionRelevantIncome: number,
-  grundfreibetrag?: number,
   kirchensteuerAktiv = false,
   kirchensteuersatz = 9,
   year?: number,
@@ -123,12 +118,7 @@ export function calculateIncomeTaxWithProgressionsvorbehalt(
   }
 
   // Calculate the effective tax rate using progression
-  const effectiveRate = calculateProgressionRate(
-    taxableIncome,
-    progressionRelevantIncome,
-    grundfreibetrag,
-    year,
-  )
+  const effectiveRate = calculateProgressionRate(taxableIncome, progressionRelevantIncome, year)
 
   // Apply the effective rate to the taxable income
   // Important: Grundfreibetrag is already considered in the rate calculation

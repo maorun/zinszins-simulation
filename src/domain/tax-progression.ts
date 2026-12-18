@@ -29,20 +29,19 @@ export interface TaxProgressionDataPoint {
  * - zone3: 42% flat (tariff zone 4)
  * - reichensteuer: 45% (tariff zone 5)
  *
+ * Income that is not finite gives the Grundfreibetrag zone.
+ *
  * @param income - Taxable income in euros
- * @param grundfreibetrag - Optional basic tax allowance. Shifts the tariff like `calculateIncomeTax`.
  * @param year - Tax year. Without a value, the latest known tariff applies.
  */
 export function getTaxZone(
   income: number,
-  grundfreibetrag?: number,
   year?: number,
 ): 'grundfreibetrag' | 'zone1' | 'zone2' | 'zone3' | 'reichensteuer' {
   const tariff = getIncomeTaxTariff(year)
-  const shift = grundfreibetrag === undefined ? 0 : tariff.grundfreibetrag - grundfreibetrag
-  const x = Math.floor(income + shift)
+  const x = Math.floor(income)
 
-  if (x <= tariff.grundfreibetrag) {
+  if (!Number.isFinite(x) || x <= tariff.grundfreibetrag) {
     return 'grundfreibetrag'
   } else if (x <= tariff.zone2Limit) {
     return 'zone1'
@@ -77,11 +76,11 @@ export function getTaxZoneLabel(zone: TaxProgressionDataPoint['zone']): string {
  * Calculate marginal tax rate at a specific income level
  * This is the tax rate on the next euro earned
  */
-export function calculateMarginalTaxRate(income: number, grundfreibetrag?: number, delta = 100): number {
+export function calculateMarginalTaxRate(income: number, year?: number, delta = 100): number {
   if (income <= 0) return 0
 
-  const taxAtIncome = calculateGermanIncomeTax(income, grundfreibetrag)
-  const taxAtIncomeWithDelta = calculateGermanIncomeTax(income + delta, grundfreibetrag)
+  const taxAtIncome = calculateGermanIncomeTax(income, year)
+  const taxAtIncomeWithDelta = calculateGermanIncomeTax(income + delta, year)
   const marginalTax = taxAtIncomeWithDelta - taxAtIncome
 
   return (marginalTax / delta) * 100 // Return as percentage
@@ -92,23 +91,23 @@ export function calculateMarginalTaxRate(income: number, grundfreibetrag?: numbe
  * @param minIncome - Minimum income to visualize (default: 0)
  * @param maxIncome - Maximum income to visualize (default: 300000)
  * @param steps - Number of data points to generate (default: 100)
- * @param grundfreibetrag - Basic tax allowance (default: Grundfreibetrag of the latest known tariff)
+ * @param year - Tax year of the tariff (default: latest known tariff)
  */
 export function generateTaxProgressionData(
   minIncome = 0,
   maxIncome = 300000,
   steps = 100,
-  grundfreibetrag?: number,
+  year?: number,
 ): TaxProgressionDataPoint[] {
   const stepSize = (maxIncome - minIncome) / (steps - 1)
   const dataPoints: TaxProgressionDataPoint[] = []
 
   for (let i = 0; i < steps; i++) {
     const income = minIncome + stepSize * i
-    const taxAmount = calculateGermanIncomeTax(income, grundfreibetrag)
+    const taxAmount = calculateGermanIncomeTax(income, year)
     const averageTaxRate = income > 0 ? (taxAmount / income) * 100 : 0
-    const marginalTaxRate = calculateMarginalTaxRate(income, grundfreibetrag)
-    const zone = getTaxZone(income, grundfreibetrag)
+    const marginalTaxRate = calculateMarginalTaxRate(income, year)
+    const zone = getTaxZone(income, year)
 
     dataPoints.push({
       income,

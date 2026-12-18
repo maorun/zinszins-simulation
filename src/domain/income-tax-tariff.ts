@@ -12,6 +12,9 @@
  * - Zone 4: Steuer = 0,42 * x - zone4Constant
  * - Zone 5: Steuer = 0,45 * x - zone5Constant
  * Der Steuerbetrag wird auf volle Euro abgerundet (§ 32a Absatz 1 Satz 6 EStG).
+ *
+ * Quelle der Koeffizienten: Gesetzestext von § 32a EStG. Die Werte haben keinen
+ * Vergleich mit dem BMF-Steuerrechner. Es gibt keine BMF-Verifikation.
  */
 
 export interface IncomeTaxTariff {
@@ -83,8 +86,12 @@ export const LATEST_TARIFF_YEAR = INCOME_TAX_TARIFFS[INCOME_TAX_TARIFFS.length -
 /**
  * Wählt den Tarif für ein Veranlagungsjahr.
  * Jahre vor dem ersten Tarif nutzen den ersten Tarif. Spätere Jahre nutzen den letzten Tarif.
+ * Jahre ohne endlichen Wert (NaN, Infinity) nutzen den letzten Tarif.
  */
 export function getIncomeTaxTariff(year: number = LATEST_TARIFF_YEAR): IncomeTaxTariff {
+  if (!Number.isFinite(year)) {
+    return INCOME_TAX_TARIFFS[INCOME_TAX_TARIFFS.length - 1]
+  }
   let selected = INCOME_TAX_TARIFFS[0]
   for (const tariff of INCOME_TAX_TARIFFS) {
     if (tariff.year <= year) {
@@ -96,23 +103,18 @@ export function getIncomeTaxTariff(year: number = LATEST_TARIFF_YEAR): IncomeTax
 
 /**
  * Berechnet die Einkommensteuer nach § 32a Absatz 1 EStG (Grundtabelle).
+ * Der Grundfreibetrag kommt nur aus dem Tarif des Jahres.
  *
- * @param taxableIncome - Zu versteuerndes Einkommen in Euro
+ * @param taxableIncome - Zu versteuerndes Einkommen in Euro.
+ *   `Infinity` gibt die Steuer der obersten Zone (`Infinity`). `NaN` und `-Infinity` geben 0.
  * @param year - Veranlagungsjahr (Standard: letztes bekanntes Jahr)
- * @param grundfreibetrag - Optionaler abweichender Grundfreibetrag. Der Tarif verschiebt sich
- *   dann um die Differenz zum Grundfreibetrag des Tarifs. Ohne Wert gilt der Tarifwert.
  * @returns Einkommensteuer in vollen Euro (abgerundet)
  */
-export function calculateIncomeTax(
-  taxableIncome: number,
-  year: number = LATEST_TARIFF_YEAR,
-  grundfreibetrag?: number,
-): number {
+export function calculateIncomeTax(taxableIncome: number, year: number = LATEST_TARIFF_YEAR): number {
   const tariff = getIncomeTaxTariff(year)
-  const shift = grundfreibetrag === undefined ? 0 : tariff.grundfreibetrag - grundfreibetrag
-  const x = Math.floor(taxableIncome + shift)
+  const x = Math.floor(taxableIncome)
 
-  if (!Number.isFinite(x) || x <= tariff.grundfreibetrag) {
+  if (Number.isNaN(x) || x <= tariff.grundfreibetrag) {
     return 0
   }
 

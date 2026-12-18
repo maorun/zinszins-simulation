@@ -89,10 +89,20 @@ describe('calculateIncomeTax', () => {
     expect(calculateIncomeTax(20000, 5000, 0.18, false, 9, 0, 2026)).toBeCloseTo((20000 - 5000) * 0.18, 6)
   })
 
-  it('should use the Grundfreibetrag of 2026 with progression-relevant income', () => {
-    const result = calculateIncomeTax(20000, undefined, 0.18, false, 9, 5000, 2026)
+  it('should use the tariff of the year with progression-relevant income', () => {
+    const result2024 = calculateIncomeTax(20000, undefined, 0.18, false, 9, 5000, 2024)
+    const result2026 = calculateIncomeTax(20000, undefined, 0.18, false, 9, 5000, 2026)
 
-    expect(result).toBeCloseTo(calculateIncomeTaxWithProgressionsvorbehalt(20000, 5000, 12348), 6)
-    expect(result).not.toBeCloseTo(calculateIncomeTaxWithProgressionsvorbehalt(20000, 5000, 10908), 6)
+    expect(result2024).toBeCloseTo(calculateIncomeTaxWithProgressionsvorbehalt(20000, 5000, false, 9, 2024), 6)
+    expect(result2026).toBeCloseTo(calculateIncomeTaxWithProgressionsvorbehalt(20000, 5000, false, 9, 2026), 6)
+    expect(result2024).toBeGreaterThan(0)
+    expect(result2024).not.toBeCloseTo(result2026, 2)
+  })
+
+  it('should not shift the tariff with a user Grundfreibetrag when progression-relevant income exists', () => {
+    const withUserValue = calculateIncomeTax(20000, 5000, 0.18, false, 9, 5000, 2026)
+    const withoutUserValue = calculateIncomeTax(20000, undefined, 0.18, false, 9, 5000, 2026)
+
+    expect(withUserValue).toBeCloseTo(withoutUserValue, 6)
   })
 })

@@ -37,10 +37,19 @@ describe('getTaxZone', () => {
     expect(getTaxZone(500000)).toBe('reichensteuer')
   })
 
-  it('should respect custom grundfreibetrag', () => {
-    const customGrundfreibetrag = 12000
-    expect(getTaxZone(11000, customGrundfreibetrag)).toBe('grundfreibetrag')
-    expect(getTaxZone(12001, customGrundfreibetrag)).toBe('zone1')
+  it('should use the zone limits of the given year', () => {
+    expect(getTaxZone(11784, 2024)).toBe('grundfreibetrag')
+    expect(getTaxZone(11785, 2024)).toBe('zone1')
+    expect(getTaxZone(12096, 2025)).toBe('grundfreibetrag')
+    expect(getTaxZone(12097, 2025)).toBe('zone1')
+    expect(getTaxZone(66760, 2024)).toBe('zone2')
+    expect(getTaxZone(66761, 2024)).toBe('zone3')
+  })
+
+  it('should return the grundfreibetrag zone for income that is not finite', () => {
+    expect(getTaxZone(NaN)).toBe('grundfreibetrag')
+    expect(getTaxZone(Infinity)).toBe('grundfreibetrag')
+    expect(getTaxZone(-Infinity)).toBe('grundfreibetrag')
   })
 })
 
@@ -93,8 +102,8 @@ describe('calculateMarginalTaxRate', () => {
   })
 
   it('should handle custom delta parameter', () => {
-    const rate1 = calculateMarginalTaxRate(50000, 11604, 100)
-    const rate2 = calculateMarginalTaxRate(50000, 11604, 1000)
+    const rate1 = calculateMarginalTaxRate(50000, 2026, 100)
+    const rate2 = calculateMarginalTaxRate(50000, 2026, 1000)
     // Both should give similar rates (within 1 percentage point)
     expect(Math.abs(rate1 - rate2)).toBeLessThan(1)
   })
@@ -163,12 +172,13 @@ describe('generateTaxProgressionData', () => {
     })
   })
 
-  it('should respect custom grundfreibetrag', () => {
-    const customGrundfreibetrag = 12000
-    const data = generateTaxProgressionData(0, 100000, 50, customGrundfreibetrag)
+  it('should use the tariff of the given year', () => {
+    const data2024 = generateTaxProgressionData(0, 100000, 50, 2024)
+    const data2026 = generateTaxProgressionData(0, 100000, 50, 2026)
 
-    const pointBelowGrundfreibetrag = data.find(d => d.income < customGrundfreibetrag)
-    expect(pointBelowGrundfreibetrag?.taxAmount).toBe(0)
+    const point2024 = data2024.find(d => d.income > 30000)
+    const point2026 = data2026.find(d => d.income === point2024?.income)
+    expect(point2024?.taxAmount).toBeGreaterThan(point2026?.taxAmount ?? Infinity)
   })
 
   it('should handle different income ranges', () => {

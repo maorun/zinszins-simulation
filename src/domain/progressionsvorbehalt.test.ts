@@ -10,17 +10,18 @@ import {
 
 describe('Progressionsvorbehalt', () => {
   describe('calculateGermanIncomeTax', () => {
-    const grundfreibetrag = 11604 // 2024 Grundfreibetrag
+    const year = 2024
+    const grundfreibetrag = 11784 // 2024 Grundfreibetrag
 
     it('should return 0 tax for income below Grundfreibetrag', () => {
-      expect(calculateGermanIncomeTax(0, grundfreibetrag)).toBe(0)
-      expect(calculateGermanIncomeTax(5000, grundfreibetrag)).toBe(0)
-      expect(calculateGermanIncomeTax(11604, grundfreibetrag)).toBe(0)
+      expect(calculateGermanIncomeTax(0, year)).toBe(0)
+      expect(calculateGermanIncomeTax(5000, year)).toBe(0)
+      expect(calculateGermanIncomeTax(grundfreibetrag, year)).toBe(0)
     })
 
     it('should calculate tax for income in zone 1 (14-24% progressive)', () => {
       const income = 20000
-      const tax = calculateGermanIncomeTax(income, grundfreibetrag)
+      const tax = calculateGermanIncomeTax(income, year)
 
       // Should be positive but less than 24% of adjusted income
       const adjustedIncome = income - grundfreibetrag
@@ -31,7 +32,7 @@ describe('Progressionsvorbehalt', () => {
 
     it('should calculate tax for income in zone 2 (24-42% progressive)', () => {
       const income = 100000
-      const tax = calculateGermanIncomeTax(income, grundfreibetrag)
+      const tax = calculateGermanIncomeTax(income, year)
 
       // Should be positive and in reasonable range
       expect(tax).toBeGreaterThan(0)
@@ -43,39 +44,32 @@ describe('Progressionsvorbehalt', () => {
 
     it('should calculate tax for high income in zone 3 (42%)', () => {
       const income = 300000
-      const tax = calculateGermanIncomeTax(income, grundfreibetrag)
+      const tax = calculateGermanIncomeTax(income, year)
 
       // Should be significant tax
       expect(tax).toBeGreaterThan(50000)
     })
 
-    it('should use custom Grundfreibetrag when provided', () => {
-      const income = 20000
-      const customGrundfreibetrag = 15000
-
-      const tax = calculateGermanIncomeTax(income, customGrundfreibetrag)
-      const adjustedIncome = income - customGrundfreibetrag
-
-      expect(tax).toBeGreaterThan(0)
-      expect(tax).toBeLessThan(adjustedIncome * 0.24)
+    it('should use the tariff of the given year', () => {
+      expect(calculateGermanIncomeTax(20000, 2024)).toBeGreaterThan(calculateGermanIncomeTax(20000, 2026))
     })
 
     it('should handle exact Grundfreibetrag amount', () => {
-      expect(calculateGermanIncomeTax(grundfreibetrag, grundfreibetrag)).toBe(0)
+      expect(calculateGermanIncomeTax(grundfreibetrag, year)).toBe(0)
     })
   })
 
   describe('calculateProgressionRate', () => {
-    const grundfreibetrag = 11604
+    const year = 2024
 
     it('should return 0 rate for zero taxable income', () => {
-      const rate = calculateProgressionRate(0, 0, grundfreibetrag)
+      const rate = calculateProgressionRate(0, 0, year)
       expect(rate).toBe(0)
     })
 
     it('should return normal rate when no progression-relevant income exists', () => {
       const taxableIncome = 20000
-      const rate = calculateProgressionRate(taxableIncome, 0, grundfreibetrag)
+      const rate = calculateProgressionRate(taxableIncome, 0, year)
 
       // Should be a reasonable rate
       expect(rate).toBeGreaterThan(0)
@@ -86,8 +80,8 @@ describe('Progressionsvorbehalt', () => {
       const taxableIncome = 30000
       const progressionIncome = 20000
 
-      const normalRate = calculateProgressionRate(taxableIncome, 0, grundfreibetrag)
-      const progressionRate = calculateProgressionRate(taxableIncome, progressionIncome, grundfreibetrag)
+      const normalRate = calculateProgressionRate(taxableIncome, 0, year)
+      const progressionRate = calculateProgressionRate(taxableIncome, progressionIncome, year)
 
       // Progression rate should be higher than normal rate
       expect(progressionRate).toBeGreaterThan(normalRate)
@@ -97,7 +91,7 @@ describe('Progressionsvorbehalt', () => {
       const taxableIncome = 40000
       const progressionIncome = 15000
 
-      const rate = calculateProgressionRate(taxableIncome, progressionIncome, grundfreibetrag)
+      const rate = calculateProgressionRate(taxableIncome, progressionIncome, year)
 
       // Rate should be reasonable (between 0 and 1)
       expect(rate).toBeGreaterThan(0)
@@ -107,8 +101,8 @@ describe('Progressionsvorbehalt', () => {
       // Verify it's calculated correctly using the correct Progressionsvorbehalt formula:
       // effectiveRate = (tax(taxable + progression) - tax(progression)) / taxable
       const totalIncome = taxableIncome + progressionIncome
-      const taxOnTotal = calculateGermanIncomeTax(totalIncome, grundfreibetrag)
-      const taxOnProgression = calculateGermanIncomeTax(progressionIncome, grundfreibetrag)
+      const taxOnTotal = calculateGermanIncomeTax(totalIncome, year)
+      const taxOnProgression = calculateGermanIncomeTax(progressionIncome, year)
       const expectedRate = (taxOnTotal - taxOnProgression) / taxableIncome
 
       expect(rate).toBeCloseTo(expectedRate, 5)
@@ -118,7 +112,7 @@ describe('Progressionsvorbehalt', () => {
       const taxableIncome = 50000
       const progressionIncome = 100000
 
-      const rate = calculateProgressionRate(taxableIncome, progressionIncome, grundfreibetrag)
+      const rate = calculateProgressionRate(taxableIncome, progressionIncome, year)
 
       // Should result in a significantly higher rate
       expect(rate).toBeGreaterThan(0.2)
@@ -126,19 +120,19 @@ describe('Progressionsvorbehalt', () => {
   })
 
   describe('calculateIncomeTaxWithProgressionsvorbehalt', () => {
-    const grundfreibetrag = 11604
+    const year = 2024
 
     it('should return 0 for zero taxable income', () => {
-      const tax = calculateIncomeTaxWithProgressionsvorbehalt(0, 0, grundfreibetrag)
+      const tax = calculateIncomeTaxWithProgressionsvorbehalt(0, 0, false, 9, year)
       expect(tax).toBe(0)
     })
 
     it('should calculate normal tax when no progression income exists', () => {
       const taxableIncome = 25000
-      const tax = calculateIncomeTaxWithProgressionsvorbehalt(taxableIncome, 0, grundfreibetrag)
+      const tax = calculateIncomeTaxWithProgressionsvorbehalt(taxableIncome, 0, false, 9, year)
 
       // Should be same as normal tax calculation
-      const normalTax = calculateGermanIncomeTax(taxableIncome, grundfreibetrag)
+      const normalTax = calculateGermanIncomeTax(taxableIncome, year)
       expect(tax).toBeCloseTo(normalTax, 2)
     })
 
@@ -146,8 +140,8 @@ describe('Progressionsvorbehalt', () => {
       const taxableIncome = 30000
       const progressionIncome = 20000
 
-      const normalTax = calculateIncomeTaxWithProgressionsvorbehalt(taxableIncome, 0, grundfreibetrag)
-      const progressionTax = calculateIncomeTaxWithProgressionsvorbehalt(taxableIncome, progressionIncome, grundfreibetrag)
+      const normalTax = calculateIncomeTaxWithProgressionsvorbehalt(taxableIncome, 0, false, 9, year)
+      const progressionTax = calculateIncomeTaxWithProgressionsvorbehalt(taxableIncome, progressionIncome, false, 9, year)
 
       // Tax should be higher with progression
       expect(progressionTax).toBeGreaterThan(normalTax)
@@ -161,17 +155,17 @@ describe('Progressionsvorbehalt', () => {
       const taxWithoutKirchensteuer = calculateIncomeTaxWithProgressionsvorbehalt(
         taxableIncome,
         progressionIncome,
-        grundfreibetrag,
         false,
         kirchensteuersatz,
+        year,
       )
 
       const taxWithKirchensteuer = calculateIncomeTaxWithProgressionsvorbehalt(
         taxableIncome,
         progressionIncome,
-        grundfreibetrag,
         true,
         kirchensteuersatz,
+        year,
       )
 
       // Tax with Kirchensteuer should be higher
@@ -189,13 +183,13 @@ describe('Progressionsvorbehalt', () => {
       const germanIncome = 35000
       const foreignIncome = 25000
 
-      const tax = calculateIncomeTaxWithProgressionsvorbehalt(germanIncome, foreignIncome, grundfreibetrag)
+      const tax = calculateIncomeTaxWithProgressionsvorbehalt(germanIncome, foreignIncome, false, 9, year)
 
       // Tax should be calculated on German income at higher rate
       expect(tax).toBeGreaterThan(0)
 
       // Verify it's higher than without progression
-      const normalTax = calculateIncomeTaxWithProgressionsvorbehalt(germanIncome, 0, grundfreibetrag)
+      const normalTax = calculateIncomeTaxWithProgressionsvorbehalt(germanIncome, 0, false, 9, year)
       expect(tax).toBeGreaterThan(normalTax)
 
       // The difference should be meaningful
@@ -210,27 +204,21 @@ describe('Progressionsvorbehalt', () => {
       const withdrawals = 20000
       const unemploymentBenefits = 15000
 
-      const tax = calculateIncomeTaxWithProgressionsvorbehalt(withdrawals, unemploymentBenefits, grundfreibetrag)
+      const tax = calculateIncomeTaxWithProgressionsvorbehalt(withdrawals, unemploymentBenefits, false, 9, year)
 
       expect(tax).toBeGreaterThan(0)
 
       // Should be higher than normal tax
-      const normalTax = calculateIncomeTaxWithProgressionsvorbehalt(withdrawals, 0, grundfreibetrag)
+      const normalTax = calculateIncomeTaxWithProgressionsvorbehalt(withdrawals, 0, false, 9, year)
       expect(tax).toBeGreaterThan(normalTax)
     })
 
-    it('should handle custom Grundfreibetrag', () => {
-      const taxableIncome = 30000
-      const progressionIncome = 10000
-      const customGrundfreibetrag = 12000
+    it('should use the tariff of the given year', () => {
+      const tax2024 = calculateIncomeTaxWithProgressionsvorbehalt(30000, 10000, false, 9, 2024)
+      const tax2026 = calculateIncomeTaxWithProgressionsvorbehalt(30000, 10000, false, 9, 2026)
 
-      const tax = calculateIncomeTaxWithProgressionsvorbehalt(
-        taxableIncome,
-        progressionIncome,
-        customGrundfreibetrag,
-      )
-
-      expect(tax).toBeGreaterThan(0)
+      expect(tax2026).toBeGreaterThan(0)
+      expect(tax2024).toBeGreaterThan(tax2026)
     })
   })
 
@@ -290,7 +278,7 @@ describe('Progressionsvorbehalt', () => {
   })
 
   describe('Integration scenarios', () => {
-    const grundfreibetrag = 11604
+    const year = 2024
 
     it('should demonstrate progression effect for typical scenarios', () => {
       // Test with moderate progression income levels where monotonic increase is expected
@@ -298,8 +286,8 @@ describe('Progressionsvorbehalt', () => {
       const progressionIncome = 15000 // Moderate progression income
 
       taxableIncomes.forEach((income) => {
-        const normalTax = calculateIncomeTaxWithProgressionsvorbehalt(income, 0, grundfreibetrag)
-        const progressionTax = calculateIncomeTaxWithProgressionsvorbehalt(income, progressionIncome, grundfreibetrag)
+        const normalTax = calculateIncomeTaxWithProgressionsvorbehalt(income, 0, false, 9, year)
+        const progressionTax = calculateIncomeTaxWithProgressionsvorbehalt(income, progressionIncome, false, 9, year)
 
         // Progression should increase tax
         expect(progressionTax).toBeGreaterThan(normalTax)
@@ -319,7 +307,7 @@ describe('Progressionsvorbehalt', () => {
       let previousTax = 0
 
       progressionIncomes.forEach((progressionIncome) => {
-        const tax = calculateIncomeTaxWithProgressionsvorbehalt(taxableIncome, progressionIncome, grundfreibetrag)
+        const tax = calculateIncomeTaxWithProgressionsvorbehalt(taxableIncome, progressionIncome, false, 9, year)
 
         // Each moderate increase in progression income should increase tax
         if (progressionIncome > 0) {
@@ -329,7 +317,7 @@ describe('Progressionsvorbehalt', () => {
       })
 
       // Also verify that with very high progression income, tax is still calculated correctly
-      const veryHighProgressionTax = calculateIncomeTaxWithProgressionsvorbehalt(taxableIncome, 50000, grundfreibetrag)
+      const veryHighProgressionTax = calculateIncomeTaxWithProgressionsvorbehalt(taxableIncome, 50000, false, 9, year)
       expect(veryHighProgressionTax).toBeGreaterThan(0)
       expect(veryHighProgressionTax).toBeLessThan(taxableIncome) // Tax should never exceed income
     })
@@ -341,14 +329,14 @@ describe('Progressionsvorbehalt', () => {
       const germanWithdrawals = 30000
       const foreignPension = 18000
 
-      const tax = calculateIncomeTaxWithProgressionsvorbehalt(germanWithdrawals, foreignPension, grundfreibetrag)
+      const tax = calculateIncomeTaxWithProgressionsvorbehalt(germanWithdrawals, foreignPension, false, 9, year)
 
       // Tax should be reasonable (not zero, but not excessive)
       expect(tax).toBeGreaterThan(1000)
       expect(tax).toBeLessThan(germanWithdrawals * 0.5)
 
       // Should be significantly higher than without progression
-      const normalTax = calculateIncomeTaxWithProgressionsvorbehalt(germanWithdrawals, 0, grundfreibetrag)
+      const normalTax = calculateIncomeTaxWithProgressionsvorbehalt(germanWithdrawals, 0, false, 9, year)
       const increase = ((tax - normalTax) / normalTax) * 100
 
       // Expect at least 20% increase due to progression
@@ -357,10 +345,10 @@ describe('Progressionsvorbehalt', () => {
   })
 
   describe('Edge cases', () => {
-    const grundfreibetrag = 11604
+    const year = 2024
 
     it('should handle very small amounts', () => {
-      const tax = calculateIncomeTaxWithProgressionsvorbehalt(100, 100, grundfreibetrag)
+      const tax = calculateIncomeTaxWithProgressionsvorbehalt(100, 100, false, 9, year)
       expect(tax).toBe(0) // Below Grundfreibetrag
     })
 
@@ -368,7 +356,7 @@ describe('Progressionsvorbehalt', () => {
       const taxableIncome = 1000000
       const progressionIncome = 500000
 
-      const tax = calculateIncomeTaxWithProgressionsvorbehalt(taxableIncome, progressionIncome, grundfreibetrag)
+      const tax = calculateIncomeTaxWithProgressionsvorbehalt(taxableIncome, progressionIncome, false, 9, year)
 
       // Should calculate without errors
       expect(tax).toBeGreaterThan(0)
@@ -376,10 +364,10 @@ describe('Progressionsvorbehalt', () => {
     })
 
     it('should handle negative inputs gracefully', () => {
-      const tax1 = calculateIncomeTaxWithProgressionsvorbehalt(-1000, 0, grundfreibetrag)
+      const tax1 = calculateIncomeTaxWithProgressionsvorbehalt(-1000, 0, false, 9, year)
       expect(tax1).toBe(0)
 
-      const tax2 = calculateIncomeTaxWithProgressionsvorbehalt(20000, -5000, grundfreibetrag)
+      const tax2 = calculateIncomeTaxWithProgressionsvorbehalt(20000, -5000, false, 9, year)
       // Negative progression income should be treated as 0
       expect(tax2).toBeGreaterThanOrEqual(0)
     })
@@ -388,8 +376,8 @@ describe('Progressionsvorbehalt', () => {
       const taxableIncome = 35000
       const progressionIncome = 20000
 
-      const tax1 = calculateIncomeTaxWithProgressionsvorbehalt(taxableIncome, progressionIncome, grundfreibetrag)
-      const tax2 = calculateIncomeTaxWithProgressionsvorbehalt(taxableIncome, progressionIncome, grundfreibetrag)
+      const tax1 = calculateIncomeTaxWithProgressionsvorbehalt(taxableIncome, progressionIncome, false, 9, year)
+      const tax2 = calculateIncomeTaxWithProgressionsvorbehalt(taxableIncome, progressionIncome, false, 9, year)
 
       expect(tax1).toBe(tax2)
     })

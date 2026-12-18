@@ -1457,6 +1457,7 @@ function getYearRealizedGainsTax(params: YearlyTaxesParams, totalRealizedGain: n
     params.guenstigerPruefungAktiv,
     params.kirchensteuerAktiv,
     params.kirchensteuersatz,
+    params.year,
   )
 }
 
@@ -2473,6 +2474,7 @@ function calculateRealizedGainsTax(
   guenstigerPruefungAktiv: boolean,
   kirchensteuerAktiv: boolean,
   kirchensteuersatz: number,
+  year?: number,
 ): RealizedGainsTaxResult {
   const taxableGain = totalRealizedGain > 0 ? totalRealizedGain * (1 - teilfreistellungsquote) : 0
   let taxOnRealizedGains = 0
@@ -2493,6 +2495,7 @@ function calculateRealizedGainsTax(
         kirchensteuerAktiv,
         kirchensteuersatz,
         true, // use progressive tax
+        year,
       )
 
       if (guenstigerPruefungResult.isFavorable === 'personal') {
@@ -2879,9 +2882,9 @@ export function calculateIncomeTax(
     return calculateIncomeTaxWithProgressionsvorbehalt(
       withdrawalAmount,
       progressionRelevantIncome,
-      effectiveGrundfreibetrag,
       kirchensteuerAktiv,
       kirchensteuersatz,
+      year,
     )
   }
 
