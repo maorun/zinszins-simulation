@@ -13,14 +13,15 @@ import {
   getTaxZoneLabel,
   type TaxProgressionDataPoint,
 } from '@domain/tax-progression'
+import { getIncomeTaxTariff } from '@domain/income-tax-tariff'
 import { formatCurrency } from '~/utils/currency'
 import { useFormId } from '~/utils/unique-id'
 import '~/utils/chart-setup' // Ensure Chart.js is registered
 
 interface TaxProgressionVisualizationProps {
   /**
-   * Basic tax allowance (Grundfreibetrag) in euros
-   * Default: 11604 (2024 value for individuals)
+   * Basic tax allowance (Grundfreibetrag) in euros. Display only. The chart uses the tariff of the year.
+   * Default: undefined. The Grundfreibetrag of the latest tariff applies.
    */
   grundfreibetrag?: number
 }
@@ -398,15 +399,16 @@ function createChartOptions(progressionData: TaxProgressionDataPoint[], viewMode
  * Displays an interactive visualization of the German progressive income tax system,
  * showing how tax rates and amounts change across different income levels.
  */
-export function TaxProgressionVisualization({ grundfreibetrag = 11604 }: TaxProgressionVisualizationProps) {
+export function TaxProgressionVisualization({ grundfreibetrag }: TaxProgressionVisualizationProps) {
+  const displayedGrundfreibetrag = grundfreibetrag ?? getIncomeTaxTariff().grundfreibetrag
   const [maxIncome, setMaxIncome] = useState(300000)
   const [viewMode, setViewMode] = useState<ViewMode>('both')
   const [highlightIncome, setHighlightIncome] = useState<number | null>(null)
 
   // Generate tax progression data
   const progressionData = useMemo(
-    () => generateTaxProgressionData(0, maxIncome, 100, grundfreibetrag),
-    [maxIncome, grundfreibetrag],
+    () => generateTaxProgressionData(0, maxIncome, 100),
+    [maxIncome],
   )
 
   // Find highlighted point if income is specified
@@ -432,7 +434,7 @@ export function TaxProgressionVisualization({ grundfreibetrag = 11604 }: TaxProg
         <CollapsibleContent>
           <CardContent nestingLevel={1}>
             <div className="space-y-4">
-              <InfoMessage grundfreibetrag={grundfreibetrag} />
+              <InfoMessage grundfreibetrag={displayedGrundfreibetrag} />
 
               <ConfigurationControls
                 maxIncome={maxIncome}

@@ -1,12 +1,13 @@
+import { INCOME_TAX_TARIFFS } from '@domain/income-tax-tariff'
+
 /**
  * Grundfreibetrag (basic tax allowance) per tax year according to §32a EStG.
  * Single source of truth for the withdrawal phase and the severance tax.
+ * The values of 2024 to 2026 come from `INCOME_TAX_TARIFFS`. Only 2023 is stored here.
  */
 export const GRUNDFREIBETRAG_BY_YEAR: Readonly<Record<number, number>> = {
   2023: 10908,
-  2024: 11784,
-  2025: 12096,
-  2026: 12348,
+  ...Object.fromEntries(INCOME_TAX_TARIFFS.map((tariff) => [tariff.year, tariff.grundfreibetrag])),
 }
 
 const EARLIEST_YEAR = Math.min(...Object.keys(GRUNDFREIBETRAG_BY_YEAR).map(Number))

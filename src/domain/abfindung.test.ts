@@ -45,9 +45,10 @@ describe('abfindung - Severance Payment Optimization', () => {
 
     it('should calculate tax with Solidaritätszuschlag', () => {
       // The result should include Soli for higher incomes
+      // Tariff 2026: 30,864€ income tax. This lies in the Soli Gleitzone (16,956€ - 31,518€):
+      // Soli = (30,864 - 16,956) * 0.119 = 1,655.05€
       const taxWithSoli = calculateGermanIncomeTax(100000)
-      expect(taxWithSoli).toBeGreaterThan(32000)
-      expect(taxWithSoli).toBeLessThan(35000)
+      expect(taxWithSoli).toBeCloseTo(30864 + (30864 - 16956) * 0.119, 2)
     })
 
     it('should be progressive - higher income pays higher effective rate', () => {
@@ -236,7 +237,8 @@ describe('abfindung - Severance Payment Optimization', () => {
 
       const result = calculateSeveranceTax(config)
 
-      const expectedRegularTax = calculateGermanIncomeTax(60000)
+      // The severance year selects the tariff.
+      const expectedRegularTax = calculateGermanIncomeTax(60000, 2024)
       expect(result.regularIncomeTax).toBeCloseTo(expectedRegularTax, 2)
     })
   })
