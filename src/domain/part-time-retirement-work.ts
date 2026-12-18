@@ -4,6 +4,8 @@
  * including tax implications, social security contributions, and portfolio withdrawal adjustments.
  */
 
+import { calculateIncomeTax } from '@domain/income-tax-tariff'
+
 /**
  * Configuration for a part-time work phase during retirement
  */
@@ -151,6 +153,7 @@ export const DEFAULT_SOCIAL_SECURITY_RATES: SocialSecurityRates = {
  * @param basicAllowance - Tax-free basic allowance (Grundfreibetrag) in EUR
  * @param socialSecurityRates - Social security contribution rates
  * @param isChildless - Whether the person is childless (for care insurance surcharge)
+ * @param year - Tax year for the income tax tariff. Without a value, the latest known tariff applies.
  * @returns Net income after all deductions
  */
 export function calculatePartTimeNetIncome(
@@ -158,7 +161,8 @@ export function calculatePartTimeNetIncome(
   otherIncome: number,
   basicAllowance: number,
   socialSecurityRates: SocialSecurityRates,
-  isChildless: boolean
+  isChildless: boolean,
+  year?: number
 ): {
   netIncome: number
   incomeTax: number
@@ -179,12 +183,9 @@ export function calculatePartTimeNetIncome(
   // Total taxable income (work + other income)
   const totalTaxableIncome = incomeAfterSocialSecurity + otherIncome
 
-  // Calculate income tax using German progressive tax system
-  let incomeTax = 0
-  if (totalTaxableIncome > basicAllowance) {
-    const taxableAmount = totalTaxableIncome - basicAllowance
-    incomeTax = calculateGermanIncomeTax(taxableAmount)
-  }
+  // Calculate income tax with the exact § 32a EStG tariff.
+  // The tariff already applies the Grundfreibetrag. A different basicAllowance shifts the tariff.
+  const incomeTax = calculateIncomeTax(totalTaxableIncome, year, basicAllowance)
 
   // Calculate net income
   const netIncome = grossIncome - socialSecurityTotal - incomeTax
@@ -199,38 +200,6 @@ export function calculatePartTimeNetIncome(
 }
 
 /**
- * Calculate German income tax (Einkommensteuer) using the 2024 progressive tax rates
- * Simplified calculation for illustrative purposes
- *
- * @param taxableIncome - Taxable income after deductions
- * @returns Income tax amount
- */
-function calculateGermanIncomeTax(taxableIncome: number): number {
-  if (taxableIncome <= 0) return 0
-
-  // Zone 1: Basic allowance (already deducted)
-  // Zone 2: 11,605€ - 17,005€ (14% - 24%)
-  if (taxableIncome <= 17005) {
-    const y = (taxableIncome - 11604) / 10000
-    return (979.18 * y + 1400) * y
-  }
-
-  // Zone 3: 17,006€ - 66,760€ (24% - 42%)
-  if (taxableIncome <= 66760) {
-    const z = (taxableIncome - 17005) / 10000
-    return (192.59 * z + 2397) * z + 966.53
-  }
-
-  // Zone 4: 66,761€ - 277,825€ (42%)
-  if (taxableIncome <= 277825) {
-    return 0.42 * taxableIncome - 9972.98
-  }
-
-  // Zone 5: Above 277,826€ (45% - "Reichensteuer")
-  return 0.45 * taxableIncome - 18307.73
-}
-
-/**
  * Calculate income and contributions for a working year
  */
 function calculateWorkingYearIncome(
@@ -239,7 +208,8 @@ function calculateWorkingYearIncome(
   basicAllowance: number,
   socialSecurityRates: SocialSecurityRates,
   isChildless: boolean,
-  calculateSocialSecurity: boolean
+  calculateSocialSecurity: boolean,
+  year?: number
 ) {
   if (!calculateSocialSecurity) {
     return {
@@ -256,7 +226,8 @@ function calculateWorkingYearIncome(
     otherIncome,
     basicAllowance,
     socialSecurityRates,
-    isChildless
+    isChildless,
+    year
   )
 
   return {
@@ -322,7 +293,8 @@ function processSimulationYear(
         basicAllowance,
         DEFAULT_SOCIAL_SECURITY_RATES,
         isChildless,
-        config.calculateSocialSecurity
+        config.calculateSocialSecurity,
+        year
       )
     : {
         annualNetIncome: 0,

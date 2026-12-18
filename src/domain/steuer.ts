@@ -1,3 +1,4 @@
+import { calculateIncomeTax, getIncomeTaxTariff } from '@domain/income-tax-tariff'
 import type { BasiszinsConfiguration } from '@domain/types/basiszins'
 
 // German tax constants (as of 2024)
@@ -504,155 +505,45 @@ export interface ProgressiveTaxResult {
   }>
 }
 
-/**
- * Calculate tax using German Zone 2 formula (11,605€ - 17,005€)
- * Tax = (y * z + 1400) * z where z = (taxable income - 11,604) / 10,000
- */
-function calculateZone2Tax(taxableIncome: number, y: number, linearCoefficient: number): number {
-  const grundfreibetrag = GERMAN_TAX_BRACKETS_2024[0].to ?? 11604
-  const z = (taxableIncome - grundfreibetrag) / 10000
-  return (y * z + linearCoefficient) * z
+type ZoneTaxResult = {
+  totalTax: number
+  marginalRate: number
+  bracketBreakdown: ProgressiveTaxResult['bracketBreakdown']
 }
 
 /**
- * Calculate tax using German Zone 3 formula (17,006€ - 66,760€)
- * Tax = (y * z + 2397) * z + base where z = (taxable income - 17,005) / 10,000
- */
-function calculateZone3Tax(taxableIncome: number, y: number, linearCoefficient: number): number {
-  const zone2Upper = GERMAN_TAX_BRACKETS_2024[1].to ?? 17005
-  const zone2Y = GERMAN_TAX_BRACKETS_2024[1].y ?? 922.98
-  const zone2Linear = GERMAN_TAX_BRACKETS_2024[1].linearCoefficient ?? 1400
-  const z = (taxableIncome - zone2Upper) / 10000
-  const zoneBase = calculateZone2Tax(zone2Upper, zone2Y, zone2Linear)
-  return (y * z + linearCoefficient) * z + zoneBase
-}
-
-/**
- * Calculate tax for income in Zone 1 (Grundfreibetrag - no tax)
- */
-function calculateTaxZone1(
-  incomeAfterOffset: number,
-  taxBrackets: TaxBracket[],
-): { totalTax: number; marginalRate: number; bracketBreakdown: ProgressiveTaxResult['bracketBreakdown'] } {
-  return {
-    totalTax: 0,
-    marginalRate: 0,
-    bracketBreakdown: [{
-      bracket: taxBrackets[0],
-      taxableAmount: incomeAfterOffset,
-      taxAmount: 0,
-    }],
-  }
-}
-
-/**
- * Calculate tax for income in Zone 2 (Progressive 14% to ~24%)
- */
-function calculateTaxZone2Result(
-  incomeAfterOffset: number,
-  taxBrackets: TaxBracket[],
-): { totalTax: number; marginalRate: number; bracketBreakdown: ProgressiveTaxResult['bracketBreakdown'] } {
-  const totalTax = calculateZone2Tax(incomeAfterOffset, 922.98, 1400)
-  return {
-    totalTax,
-    marginalRate: 0.14,
-    bracketBreakdown: [{
-      bracket: taxBrackets[1],
-      taxableAmount: incomeAfterOffset - 11604,
-      taxAmount: totalTax,
-    }],
-  }
-}
-
-/**
- * Calculate tax for income in Zone 3 (Progressive ~24% to 42%)
- */
-function calculateTaxZone3Result(
-  incomeAfterOffset: number,
-  taxBrackets: TaxBracket[],
-): { totalTax: number; marginalRate: number; bracketBreakdown: ProgressiveTaxResult['bracketBreakdown'] } {
-  const totalTax = calculateZone3Tax(incomeAfterOffset, 181.19, 2397)
-  return {
-    totalTax,
-    marginalRate: 0.2397,
-    bracketBreakdown: [{
-      bracket: taxBrackets[2],
-      taxableAmount: incomeAfterOffset - 17005,
-      taxAmount: totalTax,
-    }],
-  }
-}
-
-/**
- * Calculate tax for income in Zone 4 (Flat 42%)
- */
-function calculateTaxZone4Result(
-  incomeAfterOffset: number,
-  taxBrackets: TaxBracket[],
-): { totalTax: number; marginalRate: number; bracketBreakdown: ProgressiveTaxResult['bracketBreakdown'] } {
-  const baseTax = calculateZone3Tax(66760, 181.19, 2397)
-  const incomeAbove66760 = incomeAfterOffset - 66760
-  const totalTax = baseTax + incomeAbove66760 * 0.42
-  
-  return {
-    totalTax,
-    marginalRate: 0.42,
-    bracketBreakdown: [{
-      bracket: taxBrackets[3],
-      taxableAmount: incomeAbove66760,
-      taxAmount: totalTax,
-    }],
-  }
-}
-
-/**
- * Calculate tax for income in Zone 5 (Flat 45% - Reichensteuer)
- */
-function calculateTaxZone5Result(
-  incomeAfterOffset: number,
-  taxBrackets: TaxBracket[],
-): { totalTax: number; marginalRate: number; bracketBreakdown: ProgressiveTaxResult['bracketBreakdown'] } {
-  const baseTaxZone3 = calculateZone3Tax(66760, 181.19, 2397)
-  const zone4Income = 277825 - 66760
-  const baseTaxZone4 = baseTaxZone3 + zone4Income * 0.42
-  const incomeAbove277825 = incomeAfterOffset - 277825
-  const totalTax = baseTaxZone4 + incomeAbove277825 * 0.45
-  
-  return {
-    totalTax,
-    marginalRate: 0.45,
-    bracketBreakdown: [{
-      bracket: taxBrackets[4],
-      taxableAmount: incomeAbove277825,
-      taxAmount: totalTax,
-    }],
-  }
-}
-
-/**
- * Determine which tax zone applies and calculate tax accordingly
+ * Determine which tax zone applies and calculate the tax with the exact § 32a EStG formula
+ * of the given tax year. The tariff function lives in `income-tax-tariff.ts`.
  */
 function calculateTaxByZone(
   incomeAfterOffset: number,
   taxBrackets: TaxBracket[],
-): { totalTax: number; marginalRate: number; bracketBreakdown: ProgressiveTaxResult['bracketBreakdown'] } {
-  if (incomeAfterOffset <= 11604) {
-    return calculateTaxZone1(incomeAfterOffset, taxBrackets)
+  year?: number,
+): ZoneTaxResult {
+  const tariff = getIncomeTaxTariff(year)
+  const totalTax = calculateIncomeTax(incomeAfterOffset, year)
+
+  const zones = [
+    { upper: tariff.grundfreibetrag, lower: 0, marginalRate: 0 },
+    { upper: tariff.zone2Limit, lower: tariff.grundfreibetrag, marginalRate: 0.14 },
+    { upper: tariff.zone3Limit, lower: tariff.zone2Limit, marginalRate: 0.2397 },
+    { upper: tariff.zone4Limit, lower: tariff.zone3Limit, marginalRate: 0.42 },
+    { upper: Infinity, lower: tariff.zone4Limit, marginalRate: 0.45 },
+  ]
+  const zoneIndex = zones.findIndex((zone) => incomeAfterOffset <= zone.upper)
+  const zone = zones[zoneIndex]
+
+  return {
+    totalTax,
+    marginalRate: zone.marginalRate,
+    bracketBreakdown: [
+      {
+        bracket: taxBrackets[zoneIndex],
+        taxableAmount: zoneIndex === 0 ? incomeAfterOffset : incomeAfterOffset - zone.lower,
+        taxAmount: totalTax,
+      },
+    ],
   }
-  
-  if (incomeAfterOffset <= 17005) {
-    return calculateTaxZone2Result(incomeAfterOffset, taxBrackets)
-  }
-  
-  if (incomeAfterOffset <= 66760) {
-    return calculateTaxZone3Result(incomeAfterOffset, taxBrackets)
-  }
-  
-  if (incomeAfterOffset <= 277825) {
-    return calculateTaxZone4Result(incomeAfterOffset, taxBrackets)
-  }
-  
-  return calculateTaxZone5Result(incomeAfterOffset, taxBrackets)
 }
 
 /**
@@ -660,13 +551,8 @@ function calculateTaxByZone(
  * Uses the official German tax formula (Einkommensteuergesetz - EStG §32a)
  * for zones 2 and 3 which have progressive rates.
  *
- * Formula for zone 2 (11,605€ - 17,005€):
- * Tax = (y * z + 1400) * z
- * where z = (taxable income - 11,604) / 10,000
- *
- * Formula for zone 3 (17,006€ - 66,760€):
- * Tax = (y * z + 2397) * z + base
- * where z = (taxable income - 17,005) / 10,000
+ * The zone limits and coefficients depend on the tax year. See `income-tax-tariff.ts`.
+ * Without a year, the latest known tariff applies.
  *
  * NOTE: The `grundfreibetrag` parameter is used when capital gains are being taxed
  * with progressive tax instead of Abgeltungssteuer (via Günstigerprüfung).
@@ -695,6 +581,7 @@ export function calculateProgressiveTax(
   grundfreibetrag = 0,
   alreadyUsedGrundfreibetrag = 0,
   taxBrackets: TaxBracket[] = GERMAN_TAX_BRACKETS_2024,
+  year?: number,
 ): ProgressiveTaxResult {
   // Calculate available Grundfreibetrag (for capital gains offset)
   const availableGrundfreibetrag = Math.max(0, grundfreibetrag - alreadyUsedGrundfreibetrag)
@@ -714,7 +601,7 @@ export function calculateProgressiveTax(
   }
 
   // Determine which tax zone applies and calculate accordingly
-  const taxResult = calculateTaxByZone(incomeAfterOffset, taxBrackets)
+  const taxResult = calculateTaxByZone(incomeAfterOffset, taxBrackets, year)
   const effectiveRate = incomeAfterOffset > 0 ? taxResult.totalTax / incomeAfterOffset : 0
 
   return {
@@ -748,12 +635,19 @@ export function calculateProgressiveTaxOnVorabpauschale(
   kirchensteuerAktiv = false,
   kirchensteuersatz = 9,
   taxBrackets: TaxBracket[] = GERMAN_TAX_BRACKETS_2024,
+  year?: number,
 ): ProgressiveTaxResult & { kirchensteuer: number } {
   // Calculate taxable income after Teilfreistellung
   const taxableCapitalGain = vorabpauschale * (1 - teilfreistellungsquote)
 
   // Calculate progressive tax
-  const result = calculateProgressiveTax(taxableCapitalGain, grundfreibetrag, alreadyUsedGrundfreibetrag, taxBrackets)
+  const result = calculateProgressiveTax(
+    taxableCapitalGain,
+    grundfreibetrag,
+    alreadyUsedGrundfreibetrag,
+    taxBrackets,
+    year,
+  )
 
   // Add Kirchensteuer if active
   const kirchensteuer = kirchensteuerAktiv ? result.totalTax * (kirchensteuersatz / 100) : 0

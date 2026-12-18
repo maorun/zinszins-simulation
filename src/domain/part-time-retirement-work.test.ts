@@ -518,7 +518,7 @@ describe('part-time-retirement-work', () => {
       // Verify overall results
       expect(result.yearsWorked).toBe(3)
       expect(result.totalGrossIncome).toBe(64800) // 21.6k * 3 years
-      expect(result.totalNetIncome).toBeGreaterThan(40000) // Should be reasonable after taxes
+      expect(result.totalNetIncome).toBeGreaterThan(36000) // About 38.2k with the exact § 32a EStG tariff
       expect(result.totalNetIncome).toBeLessThan(result.totalGrossIncome)
       expect(result.totalPortfolioSavings).toBeGreaterThan(60000) // 45k * 0.6 * 3 years = 81k
 

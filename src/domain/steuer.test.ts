@@ -124,58 +124,51 @@ describe('Steuer (Tax) Calculations - New', () => {
     })
 
     test('should return zero tax for income equal to Grundfreibetrag', () => {
-      const result = calculateProgressiveTax(11604)
+      const result = calculateProgressiveTax(12348)
       expect(result.totalTax).toBe(0)
       expect(result.effectiveRate).toBe(0)
       expect(result.marginalRate).toBe(0)
       expect(result.usedGrundfreibetrag).toBe(0)
     })
 
-    test('should calculate tax for income in Zone 2 (11,605€ - 17,005€)', () => {
-      // Test with 15,000€ income
+    test('should calculate tax for income in Zone 2 (12,349€ - 17,799€)', () => {
+      // Test with 15,000€ income, tariff 2026
       const result = calculateProgressiveTax(15000)
-      // Tax = (922.98 * z + 1400) * z where z = (15000 - 11604) / 10000 = 0.3396
-      // Tax = (922.98 * 0.3396 + 1400) * 0.3396 = 581.89€
-      expect(result.totalTax).toBeGreaterThan(570)
-      expect(result.totalTax).toBeLessThan(600)
+      // y = (15000 - 12348) / 10000 = 0.2652
+      // Tax = (914.51 * 0.2652 + 1400) * 0.2652 = 435.9 -> 435€ (rounded down)
+      expect(result.totalTax).toBe(435)
       expect(result.marginalRate).toBe(0.14)
       expect(result.usedGrundfreibetrag).toBe(0)
-      expect(result.effectiveRate).toBeGreaterThan(0.038) // More than 3.8%
-      expect(result.effectiveRate).toBeLessThan(0.04) // Less than 4%
+      expect(result.effectiveRate).toBeCloseTo(435 / 15000, 6)
     })
 
-    test('should calculate tax for income in Zone 3 (17,006€ - 66,760€)', () => {
-      // Test with 30,000€ income
+    test('should calculate tax for income in Zone 3 (17,800€ - 69,878€)', () => {
+      // Test with 30,000€ income, tariff 2026
       const result = calculateProgressiveTax(30000)
-      // Expected tax is approximately 4,446€
-      expect(result.totalTax).toBeGreaterThan(4300)
-      expect(result.totalTax).toBeLessThan(4600)
+      // z = (30000 - 17799) / 10000 = 1.2201
+      // Tax = (173.10 * 1.2201 + 2397) * 1.2201 + 1034.87 = 4217.9 -> 4217€ (rounded down)
+      expect(result.totalTax).toBe(4217)
       expect(result.marginalRate).toBe(0.2397)
       expect(result.usedGrundfreibetrag).toBe(0)
-      expect(result.effectiveRate).toBeGreaterThan(0.14) // More than 14%
-      expect(result.effectiveRate).toBeLessThan(0.15) // Less than 15%
+      expect(result.effectiveRate).toBeCloseTo(4217 / 30000, 6)
     })
 
-    test('should calculate tax for income in Zone 4 (66,761€ - 277,825€)', () => {
-      // Test with 100,000€ income
+    test('should calculate tax for income in Zone 4 (69,879€ - 277,825€)', () => {
+      // Test with 100,000€ income, tariff 2026
       const result = calculateProgressiveTax(100000)
-      // Zone 4 has a flat 42% marginal rate
-      // Expected tax is approximately 31,398€
-      expect(result.totalTax).toBeGreaterThan(31000)
-      expect(result.totalTax).toBeLessThan(32000)
+      // Tax = 0.42 * 100000 - 11,135.63 = 30,864.37 -> 30,864€ (rounded down)
+      expect(result.totalTax).toBe(30864)
       expect(result.marginalRate).toBe(0.42)
       expect(result.usedGrundfreibetrag).toBe(0)
-      expect(result.effectiveRate).toBeGreaterThan(0.31) // More than 31%
-      expect(result.effectiveRate).toBeLessThan(0.32) // Less than 32%
+      expect(result.effectiveRate).toBeCloseTo(30864 / 100000, 6)
     })
 
     test('should calculate tax for income in Zone 5 (277,826€+)', () => {
       // Test with 300,000€ income (Reichensteuer applies)
       const result = calculateProgressiveTax(300000)
       // Zone 5 has a 45% marginal rate
-      // Expected tax is approximately 116,063€
-      expect(result.totalTax).toBeGreaterThan(115000)
-      expect(result.totalTax).toBeLessThan(117000)
+      // Tax = 0.45 * 300000 - 19,470.38 = 115,529.62 -> 115,529€ (rounded down)
+      expect(result.totalTax).toBe(115529)
       expect(result.marginalRate).toBe(0.45)
       expect(result.usedGrundfreibetrag).toBe(0)
       expect(result.effectiveRate).toBeGreaterThan(0.38) // More than 38%
@@ -197,17 +190,15 @@ describe('Steuer (Tax) Calculations - New', () => {
       const remainingGrundfreibetrag = 11604 - 5000 // 6,604€
       expect(result.usedGrundfreibetrag).toBe(remainingGrundfreibetrag)
       // Taxable income: 20,000 - 6,604 = 13,396€
-      // This falls in Zone 2
-      expect(result.totalTax).toBeGreaterThan(280)
-      expect(result.totalTax).toBeLessThan(400)
+      // This falls in Zone 2 of the 2026 tariff: y = 0.1048, tax = 156.6 -> 156€
+      expect(result.totalTax).toBe(156)
     })
 
     test('should handle fully used Grundfreibetrag', () => {
       const result = calculateProgressiveTax(20000, 11604, 11604)
       expect(result.usedGrundfreibetrag).toBe(0)
-      // Full 20,000€ is taxable, falls in Zone 3
-      expect(result.totalTax).toBeGreaterThan(1700)
-      expect(result.totalTax).toBeLessThan(1900)
+      // Full 20,000€ is taxable, falls in Zone 3 of the 2026 tariff: 1,570€
+      expect(result.totalTax).toBe(1570)
     })
 
     test('should provide detailed bracket breakdown', () => {
@@ -225,9 +216,8 @@ describe('Steuer (Tax) Calculations - New', () => {
       // Taxable: 20,000 * (1 - 0.3) = 14,000€
       const result = calculateProgressiveTaxOnVorabpauschale(20000, 0.3)
 
-      // 14,000€ falls in Zone 2
-      expect(result.totalTax).toBeGreaterThan(380)
-      expect(result.totalTax).toBeLessThan(480)
+      // 14,000€ falls in Zone 2 of the 2026 tariff: y = 0.1652, tax = 256.4 -> 256€
+      expect(result.totalTax).toBe(256)
       expect(result.kirchensteuer).toBe(0)
     })
 
@@ -270,9 +260,8 @@ describe('Steuer (Tax) Calculations - New', () => {
       // 20,000€ Vorabpauschale with no Teilfreistellung
       const result = calculateProgressiveTaxOnVorabpauschale(20000, 0, 0, 0, false, 9)
 
-      // Full 20,000€ is taxable, falls in Zone 3
-      expect(result.totalTax).toBeGreaterThan(1700)
-      expect(result.totalTax).toBeLessThan(1900)
+      // Full 20,000€ is taxable, falls in Zone 3 of the 2026 tariff: 1,570€
+      expect(result.totalTax).toBe(1570)
     })
 
     test('should return zero tax for Vorabpauschale below Grundfreibetrag with offset', () => {

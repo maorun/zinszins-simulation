@@ -14,6 +14,8 @@
  * or other progression-relevant income sources.
  */
 
+import { calculateIncomeTax as calculateTariffIncomeTax } from '@domain/income-tax-tariff'
+
 export interface ProgressionsvorbehaltConfig {
   /**
    * Whether Progressionsvorbehalt calculation is enabled
@@ -38,66 +40,20 @@ export const DEFAULT_PROGRESSIONSVORBEHALT_CONFIG: ProgressionsvorbehaltConfig =
 }
 
 /**
- * German income tax calculation (simplified progressive tax formula)
- * Based on the 2024 German tax schedule (Einkommensteuertarif)
- *
- * This is a simplified calculation for demonstration purposes.
- * Real-world applications should use the exact formulas from the German tax law (EStG §32a).
+ * German income tax according to § 32a EStG (exact tariff formula).
+ * Delegates to the single tariff function in `income-tax-tariff.ts`.
  *
  * @param taxableIncome - The taxable income amount in euros
- * @param grundfreibetrag - The basic tax allowance (Grundfreibetrag)
+ * @param grundfreibetrag - Optional basic tax allowance. Without a value, the tariff value of the year applies.
+ * @param year - Tax year. Without a value, the latest known tariff applies.
  * @returns The calculated income tax amount in euros
  */
-export function calculateGermanIncomeTax(taxableIncome: number, grundfreibetrag = 11604): number {
-  // Adjusted taxable income after Grundfreibetrag
-  const adjustedIncome = Math.max(0, taxableIncome - grundfreibetrag)
-
-  if (adjustedIncome === 0) {
-    return 0
-  }
-
-  // Simplified progressive tax calculation
-  // This is an approximation of the German tax schedule
-  // Zone 1: 14% - 24% (€11,604 - €62,809)
-  // Zone 2: 24% - 42% (€62,810 - €277,825)
-  // Zone 3: 42% (above €277,825)
-  // Top tax rate: 45% (above €277,826 - Reichensteuer)
-
-  let tax = 0
-
-  // Zone 1: Progressive from 14% to 24%
-  const zone1Limit = 62809 - grundfreibetrag
-  if (adjustedIncome <= zone1Limit) {
-    // Linear progression from 14% to 24%
-    const avgRate = 0.14 + (adjustedIncome / zone1Limit) * 0.1
-    tax = adjustedIncome * avgRate
-  }
-  // Zone 2: Progressive from 24% to 42%
-  else if (adjustedIncome <= 277825 - grundfreibetrag) {
-    const zone1Tax = zone1Limit * 0.19 // Average rate in zone 1
-    const zone2Income = adjustedIncome - zone1Limit
-    const zone2Limit = 277825 - grundfreibetrag - zone1Limit
-    const avgRate = 0.24 + (zone2Income / zone2Limit) * 0.18
-    tax = zone1Tax + zone2Income * avgRate
-  }
-  // Zone 3: 42%
-  else if (adjustedIncome <= 277826 - grundfreibetrag) {
-    const zone1Tax = zone1Limit * 0.19
-    const zone2Tax = (277825 - grundfreibetrag - zone1Limit) * 0.33
-    const zone3Income = adjustedIncome - (277825 - grundfreibetrag)
-    tax = zone1Tax + zone2Tax + zone3Income * 0.42
-  }
-  // Top rate: 45% (Reichensteuer)
-  else {
-    const zone1Tax = zone1Limit * 0.19
-    const zone2Tax = (277825 - grundfreibetrag - zone1Limit) * 0.33
-    const zone3Income = 277826 - grundfreibetrag - (277825 - grundfreibetrag)
-    const zone3Tax = zone3Income * 0.42
-    const topIncome = adjustedIncome - (277826 - grundfreibetrag)
-    tax = zone1Tax + zone2Tax + zone3Tax + topIncome * 0.45
-  }
-
-  return Math.max(0, tax)
+export function calculateGermanIncomeTax(
+  taxableIncome: number,
+  grundfreibetrag?: number,
+  year?: number,
+): number {
+  return calculateTariffIncomeTax(taxableIncome, year, grundfreibetrag)
 }
 
 /**
@@ -111,12 +67,13 @@ export function calculateGermanIncomeTax(taxableIncome: number, grundfreibetrag 
 export function calculateProgressionRate(
   taxableIncome: number,
   progressionRelevantIncome: number,
-  grundfreibetrag = 11604,
+  grundfreibetrag?: number,
+  year?: number,
 ): number {
   // If there's no progression-relevant income or no taxable income, return the normal rate
   if (progressionRelevantIncome <= 0 || taxableIncome <= 0) {
     if (taxableIncome <= 0) return 0
-    const normalTax = calculateGermanIncomeTax(taxableIncome, grundfreibetrag)
+    const normalTax = calculateGermanIncomeTax(taxableIncome, grundfreibetrag, year)
     return normalTax / taxableIncome
   }
 
@@ -129,10 +86,10 @@ export function calculateProgressionRate(
   // without taxing the progression income itself
   
   // Calculate tax on total income (hypothetically, as if all were taxable)
-  const taxOnTotalIncome = calculateGermanIncomeTax(totalIncome, grundfreibetrag)
+  const taxOnTotalIncome = calculateGermanIncomeTax(totalIncome, grundfreibetrag, year)
   
   // Calculate tax on just the progression-relevant income (hypothetically)
-  const taxOnProgressionIncome = calculateGermanIncomeTax(progressionRelevantIncome, grundfreibetrag)
+  const taxOnProgressionIncome = calculateGermanIncomeTax(progressionRelevantIncome, grundfreibetrag, year)
   
   // The effective tax for the taxable income is the difference
   const effectiveTaxForTaxableIncome = Math.max(0, taxOnTotalIncome - taxOnProgressionIncome)
@@ -156,16 +113,22 @@ export function calculateProgressionRate(
 export function calculateIncomeTaxWithProgressionsvorbehalt(
   taxableIncome: number,
   progressionRelevantIncome: number,
-  grundfreibetrag = 11604,
+  grundfreibetrag?: number,
   kirchensteuerAktiv = false,
   kirchensteuersatz = 9,
+  year?: number,
 ): number {
   if (taxableIncome <= 0) {
     return 0
   }
 
   // Calculate the effective tax rate using progression
-  const effectiveRate = calculateProgressionRate(taxableIncome, progressionRelevantIncome, grundfreibetrag)
+  const effectiveRate = calculateProgressionRate(
+    taxableIncome,
+    progressionRelevantIncome,
+    grundfreibetrag,
+    year,
+  )
 
   // Apply the effective rate to the taxable income
   // Important: Grundfreibetrag is already considered in the rate calculation
