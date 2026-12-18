@@ -2864,7 +2864,7 @@ function resolveGrundfreibetrag(userValue: number | undefined, year: number | un
 
 export function calculateIncomeTax(
   withdrawalAmount: number,
-  grundfreibetragYear?: number,
+  grundfreibetragOverride?: number,
   incomeTaxRate = 0.18,
   kirchensteuerAktiv = false,
   kirchensteuersatz = 9,
@@ -2872,7 +2872,7 @@ export function calculateIncomeTax(
   year?: number,
 ): number {
   // Without a user value, use the Grundfreibetrag of the tax year (2023 when no year is given)
-  const effectiveGrundfreibetrag = resolveGrundfreibetrag(grundfreibetragYear, year)
+  const effectiveGrundfreibetrag = resolveGrundfreibetrag(grundfreibetragOverride, year)
 
   // If Progressionsvorbehalt is enabled (progression income > 0), use the special calculation
   if (progressionRelevantIncome > 0) {

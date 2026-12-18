@@ -18,4 +18,8 @@ describe('getGrundfreibetragForYear', () => {
   it('uses the earliest known value for earlier years', () => {
     expect(getGrundfreibetragForYear(2020)).toBe(10908)
   })
+
+  it('uses the earliest known value when the year is NaN', () => {
+    expect(getGrundfreibetragForYear(Number.NaN)).toBe(10908)
+  })
 })

@@ -93,7 +93,7 @@ export interface SeveranceComparisonResult {
 }
 
 /**
- * German income tax calculation according to §32a EStG (2023 formula)
+ * German income tax calculation according to §32a EStG (formula of 2023, Grundfreibetrag of the given year)
  * Simplified progressive tax calculation
  *
  * @param taxableIncome - Taxable income in EUR
@@ -114,7 +114,7 @@ export function calculateGermanIncomeTax(taxableIncome: number, year = 2023): nu
 
   if (zvE <= 15999) {
     // Up to Grundfreibetrag: 0% tax (already handled above)
-    // Between 10909 and 15999: progressive zone 1 (14% to ~24%)
+    // Between the Grundfreibetrag and 15999: progressive zone 1 (14% to ~24%)
     if (zvE > grundfreibetrag) {
       const y = (zvE - grundfreibetrag) / 10000
       tax = (1088.67 * y + 1400) * y

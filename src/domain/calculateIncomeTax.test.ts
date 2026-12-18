@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { calculateIncomeTax } from './withdrawal'
+import { calculateIncomeTaxWithProgressionsvorbehalt } from './progressionsvorbehalt'
 
 describe('calculateIncomeTax', () => {
   it('should use default income tax rate of 18% when no rate is provided', () => {
@@ -86,5 +87,12 @@ describe('calculateIncomeTax', () => {
 
   it('should prefer an explicit user value over the table value', () => {
     expect(calculateIncomeTax(20000, 5000, 0.18, false, 9, 0, 2026)).toBeCloseTo((20000 - 5000) * 0.18, 6)
+  })
+
+  it('should use the Grundfreibetrag of 2026 with progression-relevant income', () => {
+    const result = calculateIncomeTax(20000, undefined, 0.18, false, 9, 5000, 2026)
+
+    expect(result).toBeCloseTo(calculateIncomeTaxWithProgressionsvorbehalt(20000, 5000, 12348), 6)
+    expect(result).not.toBeCloseTo(calculateIncomeTaxWithProgressionsvorbehalt(20000, 5000, 10908), 6)
   })
 })
