@@ -122,6 +122,21 @@ describe('Deutsche Bundesbank API Service', () => {
       expect(result[2026]).toEqual(manualEntry)
     })
 
+    it('should not replace a manual entry with fallback data', async () => {
+      const manualEntry = { year: 2024, rate: 0.05, source: 'manual' as const, lastUpdated: '2024-01-01' }
+      const existingConfig: BasiszinsConfiguration = {
+        2024: manualEntry,
+      }
+
+      // API fails, so the service returns fallback data for 2024
+      mockFetch.mockRejectedValue(new Error('API not available'))
+
+      const result = await refreshBasiszinsFromAPI(existingConfig)
+
+      expect(result[2024]).toEqual(manualEntry)
+      expect(result[2024]?.source).toBe('manual')
+    })
+
     it('should handle empty configuration correctly', async () => {
       const emptyConfig: BasiszinsConfiguration = {}
 

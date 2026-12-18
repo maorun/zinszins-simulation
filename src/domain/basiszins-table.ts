@@ -2,6 +2,18 @@
  * Official German Basiszins (base interest rate) per year for the Vorabpauschale.
  * The Bundesfinanzministerium (BMF) publishes each value in a letter.
  * This is the single source of truth. Import this table. Do not copy it.
+ *
+ * Source of each year: BMF letter (BMF-Schreiben on the Basiszins for the Vorabpauschale).
+ * The letter dates are not verified. Check each date against the BMF website before you cite it.
+ * 2018: BMF letter, date not verified
+ * 2019: BMF letter, date not verified
+ * 2020: BMF letter, date not verified
+ * 2021: BMF letter, date not verified
+ * 2022: BMF letter, date not verified
+ * 2023: BMF letter, date not verified
+ * 2024: BMF letter, date not verified
+ * 2025: BMF letter, date not verified
+ * 2026: BMF letter, date not verified
  */
 export const OFFICIAL_BASISZINSEN: Readonly<Record<number, number>> = {
   2018: 0.0087, // 0.87%
