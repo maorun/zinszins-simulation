@@ -30,15 +30,6 @@ Rules for this file:
 - **Goal:** Use the official values from the BMF letters for 2024, 2025 and 2026. Keep one table in `src/domain/` and import it in the other two files.
 - **Acceptance test:** A test checks that `getBasiszinsForYear(2024)` returns 0.0229 and `getBasiszinsForYear(2025)` returns 0.0253. A test checks the Vorabpauschale of one fund for 2024 against a hand calculation.
 
-### Grundfreibetrag per year in the withdrawal phase
-
-- **Rank:** Feature model. Total 30/40 (use 8, tax 9, harmony 6, safety 7). Effort S. Estimate.
-- **Area:** bug, tax, withdrawal.
-- **Code:** `src/domain/withdrawal.ts` (`grundfreibetrag`, `createGrundfreibetragAccessor`, `calculateIncomeTax`), `src/domain/abfindung.ts` (line with `10908`).
-- **Problem:** The table `grundfreibetrag` in `withdrawal.ts` has only the year 2023 (10,908 €). Each year without a user value uses this 2023 value. `abfindung.ts` also uses 10,908 € for all years. The income tax in the withdrawal phase is too high for 2024 and later.
-- **Goal:** Add the Grundfreibetrag for 2024 (11,784 €), 2025 (12,096 €) and 2026 (12,348 €). Use the value of the latest known year for each later year.
-- **Acceptance test:** A test checks that `calculateIncomeTax` for the year 2026 without a user value deducts 12,348 €. A test checks the Fünftelregelung in `abfindung.ts` for 2025 with 12,096 €.
-
 ### Exact income tax formula for Progressionsvorbehalt and Fünftelregelung
 
 - **Rank:** Feature model. Total 28/40 (use 6, tax 10, harmony 6, safety 6). Effort M. Estimate.

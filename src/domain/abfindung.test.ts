@@ -61,6 +61,37 @@ describe('abfindung - Severance Payment Optimization', () => {
     })
   })
 
+  describe('Grundfreibetrag per tax year', () => {
+    it('should return 0 tax at the Grundfreibetrag of each year', () => {
+      expect(calculateGermanIncomeTax(12096, 2025)).toBe(0)
+      expect(calculateGermanIncomeTax(12348, 2026)).toBe(0)
+    })
+
+    it('should tax income above the 2023 Grundfreibetrag in 2023 but not in 2025', () => {
+      expect(calculateGermanIncomeTax(12000, 2023)).toBeGreaterThan(0)
+      expect(calculateGermanIncomeTax(12000, 2025)).toBe(0)
+    })
+
+    it('should use the Grundfreibetrag of 2025 for the Fünftelregelung', () => {
+      const config: SeveranceConfig = {
+        ...createDefaultSeveranceConfig(),
+        enabled: true,
+        severanceAmount: 5000,
+        severanceYear: 2025,
+        annualGrossIncome: 12096,
+      }
+      // One fifth (1000 €) lies above 12,096 €: tax = 5 × (tax(13096) - 0)
+      const expected = 5 * calculateGermanIncomeTax(13096, 2025)
+      expect(expected).toBeGreaterThan(0)
+      expect(calculateSeveranceTax(config).fuenftelregelungIncomeTax).toBeCloseTo(expected, 6)
+      // With the 2023 allowance, the regular income would already be taxed
+      expect(calculateSeveranceTax({ ...config, severanceYear: 2023 }).fuenftelregelungIncomeTax).not.toBeCloseTo(
+        expected,
+        2,
+      )
+    })
+  })
+
   describe('createDefaultSeveranceConfig', () => {
     it('should create a valid default configuration', () => {
       const config = createDefaultSeveranceConfig()

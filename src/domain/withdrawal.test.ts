@@ -207,6 +207,32 @@ describe('Withdrawal Calculations with FIFO', () => {
     expect(resultYear.bezahlteSteuer).toBeGreaterThanOrEqual(resultYear.einkommensteuer || 0)
   })
 
+  test('should use the table Grundfreibetrag of 2026 in the year income tax without grundfreibetragPerYear', () => {
+    const withdrawalStartYear = 2026
+    const lastSimYear = withdrawalStartYear - 1
+    const mockElements = [createMockElement(2023, 100000, 120000, 100, lastSimYear)]
+
+    const { result } = calculateWithdrawal({
+      elements: mockElements,
+      startYear: withdrawalStartYear,
+      endYear: withdrawalStartYear,
+      strategy: 'monatlich_fest',
+      monthlyConfig: { monthlyAmount: 2000 },
+      returnConfig,
+      taxRate,
+      teilfreistellungsquote,
+      freibetragPerYear: { [withdrawalStartYear]: freibetrag },
+      enableGrundfreibetrag: true,
+      incomeTaxRate: 0.18,
+    })
+
+    const resultYear = result[withdrawalStartYear]
+
+    expect(resultYear.entnahme).toBeGreaterThan(12348)
+    expect(resultYear.genutzterGrundfreibetrag).toBe(12348)
+    expect(resultYear.einkommensteuer).toBeCloseTo((resultYear.entnahme - 12348) * 0.18, 6)
+  })
+
   test('should return correct monthly withdrawal for "monatlich_fest" strategy', () => {
     const withdrawalStartYear = 2025
     const lastSimYear = withdrawalStartYear - 1
