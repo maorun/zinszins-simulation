@@ -33,7 +33,7 @@ describe('TaxProgressionVisualization', () => {
       
       // Check for info message
       expect(screen.getByText(/Interaktive Visualisierung/)).toBeInTheDocument()
-      expect(screen.getByText(/11.604,00 €/)).toBeInTheDocument() // Default grundfreibetrag
+      expect(screen.getByText(/12.348,00 €/)).toBeInTheDocument() // Default: Grundfreibetrag of the latest tariff
     })
 
     it('should render with custom grundfreibetrag', async () => {

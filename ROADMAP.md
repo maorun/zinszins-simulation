@@ -30,24 +30,6 @@ Rules for this file:
 - **Goal:** Use the official values from the BMF letters for 2024, 2025 and 2026. Keep one table in `src/domain/` and import it in the other two files.
 - **Acceptance test:** A test checks that `getBasiszinsForYear(2024)` returns 0.0229 and `getBasiszinsForYear(2025)` returns 0.0253. A test checks the Vorabpauschale of one fund for 2024 against a hand calculation.
 
-### Exact income tax formula for Progressionsvorbehalt and Fünftelregelung
-
-- **Rank:** Feature model. Total 28/40 (use 6, tax 10, harmony 6, safety 6). Effort M. Estimate.
-- **Area:** bug, tax.
-- **Code:** `src/domain/progressionsvorbehalt.ts` (`calculateGermanIncomeTax`), `src/domain/abfindung.ts`, `src/domain/part-time-retirement-work.ts`, `src/domain/tax-progression.ts`, `src/features/sonstiges/progressionsvorbehalt/taxCalculation.ts`, `src/domain/steuer.ts` (`GERMAN_TAX_BRACKETS_2024`).
-- **Problem:** `calculateGermanIncomeTax` uses linear average rates for each zone. The comment calls it "an approximation". `steuer.ts` already has the exact zone formulas of § 32a EStG. Severance pay, Progressionsvorbehalt and part-time retirement give a different tax than the main tax calculation.
-- **Goal:** Replace the approximation with the exact § 32a EStG formula from `steuer.ts`. Keep one income tax function for all callers.
-- **Acceptance test:** A test checks the tax for 20,000 €, 60,000 € and 300,000 € against the official BMF tax calculator values. A test checks that `abfindung.ts` and `steuer.ts` give the same tax for the same income.
-
-### Income tax tariff for each tax year
-
-- **Rank:** Feature model. Total 27/40 (use 6, tax 9, harmony 6, safety 6). Effort M. Estimate.
-- **Area:** bug, tax, data.
-- **Code:** `src/domain/steuer.ts` (`GERMAN_TAX_BRACKETS_2024`, `calculateZone2Tax`, `calculateZone3Tax`).
-- **Problem:** The code has the tariff of 2024 only. It applies the 2024 zone limits and coefficients to each later year. From 2025, the zone limits and coefficients of § 32a EStG are different.
-- **Goal:** Store the tariff of § 32a EStG for 2024, 2025 and 2026. Select the tariff by the simulation year. Use the latest tariff for later years.
-- **Acceptance test:** A test checks the tax for one income in 2024, 2025 and 2026 against the official BMF tax calculator values.
-
 ## Priority 2
 
 ### Besteuerungsanteil of the statutory pension by start year
@@ -67,6 +49,15 @@ Rules for this file:
 - **Problem:** `getBasiszinsForYear` prefers the value of a saved configuration over the official table. A user with a saved configuration keeps the old estimate of 2.55 % for 2024. The new official table does not reach this user.
 - **Goal:** Replace each saved Basiszins entry with the source `fallback` by the value of the official table when the configuration loads. Keep each entry with the source `manual` and `api` unchanged.
 - **Acceptance test:** A test loads a saved configuration with a `fallback` entry of 2.55 % for 2024 and checks that the value is 2.29 %. A test checks that a `manual` entry for 2024 stays unchanged.
+
+### Solidaritätszuschlag thresholds for each tax year
+
+- **Rank:** Feature model. Total 24/40 (use 5, tax 8, harmony 6, safety 5). Effort S. Estimate.
+- **Area:** bug, tax, data.
+- **Code:** `src/domain/abfindung.ts` (local `calculateSolidaritaetszuschlag`), `src/domain/solidaritaetszuschlag.ts` (`SOLI_CONSTANTS`, `calculateSolidaritaetszuschlag`).
+- **Problem:** `abfindung.ts` has its own Solidaritätszuschlag function with the Freigrenze of 2023 (16,956 € and Gleitzone limit 31,518 €). `solidaritaetszuschlag.ts` has a second table (Gleitzone limit 31,527 €) and takes no tax year. The two tables differ. Neither table changes with the tax year.
+- **Goal:** Add the tax year to `calculateSolidaritaetszuschlag` in `solidaritaetszuschlag.ts`. Store the official Freigrenze and Gleitzone limit for 2024, 2025 and 2026 from the law text. Call this function in `abfindung.ts` and delete the local function.
+- **Acceptance test:** A test checks that `abfindung.ts` and `solidaritaetszuschlag.ts` give the same Solidaritätszuschlag for the same income tax and year. A test checks the Freigrenze of each year against the law text.
 
 ## Priority 3
 
