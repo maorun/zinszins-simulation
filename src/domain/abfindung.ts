@@ -13,6 +13,7 @@
  */
 
 import { calculateIncomeTax as calculateTariffIncomeTax } from '@domain/income-tax-tariff'
+import { calculateSolidaritaetszuschlag } from '@domain/solidaritaetszuschlag'
 
 /**
  * Configuration for severance payment optimization
@@ -102,34 +103,9 @@ export interface SeveranceComparisonResult {
  */
 export function calculateGermanIncomeTax(taxableIncome: number, year?: number): number {
   const tax = calculateTariffIncomeTax(taxableIncome, year)
-  const soli = calculateSolidaritaetszuschlag(tax)
+  const soli = calculateSolidaritaetszuschlag(tax, 'individual', year).soli
 
   return Math.max(0, tax + soli)
-}
-
-/**
- * Calculate Solidaritätszuschlag (Solidarity Surcharge)
- * Only applies above certain thresholds (Freigrenze)
- */
-function calculateSolidaritaetszuschlag(incomeTax: number): number {
-  // Freigrenze 2023: 16956 EUR (for single taxpayers)
-  const freigrenze = 16956
-
-  if (incomeTax <= freigrenze) {
-    return 0
-  }
-
-  // Gleitzone: 16956 - 31518 EUR
-  const gleitzonenObergrenze = 31518
-
-  if (incomeTax <= gleitzonenObergrenze) {
-    // In the sliding zone, Soli is calculated progressively
-    const ueberschreitung = incomeTax - freigrenze
-    return ueberschreitung * 0.119 // 11.9% of the amount exceeding Freigrenze
-  }
-
-  // Above Gleitzone: 5.5% of full income tax
-  return incomeTax * 0.055
 }
 
 /**

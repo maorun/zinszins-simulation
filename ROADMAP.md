@@ -32,15 +32,6 @@ Rules for this file:
 - **Goal:** Calculate the Besteuerungsanteil from the pension start year. Calculate the fixed Rentenfreibetrag in euros. Use it for all later years, also after a pension increase. Keep a manual override.
 - **Acceptance test:** A test checks 82.5 % for a start in 2023 and 83.5 % for a start in 2025. A test checks that a pension increase of 2 % raises the taxable part by the full increase.
 
-### Solidaritätszuschlag thresholds for each tax year
-
-- **Rank:** Feature model. Total 24/40 (use 5, tax 8, harmony 6, safety 5). Effort S. Estimate.
-- **Area:** bug, tax, data.
-- **Code:** `src/domain/abfindung.ts` (local `calculateSolidaritaetszuschlag`), `src/domain/solidaritaetszuschlag.ts` (`SOLI_CONSTANTS`, `calculateSolidaritaetszuschlag`).
-- **Problem:** `abfindung.ts` has its own Solidaritätszuschlag function with the Freigrenze of 2023 (16,956 € and Gleitzone limit 31,518 €). `solidaritaetszuschlag.ts` has a second table (Gleitzone limit 31,527 €) and takes no tax year. The two tables differ. Neither table changes with the tax year.
-- **Goal:** Add the tax year to `calculateSolidaritaetszuschlag` in `solidaritaetszuschlag.ts`. Store the official Freigrenze and Gleitzone limit for 2024, 2025 and 2026 from the law text. Call this function in `abfindung.ts` and delete the local function.
-- **Acceptance test:** A test checks that `abfindung.ts` and `solidaritaetszuschlag.ts` give the same Solidaritätszuschlag for the same income tax and year. A test checks the Freigrenze of each year against the law text.
-
 ## Priority 3
 
 ### Werbungskosten-Pauschbetrag for pensions
