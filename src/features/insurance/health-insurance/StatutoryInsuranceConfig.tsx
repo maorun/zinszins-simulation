@@ -1,17 +1,44 @@
 import { Info } from 'lucide-react'
 import { Input } from '../../../components/ui/input'
 import { Label } from '../../../components/ui/label'
+import { RadioTile, RadioTileGroup } from '../../../components/ui/radio-tile'
 import { Switch } from '../../../components/ui/switch'
+import type { StatutoryHealthInsuranceStatus } from '@domain/health-care-insurance'
 
 interface StatutoryInsuranceConfigProps {
+  statutoryStatus?: StatutoryHealthInsuranceStatus
   includeEmployerContribution: boolean
   statutoryHealthInsuranceRate: number
   statutoryCareInsuranceRate: number
   statutoryMinimumIncomeBase: number
   statutoryMaximumIncomeBase: number
+  onStatutoryStatusChange?: (status: StatutoryHealthInsuranceStatus) => void
   onIncludeEmployerContributionChange: (include: boolean) => void
   onStatutoryMinimumIncomeBaseChange: (amount: number) => void
   onStatutoryMaximumIncomeBaseChange: (amount: number) => void
+}
+
+function StatutoryStatusSetting({
+  statutoryStatus = 'kvdr',
+  onStatutoryStatusChange,
+}: Pick<StatutoryInsuranceConfigProps, 'statutoryStatus' | 'onStatutoryStatusChange'>) {
+  return (
+    <div className="space-y-3">
+      <Label className="text-sm font-medium">Versichertenstatus (GKV)</Label>
+      <RadioTileGroup
+        value={statutoryStatus}
+        onValueChange={value => onStatutoryStatusChange?.(value as StatutoryHealthInsuranceStatus)}
+        className="grid grid-cols-1 md:grid-cols-2 gap-3"
+      >
+        <RadioTile value="kvdr" label="KVdR / Pflichtversichert">
+          Keine Beiträge auf Kapitalerträge (Zinsen, Dividenden, realisierte Gewinne)
+        </RadioTile>
+        <RadioTile value="freiwillig" label="Freiwillig versichert">
+          Beiträge auf Kapitalerträge bis zur Beitragsbemessungsgrenze
+        </RadioTile>
+      </RadioTileGroup>
+    </div>
+  )
 }
 
 function EmployerContributionSetting({
@@ -110,6 +137,10 @@ function IncomeLimits({
 export function StatutoryInsuranceConfig(props: StatutoryInsuranceConfigProps) {
   return (
     <div className="space-y-6">
+      <StatutoryStatusSetting
+        statutoryStatus={props.statutoryStatus}
+        onStatutoryStatusChange={props.onStatutoryStatusChange}
+      />
       <EmployerContributionSetting
         includeEmployerContribution={props.includeEmployerContribution}
         onIncludeEmployerContributionChange={props.onIncludeEmployerContributionChange}

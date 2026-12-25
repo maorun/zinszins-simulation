@@ -674,5 +674,113 @@ describe('Health Care Insurance Calculations', () => {
         expect(result[2041].familyInsuranceDetails.person2QualifiesForFamily).toBe(false) // 3833/month > 505
       })
     })
+
+    describe('Capital income contributions (freiwillig versichert vs KVdR)', () => {
+      it('should calculate contributions on 10,000 EUR capital income for a voluntary member (freiwillig versichert)', () => {
+        const config: HealthCareInsuranceConfig = {
+          ...createDefaultHealthCareInsuranceConfig(),
+          enabled: true,
+          insuranceType: 'statutory',
+          statutoryStatus: 'freiwillig',
+          statutoryMinimumIncomeBase: 0,
+          statutoryHealthInsuranceRate: 14.6,
+          statutoryCareInsuranceRate: 3.05,
+          healthInsuranceRateRetirement: 14.6,
+          careInsuranceRateRetirement: 3.05,
+          retirementStartYear: 2041,
+        }
+
+        const result = calculateHealthCareInsuranceForYear(config, 2041, 0, 0, 67, 10000)
+
+        expect(result.statutoryStatus).toBe('freiwillig')
+        expect(result.capitalIncomeIncluded).toBe(10000)
+        expect(result.baseIncomeForCalculation).toBe(10000)
+        expect(result.healthInsuranceAnnual).toBeCloseTo(10000 * 0.146, 2)
+        expect(result.careInsuranceAnnual).toBeCloseTo(10000 * 0.0305, 2)
+        expect(result.totalAnnual).toBeCloseTo(10000 * (0.146 + 0.0305), 2)
+      })
+
+      it('should charge no contribution on 10,000 EUR capital income for a KVdR member', () => {
+        const config: HealthCareInsuranceConfig = {
+          ...createDefaultHealthCareInsuranceConfig(),
+          enabled: true,
+          insuranceType: 'statutory',
+          statutoryStatus: 'kvdr',
+          statutoryMinimumIncomeBase: 0,
+          statutoryHealthInsuranceRate: 14.6,
+          statutoryCareInsuranceRate: 3.05,
+          healthInsuranceRateRetirement: 14.6,
+          careInsuranceRateRetirement: 3.05,
+          retirementStartYear: 2041,
+        }
+
+        const result = calculateHealthCareInsuranceForYear(config, 2041, 0, 0, 67, 10000)
+
+        expect(result.statutoryStatus).toBe('kvdr')
+        expect(result.capitalIncomeIncluded).toBe(0)
+        expect(result.baseIncomeForCalculation).toBe(0)
+        expect(result.healthInsuranceAnnual).toBe(0)
+        expect(result.careInsuranceAnnual).toBe(0)
+        expect(result.totalAnnual).toBe(0)
+      })
+
+      it('should add capital income to other income up to Beitragsbemessungsgrenze for voluntary members', () => {
+        const config: HealthCareInsuranceConfig = {
+          ...createDefaultHealthCareInsuranceConfig(),
+          enabled: true,
+          insuranceType: 'statutory',
+          statutoryStatus: 'freiwillig',
+          statutoryMaximumIncomeBase: 62550,
+          healthInsuranceIncomeThreshold: 62550,
+          retirementStartYear: 2041,
+        }
+
+        // Below Beitragsbemessungsgrenze: 20,000 withdrawal + 10,000 capital income = 30,000
+        const belowCap = calculateHealthCareInsuranceForYear(config, 2041, 20000, 0, 67, 10000)
+        expect(belowCap.baseIncomeForCalculation).toBe(30000)
+        expect(belowCap.capitalIncomeIncluded).toBe(10000)
+
+        // Above Beitragsbemessungsgrenze: 58,000 withdrawal + 10,000 capital income -> capped at 62,550
+        const aboveCap = calculateHealthCareInsuranceForYear(config, 2041, 58000, 0, 67, 10000)
+        expect(aboveCap.baseIncomeForCalculation).toBe(62550)
+      })
+
+      it('should ignore negative capital income for voluntary members', () => {
+        const config: HealthCareInsuranceConfig = {
+          ...createDefaultHealthCareInsuranceConfig(),
+          enabled: true,
+          insuranceType: 'statutory',
+          statutoryStatus: 'freiwillig',
+          retirementStartYear: 2041,
+        }
+
+        const result = calculateHealthCareInsuranceForYear(config, 2041, 25000, 0, 67, -3000)
+        expect(result.capitalIncomeIncluded).toBe(0)
+        expect(result.baseIncomeForCalculation).toBe(25000)
+      })
+
+      it('should pass capitalIncomes per year in calculateHealthCareInsurance', () => {
+        const config: HealthCareInsuranceConfig = {
+          ...createDefaultHealthCareInsuranceConfig(),
+          enabled: true,
+          insuranceType: 'statutory',
+          statutoryStatus: 'freiwillig',
+          retirementStartYear: 2041,
+        }
+
+        const result = calculateHealthCareInsurance(
+          config,
+          2041,
+          2042,
+          { 2041: 20000, 2042: 20000 },
+          { 2041: 0, 2042: 0 },
+          1974,
+          { 2041: 10000, 2042: 5000 },
+        )
+
+        expect(result[2041].baseIncomeForCalculation).toBe(30000)
+        expect(result[2042].baseIncomeForCalculation).toBe(25000)
+      })
+    })
   })
 })
