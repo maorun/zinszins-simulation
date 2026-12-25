@@ -11,15 +11,14 @@ export function calculateTaxComparisonData(
   kirchensteuerAktiv: boolean,
   kirchensteuersatz: number,
 ) {
-  const grundfreibetrag = 11604
   const progressionIncome = config.progressionRelevantIncomePerYear[year] || 0
-  const normalTax = calculateGermanIncomeTax(exampleTaxableIncome, grundfreibetrag)
+  const normalTax = calculateGermanIncomeTax(exampleTaxableIncome, year)
   const progressionTax = calculateIncomeTaxWithProgressionsvorbehalt(
     exampleTaxableIncome,
     progressionIncome,
-    grundfreibetrag,
     kirchensteuerAktiv,
     kirchensteuersatz,
+    year,
   )
   const normalRate = exampleTaxableIncome > 0 ? (normalTax / exampleTaxableIncome) * 100 : 0
   const progressionRate = exampleTaxableIncome > 0 ? (progressionTax / exampleTaxableIncome) * 100 : 0

@@ -11,35 +11,45 @@ import {
 describe('getTaxZone', () => {
   it('should return grundfreibetrag for income below or equal to threshold', () => {
     expect(getTaxZone(0)).toBe('grundfreibetrag')
-    expect(getTaxZone(11604)).toBe('grundfreibetrag')
-    expect(getTaxZone(11603)).toBe('grundfreibetrag')
+    expect(getTaxZone(12348)).toBe('grundfreibetrag')
+    expect(getTaxZone(12347)).toBe('grundfreibetrag')
   })
 
   it('should return zone1 for income in first progressive zone', () => {
-    expect(getTaxZone(11605)).toBe('zone1')
-    expect(getTaxZone(30000)).toBe('zone1')
-    expect(getTaxZone(62809)).toBe('zone1')
+    expect(getTaxZone(12349)).toBe('zone1')
+    expect(getTaxZone(17799)).toBe('zone1')
   })
 
   it('should return zone2 for income in second progressive zone', () => {
-    expect(getTaxZone(62810)).toBe('zone2')
-    expect(getTaxZone(150000)).toBe('zone2')
-    expect(getTaxZone(277825)).toBe('zone2')
+    expect(getTaxZone(17800)).toBe('zone2')
+    expect(getTaxZone(30000)).toBe('zone2')
+    expect(getTaxZone(69878)).toBe('zone2')
   })
 
   it('should return zone3 for income at top tax threshold', () => {
-    expect(getTaxZone(277826)).toBe('zone3')
+    expect(getTaxZone(69879)).toBe('zone3')
+    expect(getTaxZone(150000)).toBe('zone3')
+    expect(getTaxZone(277825)).toBe('zone3')
   })
 
   it('should return reichensteuer for income above top tax threshold', () => {
-    expect(getTaxZone(277827)).toBe('reichensteuer')
+    expect(getTaxZone(277826)).toBe('reichensteuer')
     expect(getTaxZone(500000)).toBe('reichensteuer')
   })
 
-  it('should respect custom grundfreibetrag', () => {
-    const customGrundfreibetrag = 12000
-    expect(getTaxZone(11000, customGrundfreibetrag)).toBe('grundfreibetrag')
-    expect(getTaxZone(12001, customGrundfreibetrag)).toBe('zone1')
+  it('should use the zone limits of the given year', () => {
+    expect(getTaxZone(11784, 2024)).toBe('grundfreibetrag')
+    expect(getTaxZone(11785, 2024)).toBe('zone1')
+    expect(getTaxZone(12096, 2025)).toBe('grundfreibetrag')
+    expect(getTaxZone(12097, 2025)).toBe('zone1')
+    expect(getTaxZone(66760, 2024)).toBe('zone2')
+    expect(getTaxZone(66761, 2024)).toBe('zone3')
+  })
+
+  it('should return the grundfreibetrag zone for income that is not finite', () => {
+    expect(getTaxZone(NaN)).toBe('grundfreibetrag')
+    expect(getTaxZone(Infinity)).toBe('grundfreibetrag')
+    expect(getTaxZone(-Infinity)).toBe('grundfreibetrag')
   })
 })
 
@@ -61,21 +71,22 @@ describe('calculateMarginalTaxRate', () => {
   it('should return low rate for income at grundfreibetrag threshold', () => {
     // At exactly grundfreibetrag, the marginal rate is the rate on the first euro above it
     // which is around 14% (start of zone 1)
-    const rate = calculateMarginalTaxRate(11604)
+    const rate = calculateMarginalTaxRate(12348)
     expect(rate).toBeGreaterThan(13)
     expect(rate).toBeLessThan(15)
   })
 
   it('should return rate close to 14% for income just above grundfreibetrag', () => {
-    const rate = calculateMarginalTaxRate(11605)
+    const rate = calculateMarginalTaxRate(12349)
     expect(rate).toBeGreaterThan(13)
     expect(rate).toBeLessThan(15)
   })
 
-  it('should return rate close to 24% for income in zone1', () => {
+  it('should return rate between 24% and 42% for income in the second progressive zone', () => {
+    // Exact § 32a EStG: marginal rate = (2 * 173.10 * z + 2397) / 100 with z = (40000 - 17799) / 10000
     const rate = calculateMarginalTaxRate(40000)
-    expect(rate).toBeGreaterThan(18)
-    expect(rate).toBeLessThan(26)
+    expect(rate).toBeGreaterThan(31)
+    expect(rate).toBeLessThan(33)
   })
 
   it('should return rate close to 42% for income in zone2', () => {
@@ -91,8 +102,8 @@ describe('calculateMarginalTaxRate', () => {
   })
 
   it('should handle custom delta parameter', () => {
-    const rate1 = calculateMarginalTaxRate(50000, 11604, 100)
-    const rate2 = calculateMarginalTaxRate(50000, 11604, 1000)
+    const rate1 = calculateMarginalTaxRate(50000, 2026, 100)
+    const rate2 = calculateMarginalTaxRate(50000, 2026, 1000)
     // Both should give similar rates (within 1 percentage point)
     expect(Math.abs(rate1 - rate2)).toBeLessThan(1)
   })
@@ -138,33 +149,36 @@ describe('generateTaxProgressionData', () => {
     const data = generateTaxProgressionData(0, 300000, 100)
 
     // Find data points in each zone
-    const grundfreibetragPoint = data.find(d => d.income <= 11604)
-    const zone1Point = data.find(d => d.income > 11604 && d.income <= 62809)
-    const zone2Point = data.find(d => d.income > 62809 && d.income <= 277825)
-    const reichensteuerPoint = data.find(d => d.income > 277826)
+    const grundfreibetragPoint = data.find(d => d.income <= 12348)
+    const zone1Point = data.find(d => d.income > 12348 && d.income <= 17799)
+    const zone2Point = data.find(d => d.income > 17799 && d.income <= 69878)
+    const zone3Point = data.find(d => d.income > 69878 && d.income <= 277825)
+    const reichensteuerPoint = data.find(d => d.income > 277825)
 
     expect(grundfreibetragPoint?.zone).toBe('grundfreibetrag')
     expect(zone1Point?.zone).toBe('zone1')
     expect(zone2Point?.zone).toBe('zone2')
+    expect(zone3Point?.zone).toBe('zone3')
     expect(reichensteuerPoint?.zone).toBe('reichensteuer')
   })
 
   it('should have marginal rate >= average rate', () => {
     const data = generateTaxProgressionData(0, 100000, 50)
     data.forEach(point => {
-      if (point.income > 11604) {
+      if (point.income > 12348) {
         // Marginal rate should be >= average rate in progressive tax system
         expect(point.marginalTaxRate).toBeGreaterThanOrEqual(point.averageTaxRate - 0.1) // Allow small rounding difference
       }
     })
   })
 
-  it('should respect custom grundfreibetrag', () => {
-    const customGrundfreibetrag = 12000
-    const data = generateTaxProgressionData(0, 100000, 50, customGrundfreibetrag)
+  it('should use the tariff of the given year', () => {
+    const data2024 = generateTaxProgressionData(0, 100000, 50, 2024)
+    const data2026 = generateTaxProgressionData(0, 100000, 50, 2026)
 
-    const pointBelowGrundfreibetrag = data.find(d => d.income < customGrundfreibetrag)
-    expect(pointBelowGrundfreibetrag?.taxAmount).toBe(0)
+    const point2024 = data2024.find(d => d.income > 30000)
+    const point2026 = data2026.find(d => d.income === point2024?.income)
+    expect(point2024?.taxAmount).toBeGreaterThan(point2026?.taxAmount ?? Infinity)
   })
 
   it('should handle different income ranges', () => {
@@ -276,13 +290,15 @@ describe('Tax Progression Integration', () => {
     const data = generateTaxProgressionData(0, 300000, 100)
 
     const lowIncome = findDataPointForIncome(data, 5000)
-    const midIncome = findDataPointForIncome(data, 40000)
-    const highIncome = findDataPointForIncome(data, 150000)
+    const midIncome = findDataPointForIncome(data, 15000)
+    const highIncome = findDataPointForIncome(data, 40000)
+    const topIncome = findDataPointForIncome(data, 150000)
     const veryHighIncome = findDataPointForIncome(data, 280000)
 
     expect(lowIncome?.zone).toBe('grundfreibetrag')
     expect(midIncome?.zone).toBe('zone1')
     expect(highIncome?.zone).toBe('zone2')
+    expect(topIncome?.zone).toBe('zone3')
     expect(veryHighIncome?.zone).toBe('reichensteuer')
   })
 })

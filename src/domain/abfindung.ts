@@ -12,6 +12,8 @@
  * over 5 years, resulting in significant tax savings.
  */
 
+import { calculateIncomeTax as calculateTariffIncomeTax } from '@domain/income-tax-tariff'
+
 /**
  * Configuration for severance payment optimization
  */
@@ -91,45 +93,15 @@ export interface SeveranceComparisonResult {
 }
 
 /**
- * German income tax calculation according to §32a EStG (2023 formula)
- * Simplified progressive tax calculation
+ * German income tax according to §32a EStG plus Solidaritätszuschlag.
+ * The income tax part uses the single tariff function in `income-tax-tariff.ts`.
  *
  * @param taxableIncome - Taxable income in EUR
- * @returns Income tax amount in EUR
+ * @param year - Tax year. Without a value, the latest known tariff applies.
+ * @returns Income tax amount including Solidaritätszuschlag in EUR
  */
-export function calculateGermanIncomeTax(taxableIncome: number): number {
-  // Tax-free amount (Grundfreibetrag 2023)
-  const grundfreibetrag = 10908
-
-  if (taxableIncome <= grundfreibetrag) {
-    return 0
-  }
-
-  // Calculate amount subject to tax (zvE = zu versteuerndes Einkommen)
-  const zvE = taxableIncome
-
-  let tax = 0
-
-  if (zvE <= 15999) {
-    // Up to Grundfreibetrag: 0% tax (already handled above)
-    // Between 10909 and 15999: progressive zone 1 (14% to ~24%)
-    if (zvE > grundfreibetrag) {
-      const y = (zvE - grundfreibetrag) / 10000
-      tax = (1088.67 * y + 1400) * y
-    }
-  } else if (zvE <= 62809) {
-    // Second progression zone (~24% to 42%)
-    const z = (zvE - 15999) / 10000
-    tax = (206.43 * z + 2397) * z + 1025.38
-  } else if (zvE <= 277825) {
-    // Third zone (42% flat)
-    tax = 0.42 * zvE - 10602.13
-  } else {
-    // Top tax rate zone (45%)
-    tax = 0.45 * zvE - 18936.88
-  }
-
-  // Add Solidaritätszuschlag (5.5% of income tax, with Freigrenze)
+export function calculateGermanIncomeTax(taxableIncome: number, year?: number): number {
+  const tax = calculateTariffIncomeTax(taxableIncome, year)
   const soli = calculateSolidaritaetszuschlag(tax)
 
   return Math.max(0, tax + soli)
@@ -178,12 +150,13 @@ function calculateCapitalGainsTax(
 function calculateStandardSeveranceTax(
   regularIncome: number,
   severanceAmount: number,
+  year?: number,
 ): number {
   // Calculate tax on combined income
-  const totalIncomeTax = calculateGermanIncomeTax(regularIncome + severanceAmount)
+  const totalIncomeTax = calculateGermanIncomeTax(regularIncome + severanceAmount, year)
 
   // Calculate tax on regular income only
-  const regularIncomeTax = calculateGermanIncomeTax(regularIncome)
+  const regularIncomeTax = calculateGermanIncomeTax(regularIncome, year)
 
   // Tax attributable to severance
   return totalIncomeTax - regularIncomeTax
@@ -200,13 +173,14 @@ function calculateStandardSeveranceTax(
 function calculateFuenftelregelungTax(
   regularIncome: number,
   severanceAmount: number,
+  year?: number,
 ): number {
   // Calculate tax on regular income
-  const regularIncomeTax = calculateGermanIncomeTax(regularIncome)
+  const regularIncomeTax = calculateGermanIncomeTax(regularIncome, year)
 
   // Calculate tax on regular income + 1/5 of severance
   const oneFifth = severanceAmount / 5
-  const taxWithOneFifth = calculateGermanIncomeTax(regularIncome + oneFifth)
+  const taxWithOneFifth = calculateGermanIncomeTax(regularIncome + oneFifth, year)
 
   // Calculate difference and multiply by 5
   const taxDifference = taxWithOneFifth - regularIncomeTax
@@ -237,13 +211,13 @@ export function calculateSeveranceTax(config: SeveranceConfig): SeveranceTaxResu
   const severanceAmount = config.severanceAmount
 
   // Calculate regular income tax (without severance)
-  const regularIncomeTax = calculateGermanIncomeTax(regularIncome)
+  const regularIncomeTax = calculateGermanIncomeTax(regularIncome, config.severanceYear)
 
   // Calculate tax using standard method
-  const standardIncomeTax = calculateStandardSeveranceTax(regularIncome, severanceAmount)
+  const standardIncomeTax = calculateStandardSeveranceTax(regularIncome, severanceAmount, config.severanceYear)
 
   // Calculate tax using Fünftelregelung
-  const fuenftelregelungIncomeTax = calculateFuenftelregelungTax(regularIncome, severanceAmount)
+  const fuenftelregelungIncomeTax = calculateFuenftelregelungTax(regularIncome, severanceAmount, config.severanceYear)
 
   // Calculate tax savings
   const taxSavings = standardIncomeTax - fuenftelregelungIncomeTax

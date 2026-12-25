@@ -21,33 +21,6 @@ Rules for this file:
 
 ## Priority 1: Faults that give a wrong result
 
-### Grundfreibetrag per year in the withdrawal phase
-
-- **Rank:** Feature model. Total 30/40 (use 8, tax 9, harmony 6, safety 7). Effort S. Estimate.
-- **Area:** bug, tax, withdrawal.
-- **Code:** `src/domain/withdrawal.ts` (`grundfreibetrag`, `createGrundfreibetragAccessor`, `calculateIncomeTax`), `src/domain/abfindung.ts` (line with `10908`).
-- **Problem:** The table `grundfreibetrag` in `withdrawal.ts` has only the year 2023 (10,908 €). Each year without a user value uses this 2023 value. `abfindung.ts` also uses 10,908 € for all years. The income tax in the withdrawal phase is too high for 2024 and later.
-- **Goal:** Add the Grundfreibetrag for 2024 (11,784 €), 2025 (12,096 €) and 2026 (12,348 €). Use the value of the latest known year for each later year.
-- **Acceptance test:** A test checks that `calculateIncomeTax` for the year 2026 without a user value deducts 12,348 €. A test checks the Fünftelregelung in `abfindung.ts` for 2025 with 12,096 €.
-
-### Exact income tax formula for Progressionsvorbehalt and Fünftelregelung
-
-- **Rank:** Feature model. Total 28/40 (use 6, tax 10, harmony 6, safety 6). Effort M. Estimate.
-- **Area:** bug, tax.
-- **Code:** `src/domain/progressionsvorbehalt.ts` (`calculateGermanIncomeTax`), `src/domain/abfindung.ts`, `src/domain/part-time-retirement-work.ts`, `src/domain/tax-progression.ts`, `src/features/sonstiges/progressionsvorbehalt/taxCalculation.ts`, `src/domain/steuer.ts` (`GERMAN_TAX_BRACKETS_2024`).
-- **Problem:** `calculateGermanIncomeTax` uses linear average rates for each zone. The comment calls it "an approximation". `steuer.ts` already has the exact zone formulas of § 32a EStG. Severance pay, Progressionsvorbehalt and part-time retirement give a different tax than the main tax calculation.
-- **Goal:** Replace the approximation with the exact § 32a EStG formula from `steuer.ts`. Keep one income tax function for all callers.
-- **Acceptance test:** A test checks the tax for 20,000 €, 60,000 € and 300,000 € against the official BMF tax calculator values. A test checks that `abfindung.ts` and `steuer.ts` give the same tax for the same income.
-
-### Income tax tariff for each tax year
-
-- **Rank:** Feature model. Total 27/40 (use 6, tax 9, harmony 6, safety 6). Effort M. Estimate.
-- **Area:** bug, tax, data.
-- **Code:** `src/domain/steuer.ts` (`GERMAN_TAX_BRACKETS_2024`, `calculateZone2Tax`, `calculateZone3Tax`).
-- **Problem:** The code has the tariff of 2024 only. It applies the 2024 zone limits and coefficients to each later year. From 2025, the zone limits and coefficients of § 32a EStG are different.
-- **Goal:** Store the tariff of § 32a EStG for 2024, 2025 and 2026. Select the tariff by the simulation year. Use the latest tariff for later years.
-- **Acceptance test:** A test checks the tax for one income in 2024, 2025 and 2026 against the official BMF tax calculator values.
-
 ## Priority 2
 
 ### Besteuerungsanteil of the statutory pension by start year
@@ -58,6 +31,24 @@ Rules for this file:
 - **Problem:** The user types the taxable percentage of the pension. The default is 80 %. The Besteuerungsanteil depends on the pension start year (§ 22 EStG). Since 2023 it increases by 0.5 percentage points each year. The Rentenfreibetrag stays a fixed amount in euros from the year after the start.
 - **Goal:** Calculate the Besteuerungsanteil from the pension start year. Calculate the fixed Rentenfreibetrag in euros. Use it for all later years, also after a pension increase. Keep a manual override.
 - **Acceptance test:** A test checks 82.5 % for a start in 2023 and 83.5 % for a start in 2025. A test checks that a pension increase of 2 % raises the taxable part by the full increase.
+
+### Migrate saved Basiszins configurations to the official values
+
+- **Rank:** Feature model. Total 26/40 (use 6, tax 8, harmony 6, safety 6). Effort S. Estimate.
+- **Area:** bug, tax, data.
+- **Code:** `src/contexts/helpers/config-loading.ts` (`loadBasicConfig`), `src/domain/steuer.ts` (`getBasiszinsForYear`), `src/domain/basiszins-table.ts`.
+- **Problem:** `getBasiszinsForYear` prefers the value of a saved configuration over the official table. A user with a saved configuration keeps the old estimate of 2.55 % for 2024. The new official table does not reach this user.
+- **Goal:** Replace each saved Basiszins entry with the source `fallback` by the value of the official table when the configuration loads. Keep each entry with the source `manual` and `api` unchanged.
+- **Acceptance test:** A test loads a saved configuration with a `fallback` entry of 2.55 % for 2024 and checks that the value is 2.29 %. A test checks that a `manual` entry for 2024 stays unchanged.
+
+### Solidaritätszuschlag thresholds for each tax year
+
+- **Rank:** Feature model. Total 24/40 (use 5, tax 8, harmony 6, safety 5). Effort S. Estimate.
+- **Area:** bug, tax, data.
+- **Code:** `src/domain/abfindung.ts` (local `calculateSolidaritaetszuschlag`), `src/domain/solidaritaetszuschlag.ts` (`SOLI_CONSTANTS`, `calculateSolidaritaetszuschlag`).
+- **Problem:** `abfindung.ts` has its own Solidaritätszuschlag function with the Freigrenze of 2023 (16,956 € and Gleitzone limit 31,518 €). `solidaritaetszuschlag.ts` has a second table (Gleitzone limit 31,527 €) and takes no tax year. The two tables differ. Neither table changes with the tax year.
+- **Goal:** Add the tax year to `calculateSolidaritaetszuschlag` in `solidaritaetszuschlag.ts`. Store the official Freigrenze and Gleitzone limit for 2024, 2025 and 2026 from the law text. Call this function in `abfindung.ts` and delete the local function.
+- **Acceptance test:** A test checks that `abfindung.ts` and `solidaritaetszuschlag.ts` give the same Solidaritätszuschlag for the same income tax and year. A test checks the Freigrenze of each year against the law text.
 
 ## Priority 3
 

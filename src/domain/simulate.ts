@@ -546,6 +546,7 @@ function processElementForTaxCalculation(
     options,
     steuerlast,
     teilfreistellungsquote,
+    year,
   )
 
   return {
@@ -681,6 +682,7 @@ function calculateGuenstigerPruefung(
   options: SimulateOptions,
   steuerlast: number,
   teilfreistellungsquote: number,
+  year: number,
 ): { potentialTax: number; enhancedDetails: VorabpauschaleDetails } {
   let potentialTax = vorabpauschaleDetails.steuerVorFreibetrag
   let guenstigerPruefungResult = null
@@ -701,6 +703,7 @@ function calculateGuenstigerPruefung(
       KIRCHENSTEUER_AKTIV,
       DEFAULT_KIRCHENSTEUERSATZ,
       USE_PROGRESSIVE_TAX,
+      year,
     )
 
     // Use the more favorable tax amount

@@ -45,9 +45,10 @@ describe('abfindung - Severance Payment Optimization', () => {
 
     it('should calculate tax with Solidaritätszuschlag', () => {
       // The result should include Soli for higher incomes
+      // Tariff 2026: 30,864€ income tax. This lies in the Soli Gleitzone (16,956€ - 31,518€):
+      // Soli = (30,864 - 16,956) * 0.119 = 1,655.05€
       const taxWithSoli = calculateGermanIncomeTax(100000)
-      expect(taxWithSoli).toBeGreaterThan(32000)
-      expect(taxWithSoli).toBeLessThan(35000)
+      expect(taxWithSoli).toBeCloseTo(30864 + (30864 - 16956) * 0.119, 2)
     })
 
     it('should be progressive - higher income pays higher effective rate', () => {
@@ -58,6 +59,37 @@ describe('abfindung - Severance Payment Optimization', () => {
       const effectiveRate100k = (tax100k / 100000) * 100
 
       expect(effectiveRate100k).toBeGreaterThan(effectiveRate50k)
+    })
+  })
+
+  describe('Grundfreibetrag per tax year', () => {
+    it('should return 0 tax at the Grundfreibetrag of each year', () => {
+      expect(calculateGermanIncomeTax(12096, 2025)).toBe(0)
+      expect(calculateGermanIncomeTax(12348, 2026)).toBe(0)
+    })
+
+    it('should tax income above the 2023 Grundfreibetrag in 2023 but not in 2025', () => {
+      expect(calculateGermanIncomeTax(12000, 2023)).toBeGreaterThan(0)
+      expect(calculateGermanIncomeTax(12000, 2025)).toBe(0)
+    })
+
+    it('should use the Grundfreibetrag of 2025 for the Fünftelregelung', () => {
+      const config: SeveranceConfig = {
+        ...createDefaultSeveranceConfig(),
+        enabled: true,
+        severanceAmount: 5000,
+        severanceYear: 2025,
+        annualGrossIncome: 12096,
+      }
+      // One fifth (1000 €) lies above 12,096 €: tax = 5 × (tax(13096) - 0)
+      const expected = 5 * calculateGermanIncomeTax(13096, 2025)
+      expect(expected).toBeGreaterThan(0)
+      expect(calculateSeveranceTax(config).fuenftelregelungIncomeTax).toBeCloseTo(expected, 6)
+      // With the 2023 allowance, the regular income would already be taxed
+      expect(calculateSeveranceTax({ ...config, severanceYear: 2023 }).fuenftelregelungIncomeTax).not.toBeCloseTo(
+        expected,
+        2,
+      )
     })
   })
 
@@ -205,7 +237,8 @@ describe('abfindung - Severance Payment Optimization', () => {
 
       const result = calculateSeveranceTax(config)
 
-      const expectedRegularTax = calculateGermanIncomeTax(60000)
+      // The severance year selects the tariff.
+      const expectedRegularTax = calculateGermanIncomeTax(60000, 2024)
       expect(result.regularIncomeTax).toBeCloseTo(expectedRegularTax, 2)
     })
   })
