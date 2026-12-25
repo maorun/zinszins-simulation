@@ -414,8 +414,8 @@ describe('em-rente-examples', () => {
       expect(result.grossAnnualPension).toBeGreaterThan(0)
       // Net can equal gross if income is below tax threshold
       expect(result.netAnnualPension).toBeLessThanOrEqual(result.grossAnnualPension)
-      // With 100% taxable, more of the pension is taxable
-      expect(result.taxableAmount).toBe(result.grossAnnualPension)
+      // With 100% taxable, full pension minus 102 EUR Werbungskosten-Pauschbetrag is taxable
+      expect(result.taxableAmount).toBe(result.grossAnnualPension - 102)
     })
   })
 
