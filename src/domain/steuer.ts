@@ -1,5 +1,6 @@
 import { calculateIncomeTax, getIncomeTaxTariff } from '@domain/income-tax-tariff'
 import type { BasiszinsConfiguration } from '@domain/types/basiszins'
+import { OFFICIAL_BASISZINSEN } from '@domain/basiszins-table'
 
 // German tax constants (as of 2024)
 export const GERMAN_TAX_CONSTANTS = {
@@ -55,32 +56,11 @@ export function isStandardGrundfreibetragValue(amount: number): boolean {
 }
 
 /**
- * Historical and projected German Basiszins (base interest rate) values for Vorabpauschale calculation.
- * 
- * The Basiszins is the official base interest rate set annually by the German Federal Ministry of Finance
- * (Bundesfinanzministerium) for calculating the Vorabpauschale on investment funds.
- * 
- * These values serve as a fallback when dynamic configuration is not available.
- * The primary source should be the configurable BasiszinsConfiguration from Deutsche Bundesbank.
- * 
- * Historical rates are official values; future rates are projections that should be updated
- * when official values become available.
- * 
+ * Official German Basiszins values come from the single table in `basiszins-table.ts`.
  * @see BasiszinsConfiguration for dynamic rate configuration
  * @see getBasiszinsForYear for rate retrieval with fallback logic
  */
-const basiszinsen: {
-  [year: number]: number
-} = {
-  2018: 0.0087, // 0.87% - Official rate
-  2019: 0.0087, // 0.87% - Official rate
-  2020: 0.007, // 0.70% - Official rate
-  2021: 0.007, // 0.70% - Official rate
-  2022: 0.018, // 1.80% - Official rate
-  2023: 0.0255, // 2.55% - Official rate
-  2024: 0.0255, // 2.55% - Estimated (to be updated when official)
-  2025: 0.0255, // 2.55% - Projected (to be updated when official)
-}
+const basiszinsen: { readonly [year: number]: number } = OFFICIAL_BASISZINSEN
 
 /**
  * Get the Basiszins (base interest rate) for a specific year with intelligent fallback logic.
@@ -91,11 +71,11 @@ const basiszinsen: {
  * 1. **Dynamic Configuration**: First checks the provided BasiszinsConfiguration (from Bundesbank API)
  * 2. **Historical Data**: Falls back to hardcoded historical rates
  * 3. **Latest Available**: Uses the most recent rate from either source
- * 4. **Ultimate Fallback**: Returns 2.55% (2023 rate) as last resort
+ * 4. **Ultimate Fallback**: Returns the latest official rate
  * 
  * @param year - The year to get the basiszins for
  * @param basiszinsConfig - Optional configurable basiszins configuration from Deutsche Bundesbank API
- * @returns The base interest rate as a decimal (e.g., 0.0255 for 2.55%)
+ * @returns The base interest rate as a decimal (e.g., 0.0229 for 2.29%)
  * 
  * @example
  * ```typescript
@@ -103,7 +83,7 @@ const basiszinsen: {
  * const rate = getBasiszinsForYear(2024, bundesbankConfig) // Returns configured rate
  * 
  * // Using historical fallback
- * const rate = getBasiszinsForYear(2023) // Returns 0.0255 (2.55%)
+ * const rate = getBasiszinsForYear(2024) // Returns 0.0229 (2.29%)
  * 
  * // Future year with fallback
  * const rate = getBasiszinsForYear(2030, bundesbankConfig) // Returns latest available rate
@@ -137,7 +117,7 @@ export function getBasiszinsForYear(year: number, basiszinsConfig?: BasiszinsCon
     .sort((a, b) => b - a)
   const latestYear = availableYears[0]
 
-  return basiszinsen[latestYear] || 0.0255 // Ultimate fallback to 2023 rate
+  return basiszinsen[latestYear]
 }
 
 /**
