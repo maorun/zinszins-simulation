@@ -41,6 +41,10 @@ import {
 } from './progressionsvorbehalt'
 import { FREIBETRAG_CONSTANTS } from '@domain/tax-constants'
 import { getGrundfreibetragForYear as getTableGrundfreibetrag } from '@domain/grundfreibetrag'
+import {
+  calculateAltersentlastungsbetrag,
+  isAltersentlastungsbetragEligibleIncomeType,
+} from './altersentlastungsbetrag'
 
 export type WithdrawalStrategy =
   | '4prozent'
@@ -210,8 +214,9 @@ function initializeOtherIncomeData(
   otherIncomeConfig: OtherIncomeConfiguration | undefined,
   startYear: number,
   endYear: number,
+  birthYear?: number,
 ): OtherIncomeResult {
-  return otherIncomeConfig?.enabled ? calculateOtherIncome(otherIncomeConfig, startYear, endYear) : {}
+  return otherIncomeConfig?.enabled ? calculateOtherIncome(otherIncomeConfig, startYear, endYear, birthYear) : {}
 }
 
 /**
@@ -1387,6 +1392,7 @@ type YearlyTaxesParams = {
   healthCareInsuranceData: HealthCareInsuranceYearResult | undefined
   healthCareInsuranceConfig: HealthCareInsuranceConfig | undefined
   progressionsvorbehaltConfig?: ProgressionsvorbehaltConfig
+  birthYear?: number
 }
 
 /**
@@ -1426,6 +1432,7 @@ type YearlyTaxesResult = {
   einkommensteuer: number
   genutzterGrundfreibetrag: number
   taxableIncome: number
+  altersentlastungsbetrag: number
   guenstigerPruefungResultRealizedGains: GuenstigerPruefungResultType | null
   totalVorabpauschale: number
   vorabpauschaleDetails: VorabpauschaleDetailsType | undefined
@@ -1480,6 +1487,7 @@ function getYearIncomeTax(params: YearlyTaxesParams) {
     kirchensteuerAktiv: params.kirchensteuerAktiv,
     kirchensteuersatz: params.kirchensteuersatz,
     progressionsvorbehaltConfig: params.progressionsvorbehaltConfig,
+    birthYear: params.birthYear,
   })
 }
 
@@ -1513,7 +1521,7 @@ function calculateYearlyTaxes(params: YearlyTaxesParams): YearlyTaxesResult {
     params.steuerReduzierenEndkapital,
   )
 
-  const { einkommensteuer, genutzterGrundfreibetrag, taxableIncome } = getYearIncomeTax(params)
+  const { einkommensteuer, genutzterGrundfreibetrag, taxableIncome, altersentlastungsbetrag } = getYearIncomeTax(params)
 
   const totalVorabpauschale = vorabCalculations.reduce((sum, calc) => sum + calc.vorabpauschaleBetrag, 0)
 
@@ -1534,6 +1542,7 @@ function calculateYearlyTaxes(params: YearlyTaxesParams): YearlyTaxesResult {
     einkommensteuer,
     genutzterGrundfreibetrag,
     taxableIncome,
+    altersentlastungsbetrag,
     guenstigerPruefungResultRealizedGains,
     totalVorabpauschale,
     vorabpauschaleDetails,
@@ -1785,6 +1794,7 @@ type YearTaxResults = {
   einkommensteuer: number
   genutzterGrundfreibetrag: number
   taxableIncome: number
+  altersentlastungsbetrag: number
   guenstigerPruefungResultRealizedGains: GuenstigerPruefungResultType | null
   totalVorabpauschale: number
   vorabpauschaleDetails: VorabpauschaleDetailsType | undefined
@@ -1837,6 +1847,7 @@ function buildFinalYearResult(params: BuildFinalYearResultParams): WithdrawalRes
     einkommensteuer: params.taxResults.einkommensteuer,
     genutzterGrundfreibetrag: params.taxResults.genutzterGrundfreibetrag,
     taxableIncome: params.taxResults.taxableIncome,
+    altersentlastungsbetrag: params.taxResults.altersentlastungsbetrag,
     guenstigerPruefungResultRealizedGains: params.taxResults.guenstigerPruefungResultRealizedGains,
     strategy: params.strategy,
     dynamischeAnpassung: params.withdrawalData.dynamischeAnpassung,
@@ -1935,6 +1946,7 @@ function getOrchestratedTaxResults(
     healthCareInsuranceData: withdrawalData.healthCareInsuranceData,
     healthCareInsuranceConfig: params.yearParams.healthCareInsuranceConfig,
     progressionsvorbehaltConfig: params.yearParams.progressionsvorbehaltConfig,
+    birthYear: params.yearParams.birthYear,
   })
 }
 
@@ -2033,6 +2045,7 @@ type BuildYearlyResultParams = {
   einkommensteuer: number
   genutzterGrundfreibetrag: number
   taxableIncome: number
+  altersentlastungsbetrag?: number
   guenstigerPruefungResultRealizedGains: GuenstigerPruefungResultType | undefined | null
   strategy: WithdrawalStrategy
   dynamischeAnpassung: number
@@ -2070,12 +2083,26 @@ function buildBaseResultFields(params: BuildYearlyResultParams) {
 /**
  * Build conditional tax fields
  */
+function getAltersentlastungsbetragField(
+  enableGrundfreibetrag: boolean | undefined,
+  altersentlastungsbetrag: number | undefined,
+): number | undefined {
+  if (!enableGrundfreibetrag || !altersentlastungsbetrag || altersentlastungsbetrag <= 0) {
+    return undefined
+  }
+  return altersentlastungsbetrag
+}
+
 function buildConditionalTaxFields(params: BuildYearlyResultParams) {
   return {
     inflationAnpassung: params.inflationConfig?.inflationRate ? params.inflationAnpassung : undefined,
     einkommensteuer: params.enableGrundfreibetrag ? params.einkommensteuer : undefined,
     genutzterGrundfreibetrag: params.enableGrundfreibetrag ? params.genutzterGrundfreibetrag : undefined,
     taxableIncome: params.enableGrundfreibetrag ? params.taxableIncome : undefined,
+    altersentlastungsbetrag: getAltersentlastungsbetragField(
+      params.enableGrundfreibetrag,
+      params.altersentlastungsbetrag,
+    ),
   }
 }
 
@@ -2176,6 +2203,31 @@ function applyPortfolioGrowthAndVorabTax(
 /**
  * Helper function: Calculate total taxable income from all sources
  */
+function calculateAltersentlastungsbetragForOtherIncome(
+  otherIncomeData: OtherIncomeResult,
+  year: number,
+  birthYear: number | undefined,
+): number {
+  if (birthYear === undefined || !otherIncomeData[year]?.sources) {
+    return 0
+  }
+
+  const eligibleIncome = otherIncomeData[year].sources
+    .filter(
+      (source: OtherIncomeYearResult) =>
+        source.source.amountType === 'gross' &&
+        (source.grossAnnualAmount || 0) > 0 &&
+        isAltersentlastungsbetragEligibleIncomeType(source.source.type),
+    )
+    .reduce((sum: number, source: OtherIncomeYearResult) => sum + (source.grossAnnualAmount || 0), 0)
+
+  if (eligibleIncome <= 0) {
+    return 0
+  }
+
+  return calculateAltersentlastungsbetrag(eligibleIncome, birthYear, year).deduction
+}
+
 function calculateTotalTaxableIncome(params: {
   entnahme: number
   year: number
@@ -2183,9 +2235,17 @@ function calculateTotalTaxableIncome(params: {
   otherIncomeData: OtherIncomeResult
   healthCareInsuranceData: HealthCareInsuranceYearResult | undefined
   healthCareInsuranceConfig: HealthCareInsuranceConfig | undefined
-}): number {
-  const { entnahme, year, statutoryPensionData, otherIncomeData, healthCareInsuranceData, healthCareInsuranceConfig } =
-    params
+  birthYear?: number
+}): { totalTaxableIncome: number; altersentlastungsbetrag: number } {
+  const {
+    entnahme,
+    year,
+    statutoryPensionData,
+    otherIncomeData,
+    healthCareInsuranceData,
+    healthCareInsuranceConfig,
+    birthYear,
+  } = params
 
   let totalTaxableIncome = entnahme
 
@@ -2203,12 +2263,16 @@ function calculateTotalTaxableIncome(params: {
     totalTaxableIncome += otherIncomeGrossTotal
   }
 
+  // Deduct Altersentlastungsbetrag (§ 24a EStG) on eligible non-pension income
+  const altersentlastungsbetrag = calculateAltersentlastungsbetragForOtherIncome(otherIncomeData, year, birthYear)
+  totalTaxableIncome -= altersentlastungsbetrag
+
   // Deduct health care insurance contributions (tax-deductible in Germany)
   if (healthCareInsuranceData && healthCareInsuranceConfig?.enabled) {
     totalTaxableIncome -= healthCareInsuranceData.totalAnnual
   }
 
-  return totalTaxableIncome
+  return { totalTaxableIncome, altersentlastungsbetrag }
 }
 
 /**
@@ -2230,6 +2294,7 @@ interface YearIncomeTaxParams {
   kirchensteuerAktiv: boolean
   kirchensteuersatz: number
   progressionsvorbehaltConfig?: ProgressionsvorbehaltConfig
+  birthYear?: number
 }
 
 /**
@@ -2239,6 +2304,7 @@ interface YearIncomeTaxResult {
   einkommensteuer: number
   genutzterGrundfreibetrag: number
   taxableIncome: number
+  altersentlastungsbetrag: number
 }
 
 function calculateYearIncomeTax(params: YearIncomeTaxParams): YearIncomeTaxResult {
@@ -2255,23 +2321,28 @@ function calculateYearIncomeTax(params: YearIncomeTaxParams): YearIncomeTaxResul
     kirchensteuerAktiv,
     kirchensteuersatz,
     progressionsvorbehaltConfig,
+    birthYear,
   } = params
 
   let einkommensteuer = 0
   let genutzterGrundfreibetrag = 0
   let taxableIncome = 0
+  let altersentlastungsbetrag = 0
 
   if (enableGrundfreibetrag) {
     const yearlyGrundfreibetrag = getGrundfreibetragForYear(year)
 
-    const totalTaxableIncome = calculateTotalTaxableIncome({
+    const taxableResult = calculateTotalTaxableIncome({
       entnahme,
       year,
       statutoryPensionData,
       otherIncomeData,
       healthCareInsuranceData,
       healthCareInsuranceConfig,
+      birthYear,
     })
+    const totalTaxableIncome = taxableResult.totalTaxableIncome
+    altersentlastungsbetrag = taxableResult.altersentlastungsbetrag
 
     // Get progression-relevant income for this year (e.g., foreign income)
     const progressionRelevantIncome = progressionsvorbehaltConfig
@@ -2295,7 +2366,7 @@ function calculateYearIncomeTax(params: YearIncomeTaxParams): YearIncomeTaxResul
     taxableIncome = Math.max(0, totalTaxableIncome - yearlyGrundfreibetrag)
   }
 
-  return { einkommensteuer, genutzterGrundfreibetrag, taxableIncome }
+  return { einkommensteuer, genutzterGrundfreibetrag, taxableIncome, altersentlastungsbetrag }
 }
 
 /**
@@ -2545,6 +2616,7 @@ export type WithdrawalResultElement = {
   einkommensteuer?: number
   genutzterGrundfreibetrag?: number
   taxableIncome?: number // Actual taxable income after applying Grundfreibetrag
+  altersentlastungsbetrag?: number // Altersentlastungsbetrag (§ 24a EStG) deduction applied
   // Günstigerprüfung information for realized gains
   guenstigerPruefungResultRealizedGains?: {
     abgeltungssteuerAmount: number
@@ -2745,7 +2817,7 @@ function initializeWithdrawalData(params: CalculateWithdrawalParams) {
   const allYears = determineYearsForGrowthRates(startYear, endYear, strategy, bucketConfig)
   const yearlyGrowthRates = generateYearlyGrowthRates(allYears, returnConfig)
   const statutoryPensionData = initializeStatutoryPensionData(statutoryPensionConfig, startYear, endYear)
-  const otherIncomeData = initializeOtherIncomeData(otherIncomeConfig, startYear, endYear)
+  const otherIncomeData = initializeOtherIncomeData(otherIncomeConfig, startYear, endYear, params.birthYear)
   const initialStartingCapital = calculateInitialStartingCapital(elements, startYear)
   const mutableLayers = initializeMutableLayers(elements, startYear)
 

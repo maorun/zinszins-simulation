@@ -226,6 +226,7 @@ Umfassende Planung der Entnahmephase mit deutschen Steuerbesonderheiten:
 - **Günstigerprüfung** - Automatischer Vergleich Abgeltungsteuer vs. persönlicher Steuersatz
 - **Werbungskosten** - Berücksichtigung für Kapitalerträge
 - **Grundfreibetrag** - Steuerfreies Existenzminimum
+- **Altersentlastungsbetrag (§ 24a EStG)** - Automatischer Steuerabzug ab dem Kalenderjahr nach Vollendung des 64. Lebensjahres auf positive Nicht-Renteneinkünfte (z. B. Mieteinnahmen, Gewerbe/Nebentätigkeit) nach der gesetzlichen Tabelle inkl. Wachstumschancengesetz (z. B. Kohortenjahr 2025: 13,2 % max. 627 €, Kohortenjahr 2026: 12,8 % max. 608 €, danach bis 2058 um 0,4 Prozentpunkte bzw. 19 € pro Jahr sinkend; festgeschrieben für alle Folgejahre, keine Anwendung auf Renteneinkünfte)
 
 #### Geteilte Entsparphasen
 

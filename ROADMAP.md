@@ -34,15 +34,6 @@ Rules for this file:
 - **Goal:** Deduct 102 € once per person and year from the taxable pension income.
 - **Acceptance test:** A test checks that the taxable part of a statutory pension decreases by 102 €. A test checks that two pensions of one person get the deduction only one time.
 
-### Altersentlastungsbetrag
-
-- **Rank:** Feature model. Total 25/40 (use 5, tax 8, harmony 6, safety 6). Effort M. Estimate.
-- **Area:** feature, tax, withdrawal.
-- **Code:** new file `src/domain/altersentlastungsbetrag.ts`, `src/domain/other-income.ts`, `src/domain/withdrawal.ts`.
-- **Problem:** The app does not use the Altersentlastungsbetrag (§ 24a EStG). A person who is 64 or older gets a tax deduction on income other than pensions, for example rent or part-time work.
-- **Goal:** Calculate the percentage and the maximum amount from the year after the 64th birthday, with the table of § 24a EStG. Keep the values of the first year for all later years.
-- **Acceptance test:** A test checks the deduction for a person who becomes 64 in 2025. A test checks that pension income does not get the deduction.
-
 ### Central table of tax values per year
 
 - **Rank:** Maintenance model. Total 24/40 (reach 7, safety 8, speed 4, unblocks 5). Effort M. Estimate.
