@@ -2,7 +2,30 @@ import { convertSparplanToElements } from '@domain/sparplan-utils'
 import { convertLegacyToCoupleConfig, type CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
 import { defaultEmergencyFundConfig } from '@domain/emergency-fund'
 import { getDefaultAlimonyConfig } from '@domain/alimony'
+import { OFFICIAL_BASISZINSEN } from '@domain/basiszins-table'
+import type { BasiszinsConfiguration } from '@domain/types/basiszins'
 import type { ExtendedSavedConfiguration, DefaultConfiguration, ConfigurationSetters } from './config-types'
+
+/**
+ * Migrate saved Basiszins configuration entries with source 'fallback' to the official BMF values.
+ * Entries with source 'manual' or 'api', or years without an official value, are preserved unchanged.
+ */
+export function migrateBasiszinsConfiguration(config: BasiszinsConfiguration): BasiszinsConfiguration {
+  const migrated: BasiszinsConfiguration = {}
+  for (const [yearKey, entry] of Object.entries(config)) {
+    const year = Number(yearKey)
+    const officialRate = OFFICIAL_BASISZINSEN[year]
+    if (entry?.source === 'fallback' && officialRate !== undefined) {
+      migrated[year] = {
+        ...entry,
+        rate: officialRate,
+      }
+    } else {
+      migrated[year] = entry
+    }
+  }
+  return migrated
+}
 
 /**
  * Load basic financial configuration (rendite, steuerlast, etc.)
@@ -19,7 +42,11 @@ export function loadBasicConfig(
   setters.setSteuerlast(savedConfig.steuerlast)
   setters.setTeilfreistellungsquote(savedConfig.teilfreistellungsquote)
   setters.setFreibetragPerYear(savedConfig.freibetragPerYear)
-  setters.setBasiszinsConfiguration(savedConfig.basiszinsConfiguration || defaultConfig.basiszinsConfiguration)
+  setters.setBasiszinsConfiguration(
+    savedConfig.basiszinsConfiguration
+      ? migrateBasiszinsConfiguration(savedConfig.basiszinsConfiguration)
+      : defaultConfig.basiszinsConfiguration,
+  )
 }
 
 /**
