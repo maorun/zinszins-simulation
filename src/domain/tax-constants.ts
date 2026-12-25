@@ -57,3 +57,12 @@ export const PRIVATE_SALE_CONSTANTS = {
   /** Last tax year with the old Freigrenze */
   LAST_YEAR_OLD_FREIGRENZE: 2023,
 } as const
+
+/**
+ * Werbungskosten-Pauschbetrag for pension income (§ 9a Satz 1 Nr. 3 EStG).
+ *
+ * Granted once per person and calendar year across all taxable pension payments
+ * (e.g. statutory pension, EM-Rente, Betriebsrente), capped at the taxable pension amount.
+ */
+export const PENSION_WERBUNGSKOSTEN_PAUSCHBETRAG = 102
+

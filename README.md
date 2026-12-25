@@ -224,7 +224,7 @@ Umfassende Planung der Entnahmephase mit deutschen Steuerbesonderheiten:
 
 - **Alterseinkünftegesetz** - Korrekte Besteuerung von Renten
 - **Günstigerprüfung** - Automatischer Vergleich Abgeltungsteuer vs. persönlicher Steuersatz
-- **Werbungskosten** - Berücksichtigung für Kapitalerträge
+- **Werbungskosten** - Berücksichtigung für Kapitalerträge sowie Werbungskosten-Pauschbetrag für Renten (102 € einmalig pro Person und Jahr nach § 9a Satz 1 Nr. 3 EStG für gesetzliche Rente, EM-Rente und Betriebsrente, gedeckelt auf den steuerpflichtigen Rentenanteil)
 - **Grundfreibetrag** - Steuerfreies Existenzminimum
 
 #### Geteilte Entsparphasen

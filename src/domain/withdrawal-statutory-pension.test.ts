@@ -77,17 +77,17 @@ describe('withdrawal-statutory-pension integration', () => {
     // Check 2041 statutory pension data
     const pension2041 = result[2041].statutoryPension!
     expect(pension2041.grossAnnualAmount).toBe(18000) // 1500 * 12
-    expect(pension2041.taxableAmount).toBe(14400) // 18000 * 0.8
+    expect(pension2041.taxableAmount).toBe(14298) // 18000 * 0.8 - 102 Werbungskosten-Pauschbetrag
 
     // Income tax is now calculated centrally, not per income source
     expect(pension2041.incomeTax).toBe(0)
     expect(pension2041.netAnnualAmount).toBe(18000) // Gross amount, tax calculated centrally
 
     // Check that total income tax is calculated centrally (in einkommensteuer field)
-    // Total taxable income: withdrawal (~4000) + pension taxable (14400) = ~18400
-    // Total taxable after Grundfreibetrag: 18400 - 12000 = 6400
-    // Total income tax: 6400 * 0.25 = 1600
-    expect(result[2041].einkommensteuer).toBe(1600)
+    // Total taxable income: withdrawal (~4000) + pension taxable (14298) = ~18298
+    // Total taxable after Grundfreibetrag: 18298 - 12000 = 6298
+    // Total income tax: 6298 * 0.25 = 1574.5
+    expect(result[2041].einkommensteuer).toBe(1574.5)
   })
 
   it('should apply annual increases to statutory pension', () => {
@@ -123,7 +123,7 @@ describe('withdrawal-statutory-pension integration', () => {
       enabled: true,
       startYear: 2041,
       monthlyAmount: 1500, // €18000/year gross
-      taxablePercentage: 80, // €14400/year taxable
+      taxablePercentage: 80, // €14400/year before 102€ Werbungskosten-Pauschbetrag
     }
 
     const { result } = calculateWithdrawal({
@@ -143,18 +143,18 @@ describe('withdrawal-statutory-pension integration', () => {
     expect(result[2043].statutoryPension!.incomeTax).toBe(0)
 
     // Check centralized income tax calculation
-    // 2041: Total taxable = withdrawal (~4000) + pension taxable (14400) = ~18400
-    // After Grundfreibetrag: 18400 - 10000 = 8400, tax = 8400 * 0.25 = 2100
-    expect(result[2041].einkommensteuer).toBe(2100)
+    // 2041: Total taxable = withdrawal (~4000) + pension taxable (14298) = ~18298
+    // After Grundfreibetrag: 18298 - 10000 = 8298, tax = 8298 * 0.25 = 2074.5
+    expect(result[2041].einkommensteuer).toBe(2074.5)
 
-    // 2042: Total taxable = withdrawal (~4200) + pension taxable (14544) = ~18744
-    // After Grundfreibetrag: 18744 - 12000 = 6744, tax = 6744 * 0.25 = 1686
+    // 2042: Total taxable = withdrawal (~4200) + pension taxable (14442) = ~18642
+    // After Grundfreibetrag: 18642 - 12000 = 6642, tax = 6642 * 0.25 = 1660.5
     // (Actual value is slightly different due to portfolio growth)
-    expect(result[2042].einkommensteuer).toBeCloseTo(1636, 0)
+    expect(result[2042].einkommensteuer).toBeCloseTo(1610.5, 0)
 
-    // 2043: gross 18361.80, fixed Rentenfreibetrag 3636, taxable 14725.80
-    // Total taxable = withdrawal (~4410) + pension taxable (14725.80) - Grundfreibetrag (15000)
-    expect(result[2043].einkommensteuer).toBeCloseTo(931.45, 1)
+    // 2043: gross 18361.80, fixed Rentenfreibetrag 3636, taxable 14725.80 - 102 = 14623.80
+    // Total taxable = withdrawal (~4410) + pension taxable (14623.80) - Grundfreibetrag (15000)
+    expect(result[2043].einkommensteuer).toBeCloseTo(905.95, 1)
   })
 
   it('should not include pension data before start year', () => {

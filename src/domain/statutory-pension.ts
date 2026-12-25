@@ -2,6 +2,8 @@
  * Types and utilities for German statutory pension (Gesetzliche Rente) integration
  */
 
+import { PENSION_WERBUNGSKOSTEN_PAUSCHBETRAG } from './tax-constants'
+
 /**
  * Configuration for German statutory pension
  * Based on typical data available from tax returns (Steuerbescheid)
@@ -85,6 +87,8 @@ export interface StatutoryPensionYearResult {
   taxableAmount: number
   /** Fixed tax-free pension allowance (Rentenfreibetrag) in EUR */
   rentenfreibetrag: number
+  /** Deducted Werbungskosten-Pauschbetrag (§ 9a Nr. 3 EStG) in EUR */
+  werbungskostenPauschbetrag: number
   /** Income tax on pension (if any) */
   incomeTax: number
   /** Net annual pension after taxes */
@@ -182,6 +186,46 @@ export function calculateRentenfreibetrag(
 }
 
 /**
+ * Apply the annual Werbungskosten-Pauschbetrag (§ 9a Satz 1 Nr. 3 EStG, 102 EUR)
+ * once per person and year across one or more taxable pension amounts.
+ *
+ * Each pension's deduction is capped at its own taxable amount, and the remaining
+ * Pauschbetrag is carried forward to subsequent pensions of the same person.
+ * Total taxable pension income never becomes negative.
+ *
+ * @param rawTaxableAmounts - Taxable pension amounts (before Werbungskosten-Pauschbetrag) for one person in one year
+ * @param werbungskostenPauschbetrag - Annual lump-sum deduction (default: 102 EUR)
+ * @returns Adjusted taxable amounts per pension, total taxable amount, and total deducted amount
+ */
+export function applyPensionWerbungskostenPauschbetrag(
+  rawTaxableAmounts: number[],
+  werbungskostenPauschbetrag = PENSION_WERBUNGSKOSTEN_PAUSCHBETRAG,
+): {
+  taxableAmounts: number[]
+  totalTaxableAmount: number
+  deductedAmount: number
+} {
+  let remaining = Math.max(0, werbungskostenPauschbetrag)
+  let totalDeducted = 0
+
+  const taxableAmounts = rawTaxableAmounts.map(raw => {
+    const safeRaw = Math.max(0, raw)
+    const deducted = Math.min(safeRaw, remaining)
+    remaining -= deducted
+    totalDeducted += deducted
+    return safeRaw - deducted
+  })
+
+  const totalTaxableAmount = taxableAmounts.reduce((sum, val) => sum + val, 0)
+
+  return {
+    taxableAmounts,
+    totalTaxableAmount,
+    deductedAmount: totalDeducted,
+  }
+}
+
+/**
  * Calculate statutory pension for a given year
  */
 export function calculateStatutoryPensionForYear(
@@ -189,6 +233,7 @@ export function calculateStatutoryPensionForYear(
   year: number,
   incomeTaxRate = 0.0, // Income tax rate for pension taxation
   grundfreibetragAmount = 0, // Basic tax allowance
+  werbungskostenPauschbetrag = PENSION_WERBUNGSKOSTEN_PAUSCHBETRAG, // § 9a Nr. 3 EStG (102 EUR/year)
 ): StatutoryPensionYearResult {
   if (!config.enabled || year < config.startYear) {
     return {
@@ -196,6 +241,7 @@ export function calculateStatutoryPensionForYear(
       grossMonthlyAmount: 0,
       taxableAmount: 0,
       rentenfreibetrag: 0,
+      werbungskostenPauschbetrag: 0,
       incomeTax: 0,
       netAnnualAmount: 0,
       adjustmentFactor: 1,
@@ -224,7 +270,9 @@ export function calculateStatutoryPensionForYear(
           effectiveTaxablePercentage,
         )
 
-  const taxableAmount = Math.max(0, grossAnnualAmount - rentenfreibetrag)
+  const rawTaxableAmount = Math.max(0, grossAnnualAmount - rentenfreibetrag)
+  const appliedWerbungskosten = Math.min(rawTaxableAmount, Math.max(0, werbungskostenPauschbetrag))
+  const taxableAmount = Math.max(0, rawTaxableAmount - appliedWerbungskosten)
 
   // Calculate income tax (only on amount above Grundfreibetrag)
   const taxableAmountAboveAllowance = Math.max(0, taxableAmount - grundfreibetragAmount)
@@ -238,6 +286,7 @@ export function calculateStatutoryPensionForYear(
     grossMonthlyAmount,
     taxableAmount,
     rentenfreibetrag,
+    werbungskostenPauschbetrag: appliedWerbungskosten,
     incomeTax,
     netAnnualAmount,
     adjustmentFactor,
@@ -253,12 +302,19 @@ export function calculateStatutoryPension(
   endYear: number,
   incomeTaxRate = 0.0,
   grundfreibetragPerYear?: { [year: number]: number },
+  werbungskostenPauschbetrag = PENSION_WERBUNGSKOSTEN_PAUSCHBETRAG,
 ): StatutoryPensionResult {
   const result: StatutoryPensionResult = {}
 
   for (let year = startYear; year <= endYear; year++) {
     const grundfreibetrag = grundfreibetragPerYear?.[year] || 0
-    result[year] = calculateStatutoryPensionForYear(config, year, incomeTaxRate, grundfreibetrag)
+    result[year] = calculateStatutoryPensionForYear(
+      config,
+      year,
+      incomeTaxRate,
+      grundfreibetrag,
+      werbungskostenPauschbetrag,
+    )
   }
 
   return result

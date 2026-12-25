@@ -15,6 +15,7 @@
 
 import { CURRENT_PENSION_VALUE_WEST, CURRENT_PENSION_VALUE_EAST } from './pension-points'
 import { calculateBesteuerungsanteil, calculateRentenfreibetrag } from './statutory-pension'
+import { PENSION_WERBUNGSKOSTEN_PAUSCHBETRAG } from './tax-constants'
 
 /**
  * Type of EM-Rente
@@ -98,6 +99,9 @@ export interface EMRenteYearResult {
 
   /** Fixed tax-free pension allowance (Rentenfreibetrag) in EUR */
   rentenfreibetrag: number
+
+  /** Deducted Werbungskosten-Pauschbetrag (§ 9a Nr. 3 EStG) in EUR */
+  werbungskostenPauschbetrag: number
 
   /** Income tax on pension (if any) */
   incomeTax: number
@@ -347,17 +351,32 @@ function calculateTaxation(
   isStartYear: boolean,
   taxablePercentage: number,
   grundfreibetragAmount: number,
-  incomeTaxRate: number
-): { taxableAmount: number; rentenfreibetrag: number; incomeTax: number; netAnnualPension: number } {
+  incomeTaxRate: number,
+  werbungskostenPauschbetrag = PENSION_WERBUNGSKOSTEN_PAUSCHBETRAG
+): {
+  taxableAmount: number
+  rentenfreibetrag: number
+  werbungskostenPauschbetrag: number
+  incomeTax: number
+  netAnnualPension: number
+} {
   const rentenfreibetrag = isStartYear
     ? calculateRentenfreibetrag(grossAnnualPension, taxablePercentage)
     : calculateRentenfreibetrag(grossAnnualAtYearAfterStart, taxablePercentage)
-  const taxableAmount = Math.max(0, grossAnnualPension - rentenfreibetrag)
+  const rawTaxableAmount = Math.max(0, grossAnnualPension - rentenfreibetrag)
+  const appliedWerbungskosten = Math.min(rawTaxableAmount, Math.max(0, werbungskostenPauschbetrag))
+  const taxableAmount = Math.max(0, rawTaxableAmount - appliedWerbungskosten)
   const taxableAmountAboveAllowance = Math.max(0, taxableAmount - grundfreibetragAmount)
   const incomeTax = taxableAmountAboveAllowance * (incomeTaxRate / 100)
   const netAnnualPension = grossAnnualPension - incomeTax
 
-  return { taxableAmount, rentenfreibetrag, incomeTax, netAnnualPension }
+  return {
+    taxableAmount,
+    rentenfreibetrag,
+    werbungskostenPauschbetrag: appliedWerbungskosten,
+    incomeTax,
+    netAnnualPension,
+  }
 }
 
 function calculateGrossAnnualAtYearAfterStart(
@@ -420,7 +439,8 @@ export function calculateEMRenteForYear(
   config: EMRenteConfig,
   year: number,
   incomeTaxRate = 0.0,
-  grundfreibetragAmount = 0
+  grundfreibetragAmount = 0,
+  werbungskostenPauschbetrag = PENSION_WERBUNGSKOSTEN_PAUSCHBETRAG
 ): EMRenteYearResult {
   if (!config.enabled || year < config.disabilityStartYear) {
     return createEmptyYearResult()
@@ -430,13 +450,20 @@ export function calculateEMRenteForYear(
   const adjustmentFactor = Math.pow(1 + config.annualIncreaseRate / 100, year - config.disabilityStartYear)
   const gross = calculateEMRenteGrossDetails(config, ageAtDisability, adjustmentFactor)
 
-  const { taxableAmount, rentenfreibetrag, incomeTax, netAnnualPension } = calculateTaxation(
+  const {
+    taxableAmount,
+    rentenfreibetrag,
+    werbungskostenPauschbetrag: appliedWerbungskosten,
+    incomeTax,
+    netAnnualPension,
+  } = calculateTaxation(
     gross.grossAnnualPension,
     gross.grossAnnualAtYearAfterStart,
     year === config.disabilityStartYear,
     config.taxablePercentage,
     grundfreibetragAmount,
-    incomeTaxRate
+    incomeTaxRate,
+    werbungskostenPauschbetrag
   )
 
   return {
@@ -449,6 +476,7 @@ export function calculateEMRenteForYear(
     grossAnnualPension: gross.grossAnnualPension,
     taxableAmount,
     rentenfreibetrag,
+    werbungskostenPauschbetrag: appliedWerbungskosten,
     incomeTax,
     netAnnualPension,
     adjustmentFactor,
@@ -472,6 +500,7 @@ function createEmptyYearResult(): EMRenteYearResult {
     grossAnnualPension: 0,
     taxableAmount: 0,
     rentenfreibetrag: 0,
+    werbungskostenPauschbetrag: 0,
     incomeTax: 0,
     netAnnualPension: 0,
     adjustmentFactor: 1,
@@ -489,13 +518,14 @@ export function calculateEMRente(
   startYear: number,
   endYear: number,
   incomeTaxRate = 0.0,
-  grundfreibetragPerYear?: { [year: number]: number }
+  grundfreibetragPerYear?: { [year: number]: number },
+  werbungskostenPauschbetrag = PENSION_WERBUNGSKOSTEN_PAUSCHBETRAG
 ): EMRenteResult {
   const result: EMRenteResult = {}
 
   for (let year = startYear; year <= endYear; year++) {
     const grundfreibetrag = grundfreibetragPerYear?.[year] || 0
-    result[year] = calculateEMRenteForYear(config, year, incomeTaxRate, grundfreibetrag)
+    result[year] = calculateEMRenteForYear(config, year, incomeTaxRate, grundfreibetrag, werbungskostenPauschbetrag)
   }
 
   return result

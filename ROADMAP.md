@@ -25,15 +25,6 @@ Rules for this file:
 
 ## Priority 3
 
-### Werbungskosten-Pauschbetrag for pensions
-
-- **Rank:** Feature model. Total 25/40 (use 4, tax 7, harmony 6, safety 8). Effort S. Estimate.
-- **Area:** feature, tax, pension.
-- **Code:** `src/domain/statutory-pension.ts`, `src/domain/betriebsrente.ts`, `src/domain/em-rente.ts`.
-- **Problem:** The pension tax calculation does not deduct the Werbungskosten-Pauschbetrag of 102 € (§ 9a Nr. 3 EStG).
-- **Goal:** Deduct 102 € once per person and year from the taxable pension income.
-- **Acceptance test:** A test checks that the taxable part of a statutory pension decreases by 102 €. A test checks that two pensions of one person get the deduction only one time.
-
 ### Altersentlastungsbetrag
 
 - **Rank:** Feature model. Total 25/40 (use 5, tax 8, harmony 6, safety 6). Effort M. Estimate.
