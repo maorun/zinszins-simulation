@@ -43,15 +43,6 @@ Rules for this file:
 - **Goal:** Keep all tax values per year in one module. Each module gets the values from this module.
 - **Acceptance test:** A test checks that no file in `src/domain/` other than `tax-years.ts` contains the literals 10908 or 11604. The test count of `npm test` does not decrease.
 
-### Health insurance contributions on capital income
-
-- **Rank:** Feature model. Total 24/40 (use 6, tax 6, harmony 6, safety 6). Effort M. Estimate.
-- **Area:** feature, insurance, withdrawal.
-- **Code:** `src/domain/health-care-insurance.ts`, `src/features/insurance/health-insurance/`.
-- **Problem:** The app does not calculate contributions on capital income. A voluntary member of the statutory health insurance pays contributions on interest, dividends and realized gains. A member of the KVdR does not pay them.
-- **Goal:** Add the status "freiwillig versichert". Add the capital income of each year to the contribution base, up to the Beitragsbemessungsgrenze.
-- **Acceptance test:** A test checks the contribution of a voluntary member with 10,000 € capital income. A test checks that a KVdR member pays no contribution on the same income.
-
 ### Architecture step 13: Migrate useSimulation callers to selector hooks
 
 - **Rank:** Maintenance model. Total 23/40 (reach 8, safety 4, speed 5, unblocks 6). Effort L. Estimate.

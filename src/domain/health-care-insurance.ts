@@ -70,6 +70,13 @@ export interface CoupleHealthInsuranceConfig {
 }
 
 /**
+ * Membership status for German statutory health insurance (GKV)
+ * - 'kvdr': Krankenversicherung der Rentner / pflichtversichert (no contributions on capital income)
+ * - 'freiwillig': Freiwillig versichert / voluntary member (contributions on capital income up to Beitragsbemessungsgrenze)
+ */
+export type StatutoryHealthInsuranceStatus = 'kvdr' | 'freiwillig'
+
+/**
  * Configuration for German health and care insurance contributions
  */
 export interface HealthCareInsuranceConfig {
@@ -81,6 +88,9 @@ export interface HealthCareInsuranceConfig {
 
   /** Insurance type: 'statutory' for gesetzliche KV or 'private' for private KV */
   insuranceType: 'statutory' | 'private'
+
+  /** For statutory insurance: Membership status ('kvdr' or 'freiwillig', default: 'kvdr') */
+  statutoryStatus?: StatutoryHealthInsuranceStatus
 
   /** For statutory insurance: Whether to include employer contributions in withdrawal phase (default: true) */
   includeEmployerContribution: boolean
@@ -188,6 +198,12 @@ export interface HealthCareInsuranceYearResult {
 
   /** Whether fixed amounts were used instead of percentage calculation */
   usedFixedAmounts?: boolean
+
+  /** For statutory insurance: membership status used for calculation */
+  statutoryStatus?: StatutoryHealthInsuranceStatus
+
+  /** For statutory insurance: capital income included in the contribution base */
+  capitalIncomeIncluded?: number
 }
 
 /**
@@ -316,10 +332,13 @@ function calculateStatutoryBaseIncome(
   config: HealthCareInsuranceConfig,
   withdrawalAmount: number,
   pensionAmount: number,
-): number {
-  const totalIncome = withdrawalAmount + pensionAmount
+  capitalIncome = 0,
+): { baseIncome: number; capitalIncomeIncluded: number } {
+  const capitalIncomeIncluded = config.statutoryStatus === 'freiwillig' ? Math.max(0, capitalIncome) : 0
+  const totalIncome = withdrawalAmount + pensionAmount + capitalIncomeIncluded
   const maxIncomeBase = config.healthInsuranceIncomeThreshold || config.statutoryMaximumIncomeBase
-  return Math.max(config.statutoryMinimumIncomeBase, Math.min(totalIncome, maxIncomeBase))
+  const baseIncome = Math.max(config.statutoryMinimumIncomeBase, Math.min(totalIncome, maxIncomeBase))
+  return { baseIncome, capitalIncomeIncluded }
 }
 
 /**
@@ -377,8 +396,14 @@ function calculateStatutoryInsuranceResult(
   pensionAmount: number,
   currentAge: number,
   isRetirementPhase: boolean,
+  capitalIncome = 0,
 ): HealthCareInsuranceYearResult {
-  const baseIncome = calculateStatutoryBaseIncome(config, withdrawalAmount, pensionAmount)
+  const { baseIncome, capitalIncomeIncluded } = calculateStatutoryBaseIncome(
+    config,
+    withdrawalAmount,
+    pensionAmount,
+    capitalIncome,
+  )
   const { healthRate, careRate: initialCareRate } = calculateStatutoryRates(config, isRetirementPhase)
   const { careRate, applied } = applyAdditionalCareInsurance(config, currentAge, initialCareRate)
 
@@ -400,6 +425,8 @@ function calculateStatutoryInsuranceResult(
     includesEmployerContribution: !isRetirementPhase || config.includeEmployerContribution,
     appliedAdditionalCareInsurance: applied,
     usedFixedAmounts: false,
+    statutoryStatus: config.statutoryStatus || 'kvdr',
+    capitalIncomeIncluded,
   }
 }
 
@@ -475,6 +502,10 @@ function calculatePrivateInsuranceResult(
   }
 }
 
+function shouldUseFixedAmounts(config: HealthCareInsuranceConfig): boolean {
+  return Boolean(config.useFixedAmounts && config.fixedHealthInsuranceMonthly && config.fixedCareInsuranceMonthly)
+}
+
 /**
  * Calculate health and care insurance contributions for a given year
  */
@@ -484,6 +515,7 @@ export function calculateHealthCareInsuranceForYear(
   withdrawalAmount: number,
   pensionAmount = 0,
   currentAge = 30,
+  capitalIncome = 0,
 ): HealthCareInsuranceYearResult {
   if (!config.enabled) {
     return calculateDisabledInsuranceResult(config, year)
@@ -491,12 +523,19 @@ export function calculateHealthCareInsuranceForYear(
 
   const isRetirementPhase = year >= config.retirementStartYear
 
-  if (config.useFixedAmounts && config.fixedHealthInsuranceMonthly && config.fixedCareInsuranceMonthly) {
+  if (shouldUseFixedAmounts(config)) {
     return calculateFixedAmountsResult(config, isRetirementPhase)
   }
 
   if (config.insuranceType === 'statutory') {
-    return calculateStatutoryInsuranceResult(config, withdrawalAmount, pensionAmount, currentAge, isRetirementPhase)
+    return calculateStatutoryInsuranceResult(
+      config,
+      withdrawalAmount,
+      pensionAmount,
+      currentAge,
+      isRetirementPhase,
+      capitalIncome,
+    )
   }
 
   return calculatePrivateInsuranceResult(config, year, withdrawalAmount, pensionAmount, currentAge, isRetirementPhase)
@@ -512,6 +551,7 @@ export function calculateHealthCareInsurance(
   withdrawalAmounts: { [year: number]: number },
   pensionAmounts: { [year: number]: number } = {},
   birthYear?: number,
+  capitalIncomes: { [year: number]: number } = {},
 ): HealthCareInsuranceResult {
   const result: HealthCareInsuranceResult = {}
 
@@ -519,8 +559,16 @@ export function calculateHealthCareInsurance(
     const withdrawalAmount = withdrawalAmounts[year] || 0
     const pensionAmount = pensionAmounts[year] || 0
     const currentAge = birthYear ? year - birthYear : 30
+    const capitalIncome = capitalIncomes[year] || 0
 
-    result[year] = calculateHealthCareInsuranceForYear(config, year, withdrawalAmount, pensionAmount, currentAge)
+    result[year] = calculateHealthCareInsuranceForYear(
+      config,
+      year,
+      withdrawalAmount,
+      pensionAmount,
+      currentAge,
+      capitalIncome,
+    )
   }
 
   return result
@@ -536,6 +584,7 @@ function calculatePersonHealthInsurance(
   otherIncome: number,
   currentAge: number,
   additionalCareInsuranceForChildless: boolean,
+  capitalIncome = 0,
 ): HealthCareInsuranceYearResult {
   // Create individual config for this person
   const personConfig: HealthCareInsuranceConfig = {
@@ -544,7 +593,7 @@ function calculatePersonHealthInsurance(
   }
 
   const totalIncome = allocatedIncome + otherIncome
-  return calculateHealthCareInsuranceForYear(personConfig, year, totalIncome, 0, currentAge)
+  return calculateHealthCareInsuranceForYear(personConfig, year, totalIncome, 0, currentAge, capitalIncome)
 }
 
 /**
@@ -814,6 +863,7 @@ function calculateIndividualResults(
   coupleConfig: CoupleHealthInsuranceConfig,
   person1Age: number,
   person2Age: number,
+  capitalIncome = 0,
 ) {
   const person1IndividualResult = calculatePersonHealthInsurance(
     config,
@@ -822,6 +872,7 @@ function calculateIndividualResults(
     coupleConfig.person1.otherIncomeAnnual,
     person1Age,
     coupleConfig.person1.additionalCareInsuranceForChildless,
+    capitalIncome * coupleConfig.person1.withdrawalShare,
   )
 
   const person2IndividualResult = calculatePersonHealthInsurance(
@@ -831,6 +882,7 @@ function calculateIndividualResults(
     coupleConfig.person2.otherIncomeAnnual,
     person2Age,
     coupleConfig.person2.additionalCareInsuranceForChildless,
+    capitalIncome * coupleConfig.person2.withdrawalShare,
   )
 
   return { person1IndividualResult, person2IndividualResult }
@@ -916,6 +968,7 @@ function calculateCoupleInsuranceData(
   year: number,
   totalWithdrawal: number,
   coupleConfig: CoupleHealthInsuranceConfig,
+  capitalIncome = 0,
 ) {
   const { person1Income, person2Income } = calculateCoupleIncomes(totalWithdrawal, coupleConfig)
   const person1Age = calculatePersonAge(coupleConfig.person1.birthYear, year)
@@ -934,6 +987,7 @@ function calculateCoupleInsuranceData(
     coupleConfig,
     person1Age,
     person2Age,
+    capitalIncome,
   )
 
   return {
@@ -954,6 +1008,7 @@ export function calculateCoupleHealthInsuranceForYear(
   year: number,
   withdrawalAmount: number,
   pensionAmount = 0,
+  capitalIncome = 0,
 ): CoupleHealthInsuranceYearResult {
   if (!config.enabled || config.planningMode !== 'couple' || !config.coupleConfig) {
     throw new Error('Couple health insurance calculation requires couple planning mode and couple config')
@@ -962,7 +1017,7 @@ export function calculateCoupleHealthInsuranceForYear(
   const coupleConfig = config.coupleConfig
   const totalWithdrawal = withdrawalAmount + pensionAmount
 
-  const insuranceData = calculateCoupleInsuranceData(config, year, totalWithdrawal, coupleConfig)
+  const insuranceData = calculateCoupleInsuranceData(config, year, totalWithdrawal, coupleConfig, capitalIncome)
 
   const { individualTotalAnnual, familyScenarios, bestFamilyOption, person1Data, person2Data } = prepareStrategyData(
     coupleConfig,
@@ -1008,14 +1063,16 @@ export function calculateCoupleHealthCareInsurance(
   endYear: number,
   withdrawalAmounts: { [year: number]: number },
   pensionAmounts: { [year: number]: number } = {},
+  capitalIncomes: { [year: number]: number } = {},
 ): CoupleHealthCareInsuranceResult {
   const result: CoupleHealthCareInsuranceResult = {}
 
   for (let year = startYear; year <= endYear; year++) {
     const withdrawalAmount = withdrawalAmounts[year] || 0
     const pensionAmount = pensionAmounts[year] || 0
+    const capitalIncome = capitalIncomes[year] || 0
 
-    result[year] = calculateCoupleHealthInsuranceForYear(config, year, withdrawalAmount, pensionAmount)
+    result[year] = calculateCoupleHealthInsuranceForYear(config, year, withdrawalAmount, pensionAmount, capitalIncome)
   }
 
   return result
@@ -1062,6 +1119,7 @@ export function createDefaultHealthCareInsuranceConfig(): HealthCareInsuranceCon
     enabled: true, // Default: enabled for withdrawal simulations
     planningMode: 'individual', // Default: individual planning
     insuranceType: 'statutory', // Default: statutory insurance
+    statutoryStatus: 'kvdr', // Default: KVdR / pflichtversichert (no contributions on capital income)
     includeEmployerContribution: true, // Default: include employer portion
     // Statutory insurance fixed rates (as per German law)
     statutoryHealthInsuranceRate: 14.6, // 14.6% total (7.3% employee + 7.3% employer)

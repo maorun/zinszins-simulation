@@ -1216,6 +1216,7 @@ function buildHealthCareInsuranceField(
     isRetirementPhase: healthCareInsuranceData.isRetirementPhase,
     effectiveHealthInsuranceRate: healthCareInsuranceData.effectiveHealthInsuranceRate || 0,
     effectiveCareInsuranceRate: healthCareInsuranceData.effectiveCareInsuranceRate || 0,
+    capitalIncomeIncluded: healthCareInsuranceData.capitalIncomeIncluded,
     coupleDetails: coupleHealthCareInsuranceData,
   }
 }
@@ -1246,6 +1247,7 @@ interface IncomeSourceFields {
     isRetirementPhase: boolean
     effectiveHealthInsuranceRate: number
     effectiveCareInsuranceRate: number
+    capitalIncomeIncluded?: number
     coupleDetails?: CoupleHealthInsuranceYearResult
   }
 }
@@ -1709,19 +1711,22 @@ function processWithdrawalAmounts(params: ProcessWithdrawalAmountsParams): Proce
   const adjustedWithdrawalData = getAdjustedWithdrawalData(params)
   const entnahme = Math.min(adjustedWithdrawalData.annualWithdrawal, params.capitalAtStartOfYear)
 
+  const { returnRate, cashCushionAtStart } = calculateWithdrawalContext(
+    params.yearlyGrowthRates,
+    params.year,
+    params.cashCushion,
+  )
+
+  const capitalIncome = Math.max(0, (params.capitalAtStartOfYear - entnahme) * returnRate)
+
   const insuranceData = calculateYearHealthCareInsurance({
     healthCareInsuranceConfig: params.healthCareInsuranceConfig,
     year: params.year,
     entnahme,
     statutoryPensionData: params.statutoryPensionData,
     birthYear: params.birthYear,
+    capitalIncome,
   })
-
-  const { returnRate, cashCushionAtStart } = calculateWithdrawalContext(
-    params.yearlyGrowthRates,
-    params.year,
-    params.cashCushion,
-  )
 
   const bucketData = processBucketStrategyWithdrawal(
     params.strategy,
@@ -2332,8 +2337,9 @@ function calculateYearHealthCareInsurance(params: {
   entnahme: number
   statutoryPensionData: StatutoryPensionResult
   birthYear: number | undefined
+  capitalIncome?: number
 }): YearHealthCareInsuranceResult {
-  const { healthCareInsuranceConfig, year, entnahme, statutoryPensionData, birthYear } = params
+  const { healthCareInsuranceConfig, year, entnahme, statutoryPensionData, birthYear, capitalIncome = 0 } = params
   let healthCareInsuranceData
   let coupleHealthCareInsuranceData: CoupleHealthInsuranceYearResult | undefined
 
@@ -2348,6 +2354,7 @@ function calculateYearHealthCareInsurance(params: {
         year,
         entnahme,
         pensionAmount,
+        capitalIncome,
       )
       // For compatibility with existing logic, use the total from couple calculation
       healthCareInsuranceData = buildCoupleHealthCareData(
@@ -2363,6 +2370,7 @@ function calculateYearHealthCareInsurance(params: {
         entnahme,
         pensionAmount,
         currentAge,
+        capitalIncome,
       )
     }
   }
@@ -2591,6 +2599,7 @@ export type WithdrawalResultElement = {
     isRetirementPhase: boolean
     effectiveHealthInsuranceRate: number
     effectiveCareInsuranceRate: number
+    capitalIncomeIncluded?: number
     // Couple health insurance details (only present when in couple mode)
     coupleDetails?: CoupleHealthInsuranceYearResult
   }
