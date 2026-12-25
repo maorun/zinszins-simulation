@@ -1,10 +1,12 @@
 import { ConfigurationSections } from './ConfigurationSections'
 import type { HealthCareInsuranceChangeHandlers } from '../HealthCareInsuranceConfiguration'
+import type { StatutoryHealthInsuranceStatus } from '@domain/health-care-insurance'
 
 interface HealthCareInsuranceFormValues {
   enabled: boolean
   planningMode: 'individual' | 'couple'
   insuranceType: 'statutory' | 'private'
+  statutoryStatus?: StatutoryHealthInsuranceStatus
   includeEmployerContribution: boolean
   statutoryHealthInsuranceRate: number
   statutoryCareInsuranceRate: number
@@ -37,11 +39,13 @@ interface ConfigurationSectionsWrapperProps {
 
 function extractStatutoryProps(values: HealthCareInsuranceFormValues, onChange: HealthCareInsuranceChangeHandlers) {
   return {
+    statutoryStatus: values.statutoryStatus,
     includeEmployerContribution: values.includeEmployerContribution,
     statutoryHealthInsuranceRate: values.statutoryHealthInsuranceRate,
     statutoryCareInsuranceRate: values.statutoryCareInsuranceRate,
     statutoryMinimumIncomeBase: values.statutoryMinimumIncomeBase,
     statutoryMaximumIncomeBase: values.statutoryMaximumIncomeBase,
+    onStatutoryStatusChange: onChange.onStatutoryStatusChange,
     onIncludeEmployerContributionChange: onChange.onIncludeEmployerContributionChange,
     onStatutoryMinimumIncomeBaseChange: onChange.onStatutoryMinimumIncomeBaseChange,
     onStatutoryMaximumIncomeBaseChange: onChange.onStatutoryMaximumIncomeBaseChange,

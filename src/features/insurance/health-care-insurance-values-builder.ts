@@ -13,10 +13,11 @@ function buildBasicInsuranceValues(
   planningMode: 'individual' | 'couple',
 ) {
   return {
-    enabled: config?.enabled ?? true,
-    planningMode: planningMode,
+    enabled: getValueOrDefault(config?.enabled, true),
+    planningMode,
     insuranceType: config?.insuranceType || 'statutory',
-    includeEmployerContribution: config?.includeEmployerContribution ?? true,
+    statutoryStatus: config?.statutoryStatus || 'kvdr',
+    includeEmployerContribution: getValueOrDefault(config?.includeEmployerContribution, true),
   }
 }
 

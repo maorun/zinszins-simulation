@@ -74,4 +74,33 @@ describe('StatutoryInsuranceConfig', () => {
 
     expect(changeWasCalled).toBe(true)
   })
+
+  test('renders KVdR and freiwillig versichert status options and handles change', async () => {
+    const user = userEvent.setup()
+    let selectedStatus: 'kvdr' | 'freiwillig' = 'kvdr'
+    const handleStatusChange = (status: 'kvdr' | 'freiwillig') => {
+      selectedStatus = status
+    }
+
+    render(
+      <StatutoryInsuranceConfig
+        statutoryStatus={selectedStatus}
+        includeEmployerContribution={true}
+        statutoryHealthInsuranceRate={14.6}
+        statutoryCareInsuranceRate={3.05}
+        statutoryMinimumIncomeBase={12000}
+        statutoryMaximumIncomeBase={62550}
+        onStatutoryStatusChange={handleStatusChange}
+        onIncludeEmployerContributionChange={() => {}}
+        onStatutoryMinimumIncomeBaseChange={() => {}}
+        onStatutoryMaximumIncomeBaseChange={() => {}}
+      />,
+    )
+
+    expect(screen.getByText(/KVdR \/ Pflichtversichert/i)).toBeInTheDocument()
+    expect(screen.getByText(/Freiwillig versichert/i)).toBeInTheDocument()
+
+    await user.click(screen.getByText(/Freiwillig versichert/i))
+    expect(selectedStatus).toBe('freiwillig')
+  })
 })

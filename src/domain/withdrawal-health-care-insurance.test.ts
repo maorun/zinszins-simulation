@@ -269,4 +269,48 @@ describe('Withdrawal with Health Care Insurance Integration', () => {
     expect(result[2040].healthCareInsurance!.healthInsuranceAnnual).toBeCloseTo(expectedHealthInsurance, 2)
     expect(result[2040].healthCareInsurance!.careInsuranceAnnual).toBeCloseTo(expectedCareInsurance, 2)
   })
+
+  it('should include capital income in contribution base for freiwillig versichert but not for KVdR', () => {
+    const elements = createTestElements()
+
+    const kvdrConfig = {
+      ...createDefaultHealthCareInsuranceConfig(),
+      enabled: true,
+      statutoryStatus: 'kvdr' as const,
+      retirementStartYear: 2040,
+    }
+
+    const freiwilligConfig = {
+      ...createDefaultHealthCareInsuranceConfig(),
+      enabled: true,
+      statutoryStatus: 'freiwillig' as const,
+      retirementStartYear: 2040,
+    }
+
+    const { result: kvdrResult } = calculateWithdrawal({
+      elements,
+      startYear: 2040,
+      endYear: 2040,
+      strategy: '4prozent',
+      returnConfig,
+      healthCareInsuranceConfig: kvdrConfig,
+      birthYear: 1973,
+    })
+
+    const { result: freiwilligResult } = calculateWithdrawal({
+      elements,
+      startYear: 2040,
+      endYear: 2040,
+      strategy: '4prozent',
+      returnConfig,
+      healthCareInsuranceConfig: freiwilligConfig,
+      birthYear: 1973,
+    })
+
+    expect(kvdrResult[2040].healthCareInsurance!.capitalIncomeIncluded).toBe(0)
+    expect(freiwilligResult[2040].healthCareInsurance!.capitalIncomeIncluded).toBeGreaterThan(0)
+    expect(freiwilligResult[2040].healthCareInsurance!.totalAnnual).toBeGreaterThan(
+      kvdrResult[2040].healthCareInsurance!.totalAnnual,
+    )
+  })
 })

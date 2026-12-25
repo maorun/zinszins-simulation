@@ -1,54 +1,49 @@
 import { useCallback } from 'react'
-import { createDefaultHealthCareInsuranceConfig } from '@domain/health-care-insurance'
+import {
+  createDefaultHealthCareInsuranceConfig,
+  type StatutoryHealthInsuranceStatus,
+} from '@domain/health-care-insurance'
 import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
+
+function useHealthCareConfigFieldSetter<K extends keyof ReturnType<typeof createDefaultHealthCareInsuranceConfig>>(
+  formValue: WithdrawalFormValue,
+  updateFormValue: (value: Partial<WithdrawalFormValue>) => void,
+  field: K,
+) {
+  return useCallback(
+    (value: ReturnType<typeof createDefaultHealthCareInsuranceConfig>[K]) => {
+      updateFormValue({
+        healthCareInsuranceConfig: {
+          ...(formValue.healthCareInsuranceConfig || createDefaultHealthCareInsuranceConfig()),
+          [field]: value,
+        },
+      })
+    },
+    [formValue.healthCareInsuranceConfig, updateFormValue, field],
+  )
+}
 
 /**
  * Custom hook for base health care insurance configuration handlers
- * Handles: enabled, insurance type, and employer contribution settings
+ * Handles: enabled, insurance type, statutory status, and employer contribution settings
  */
 export function useBaseHealthCareHandlers(
   formValue: WithdrawalFormValue,
   updateFormValue: (value: Partial<WithdrawalFormValue>) => void,
 ) {
-  const handleEnabledChange = useCallback(
-    (enabled: boolean) => {
-      updateFormValue({
-        healthCareInsuranceConfig: {
-          ...(formValue.healthCareInsuranceConfig || createDefaultHealthCareInsuranceConfig()),
-          enabled,
-        },
-      })
-    },
-    [formValue.healthCareInsuranceConfig, updateFormValue],
-  )
-
-  const handleInsuranceTypeChange = useCallback(
-    (insuranceType: 'statutory' | 'private') => {
-      updateFormValue({
-        healthCareInsuranceConfig: {
-          ...(formValue.healthCareInsuranceConfig || createDefaultHealthCareInsuranceConfig()),
-          insuranceType,
-        },
-      })
-    },
-    [formValue.healthCareInsuranceConfig, updateFormValue],
-  )
-
-  const handleIncludeEmployerContributionChange = useCallback(
-    (includeEmployerContribution: boolean) => {
-      updateFormValue({
-        healthCareInsuranceConfig: {
-          ...(formValue.healthCareInsuranceConfig || createDefaultHealthCareInsuranceConfig()),
-          includeEmployerContribution,
-        },
-      })
-    },
-    [formValue.healthCareInsuranceConfig, updateFormValue],
+  const onEnabledChange = useHealthCareConfigFieldSetter(formValue, updateFormValue, 'enabled')
+  const onInsuranceTypeChange = useHealthCareConfigFieldSetter(formValue, updateFormValue, 'insuranceType')
+  const onStatutoryStatusChange = useHealthCareConfigFieldSetter(formValue, updateFormValue, 'statutoryStatus')
+  const onIncludeEmployerContributionChange = useHealthCareConfigFieldSetter(
+    formValue,
+    updateFormValue,
+    'includeEmployerContribution',
   )
 
   return {
-    onEnabledChange: handleEnabledChange,
-    onInsuranceTypeChange: handleInsuranceTypeChange,
-    onIncludeEmployerContributionChange: handleIncludeEmployerContributionChange,
+    onEnabledChange,
+    onInsuranceTypeChange,
+    onStatutoryStatusChange: onStatutoryStatusChange as (status: StatutoryHealthInsuranceStatus) => void,
+    onIncludeEmployerContributionChange,
   }
 }

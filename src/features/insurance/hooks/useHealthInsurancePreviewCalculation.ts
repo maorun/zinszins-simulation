@@ -4,12 +4,14 @@ import {
   calculateCoupleHealthInsuranceForYear,
   type HealthCareInsuranceYearResult,
   type CoupleHealthInsuranceYearResult,
+  type StatutoryHealthInsuranceStatus,
 } from '@domain/health-care-insurance'
 import { createCouplePreviewConfig, createIndividualPreviewConfig } from './health-insurance-config-builders'
 
 interface HealthCareInsuranceFormValues {
   enabled: boolean
   insuranceType: 'statutory' | 'private'
+  statutoryStatus?: StatutoryHealthInsuranceStatus
   statutoryHealthInsuranceRate: number
   statutoryCareInsuranceRate: number
   statutoryMinimumIncomeBase: number

@@ -1,11 +1,13 @@
 import {
   createDefaultHealthCareInsuranceConfig,
   type HealthCareInsuranceConfig,
+  type StatutoryHealthInsuranceStatus,
 } from '@domain/health-care-insurance'
 
 interface HealthCareInsuranceFormValues {
   enabled: boolean
   insuranceType: 'statutory' | 'private'
+  statutoryStatus?: StatutoryHealthInsuranceStatus
   statutoryHealthInsuranceRate: number
   statutoryCareInsuranceRate: number
   statutoryMinimumIncomeBase: number
@@ -76,6 +78,7 @@ export function createCouplePreviewConfig(
     ...createDefaultHealthCareInsuranceConfig(),
     planningMode: 'couple' as const,
     insuranceType: values.insuranceType,
+    statutoryStatus: values.statutoryStatus || 'kvdr',
     statutoryHealthInsuranceRate: values.statutoryHealthInsuranceRate,
     statutoryCareInsuranceRate: values.statutoryCareInsuranceRate,
     statutoryMinimumIncomeBase: values.statutoryMinimumIncomeBase,
@@ -98,6 +101,7 @@ export function createIndividualPreviewConfig(values: HealthCareInsuranceFormVal
     ...createDefaultHealthCareInsuranceConfig(),
     planningMode: 'individual' as const,
     insuranceType: values.insuranceType,
+    statutoryStatus: values.statutoryStatus || 'kvdr',
     statutoryHealthInsuranceRate: values.statutoryHealthInsuranceRate,
     statutoryCareInsuranceRate: values.statutoryCareInsuranceRate,
     statutoryMinimumIncomeBase: values.statutoryMinimumIncomeBase,
