@@ -32,15 +32,6 @@ Rules for this file:
 - **Goal:** Calculate the Besteuerungsanteil from the pension start year. Calculate the fixed Rentenfreibetrag in euros. Use it for all later years, also after a pension increase. Keep a manual override.
 - **Acceptance test:** A test checks 82.5 % for a start in 2023 and 83.5 % for a start in 2025. A test checks that a pension increase of 2 % raises the taxable part by the full increase.
 
-### Migrate saved Basiszins configurations to the official values
-
-- **Rank:** Feature model. Total 26/40 (use 6, tax 8, harmony 6, safety 6). Effort S. Estimate.
-- **Area:** bug, tax, data.
-- **Code:** `src/contexts/helpers/config-loading.ts` (`loadBasicConfig`), `src/domain/steuer.ts` (`getBasiszinsForYear`), `src/domain/basiszins-table.ts`.
-- **Problem:** `getBasiszinsForYear` prefers the value of a saved configuration over the official table. A user with a saved configuration keeps the old estimate of 2.55 % for 2024. The new official table does not reach this user.
-- **Goal:** Replace each saved Basiszins entry with the source `fallback` by the value of the official table when the configuration loads. Keep each entry with the source `manual` and `api` unchanged.
-- **Acceptance test:** A test loads a saved configuration with a `fallback` entry of 2.55 % for 2024 and checks that the value is 2.29 %. A test checks that a `manual` entry for 2024 stays unchanged.
-
 ## Priority 3
 
 ### Werbungskosten-Pauschbetrag for pensions
