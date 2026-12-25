@@ -6,11 +6,13 @@ import { CoupleModeBanner } from './CoupleModeBanner'
 import { ConfigurationSectionsWrapper } from './ConfigurationSectionsWrapper'
 import { EnabledToggle } from './EnabledToggle'
 import type { HealthCareInsuranceChangeHandlers } from '../HealthCareInsuranceConfiguration'
+import type { StatutoryHealthInsuranceStatus } from '@domain/health-care-insurance'
 
 interface HealthCareInsuranceFormValues {
   enabled: boolean
   planningMode: 'individual' | 'couple'
   insuranceType: 'statutory' | 'private'
+  statutoryStatus?: StatutoryHealthInsuranceStatus
   includeEmployerContribution: boolean
   statutoryHealthInsuranceRate: number
   statutoryCareInsuranceRate: number

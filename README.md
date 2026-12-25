@@ -205,7 +205,7 @@ Umfassende Planung der Entnahmephase mit deutschen Steuerbesonderheiten:
 
 #### Gesundheit & Pflege
 
-- **Krankenversicherung** - GKV und PKV im Ruhestand
+- **Krankenversicherung** - GKV (inkl. Unterscheidung zwischen KVdR/Pflichtversicherung ohne und freiwilliger Versicherung mit Beiträgen auf Kapitalerträge bis zur Beitragsbemessungsgrenze) und PKV im Ruhestand
 - **Pflegeversicherung** - Pflichtbeiträge und Zusatzversicherungen
 - **Pflegephasen-Planung** - Erhöhter Kapitalbedarf bei Pflegebedürftigkeit
 

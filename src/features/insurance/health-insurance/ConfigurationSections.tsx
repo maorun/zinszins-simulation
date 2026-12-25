@@ -2,16 +2,19 @@ import { StatutoryInsuranceConfig } from './StatutoryInsuranceConfig'
 import { PrivateInsuranceConfig } from './PrivateInsuranceConfig'
 import { CoupleConfiguration } from './CoupleConfiguration'
 import { AdditionalCareInsurance } from './AdditionalCareInsurance'
+import type { StatutoryHealthInsuranceStatus } from '@domain/health-care-insurance'
 
 interface ConfigurationSectionsProps {
   planningMode: 'individual' | 'couple'
   insuranceType: 'statutory' | 'private'
   // Statutory insurance props
+  statutoryStatus?: StatutoryHealthInsuranceStatus
   includeEmployerContribution: boolean
   statutoryHealthInsuranceRate: number
   statutoryCareInsuranceRate: number
   statutoryMinimumIncomeBase: number
   statutoryMaximumIncomeBase: number
+  onStatutoryStatusChange?: (status: StatutoryHealthInsuranceStatus) => void
   onIncludeEmployerContributionChange: (include: boolean) => void
   onStatutoryMinimumIncomeBaseChange: (amount: number) => void
   onStatutoryMaximumIncomeBaseChange: (amount: number) => void
@@ -62,11 +65,13 @@ function renderStatutorySection(props: ConfigurationSectionsProps) {
 
   return (
     <StatutoryInsuranceConfig
+      statutoryStatus={props.statutoryStatus}
       includeEmployerContribution={props.includeEmployerContribution}
       statutoryHealthInsuranceRate={props.statutoryHealthInsuranceRate}
       statutoryCareInsuranceRate={props.statutoryCareInsuranceRate}
       statutoryMinimumIncomeBase={props.statutoryMinimumIncomeBase}
       statutoryMaximumIncomeBase={props.statutoryMaximumIncomeBase}
+      onStatutoryStatusChange={props.onStatutoryStatusChange}
       onIncludeEmployerContributionChange={props.onIncludeEmployerContributionChange}
       onStatutoryMinimumIncomeBaseChange={props.onStatutoryMinimumIncomeBaseChange}
       onStatutoryMaximumIncomeBaseChange={props.onStatutoryMaximumIncomeBaseChange}

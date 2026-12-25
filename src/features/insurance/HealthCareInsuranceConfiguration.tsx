@@ -4,12 +4,16 @@ import { CouplePreviewDisplay } from './health-insurance/CouplePreviewDisplay'
 import { IndividualPreviewDisplay } from './health-insurance/IndividualPreviewDisplay'
 import { DisabledStateView } from './health-insurance/DisabledStateView'
 import { HealthCareInsuranceCard } from './health-insurance/HealthCareInsuranceCard'
-import type { HealthCareInsuranceYearResult } from '@domain/health-care-insurance'
+import type {
+  HealthCareInsuranceYearResult,
+  StatutoryHealthInsuranceStatus,
+} from '@domain/health-care-insurance'
 
 interface HealthCareInsuranceFormValues {
   enabled: boolean
   planningMode: 'individual' | 'couple'
   insuranceType: 'statutory' | 'private'
+  statutoryStatus?: StatutoryHealthInsuranceStatus
   includeEmployerContribution: boolean
   statutoryHealthInsuranceRate: number
   statutoryCareInsuranceRate: number
@@ -38,6 +42,7 @@ interface HealthCareInsuranceFormValues {
 export interface HealthCareInsuranceChangeHandlers {
   onEnabledChange: (enabled: boolean) => void
   onInsuranceTypeChange: (type: 'statutory' | 'private') => void
+  onStatutoryStatusChange?: (status: StatutoryHealthInsuranceStatus) => void
   onIncludeEmployerContributionChange: (include: boolean) => void
   onStatutoryHealthInsuranceRateChange: (rate: number) => void
   onStatutoryCareInsuranceRateChange: (rate: number) => void
