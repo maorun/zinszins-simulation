@@ -1941,4 +1941,68 @@ describe('Other Income Calculations', () => {
       })
     })
   })
+
+  describe('Altersentlastungsbetrag (§ 24a EStG) integration', () => {
+    it('applies deduction for person turning 64 in 2025 starting in 2026 and keeps cohort values in later years', () => {
+      const config: OtherIncomeConfiguration = {
+        enabled: true,
+        birthYear: 1961, // Turns 64 in 2025 -> cohort year 2026 (12.8%, max 608 €)
+        sources: [
+          {
+            id: 'rental-1',
+            name: 'Mieteinnahmen',
+            type: 'rental',
+            amountType: 'gross',
+            monthlyAmount: 1000, // 12,000 €/year
+            startYear: 2025,
+            endYear: 2027,
+            inflationRate: 0,
+            taxRate: 25,
+            enabled: true,
+          },
+        ],
+      }
+
+      const result = calculateOtherIncome(config, 2025, 2027)
+
+      // 2025 (year of 64th birthday): no Altersentlastungsbetrag yet
+      expect(result[2025].altersentlastungsbetrag).toBe(0)
+      expect(result[2025].totalTaxAmount).toBeCloseTo(12000 * 0.25, 2)
+
+      // 2026 (cohort year): 12.8% of 12,000 = 1,536 -> capped at 608 €
+      expect(result[2026].altersentlastungsbetrag).toBe(608)
+      expect(result[2026].totalTaxAmount).toBeCloseTo((12000 - 608) * 0.25, 2)
+
+      // 2027 (later year): keeps 2026 cohort values (12.8%, max 608 €)
+      expect(result[2027].altersentlastungsbetrag).toBe(608)
+      expect(result[2027].altersentlastungsbetragDetails?.percentage).toBe(12.8)
+      expect(result[2027].altersentlastungsbetragDetails?.maxAmount).toBe(608)
+    })
+
+    it('does not apply Altersentlastungsbetrag to pension income', () => {
+      const config: OtherIncomeConfiguration = {
+        enabled: true,
+        birthYear: 1961,
+        sources: [
+          {
+            id: 'pension-1',
+            name: 'Rente',
+            type: 'pension',
+            amountType: 'gross',
+            monthlyAmount: 1500, // 18,000 €/year
+            startYear: 2026,
+            endYear: 2026,
+            inflationRate: 0,
+            taxRate: 25,
+            enabled: true,
+          },
+        ],
+      }
+
+      const result = calculateOtherIncome(config, 2026, 2026)
+
+      expect(result[2026].altersentlastungsbetrag).toBe(0)
+      expect(result[2026].totalTaxAmount).toBeCloseTo(18000 * 0.25, 2)
+    })
+  })
 })

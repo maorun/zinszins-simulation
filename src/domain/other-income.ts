@@ -17,6 +17,11 @@ import {
 } from './riester-rente'
 
 import type { DepotAufKindConfig } from './depot-auf-kind'
+import {
+  calculateAltersentlastungsbetrag,
+  isAltersentlastungsbetragEligibleIncomeType,
+  type AltersentlastungsbetragResult,
+} from './altersentlastungsbetrag'
 
 /**
  * Type of income source
@@ -666,6 +671,10 @@ export interface OtherIncomeResult {
     totalNetAnnualAmount: number
     /** Total tax amount from all sources */
     totalTaxAmount: number
+    /** Applied Altersentlastungsbetrag (§ 24a EStG) in EUR, if birthYear is configured */
+    altersentlastungsbetrag?: number
+    /** Detailed Altersentlastungsbetrag calculation result */
+    altersentlastungsbetragDetails?: AltersentlastungsbetragResult
   }
 }
 
@@ -678,6 +687,9 @@ export interface OtherIncomeConfiguration {
 
   /** List of configured income sources */
   sources: OtherIncomeSource[]
+
+  /** Optional birth year of the taxpayer (used for Altersentlastungsbetrag § 24a EStG) */
+  birthYear?: number
 }
 
 /**
@@ -1969,6 +1981,66 @@ export function calculateOtherIncomeForYear(source: OtherIncomeSource, year: num
   return buildYearResult(source, incomeTypeResult, realEstateDetails, inflationFactor)
 }
 
+function applyAltersentlastungsbetragToYearSources(
+  sources: OtherIncomeYearResult[],
+  birthYear: number,
+  year: number,
+): AltersentlastungsbetragResult {
+  const eligibleSources = sources.filter(
+    s =>
+      s.source.amountType === 'gross' &&
+      s.grossAnnualAmount > 0 &&
+      isAltersentlastungsbetragEligibleIncomeType(s.source.type),
+  )
+
+  const eligibleIncome = eligibleSources.reduce((sum, s) => sum + s.grossAnnualAmount, 0)
+  const details = calculateAltersentlastungsbetrag(eligibleIncome, birthYear, year)
+
+  if (details.deduction > 0 && eligibleIncome > 0) {
+    for (const s of eligibleSources) {
+      const sourceDeduction = details.deduction * (s.grossAnnualAmount / eligibleIncome)
+      const taxReduction = sourceDeduction * (s.source.taxRate / 100)
+      s.taxAmount = Math.max(0, s.taxAmount - taxReduction)
+      s.netAnnualAmount = s.grossAnnualAmount - s.taxAmount
+      s.netMonthlyAmount = s.netAnnualAmount / 12
+    }
+  }
+
+  return details
+}
+
+function calculateOtherIncomeForAllSourcesInYear(
+  sourcesConfig: OtherIncomeSource[],
+  year: number,
+  effectiveBirthYear: number | undefined,
+): OtherIncomeResult[number] {
+  const sources: OtherIncomeYearResult[] = []
+
+  for (const source of sourcesConfig) {
+    const yearResult = calculateOtherIncomeForYear(source, year)
+    if (yearResult) {
+      sources.push(yearResult)
+    }
+  }
+
+  const altersentlastungsbetragDetails =
+    effectiveBirthYear !== undefined
+      ? applyAltersentlastungsbetragToYearSources(sources, effectiveBirthYear, year)
+      : undefined
+
+  return {
+    sources,
+    totalNetAnnualAmount: sources.reduce((sum, s) => sum + s.netAnnualAmount, 0),
+    totalTaxAmount: sources.reduce((sum, s) => sum + s.taxAmount, 0),
+    ...(altersentlastungsbetragDetails
+      ? {
+          altersentlastungsbetrag: altersentlastungsbetragDetails.deduction,
+          altersentlastungsbetragDetails,
+        }
+      : {}),
+  }
+}
+
 /**
  * Calculate other income across multiple years for all sources
  */
@@ -1976,6 +2048,7 @@ export function calculateOtherIncome(
   config: OtherIncomeConfiguration,
   startYear: number,
   endYear: number,
+  birthYear?: number,
 ): OtherIncomeResult {
   const result: OtherIncomeResult = {}
 
@@ -1983,26 +2056,10 @@ export function calculateOtherIncome(
     return result
   }
 
+  const effectiveBirthYear = birthYear ?? config.birthYear
+
   for (let year = startYear; year <= endYear; year++) {
-    const sources: OtherIncomeYearResult[] = []
-    let totalNetAnnualAmount = 0
-    let totalTaxAmount = 0
-
-    // Calculate for each income source
-    for (const source of config.sources) {
-      const yearResult = calculateOtherIncomeForYear(source, year)
-      if (yearResult) {
-        sources.push(yearResult)
-        totalNetAnnualAmount += yearResult.netAnnualAmount
-        totalTaxAmount += yearResult.taxAmount
-      }
-    }
-
-    result[year] = {
-      sources,
-      totalNetAnnualAmount,
-      totalTaxAmount,
-    }
+    result[year] = calculateOtherIncomeForAllSourcesInYear(config.sources, year, effectiveBirthYear)
   }
 
   return result
