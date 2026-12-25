@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import {
+  calculateBesteuerungsanteil,
   estimateMonthlyPensionFromTaxReturn,
   estimateTaxablePercentageFromTaxReturn,
   calculateRetirementStartYear,
@@ -13,11 +14,14 @@ interface PensionCalculationsProps {
     taxablePortion: number
     startYear: number
     retirementAge?: number
+    taxablePercentage?: number
+    isTaxablePercentageManual?: boolean
   }
   onChange: {
     onStartYearChange: (year: number) => void
     onMonthlyAmountChange: (amount: number) => void
     onTaxablePercentageChange: (percentage: number) => void
+    onIsTaxablePercentageManualChange?: (isManual: boolean) => void
   }
   birthYear?: number
   spouseBirthYear?: number
@@ -49,6 +53,17 @@ export function usePensionCalculations({
     }
   }, [birthYear, spouseBirthYear, planningMode, values.retirementAge, values.startYear, onChange])
 
+  // Auto-calculate Besteuerungsanteil from startYear unless manually overridden
+  useEffect(() => {
+    if (values.isTaxablePercentageManual || values.taxablePercentage === undefined) {
+      return
+    }
+    const autoTaxablePercentage = calculateBesteuerungsanteil(values.startYear)
+    if (values.taxablePercentage !== autoTaxablePercentage) {
+      onChange.onTaxablePercentageChange(autoTaxablePercentage)
+    }
+  }, [values.startYear, values.taxablePercentage, values.isTaxablePercentageManual, onChange])
+
   // Handler for importing values from tax return data
   const handleImportFromTaxReturn = () => {
     if (values.hasTaxReturnData && values.annualPensionReceived > 0) {
@@ -65,7 +80,8 @@ export function usePensionCalculations({
       })
 
       onChange.onMonthlyAmountChange(Math.round(estimatedMonthly))
-      onChange.onTaxablePercentageChange(Math.round(estimatedTaxablePercentage))
+      onChange.onTaxablePercentageChange(Math.round(estimatedTaxablePercentage * 10) / 10)
+      onChange.onIsTaxablePercentageManualChange?.(true)
     }
   }
 

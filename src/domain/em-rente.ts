@@ -14,6 +14,7 @@
  */
 
 import { CURRENT_PENSION_VALUE_WEST, CURRENT_PENSION_VALUE_EAST } from './pension-points'
+import { calculateBesteuerungsanteil, calculateRentenfreibetrag } from './statutory-pension'
 
 /**
  * Type of EM-Rente
@@ -60,6 +61,9 @@ export interface EMRenteConfig {
   /** Percentage of pension subject to income tax (Steuerpflichtiger Anteil) */
   taxablePercentage: number
 
+  /** Whether taxablePercentage was manually overridden (true) or derived from disabilityStartYear (false/undefined) */
+  isTaxablePercentageManual?: boolean
+
   /** Optional: Additional income from employment (Hinzuverdienst) per month */
   monthlyAdditionalIncome?: number
 }
@@ -91,6 +95,9 @@ export interface EMRenteYearResult {
 
   /** Taxable portion of annual pension */
   taxableAmount: number
+
+  /** Fixed tax-free pension allowance (Rentenfreibetrag) in EUR */
+  rentenfreibetrag: number
 
   /** Income tax on pension (if any) */
   incomeTax: number
@@ -332,20 +339,78 @@ function calculateHinzuverdienstDetails(
 }
 
 /**
- * Calculate taxation
+ * Calculate taxation with fixed Rentenfreibetrag from the year after start
  */
 function calculateTaxation(
   grossAnnualPension: number,
+  grossAnnualAtYearAfterStart: number,
+  isStartYear: boolean,
   taxablePercentage: number,
   grundfreibetragAmount: number,
   incomeTaxRate: number
-): { taxableAmount: number; incomeTax: number; netAnnualPension: number } {
-  const taxableAmount = grossAnnualPension * (taxablePercentage / 100)
+): { taxableAmount: number; rentenfreibetrag: number; incomeTax: number; netAnnualPension: number } {
+  const rentenfreibetrag = isStartYear
+    ? calculateRentenfreibetrag(grossAnnualPension, taxablePercentage)
+    : calculateRentenfreibetrag(grossAnnualAtYearAfterStart, taxablePercentage)
+  const taxableAmount = Math.max(0, grossAnnualPension - rentenfreibetrag)
   const taxableAmountAboveAllowance = Math.max(0, taxableAmount - grundfreibetragAmount)
   const incomeTax = taxableAmountAboveAllowance * (incomeTaxRate / 100)
   const netAnnualPension = grossAnnualPension - incomeTax
 
-  return { taxableAmount, incomeTax, netAnnualPension }
+  return { taxableAmount, rentenfreibetrag, incomeTax, netAnnualPension }
+}
+
+function calculateGrossAnnualAtYearAfterStart(
+  grossMonthlyPensionBeforeAbschlaege: number,
+  abschlagAmount: number,
+  annualIncreaseRate: number,
+  hinzuverdienstReduction: number,
+): number {
+  const grossMonthly = Math.max(
+    0,
+    (grossMonthlyPensionBeforeAbschlaege - abschlagAmount) * (1 + annualIncreaseRate / 100) - hinzuverdienstReduction,
+  )
+  return grossMonthly * 12
+}
+
+function calculateEMRenteGrossDetails(
+  config: EMRenteConfig,
+  ageAtDisability: number,
+  adjustmentFactor: number,
+) {
+  const { pensionPoints, zurechnungszeitenPoints } = calculateTotalPensionPoints(config, ageAtDisability)
+  const pensionValue = getPensionValue(config.region, config.customPensionValue)
+  const grossMonthlyPensionBeforeAbschlaege = pensionPoints * pensionValue * getTeilweiseEMFactor(config.type)
+  const { abschlagPercentage, abschlagAmount } = calculateAbschlagDetails(
+    grossMonthlyPensionBeforeAbschlaege,
+    ageAtDisability,
+    config.applyAbschlaege,
+  )
+  const { hinzuverdienstgrenze, exceedsHinzuverdienstgrenze, hinzuverdienstReduction } =
+    calculateHinzuverdienstDetails(config.type, config.monthlyAdditionalIncome || 0)
+  const grossMonthlyPension = Math.max(
+    0,
+    (grossMonthlyPensionBeforeAbschlaege - abschlagAmount) * adjustmentFactor - hinzuverdienstReduction,
+  )
+  const grossAnnualAtYearAfterStart = calculateGrossAnnualAtYearAfterStart(
+    grossMonthlyPensionBeforeAbschlaege,
+    abschlagAmount,
+    config.annualIncreaseRate,
+    hinzuverdienstReduction,
+  )
+  return {
+    pensionPoints,
+    zurechnungszeitenPoints,
+    grossMonthlyPensionBeforeAbschlaege,
+    abschlagPercentage,
+    abschlagAmount,
+    hinzuverdienstgrenze,
+    exceedsHinzuverdienstgrenze,
+    hinzuverdienstReduction,
+    grossMonthlyPension,
+    grossAnnualPension: grossMonthlyPension * 12,
+    grossAnnualAtYearAfterStart,
+  }
 }
 
 /**
@@ -362,53 +427,34 @@ export function calculateEMRenteForYear(
   }
 
   const ageAtDisability = config.disabilityStartYear - config.birthYear
-  const yearsFromStart = year - config.disabilityStartYear
-  const adjustmentFactor = Math.pow(1 + config.annualIncreaseRate / 100, yearsFromStart)
+  const adjustmentFactor = Math.pow(1 + config.annualIncreaseRate / 100, year - config.disabilityStartYear)
+  const gross = calculateEMRenteGrossDetails(config, ageAtDisability, adjustmentFactor)
 
-  const { pensionPoints, zurechnungszeitenPoints } = calculateTotalPensionPoints(config, ageAtDisability)
-
-  const pensionValue = getPensionValue(config.region, config.customPensionValue)
-  const teilweiseFactor = getTeilweiseEMFactor(config.type)
-  const grossMonthlyPensionBeforeAbschlaege = pensionPoints * pensionValue * teilweiseFactor
-
-  const { abschlagPercentage, abschlagAmount } = calculateAbschlagDetails(
-    grossMonthlyPensionBeforeAbschlaege,
-    ageAtDisability,
-    config.applyAbschlaege
-  )
-
-  let grossMonthlyPension = (grossMonthlyPensionBeforeAbschlaege - abschlagAmount) * adjustmentFactor
-
-  const monthlyAdditionalIncome = config.monthlyAdditionalIncome || 0
-  const { hinzuverdienstgrenze, exceedsHinzuverdienstgrenze, hinzuverdienstReduction } = 
-    calculateHinzuverdienstDetails(config.type, monthlyAdditionalIncome)
-
-  grossMonthlyPension = Math.max(0, grossMonthlyPension - hinzuverdienstReduction)
-
-  const grossAnnualPension = grossMonthlyPension * 12
-
-  const { taxableAmount, incomeTax, netAnnualPension } = calculateTaxation(
-    grossAnnualPension,
+  const { taxableAmount, rentenfreibetrag, incomeTax, netAnnualPension } = calculateTaxation(
+    gross.grossAnnualPension,
+    gross.grossAnnualAtYearAfterStart,
+    year === config.disabilityStartYear,
     config.taxablePercentage,
     grundfreibetragAmount,
     incomeTaxRate
   )
 
   return {
-    pensionPoints,
-    zurechnungszeitenPoints,
-    grossMonthlyPensionBeforeAbschlaege: grossMonthlyPensionBeforeAbschlaege * adjustmentFactor,
-    abschlagPercentage,
-    abschlagAmount: abschlagAmount * adjustmentFactor,
-    grossMonthlyPension,
-    grossAnnualPension,
+    pensionPoints: gross.pensionPoints,
+    zurechnungszeitenPoints: gross.zurechnungszeitenPoints,
+    grossMonthlyPensionBeforeAbschlaege: gross.grossMonthlyPensionBeforeAbschlaege * adjustmentFactor,
+    abschlagPercentage: gross.abschlagPercentage,
+    abschlagAmount: gross.abschlagAmount * adjustmentFactor,
+    grossMonthlyPension: gross.grossMonthlyPension,
+    grossAnnualPension: gross.grossAnnualPension,
     taxableAmount,
+    rentenfreibetrag,
     incomeTax,
     netAnnualPension,
     adjustmentFactor,
-    hinzuverdienstgrenze,
-    exceedsHinzuverdienstgrenze,
-    hinzuverdienstReduction,
+    hinzuverdienstgrenze: gross.hinzuverdienstgrenze,
+    exceedsHinzuverdienstgrenze: gross.exceedsHinzuverdienstgrenze,
+    hinzuverdienstReduction: gross.hinzuverdienstReduction,
   }
 }
 
@@ -425,6 +471,7 @@ function createEmptyYearResult(): EMRenteYearResult {
     grossMonthlyPension: 0,
     grossAnnualPension: 0,
     taxableAmount: 0,
+    rentenfreibetrag: 0,
     incomeTax: 0,
     netAnnualPension: 0,
     adjustmentFactor: 1,
@@ -472,7 +519,7 @@ export function createDefaultEMRenteConfig(): EMRenteConfig {
     annualIncreaseRate: 1.0, // 1% annual increase
     applyZurechnungszeiten: true, // Apply attribution periods by default
     applyAbschlaege: true, // Apply pension reductions by default
-    taxablePercentage: 80, // 80% taxable (typical for current retirees)
+    taxablePercentage: calculateBesteuerungsanteil(currentYear),
   }
 }
 

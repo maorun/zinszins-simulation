@@ -197,7 +197,7 @@ Umfassende Planung der Entnahmephase mit deutschen Steuerbesonderheiten:
 
 #### Staatliche Renten
 
-- **Gesetzliche Rente** - Integration der Deutschen Rentenversicherung
+- **Gesetzliche Rente** - Integration der Deutschen Rentenversicherung mit automatischer Berechnung des Besteuerungsanteils nach Rentenbeginn (§ 22 EStG inkl. Wachstumschancengesetz: 82,5 % in 2023, +0,5 Prozentpunkte pro Jahr bis 100 % in 2058) und festem Rentenfreibetrag in Euro ab dem Jahr nach Rentenbeginn (inkl. manueller Überschreibungsmöglichkeit); gleiche Regelung auch für die EM-Rente
 - **Betriebsrente** - Direktzusagen, Pensionskassen, Direktversicherungen
 - **Riester-Rente** - Mit Zulagen und steuerlicher Förderung
 - **Rürup/Basisrente** - Steueroptimiert für Selbstständige

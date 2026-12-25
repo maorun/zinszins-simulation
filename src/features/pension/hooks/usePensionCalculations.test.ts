@@ -166,4 +166,44 @@ describe('usePensionCalculations', () => {
     expect(mockOnChange.onMonthlyAmountChange).not.toHaveBeenCalled()
     expect(mockOnChange.onTaxablePercentageChange).not.toHaveBeenCalled()
   })
+
+  it('should automatically update taxablePercentage from startYear when not manually overridden', () => {
+    mockOnChange.onTaxablePercentageChange.mockClear()
+
+    renderHook(() =>
+      usePensionCalculations({
+        values: {
+          ...defaultValues,
+          startYear: 2025,
+          taxablePercentage: 80,
+          isTaxablePercentageManual: false,
+        },
+        onChange: mockOnChange,
+        birthYear: 1958,
+        planningMode: 'individual',
+      }),
+    )
+
+    expect(mockOnChange.onTaxablePercentageChange).toHaveBeenCalledWith(83.5)
+  })
+
+  it('should preserve manual taxablePercentage when isTaxablePercentageManual is true', () => {
+    mockOnChange.onTaxablePercentageChange.mockClear()
+
+    renderHook(() =>
+      usePensionCalculations({
+        values: {
+          ...defaultValues,
+          startYear: 2025,
+          taxablePercentage: 75,
+          isTaxablePercentageManual: true,
+        },
+        onChange: mockOnChange,
+        birthYear: 1958,
+        planningMode: 'individual',
+      }),
+    )
+
+    expect(mockOnChange.onTaxablePercentageChange).not.toHaveBeenCalled()
+  })
 })

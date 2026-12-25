@@ -217,4 +217,52 @@ describe('PensionInputForm', () => {
     expect(screen.getByText(/Jährliche Rente:/)).toBeInTheDocument()
     expect(screen.getByText(/18\.000/)).toBeInTheDocument()
   })
+
+  it('displays automatic Besteuerungsanteil by start year and fixed Rentenfreibetrag', () => {
+    render(
+      <PensionInputForm
+        values={{ ...defaultValues, startYear: 2023, taxablePercentage: 82.5, monthlyAmount: 1000, annualIncreaseRate: 2.0 }}
+        onChange={mockOnChange}
+        nestingLevel={0}
+        birthYear={1956}
+        currentYear={2024}
+        planningMode="individual"
+        onImportFromTaxReturn={mockOnImportFromTaxReturn}
+      />,
+    )
+
+    expect(screen.getByText(/Automatisch nach § 22 EStG für Rentenbeginn 2023: 82\.5%\./)).toBeInTheDocument()
+    expect(screen.getByText(/Fester Rentenfreibetrag ab 2024: 2\.142 €\/Jahr/)).toBeInTheDocument()
+  })
+
+  it('shows manual override indicator and allows resetting to automatic Besteuerungsanteil', () => {
+    const onTaxablePercentageChange = vi.fn()
+    const onIsTaxablePercentageManualChange = vi.fn()
+
+    render(
+      <PensionInputForm
+        values={{ ...defaultValues, startYear: 2025, taxablePercentage: 75, isTaxablePercentageManual: true }}
+        onChange={{
+          ...mockOnChange,
+          onTaxablePercentageChange,
+          onIsTaxablePercentageManualChange,
+        }}
+        nestingLevel={0}
+        birthYear={1958}
+        currentYear={2024}
+        planningMode="individual"
+        onImportFromTaxReturn={mockOnImportFromTaxReturn}
+      />,
+    )
+
+    expect(
+      screen.getByText(/Manuell überschrieben \(automatisch nach § 22 EStG für 2025: 83\.5%\)\./),
+    ).toBeInTheDocument()
+
+    const resetButton = screen.getByRole('button', { name: /Automatisch \(83\.5%\)/ })
+    fireEvent.click(resetButton)
+
+    expect(onTaxablePercentageChange).toHaveBeenCalledWith(83.5)
+    expect(onIsTaxablePercentageManualChange).toHaveBeenCalledWith(false)
+  })
 })

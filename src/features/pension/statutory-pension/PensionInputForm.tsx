@@ -1,8 +1,10 @@
 import { Label } from '../../../components/ui/label'
 import { Input } from '../../../components/ui/input'
 import { Slider } from '../../../components/ui/slider'
+import { Button } from '../../../components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '../../../components/ui/card'
-import { Calculator } from 'lucide-react'
+import { Calculator, RotateCcw } from 'lucide-react'
+import { calculateBesteuerungsanteil, calculateRentenfreibetrag } from '@domain/statutory-pension'
 import { useFormId } from '../../../utils/unique-id'
 import { TaxReturnDataForm } from './TaxReturnDataForm'
 import { PensionPointsInfo } from './PensionPointsInfo'
@@ -12,6 +14,7 @@ type PensionFormValues = {
   monthlyAmount: number
   annualIncreaseRate: number
   taxablePercentage: number
+  isTaxablePercentageManual?: boolean
   retirementAge?: number
   startYear: number
   hasTaxReturnData: boolean
@@ -24,6 +27,7 @@ type PensionFormHandlers = {
   onMonthlyAmountChange: (amount: number) => void
   onAnnualIncreaseRateChange: (rate: number) => void
   onTaxablePercentageChange: (percentage: number) => void
+  onIsTaxablePercentageManualChange?: (isManual: boolean) => void
   onRetirementAgeChange: (age: number) => void
   onTaxReturnDataChange: (data: {
     hasTaxReturnData: boolean
@@ -241,28 +245,97 @@ function AnnualIncreaseRateField({ values, onChange }: { values: PensionFormValu
   )
 }
 
+function formatPercentage(value: number): string {
+  return value % 1 === 0 ? value.toFixed(0) : value.toFixed(1)
+}
+
+function TaxablePercentageInfo({
+  startYear,
+  autoPercentage,
+  isManualOverride,
+  rentenfreibetrag,
+}: {
+  startYear: number
+  autoPercentage: number
+  isManualOverride: boolean
+  rentenfreibetrag: number
+}) {
+  return (
+    <div className="text-sm text-muted-foreground space-y-1">
+      <div>
+        {isManualOverride
+          ? `Manuell überschrieben (automatisch nach § 22 EStG für ${startYear}: ${formatPercentage(autoPercentage)}%).`
+          : `Automatisch nach § 22 EStG für Rentenbeginn ${startYear}: ${formatPercentage(autoPercentage)}%.`}
+      </div>
+      <div>
+        Fester Rentenfreibetrag ab {startYear + 1}: {Math.round(rentenfreibetrag).toLocaleString('de-DE')} €/Jahr
+      </div>
+    </div>
+  )
+}
+
+function TaxablePercentageHeader({
+  isManualOverride,
+  autoPercentage,
+  onReset,
+}: {
+  isManualOverride: boolean
+  autoPercentage: number
+  onReset: () => void
+}) {
+  return (
+    <div className="flex items-center justify-between">
+      <Label>Steuerpflichtiger Anteil (%)</Label>
+      {isManualOverride && (
+        <Button type="button" variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={onReset}>
+          <RotateCcw className="h-3 w-3 mr-1" />
+          Automatisch ({formatPercentage(autoPercentage)}%)
+        </Button>
+      )}
+    </div>
+  )
+}
+
 function TaxablePercentageField({ values, onChange }: { values: PensionFormValues; onChange: PensionFormHandlers }) {
+  const autoPercentage = calculateBesteuerungsanteil(values.startYear)
+  const isManualOverride = Boolean(values.isTaxablePercentageManual) || values.taxablePercentage !== autoPercentage
+  const grossYearAfterStart = values.monthlyAmount * 12 * (1 + values.annualIncreaseRate / 100)
+  const rentenfreibetrag = calculateRentenfreibetrag(grossYearAfterStart, values.taxablePercentage)
+
   return (
     <div className="space-y-2">
-      <Label>Steuerpflichtiger Anteil (%)</Label>
+      <TaxablePercentageHeader
+        isManualOverride={isManualOverride}
+        autoPercentage={autoPercentage}
+        onReset={() => {
+          onChange.onTaxablePercentageChange(autoPercentage)
+          onChange.onIsTaxablePercentageManualChange?.(false)
+        }}
+      />
       <div className="space-y-2">
         <Slider
           value={[values.taxablePercentage]}
-          onValueChange={vals => onChange.onTaxablePercentageChange(vals[0])}
+          onValueChange={vals => {
+            onChange.onTaxablePercentageChange(vals[0])
+            onChange.onIsTaxablePercentageManualChange?.(true)
+          }}
           min={50}
           max={100}
-          step={1}
+          step={0.5}
           className="mt-2"
         />
         <div className="flex justify-between text-sm text-gray-500">
           <span>50%</span>
-          <span className="font-medium text-gray-900">{values.taxablePercentage.toFixed(0)}%</span>
+          <span className="font-medium text-gray-900">{formatPercentage(values.taxablePercentage)}%</span>
           <span>100%</span>
         </div>
       </div>
-      <div className="text-sm text-muted-foreground">
-        Der steuerpflichtige Anteil hängt vom Rentenbeginn ab. Aktuelle Werte: ~80%.
-      </div>
+      <TaxablePercentageInfo
+        startYear={values.startYear}
+        autoPercentage={autoPercentage}
+        isManualOverride={isManualOverride}
+        rentenfreibetrag={rentenfreibetrag}
+      />
     </div>
   )
 }
