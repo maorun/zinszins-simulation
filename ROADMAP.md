@@ -23,15 +23,6 @@ Rules for this file:
 
 ## Priority 2
 
-### Besteuerungsanteil of the statutory pension by start year
-
-- **Rank:** Feature model. Total 29/40 (use 7, tax 9, harmony 7, safety 6). Effort M. Estimate.
-- **Area:** feature, tax, pension.
-- **Code:** `src/domain/statutory-pension.ts` (`taxablePercentage`), `src/domain/em-rente.ts`, `src/features/pension/statutory-pension/PensionInputForm.tsx`.
-- **Problem:** The user types the taxable percentage of the pension. The default is 80 %. The Besteuerungsanteil depends on the pension start year (§ 22 EStG). Since 2023 it increases by 0.5 percentage points each year. The Rentenfreibetrag stays a fixed amount in euros from the year after the start.
-- **Goal:** Calculate the Besteuerungsanteil from the pension start year. Calculate the fixed Rentenfreibetrag in euros. Use it for all later years, also after a pension increase. Keep a manual override.
-- **Acceptance test:** A test checks 82.5 % for a start in 2023 and 83.5 % for a start in 2025. A test checks that a pension increase of 2 % raises the taxable part by the full increase.
-
 ## Priority 3
 
 ### Werbungskosten-Pauschbetrag for pensions

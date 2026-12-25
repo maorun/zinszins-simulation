@@ -13,6 +13,36 @@ interface EMRenteAdditionalSettingsProps {
   abschlaegeSwitchId: string
 }
 
+function TaxablePercentageInput({
+  taxablePercentageId,
+  taxablePercentage,
+  onUpdate,
+}: {
+  taxablePercentageId: string
+  taxablePercentage: number
+  onUpdate: (updates: Partial<EMRenteConfig>) => void
+}) {
+  return (
+    <div className="space-y-2">
+      <Label htmlFor={taxablePercentageId}>Steuerpflichtiger Anteil (%)</Label>
+      <Input
+        id={taxablePercentageId}
+        type="number"
+        step="0.5"
+        value={taxablePercentage}
+        onChange={e =>
+          onUpdate({
+            taxablePercentage: parseFloat(e.target.value) || 80,
+            isTaxablePercentageManual: true,
+          })
+        }
+        min={0}
+        max={100}
+      />
+    </div>
+  )
+}
+
 export function EMRenteAdditionalSettings(props: EMRenteAdditionalSettingsProps) {
   const { config, onUpdate, annualIncreaseRateId, taxablePercentageId, monthlyAdditionalIncomeId, zurechnungszeitenSwitchId, abschlaegeSwitchId } = props
 
@@ -23,10 +53,11 @@ export function EMRenteAdditionalSettings(props: EMRenteAdditionalSettingsProps)
           <Label htmlFor={annualIncreaseRateId}>Jährliche Rentenanpassung (%)</Label>
           <Input id={annualIncreaseRateId} type="number" step="0.1" value={config.annualIncreaseRate} onChange={e => onUpdate({ annualIncreaseRate: parseFloat(e.target.value) || 1.0 })} min={0} max={10} />
         </div>
-        <div className="space-y-2">
-          <Label htmlFor={taxablePercentageId}>Steuerpflichtiger Anteil (%)</Label>
-          <Input id={taxablePercentageId} type="number" value={config.taxablePercentage} onChange={e => onUpdate({ taxablePercentage: parseFloat(e.target.value) || 80 })} min={0} max={100} />
-        </div>
+        <TaxablePercentageInput
+          taxablePercentageId={taxablePercentageId}
+          taxablePercentage={config.taxablePercentage}
+          onUpdate={onUpdate}
+        />
         <div className="space-y-2 md:col-span-2">
           <Label htmlFor={monthlyAdditionalIncomeId}>Monatlicher Hinzuverdienst (€)</Label>
           <Input

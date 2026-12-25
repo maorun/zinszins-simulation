@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest'
 import {
   StatutoryPensionConfig,
   CoupleStatutoryPensionConfig,
+  calculateBesteuerungsanteil,
+  calculateRentenfreibetrag,
   calculateStatutoryPensionForYear,
   calculateStatutoryPension,
   calculateCoupleStatutoryPension,
@@ -24,8 +26,47 @@ describe('statutory-pension', () => {
       expect(config.startYear).toBe(2041)
       expect(config.monthlyAmount).toBe(1500)
       expect(config.annualIncreaseRate).toBe(1.0)
-      expect(config.taxablePercentage).toBe(80)
+      expect(config.taxablePercentage).toBe(91.5) // § 22 EStG Besteuerungsanteil for 2041
       expect(config.retirementAge).toBe(67)
+    })
+  })
+
+  describe('calculateBesteuerungsanteil', () => {
+    it('should return 50% for start years up to 2005', () => {
+      expect(calculateBesteuerungsanteil(2000)).toBe(50)
+      expect(calculateBesteuerungsanteil(2005)).toBe(50)
+    })
+
+    it('should increase by 2 percentage points per year from 2006 to 2020', () => {
+      expect(calculateBesteuerungsanteil(2006)).toBe(52)
+      expect(calculateBesteuerungsanteil(2015)).toBe(70)
+      expect(calculateBesteuerungsanteil(2020)).toBe(80)
+    })
+
+    it('should increase by 1 percentage point per year in 2021 and 2022', () => {
+      expect(calculateBesteuerungsanteil(2021)).toBe(81)
+      expect(calculateBesteuerungsanteil(2022)).toBe(82)
+    })
+
+    it('should return 82.5% for start in 2023 and 83.5% for start in 2025 (Wachstumschancengesetz)', () => {
+      expect(calculateBesteuerungsanteil(2023)).toBe(82.5)
+      expect(calculateBesteuerungsanteil(2024)).toBe(83)
+      expect(calculateBesteuerungsanteil(2025)).toBe(83.5)
+      expect(calculateBesteuerungsanteil(2041)).toBe(91.5)
+      expect(calculateBesteuerungsanteil(2057)).toBe(99.5)
+    })
+
+    it('should return 100% for start years 2058 and later', () => {
+      expect(calculateBesteuerungsanteil(2058)).toBe(100)
+      expect(calculateBesteuerungsanteil(2065)).toBe(100)
+    })
+  })
+
+  describe('calculateRentenfreibetrag', () => {
+    it('should calculate the fixed tax-free amount in EUR', () => {
+      expect(calculateRentenfreibetrag(12000, 82.5)).toBeCloseTo(2100, 2)
+      expect(calculateRentenfreibetrag(12240, 82.5)).toBeCloseTo(2142, 2)
+      expect(calculateRentenfreibetrag(12000, 100)).toBe(0)
     })
   })
 
@@ -152,17 +193,71 @@ describe('statutory-pension', () => {
       expect(result.adjustmentFactor).toBe(1)
     })
 
-    it('should apply annual increases correctly', () => {
+    it('should apply annual increases correctly with fixed Rentenfreibetrag', () => {
       const result = calculateStatutoryPensionForYear(baseConfig, 2043) // 2 years after start
 
       const expectedAdjustment = Math.pow(1.01, 2) // 1.01^2 = 1.0201
       const expectedMonthly = 1500 * expectedAdjustment // ~1530.15
       const expectedAnnual = expectedMonthly * 12 // ~18361.8
+      // Fixed Rentenfreibetrag is determined in year after start (2042): 18000 * 1.01 * 0.2 = 3636
+      const expectedRentenfreibetrag = 18000 * 1.01 * 0.2
 
       expect(result.grossAnnualAmount).toBeCloseTo(expectedAnnual, 2)
       expect(result.grossMonthlyAmount).toBeCloseTo(expectedMonthly, 2)
-      expect(result.taxableAmount).toBeCloseTo(expectedAnnual * 0.8, 2)
+      expect(result.rentenfreibetrag).toBeCloseTo(expectedRentenfreibetrag, 2)
+      expect(result.taxableAmount).toBeCloseTo(expectedAnnual - expectedRentenfreibetrag, 2)
       expect(result.adjustmentFactor).toBeCloseTo(expectedAdjustment, 4)
+    })
+
+    it('should raise the taxable part by the full 2% pension increase after Rentenfreibetrag is fixed', () => {
+      const config2023: StatutoryPensionConfig = {
+        enabled: true,
+        startYear: 2023,
+        monthlyAmount: 1000, // 12,000 EUR/year
+        annualIncreaseRate: 2.0, // 2% annual increase
+        taxablePercentage: calculateBesteuerungsanteil(2023), // 82.5%
+      }
+
+      const result2023 = calculateStatutoryPensionForYear(config2023, 2023)
+      const result2024 = calculateStatutoryPensionForYear(config2023, 2024)
+      const result2025 = calculateStatutoryPensionForYear(config2023, 2025)
+
+      // 2023 (start year): 82.5% of 12,000 = 9,900
+      expect(result2023.taxableAmount).toBeCloseTo(9900, 2)
+
+      // 2024 (year after start): gross = 12,240, fixed Rentenfreibetrag = 12,240 * 17.5% = 2,142
+      expect(result2024.grossAnnualAmount).toBeCloseTo(12240, 2)
+      expect(result2024.rentenfreibetrag).toBeCloseTo(2142, 2)
+      expect(result2024.taxableAmount).toBeCloseTo(10098, 2)
+
+      // 2025 (2% increase over 2024): gross increases by 244.80 EUR, Rentenfreibetrag stays 2,142 EUR
+      // Taxable amount must increase by the full 244.80 EUR
+      const grossIncrease2025 = result2025.grossAnnualAmount - result2024.grossAnnualAmount
+      const taxableIncrease2025 = result2025.taxableAmount - result2024.taxableAmount
+      expect(result2025.rentenfreibetrag).toBeCloseTo(2142, 2)
+      expect(grossIncrease2025).toBeCloseTo(244.8, 2)
+      expect(taxableIncrease2025).toBeCloseTo(grossIncrease2025, 2)
+    })
+
+    it('should support manual override of taxablePercentage while keeping fixed Rentenfreibetrag', () => {
+      const manualConfig: StatutoryPensionConfig = {
+        enabled: true,
+        startYear: 2025,
+        monthlyAmount: 1000,
+        annualIncreaseRate: 2.0,
+        taxablePercentage: 75, // Manual override instead of 83.5%
+        isTaxablePercentageManual: true,
+      }
+
+      const result2026 = calculateStatutoryPensionForYear(manualConfig, 2026)
+      const result2027 = calculateStatutoryPensionForYear(manualConfig, 2027)
+
+      expect(result2026.rentenfreibetrag).toBeCloseTo(12000 * 1.02 * 0.25, 2)
+      expect(result2027.rentenfreibetrag).toBeCloseTo(result2026.rentenfreibetrag, 2)
+      expect(result2027.taxableAmount - result2026.taxableAmount).toBeCloseTo(
+        result2027.grossAnnualAmount - result2026.grossAnnualAmount,
+        2,
+      )
     })
 
     it('should calculate income tax correctly', () => {
@@ -222,11 +317,11 @@ describe('statutory-pension', () => {
       // 2041: taxable 14400, above allowance 4400, tax 1100
       expect(result[2041].incomeTax).toBe(1100)
 
-      // 2042: taxable ~14544, above allowance ~4044, tax ~1011
+      // 2042: taxable 14544, above allowance 4044, tax 1011
       expect(result[2042].incomeTax).toBeCloseTo(1011, 0)
 
-      // 2043: taxable ~14690, above allowance ~3690, tax ~922.5
-      expect(result[2043].incomeTax).toBeCloseTo(922.5, 0)
+      // 2043: gross 18361.80, fixed Rentenfreibetrag 3636, taxable 14725.80, above allowance 3725.80, tax 931.45
+      expect(result[2043].incomeTax).toBeCloseTo(931.45, 2)
     })
 
     it('should handle disabled pension correctly', () => {

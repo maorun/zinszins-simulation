@@ -13,6 +13,7 @@ import {
   estimatePensionPointsFromAnnualPension,
   type EMRenteConfig,
 } from './em-rente'
+import { calculateBesteuerungsanteil } from './statutory-pension'
 import { CURRENT_PENSION_VALUE_WEST, CURRENT_PENSION_VALUE_EAST } from './pension-points'
 
 describe('EM-Rente (Erwerbsminderungsrente) Calculations', () => {
@@ -360,6 +361,7 @@ describe('EM-Rente (Erwerbsminderungsrente) Calculations', () => {
   describe('createDefaultEMRenteConfig', () => {
     it('should create valid default configuration', () => {
       const config = createDefaultEMRenteConfig()
+      const currentYear = new Date().getFullYear()
       
       expect(config.enabled).toBe(false) // Disabled by default
       expect(config.type).toBe('volle')
@@ -370,7 +372,32 @@ describe('EM-Rente (Erwerbsminderungsrente) Calculations', () => {
       expect(config.annualIncreaseRate).toBe(1.0)
       expect(config.applyZurechnungszeiten).toBe(true)
       expect(config.applyAbschlaege).toBe(true)
-      expect(config.taxablePercentage).toBe(80)
+      expect(config.taxablePercentage).toBe(calculateBesteuerungsanteil(currentYear))
+    })
+
+    it('should fix Rentenfreibetrag from year after disability start so subsequent increases are 100% taxable', () => {
+      const config: EMRenteConfig = {
+        enabled: true,
+        type: 'volle',
+        disabilityStartYear: 2023,
+        birthYear: 1978,
+        accumulatedPensionPoints: 25.0,
+        contributionYears: 25,
+        region: 'west',
+        annualIncreaseRate: 2.0,
+        applyZurechnungszeiten: true,
+        applyAbschlaege: true,
+        taxablePercentage: calculateBesteuerungsanteil(2023), // 82.5%
+      }
+
+      const result2024 = calculateEMRenteForYear(config, 2024)
+      const result2025 = calculateEMRenteForYear(config, 2025)
+
+      expect(result2025.rentenfreibetrag).toBeCloseTo(result2024.rentenfreibetrag, 2)
+      expect(result2025.taxableAmount - result2024.taxableAmount).toBeCloseTo(
+        result2025.grossAnnualPension - result2024.grossAnnualPension,
+        2,
+      )
     })
 
     it('should set disability start year to current year', () => {

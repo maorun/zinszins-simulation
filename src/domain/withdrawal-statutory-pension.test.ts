@@ -152,10 +152,9 @@ describe('withdrawal-statutory-pension integration', () => {
     // (Actual value is slightly different due to portfolio growth)
     expect(result[2042].einkommensteuer).toBeCloseTo(1636, 0)
 
-    // 2043: Total taxable = withdrawal (~4410) + pension taxable (14690) = ~19100
-    // After Grundfreibetrag: 19100 - 15000 = 4100, tax = 4100 * 0.25 = 1025
-    // (Actual value is different due to portfolio growth)
-    expect(result[2043].einkommensteuer).toBeCloseTo(922.36, 1)
+    // 2043: gross 18361.80, fixed Rentenfreibetrag 3636, taxable 14725.80
+    // Total taxable = withdrawal (~4410) + pension taxable (14725.80) - Grundfreibetrag (15000)
+    expect(result[2043].einkommensteuer).toBeCloseTo(931.45, 1)
   })
 
   it('should not include pension data before start year', () => {

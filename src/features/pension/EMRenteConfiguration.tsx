@@ -1,6 +1,7 @@
 import { useNestingLevel } from '../../lib/nesting-utils'
 import { useFormId } from '../../utils/unique-id'
 import { createDefaultEMRenteConfig, estimatePensionPointsFromMonthlyPension, type EMRenteConfig } from '@domain/em-rente'
+import { calculateBesteuerungsanteil } from '@domain/statutory-pension'
 import { EMRenteDisabledState } from './EMRenteConfiguration/EMRenteDisabledState'
 import { EMRenteEnabledState } from './EMRenteConfiguration/EMRenteEnabledState'
 
@@ -31,9 +32,20 @@ export function EMRenteConfiguration({ config, onChange, currentYear = new Date(
     newConfig.enabled = true
     if (birthYear) newConfig.birthYear = birthYear
     newConfig.disabilityStartYear = currentYear
+    newConfig.taxablePercentage = calculateBesteuerungsanteil(currentYear)
     onChange(newConfig)
   }
-  const handleUpdate = (updates: Partial<EMRenteConfig>) => onChange({ ...currentConfig, ...updates })
+  const handleUpdate = (updates: Partial<EMRenteConfig>) => {
+    const nextConfig: EMRenteConfig = { ...currentConfig, ...updates }
+    if (
+      updates.disabilityStartYear !== undefined &&
+      updates.taxablePercentage === undefined &&
+      !nextConfig.isTaxablePercentageManual
+    ) {
+      nextConfig.taxablePercentage = calculateBesteuerungsanteil(updates.disabilityStartYear)
+    }
+    onChange(nextConfig)
+  }
   const handleEstimateFromMonthlyPension = (monthlyPension: number) => {
     if (monthlyPension > 0) {
       const estimatedPoints = estimatePensionPointsFromMonthlyPension(monthlyPension, currentConfig.region, currentConfig.type, currentConfig.customPensionValue)

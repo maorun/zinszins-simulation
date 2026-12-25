@@ -1,4 +1,5 @@
 import {
+  calculateBesteuerungsanteil,
   calculateRetirementStartYear,
   type CoupleStatutoryPensionConfig,
   type IndividualStatutoryPensionConfig,
@@ -17,12 +18,13 @@ export function useInitialConfig(
       const defaultConfig = createDefaultCoupleStatutoryPensionConfig()
       defaultConfig.planningMode = planningMode
       if (planningMode === 'individual') {
+        const startYear = calculateRetirementStartYear(planningMode, birthYear, spouseBirthYear) || 2041
         defaultConfig.individual = {
           enabled: false,
-          startYear: calculateRetirementStartYear(planningMode, birthYear, spouseBirthYear) || 2041,
+          startYear,
           monthlyAmount: 1500,
           annualIncreaseRate: 1.0,
-          taxablePercentage: 80,
+          taxablePercentage: calculateBesteuerungsanteil(startYear),
           retirementAge: 67,
         }
       }

@@ -22,6 +22,9 @@ export interface StatutoryPensionConfig {
   /** Percentage of pension subject to income tax (Steuerpflichtiger Anteil) */
   taxablePercentage: number
 
+  /** Whether taxablePercentage was manually overridden (true) or derived from startYear (false/undefined) */
+  isTaxablePercentageManual?: boolean
+
   /** Tax return specific data */
   taxReturnData?: {
     /** Year of the tax return */
@@ -80,6 +83,8 @@ export interface StatutoryPensionYearResult {
   grossMonthlyAmount: number
   /** Taxable portion of annual pension */
   taxableAmount: number
+  /** Fixed tax-free pension allowance (Rentenfreibetrag) in EUR */
+  rentenfreibetrag: number
   /** Income tax on pension (if any) */
   incomeTax: number
   /** Net annual pension after taxes */
@@ -137,6 +142,46 @@ export interface CoupleStatutoryPensionResult {
 }
 
 /**
+ * Calculate the taxable percentage (Besteuerungsanteil) of a statutory pension
+ * based on the pension start year according to § 22 Nr. 1 Satz 3 Buchst. a Doppelbuchst. aa EStG
+ * (including Wachstumschancengesetz: 0.5 percentage points per year starting 2023, reaching 100% in 2058).
+ *
+ * @param startYear - Year in which the pension starts
+ * @returns Taxable percentage (50 to 100)
+ */
+export function calculateBesteuerungsanteil(startYear: number): number {
+  if (startYear <= 2005) {
+    return 50
+  }
+  if (startYear <= 2020) {
+    return 50 + 2 * (startYear - 2005)
+  }
+  if (startYear <= 2022) {
+    return 80 + (startYear - 2020)
+  }
+  if (startYear < 2058) {
+    return 82.5 + 0.5 * (startYear - 2023)
+  }
+  return 100
+}
+
+/**
+ * Calculate the fixed tax-free pension allowance (Rentenfreibetrag) in EUR
+ * from the gross annual pension in the year after the pension start.
+ *
+ * @param grossAnnualAmountInYearAfterStart - Gross annual pension in startYear + 1
+ * @param taxablePercentage - Besteuerungsanteil in % (0-100)
+ * @returns Fixed Rentenfreibetrag in EUR
+ */
+export function calculateRentenfreibetrag(
+  grossAnnualAmountInYearAfterStart: number,
+  taxablePercentage: number,
+): number {
+  const clampedPercentage = Math.min(100, Math.max(0, taxablePercentage))
+  return Math.max(0, grossAnnualAmountInYearAfterStart * (1 - clampedPercentage / 100))
+}
+
+/**
  * Calculate statutory pension for a given year
  */
 export function calculateStatutoryPensionForYear(
@@ -150,6 +195,7 @@ export function calculateStatutoryPensionForYear(
       grossAnnualAmount: 0,
       grossMonthlyAmount: 0,
       taxableAmount: 0,
+      rentenfreibetrag: 0,
       incomeTax: 0,
       netAnnualAmount: 0,
       adjustmentFactor: 1,
@@ -164,8 +210,21 @@ export function calculateStatutoryPensionForYear(
   const grossMonthlyAmount = config.monthlyAmount * adjustmentFactor
   const grossAnnualAmount = grossMonthlyAmount * 12
 
-  // Calculate taxable amount
-  const taxableAmount = grossAnnualAmount * (config.taxablePercentage / 100)
+  // Determine Rentenfreibetrag (§ 22 EStG):
+  // In the start year, the taxable portion is gross * taxablePercentage / 100.
+  // From the year after the start (startYear + 1) onwards, the Rentenfreibetrag
+  // stays fixed at its EUR value from startYear + 1, so subsequent pension increases
+  // are 100% taxable.
+  const effectiveTaxablePercentage = config.taxablePercentage
+  const rentenfreibetrag =
+    year === config.startYear
+      ? calculateRentenfreibetrag(grossAnnualAmount, effectiveTaxablePercentage)
+      : calculateRentenfreibetrag(
+          config.monthlyAmount * 12 * (1 + config.annualIncreaseRate / 100),
+          effectiveTaxablePercentage,
+        )
+
+  const taxableAmount = Math.max(0, grossAnnualAmount - rentenfreibetrag)
 
   // Calculate income tax (only on amount above Grundfreibetrag)
   const taxableAmountAboveAllowance = Math.max(0, taxableAmount - grundfreibetragAmount)
@@ -178,6 +237,7 @@ export function calculateStatutoryPensionForYear(
     grossAnnualAmount,
     grossMonthlyAmount,
     taxableAmount,
+    rentenfreibetrag,
     incomeTax,
     netAnnualAmount,
     adjustmentFactor,
@@ -208,12 +268,13 @@ export function calculateStatutoryPension(
  * Create default statutory pension configuration
  */
 export function createDefaultStatutoryPensionConfig(): StatutoryPensionConfig {
+  const defaultStartYear = 2041 // Default retirement year
   return {
     enabled: true,
-    startYear: 2041, // Default retirement year
+    startYear: defaultStartYear,
     monthlyAmount: 1500, // Default monthly pension amount in EUR
     annualIncreaseRate: 1.0, // 1% annual increase
-    taxablePercentage: 80, // 80% taxable (typical for current retirees)
+    taxablePercentage: calculateBesteuerungsanteil(defaultStartYear), // § 22 EStG Besteuerungsanteil (91.5% for 2041)
     retirementAge: 67, // Standard retirement age in Germany
   }
 }
