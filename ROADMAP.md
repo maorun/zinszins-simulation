@@ -41,15 +41,6 @@ Rules for this file:
 - **Goal:** Replace each saved Basiszins entry with the source `fallback` by the value of the official table when the configuration loads. Keep each entry with the source `manual` and `api` unchanged.
 - **Acceptance test:** A test loads a saved configuration with a `fallback` entry of 2.55 % for 2024 and checks that the value is 2.29 %. A test checks that a `manual` entry for 2024 stays unchanged.
 
-### Solidaritätszuschlag thresholds for each tax year
-
-- **Rank:** Feature model. Total 24/40 (use 5, tax 8, harmony 6, safety 5). Effort S. Estimate.
-- **Area:** bug, tax, data.
-- **Code:** `src/domain/abfindung.ts` (local `calculateSolidaritaetszuschlag`), `src/domain/solidaritaetszuschlag.ts` (`SOLI_CONSTANTS`, `calculateSolidaritaetszuschlag`).
-- **Problem:** `abfindung.ts` has its own Solidaritätszuschlag function with the Freigrenze of 2023 (16,956 € and Gleitzone limit 31,518 €). `solidaritaetszuschlag.ts` has a second table (Gleitzone limit 31,527 €) and takes no tax year. The two tables differ. Neither table changes with the tax year.
-- **Goal:** Add the tax year to `calculateSolidaritaetszuschlag` in `solidaritaetszuschlag.ts`. Store the official Freigrenze and Gleitzone limit for 2024, 2025 and 2026 from the law text. Call this function in `abfindung.ts` and delete the local function.
-- **Acceptance test:** A test checks that `abfindung.ts` and `solidaritaetszuschlag.ts` give the same Solidaritätszuschlag for the same income tax and year. A test checks the Freigrenze of each year against the law text.
-
 ## Priority 3
 
 ### Werbungskosten-Pauschbetrag for pensions

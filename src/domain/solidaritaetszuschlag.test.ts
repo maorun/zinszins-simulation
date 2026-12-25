@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
   SOLI_CONSTANTS,
+  SOLI_THRESHOLDS,
+  LATEST_SOLI_YEAR,
+  getSoliThresholds,
   calculateSolidaritaetszuschlag,
   calculateYearlySoli,
   calculateSoliSavings,
@@ -17,22 +20,86 @@ describe('SOLI_CONSTANTS', () => {
     expect(SOLI_CONSTANTS.SOLI_RATE).toBe(0.055)
   })
 
-  it('should have correct Freigrenze for individuals', () => {
-    expect(SOLI_CONSTANTS.FREIGRENZE_INDIVIDUAL).toBe(16956)
+  it('should have correct Freigrenze for individuals (latest year 2026)', () => {
+    expect(LATEST_SOLI_YEAR).toBe(2026)
+    expect(SOLI_CONSTANTS.FREIGRENZE_INDIVIDUAL).toBe(20350)
   })
 
   it('should have correct Freigrenze for couples (2× individual)', () => {
-    expect(SOLI_CONSTANTS.FREIGRENZE_COUPLE).toBe(33912)
+    expect(SOLI_CONSTANTS.FREIGRENZE_COUPLE).toBe(40700)
     expect(SOLI_CONSTANTS.FREIGRENZE_COUPLE).toBe(SOLI_CONSTANTS.FREIGRENZE_INDIVIDUAL * 2)
   })
 
   it('should have correct Gleitzone upper limit for individuals', () => {
-    expect(SOLI_CONSTANTS.GLEITZONE_UPPER_INDIVIDUAL).toBe(31527)
+    expect(SOLI_CONSTANTS.GLEITZONE_UPPER_INDIVIDUAL).toBe(37838)
   })
 
-  it('should have correct Gleitzone upper limit for couples (2× individual)', () => {
-    expect(SOLI_CONSTANTS.GLEITZONE_UPPER_COUPLE).toBe(63054)
-    expect(SOLI_CONSTANTS.GLEITZONE_UPPER_COUPLE).toBe(SOLI_CONSTANTS.GLEITZONE_UPPER_INDIVIDUAL * 2)
+  it('should have correct Gleitzone upper limit for couples', () => {
+    expect(SOLI_CONSTANTS.GLEITZONE_UPPER_COUPLE).toBe(75676)
+  })
+})
+
+describe('Per-year Solidaritätszuschlag thresholds (§ 3 Abs. 3 / § 4 SolzG 1995)', () => {
+  const expectedByYear = [
+    { year: 2021, freigrenzeIndividual: 16956, freigrenzeCouple: 33912 },
+    { year: 2023, freigrenzeIndividual: 17543, freigrenzeCouple: 35086 },
+    { year: 2024, freigrenzeIndividual: 18130, freigrenzeCouple: 36260 },
+    { year: 2025, freigrenzeIndividual: 19950, freigrenzeCouple: 39900 },
+    { year: 2026, freigrenzeIndividual: 20350, freigrenzeCouple: 40700 },
+  ]
+
+  it('should store official Freigrenze values from SolzG 1995 for each tax year', () => {
+    expect(SOLI_THRESHOLDS).toHaveLength(expectedByYear.length)
+    for (const expected of expectedByYear) {
+      const thresholds = getSoliThresholds(expected.year)
+      expect(thresholds.freigrenzeIndividual).toBe(expected.freigrenzeIndividual)
+      expect(thresholds.freigrenzeCouple).toBe(expected.freigrenzeCouple)
+      expect(getSoliFreigrenze('individual', expected.year)).toBe(expected.freigrenzeIndividual)
+      expect(getSoliFreigrenze('couple', expected.year)).toBe(expected.freigrenzeCouple)
+    }
+  })
+
+  it('should exempt income tax at Freigrenze and enter Gleitzone at Freigrenze + 1 for every year', () => {
+    for (const { year, freigrenzeIndividual, freigrenzeCouple } of expectedByYear) {
+      const atLimitInd = calculateSolidaritaetszuschlag(freigrenzeIndividual, 'individual', year)
+      expect(atLimitInd.soli).toBe(0)
+      expect(atLimitInd.isExempt).toBe(true)
+      expect(atLimitInd.zone).toBe('below_freigrenze')
+
+      const aboveLimitInd = calculateSolidaritaetszuschlag(freigrenzeIndividual + 1, 'individual', year)
+      expect(aboveLimitInd.zone).toBe('gleitzone')
+      expect(aboveLimitInd.soli).toBeCloseTo(0.119, 6)
+
+      const atLimitCouple = calculateSolidaritaetszuschlag(freigrenzeCouple, 'couple', year)
+      expect(atLimitCouple.soli).toBe(0)
+      expect(atLimitCouple.isExempt).toBe(true)
+
+      const aboveLimitCouple = calculateSolidaritaetszuschlag(freigrenzeCouple + 1, 'couple', year)
+      expect(aboveLimitCouple.zone).toBe('gleitzone')
+      expect(aboveLimitCouple.soli).toBeCloseTo(0.119, 6)
+    }
+  })
+
+  it('should ensure Gleitzone Soli never exceeds 5.5% full Soli at upper boundary', () => {
+    for (const { year } of expectedByYear) {
+      for (const mode of ['individual', 'couple'] as const) {
+        const upper = getSoliGleitzoneUpper(mode, year)
+        const atUpper = calculateSolidaritaetszuschlag(upper, mode, year)
+        expect(atUpper.zone).toBe('gleitzone')
+        expect(atUpper.soli).toBeLessThanOrEqual(upper * SOLI_CONSTANTS.SOLI_RATE)
+
+        const aboveUpper = calculateSolidaritaetszuschlag(upper + 1, mode, year)
+        expect(aboveUpper.zone).toBe('full_soli')
+        expect(aboveUpper.soli).toBe((upper + 1) * SOLI_CONSTANTS.SOLI_RATE)
+      }
+    }
+  })
+
+  it('should fall back to 2021 for earlier years and 2026 for future or non-finite years', () => {
+    expect(getSoliFreigrenze('individual', 2022)).toBe(16956)
+    expect(getSoliFreigrenze('individual', 2020)).toBe(16956)
+    expect(getSoliFreigrenze('individual', 2027)).toBe(20350)
+    expect(getSoliFreigrenze('individual', Number.NaN)).toBe(20350)
   })
 })
 
@@ -415,7 +482,8 @@ describe('Helper Functions', () => {
 
     it('should work correctly for couple planning mode', () => {
       expect(isAffectedBySoliReform(40000, 'couple')).toBe(true)
-      expect(isAffectedBySoliReform(70000, 'couple')).toBe(false)
+      expect(isAffectedBySoliReform(80000, 'couple')).toBe(false)
+      expect(isAffectedBySoliReform(70000, 'couple', 2021)).toBe(false)
     })
   })
 

@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest'
+import { calculateIncomeTax as calculateTariffIncomeTax } from '@domain/income-tax-tariff'
+import { calculateSolidaritaetszuschlag } from '@domain/solidaritaetszuschlag'
 import {
   calculateGermanIncomeTax,
   calculateSeveranceTax,
@@ -44,11 +46,21 @@ describe('abfindung - Severance Payment Optimization', () => {
     })
 
     it('should calculate tax with Solidaritätszuschlag', () => {
-      // The result should include Soli for higher incomes
-      // Tariff 2026: 30,864€ income tax. This lies in the Soli Gleitzone (16,956€ - 31,518€):
-      // Soli = (30,864 - 16,956) * 0.119 = 1,655.05€
+      // Tariff 2026: 30,864€ income tax. In 2026 this lies in the Soli Gleitzone (20,350€ - 37,838€):
+      // Soli = (30,864 - 20,350) * 0.119 = 1,251.166€
       const taxWithSoli = calculateGermanIncomeTax(100000)
-      expect(taxWithSoli).toBeCloseTo(30864 + (30864 - 16956) * 0.119, 2)
+      expect(taxWithSoli).toBeCloseTo(30864 + (30864 - 20350) * 0.119, 2)
+    })
+
+    it('should match solidaritaetszuschlag.ts for the same income tax and year', () => {
+      for (const year of [2023, 2024, 2025, 2026]) {
+        for (const taxableIncome of [50000, 75000, 100000, 150000]) {
+          const incomeTax = calculateTariffIncomeTax(taxableIncome, year)
+          const soliFromAbfindung = calculateGermanIncomeTax(taxableIncome, year) - incomeTax
+          const soliFromModule = calculateSolidaritaetszuschlag(incomeTax, 'individual', year).soli
+          expect(soliFromAbfindung).toBeCloseTo(soliFromModule, 6)
+        }
+      }
     })
 
     it('should be progressive - higher income pays higher effective rate', () => {
