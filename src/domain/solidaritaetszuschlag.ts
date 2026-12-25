@@ -2,30 +2,115 @@
  * Solidaritätszuschlag (Solidarity Surcharge) Calculation Helper
  *
  * Implements the German Solidaritätszuschlag calculation according to the
- * Solidaritätszuschlaggesetz (SolZG) with the 2021 reform that introduced
- * Freigrenze (exemption threshold) and Gleitzone (transition zone).
+ * Solidaritätszuschlaggesetz (SolzG 1995) with the 2021 reform and annual
+ * Freigrenze adjustments (§ 3 Abs. 3, § 4 SolzG 1995).
  *
  * @see https://www.gesetze-im-internet.de/solzg_1995/
  */
 
 /**
- * Solidaritätszuschlag constants based on German law (as of 2021)
+ * Per-year Solidaritätszuschlag thresholds according to § 3 Abs. 3 and § 4 SolzG 1995.
+ * The Gleitzone (Milderungszone) upper limit is the point where 5.5% of income tax
+ * equals 11.9% of (incomeTax - freigrenze): Math.floor(freigrenze * 119 / 64).
+ */
+export interface SoliYearThresholds {
+  /** Tax year (Veranlagungszeitraum) */
+  year: number
+  /** Freigrenze for individual assessment (Einzelveranlagung) in EUR */
+  freigrenzeIndividual: number
+  /** Freigrenze for joint assessment (Zusammenveranlagung) in EUR */
+  freigrenzeCouple: number
+  /** Upper limit of Gleitzone for individual assessment in EUR */
+  gleitzoneUpperIndividual: number
+  /** Upper limit of Gleitzone for joint assessment in EUR */
+  gleitzoneUpperCouple: number
+}
+
+/**
+ * Official Solidaritätszuschlag thresholds by tax year (§ 3 Abs. 3 SolzG 1995),
+ * sorted ascending by year.
+ */
+export const SOLI_THRESHOLDS: readonly SoliYearThresholds[] = [
+  {
+    year: 2021,
+    freigrenzeIndividual: 16956,
+    freigrenzeCouple: 33912,
+    gleitzoneUpperIndividual: 31527,
+    gleitzoneUpperCouple: 63055,
+  },
+  {
+    year: 2023,
+    freigrenzeIndividual: 17543,
+    freigrenzeCouple: 35086,
+    gleitzoneUpperIndividual: 32619,
+    gleitzoneUpperCouple: 65238,
+  },
+  {
+    year: 2024,
+    freigrenzeIndividual: 18130,
+    freigrenzeCouple: 36260,
+    gleitzoneUpperIndividual: 33710,
+    gleitzoneUpperCouple: 67420,
+  },
+  {
+    year: 2025,
+    freigrenzeIndividual: 19950,
+    freigrenzeCouple: 39900,
+    gleitzoneUpperIndividual: 37094,
+    gleitzoneUpperCouple: 74189,
+  },
+  {
+    year: 2026,
+    freigrenzeIndividual: 20350,
+    freigrenzeCouple: 40700,
+    gleitzoneUpperIndividual: 37838,
+    gleitzoneUpperCouple: 75676,
+  },
+]
+
+/** Latest tax year with explicit Soli thresholds. Later years use this entry. */
+export const LATEST_SOLI_YEAR = SOLI_THRESHOLDS[SOLI_THRESHOLDS.length - 1].year
+
+const LATEST_SOLI_THRESHOLDS = SOLI_THRESHOLDS[SOLI_THRESHOLDS.length - 1]
+
+/**
+ * Select the Solidaritätszuschlag thresholds for a given tax year.
+ * Years before the first entry use the first entry; later or non-finite years use the latest entry.
+ */
+export function getSoliThresholds(year: number = LATEST_SOLI_YEAR): SoliYearThresholds {
+  if (!Number.isFinite(year)) {
+    return LATEST_SOLI_THRESHOLDS
+  }
+  let selected = SOLI_THRESHOLDS[0]
+  for (const entry of SOLI_THRESHOLDS) {
+    if (entry.year <= year) {
+      selected = entry
+    }
+  }
+  return selected
+}
+
+/**
+ * Solidaritätszuschlag constants for the latest supported tax year (2026)
  */
 export const SOLI_CONSTANTS = {
   /** Soli rate: 5.5% of income tax */
   SOLI_RATE: 0.055,
 
-  /** Freigrenze (exemption threshold) for singles - no Soli below this income tax amount */
-  FREIGRENZE_INDIVIDUAL: 16956, // €16,956 income tax
+  /** Gleitzone (Milderungszone) factor: 11.9% of income tax exceeding Freigrenze (§ 4 SolzG 1995) */
+  GLEITZONE_FACTOR: 0.119,
 
-  /** Freigrenze for married couples/partners - no Soli below this income tax amount */
-  FREIGRENZE_COUPLE: 33912, // €33,912 income tax (2 × €16,956)
+  /** Freigrenze (exemption threshold) for singles in latest tax year */
+  FREIGRENZE_INDIVIDUAL: LATEST_SOLI_THRESHOLDS.freigrenzeIndividual,
 
-  /** Upper limit of Gleitzone (transition zone) for singles */
-  GLEITZONE_UPPER_INDIVIDUAL: 31527, // €31,527 income tax
+  /** Freigrenze for married couples/partners in latest tax year */
+  FREIGRENZE_COUPLE: LATEST_SOLI_THRESHOLDS.freigrenzeCouple,
 
-  /** Upper limit of Gleitzone for married couples/partners */
-  GLEITZONE_UPPER_COUPLE: 63054, // €63,054 income tax (2 × €31,527)
+  /** Upper limit of Gleitzone (transition zone) for singles in latest tax year */
+  GLEITZONE_UPPER_INDIVIDUAL: LATEST_SOLI_THRESHOLDS.gleitzoneUpperIndividual,
+
+  /** Upper limit of Gleitzone for married couples/partners in latest tax year */
+  GLEITZONE_UPPER_COUPLE: LATEST_SOLI_THRESHOLDS.gleitzoneUpperCouple,
 } as const
 
 /**
@@ -162,6 +247,7 @@ function calculateFullSoli(incomeTax: number, freigrenze: number, gleitzoneUpper
  *
  * @param incomeTax - Income tax (Einkommensteuer) in euros
  * @param planningMode - 'individual' or 'couple' to determine thresholds
+ * @param year - Tax year (Veranlagungszeitraum). Defaults to latest known year.
  * @returns Detailed Soli calculation result
  *
  * @example
@@ -182,13 +268,15 @@ function calculateFullSoli(incomeTax: number, freigrenze: number, gleitzoneUpper
 export function calculateSolidaritaetszuschlag(
   incomeTax: number,
   planningMode: SoliPlanningMode = 'individual',
+  year: number = LATEST_SOLI_YEAR,
 ): SoliCalculationResult {
-  // Determine thresholds based on planning mode
-  const freigrenze =
-    planningMode === 'couple' ? SOLI_CONSTANTS.FREIGRENZE_COUPLE : SOLI_CONSTANTS.FREIGRENZE_INDIVIDUAL
+  const thresholds = getSoliThresholds(year)
+
+  // Determine thresholds based on planning mode and tax year
+  const freigrenze = planningMode === 'couple' ? thresholds.freigrenzeCouple : thresholds.freigrenzeIndividual
 
   const gleitzoneUpper =
-    planningMode === 'couple' ? SOLI_CONSTANTS.GLEITZONE_UPPER_COUPLE : SOLI_CONSTANTS.GLEITZONE_UPPER_INDIVIDUAL
+    planningMode === 'couple' ? thresholds.gleitzoneUpperCouple : thresholds.gleitzoneUpperIndividual
 
   // Case 1: Below Freigrenze - No Soli (exemption)
   if (incomeTax <= freigrenze) {
@@ -211,6 +299,7 @@ export function calculateSolidaritaetszuschlag(
  *
  * @param yearlyIncomeTax - Array of income tax amounts for each year
  * @param planningMode - 'individual' or 'couple'
+ * @param year - Tax year for thresholds. Defaults to latest known year.
  * @returns Array of SoliCalculationResult for each year
  *
  * @example
@@ -221,8 +310,9 @@ export function calculateSolidaritaetszuschlag(
 export function calculateYearlySoli(
   yearlyIncomeTax: number[],
   planningMode: SoliPlanningMode = 'individual',
+  year: number = LATEST_SOLI_YEAR,
 ): SoliCalculationResult[] {
-  return yearlyIncomeTax.map((incomeTax) => calculateSolidaritaetszuschlag(incomeTax, planningMode))
+  return yearlyIncomeTax.map((incomeTax) => calculateSolidaritaetszuschlag(incomeTax, planningMode, year))
 }
 
 /**
@@ -232,6 +322,7 @@ export function calculateYearlySoli(
  *
  * @param yearlyIncomeTax - Array of income tax amounts for each year
  * @param planningMode - 'individual' or 'couple'
+ * @param year - Tax year for thresholds. Defaults to latest known year.
  * @returns Object with total Soli, total saved, and year-by-year breakdown
  *
  * @example
@@ -242,6 +333,7 @@ export function calculateYearlySoli(
 export function calculateSoliSavings(
   yearlyIncomeTax: number[],
   planningMode: SoliPlanningMode = 'individual',
+  year: number = LATEST_SOLI_YEAR,
 ): {
   totalSoli: number
   totalSoliWithoutReform: number
@@ -249,7 +341,7 @@ export function calculateSoliSavings(
   yearlyBreakdown: SoliCalculationResult[]
   averageEffectiveSoliRate: number
 } {
-  const yearlyBreakdown = calculateYearlySoli(yearlyIncomeTax, planningMode)
+  const yearlyBreakdown = calculateYearlySoli(yearlyIncomeTax, planningMode, year)
 
   const totalSoli = yearlyBreakdown.reduce((sum, result) => sum + result.soli, 0)
   const totalSoliWithoutReform = yearlyBreakdown.reduce(
@@ -271,25 +363,33 @@ export function calculateSoliSavings(
 }
 
 /**
- * Get Freigrenze threshold for a specific planning mode
+ * Get Freigrenze threshold for a specific planning mode and tax year
  *
  * @param planningMode - 'individual' or 'couple'
+ * @param year - Tax year. Defaults to latest known year.
  * @returns Freigrenze in euros
  */
-export function getSoliFreigrenze(planningMode: SoliPlanningMode = 'individual'): number {
-  return planningMode === 'couple' ? SOLI_CONSTANTS.FREIGRENZE_COUPLE : SOLI_CONSTANTS.FREIGRENZE_INDIVIDUAL
+export function getSoliFreigrenze(
+  planningMode: SoliPlanningMode = 'individual',
+  year: number = LATEST_SOLI_YEAR,
+): number {
+  const thresholds = getSoliThresholds(year)
+  return planningMode === 'couple' ? thresholds.freigrenzeCouple : thresholds.freigrenzeIndividual
 }
 
 /**
- * Get Gleitzone upper limit for a specific planning mode
+ * Get Gleitzone upper limit for a specific planning mode and tax year
  *
  * @param planningMode - 'individual' or 'couple'
+ * @param year - Tax year. Defaults to latest known year.
  * @returns Gleitzone upper limit in euros
  */
-export function getSoliGleitzoneUpper(planningMode: SoliPlanningMode = 'individual'): number {
-  return planningMode === 'couple'
-    ? SOLI_CONSTANTS.GLEITZONE_UPPER_COUPLE
-    : SOLI_CONSTANTS.GLEITZONE_UPPER_INDIVIDUAL
+export function getSoliGleitzoneUpper(
+  planningMode: SoliPlanningMode = 'individual',
+  year: number = LATEST_SOLI_YEAR,
+): number {
+  const thresholds = getSoliThresholds(year)
+  return planningMode === 'couple' ? thresholds.gleitzoneUpperCouple : thresholds.gleitzoneUpperIndividual
 }
 
 /**
@@ -298,10 +398,15 @@ export function getSoliGleitzoneUpper(planningMode: SoliPlanningMode = 'individu
  *
  * @param incomeTax - Income tax amount
  * @param planningMode - 'individual' or 'couple'
+ * @param year - Tax year. Defaults to latest known year.
  * @returns true if taxpayer benefits from 2021 reform
  */
-export function isAffectedBySoliReform(incomeTax: number, planningMode: SoliPlanningMode = 'individual'): boolean {
-  const gleitzoneUpper = getSoliGleitzoneUpper(planningMode)
+export function isAffectedBySoliReform(
+  incomeTax: number,
+  planningMode: SoliPlanningMode = 'individual',
+  year: number = LATEST_SOLI_YEAR,
+): boolean {
+  const gleitzoneUpper = getSoliGleitzoneUpper(planningMode, year)
   return incomeTax <= gleitzoneUpper
 }
 
@@ -310,10 +415,14 @@ export function isAffectedBySoliReform(incomeTax: number, planningMode: SoliPlan
  * Useful for showing users how close they are to Soli exemption
  *
  * @param planningMode - 'individual' or 'couple'
+ * @param year - Tax year. Defaults to latest known year.
  * @returns Income tax amount at Freigrenze
  */
-export function getIncomeTaxForSoliExemption(planningMode: SoliPlanningMode = 'individual'): number {
-  return getSoliFreigrenze(planningMode)
+export function getIncomeTaxForSoliExemption(
+  planningMode: SoliPlanningMode = 'individual',
+  year: number = LATEST_SOLI_YEAR,
+): number {
+  return getSoliFreigrenze(planningMode, year)
 }
 
 /**
