@@ -66,3 +66,14 @@ export const PRIVATE_SALE_CONSTANTS = {
  */
 export const PENSION_WERBUNGSKOSTEN_PAUSCHBETRAG = 102
 
+/**
+ * Donation deduction (§ 10b Abs. 1 EStG) constants.
+ *
+ * Donations to tax-privileged charitable purposes (steuerbegünstigte Zwecke)
+ * are deductible as Sonderausgaben up to 20% of the Gesamtbetrag der Einkünfte (GdE).
+ * Excess amounts are carried forward indefinitely (Spendenvortrag, § 10b Abs. 1 Satz 9 EStG).
+ */
+export const DONATION_CONSTANTS = {
+  /** Maximum deductible share of Gesamtbetrag der Einkünfte (§ 10b Abs. 1 Satz 1 Nr. 1 EStG) */
+  MAX_INCOME_DEDUCTION_RATE: 0.2,
+} as const

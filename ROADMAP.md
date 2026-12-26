@@ -43,15 +43,6 @@ Rules for this file:
 - **Goal:** Replace `useSimulation()` with the slice hooks of `src/state/hooks.ts`. Do one feature folder for each pull request. Start with `features/planning` and `features/withdrawal`, because they have the most callers.
 - **Acceptance test:** A test for each migrated folder checks that a change of an unrelated slice does not render the component again. The test count of `npm test` does not decrease.
 
-### Donation optimization
-
-- **Rank:** Feature model. Total 22/40 (use 5, tax 7, harmony 5, safety 5). Effort M. Estimate.
-- **Area:** feature, tax, optimization.
-- **Code:** new file `src/utils/donation-optimization.ts`, `src/utils/tax-constants.ts`.
-- **Problem:** The app does not show the effect of a donation on the tax.
-- **Goal:** Calculate the maximum deduction of 20 % of the total income. Compare one large donation with the same total over several years.
-- **Acceptance test:** A test checks that a donation above the limit gives the limit as deduction. A test checks the carry-forward into the next year.
-
 ## Priority 4
 
 ### Kinderabschlag in the care insurance
