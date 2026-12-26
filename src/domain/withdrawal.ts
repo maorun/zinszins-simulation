@@ -40,7 +40,7 @@ import {
   type ProgressionsvorbehaltConfig,
 } from './progressionsvorbehalt'
 import { FREIBETRAG_CONSTANTS } from '@domain/tax-constants'
-import { getGrundfreibetragForYear as getTableGrundfreibetrag } from '@domain/grundfreibetrag'
+import { getGrundfreibetragForYear as getTableGrundfreibetrag } from '@domain/tax-years'
 import {
   calculateAltersentlastungsbetrag,
   isAltersentlastungsbetragEligibleIncomeType,
