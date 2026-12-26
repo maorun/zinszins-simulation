@@ -28,6 +28,8 @@ Diese Dokumentation listet potenzielle zukünftige Erweiterungen und explizit ni
 
 (Dynamische Ausgabenanpassung im Ruhestand bereits implementiert)
 
+(Anschlussfinanzierung nach Ende der Zinsbindung mit optionaler Zinsbindungsfrist und Anschlusszinssatz in `src/domain/credit-calculation.ts` und `src/features/real-estate/FollowUpFinancingCalculator.tsx` bereits implementiert)
+
 ### Lebenssituationen & Planung
 
 #### Selbstständigkeit & Unternehmertum

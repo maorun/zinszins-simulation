@@ -21,6 +21,8 @@ export type CreditTerms = {
   interestRate: number // Annual interest rate as decimal (e.g., 0.05 for 5%)
   termYears: number // Credit term in years
   monthlyPayment?: number // Optional: calculated monthly payment
+  zinsbindungYears?: number // Optional: fixed-rate period in years (Zinsbindung)
+  followUpInterestRate?: number // Optional: follow-up annual interest rate as decimal after fixed-rate period
 }
 
 /**

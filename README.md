@@ -153,6 +153,12 @@ Vollständige Integration deutscher Steuervorschriften:
 - Zinseffekte und Steuervorteile
 - Risikobetrachtung
 
+#### Anschlussfinanzierung nach Zinsbindung
+
+- Optionale Zinsbindungsfrist (`zinsbindungYears`) und Anschlusszinssatz (`followUpInterestRate`) in `src/domain/credit-calculation.ts` (`calculateFollowUpFinancing`, `calculateTotalInterest`, `generateAmortizationSchedule`)
+- Berechnung der Restschuld am Ende der Zinsbindung über `calculateRemainingBalance` und der neuen monatlichen Rate für die Restlaufzeit
+- Interaktiver Rechner in `src/features/real-estate/FollowUpFinancingCalculator.tsx` unter Immobilien-Analysen
+
 #### Globale Planung
 
 - Einzelperson vs. Ehepaar
