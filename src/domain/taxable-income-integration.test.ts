@@ -308,4 +308,130 @@ describe('Centralized Taxable Income Calculation', () => {
     const actualTaxableIncome = result[2041].taxableIncome || 0
     expect(actualTaxableIncome).toBeLessThanOrEqual(taxableIncomeWithoutDeduction)
   })
+
+  it('should apply Altersentlastungsbetrag (§ 24a EStG) from the year after 64th birthday on non-pension income only', () => {
+    const elements2024: SparplanElement[] = [
+      {
+        start: new Date('2020-01-01'),
+        type: 'sparplan',
+        einzahlung: 0,
+        simulation: {
+          2024: {
+            endkapital: 100000,
+            bezahlteSteuer: 0,
+            genutzterFreibetrag: 0,
+            zinsen: 0,
+            startkapital: 0,
+            vorabpauschale: 0,
+            vorabpauschaleAccumulated: 0,
+          },
+        },
+      },
+    ]
+
+    const otherIncomeConfig: OtherIncomeConfiguration = {
+      enabled: true,
+      sources: [
+        {
+          id: 'rental',
+          name: 'Rental Income',
+          type: 'rental',
+          amountType: 'gross',
+          monthlyAmount: 1000, // 12,000 €/year
+          startYear: 2025,
+          endYear: 2027,
+          inflationRate: 0,
+          taxRate: 25,
+          enabled: true,
+        } as OtherIncomeSource,
+        {
+          id: 'pension-other',
+          name: 'Private Pension',
+          type: 'pension',
+          amountType: 'gross',
+          monthlyAmount: 500, // 6,000 €/year (not eligible for Altersentlastungsbetrag)
+          startYear: 2025,
+          endYear: 2027,
+          inflationRate: 0,
+          taxRate: 25,
+          enabled: true,
+        } as OtherIncomeSource,
+      ],
+    }
+
+    const { result } = calculateWithdrawal({
+      elements: elements2024,
+      startYear: 2025,
+      endYear: 2027,
+      strategy: '4prozent',
+      returnConfig: { mode: 'fixed', fixedRate: 0.05 },
+      taxRate: 0.26375,
+      teilfreistellungsquote: 0.3,
+      enableGrundfreibetrag: true,
+      grundfreibetragPerYear: {
+        2025: 12096,
+        2026: 12348,
+        2027: 12348,
+      },
+      incomeTaxRate: 0.25,
+      birthYear: 1961, // Turns 64 in 2025 -> cohort year 2026 (12.8%, max 608 €)
+      otherIncomeConfig,
+    })
+
+    // 2025: turns 64 -> no Altersentlastungsbetrag yet
+    expect(result[2025].altersentlastungsbetrag).toBeUndefined()
+
+    // 2026: year after 64th birthday -> 12.8% of 12,000 (rental only) = 1,536 -> capped at 608 €
+    expect(result[2026].altersentlastungsbetrag).toBe(608)
+    const expectedTaxable2026 = Math.max(0, result[2026].entnahme + 12000 + 6000 - 608 - 12348)
+    expect(result[2026].taxableIncome).toBeCloseTo(expectedTaxable2026, 2)
+    expect(result[2026].einkommensteuer).toBeCloseTo(expectedTaxable2026 * 0.25, 2)
+
+    // 2027: keeps 2026 cohort values (608 €)
+    expect(result[2027].altersentlastungsbetrag).toBe(608)
+  })
+
+  it('should not apply Altersentlastungsbetrag when only pension income is present', () => {
+    const elements2025: SparplanElement[] = [
+      {
+        start: new Date('2020-01-01'),
+        type: 'sparplan',
+        einzahlung: 0,
+        simulation: {
+          2025: {
+            endkapital: 100000,
+            bezahlteSteuer: 0,
+            genutzterFreibetrag: 0,
+            zinsen: 0,
+            startkapital: 0,
+            vorabpauschale: 0,
+            vorabpauschaleAccumulated: 0,
+          },
+        },
+      },
+    ]
+
+    const statutoryPensionConfig: StatutoryPensionConfig = {
+      ...createDefaultStatutoryPensionConfig(),
+      enabled: true,
+      startYear: 2026,
+      monthlyAmount: 2000, // 24,000 €/year
+      taxablePercentage: 84,
+    }
+
+    const { result } = calculateWithdrawal({
+      elements: elements2025,
+      startYear: 2026,
+      endYear: 2026,
+      strategy: '4prozent',
+      returnConfig: { mode: 'fixed', fixedRate: 0.05 },
+      enableGrundfreibetrag: true,
+      grundfreibetragPerYear: { 2026: 12348 },
+      incomeTaxRate: 0.25,
+      birthYear: 1961, // Eligible by age in 2026, but only has statutory pension
+      statutoryPensionConfig,
+    })
+
+    expect(result[2026].altersentlastungsbetrag).toBeUndefined()
+  })
 })
