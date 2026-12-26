@@ -87,6 +87,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Grenzfälle** - Sozialversicherungsoptimierung
 - **Einzel- vs. Gemeinschaftsdepot** - Steuervergleich für Ehepaare zwischen getrennten Depots (2 × 2.000€) und Gemeinschaftsdepot (1 × 4.000€)
 - **Steuerbescheinigung-Simulator** - Vorschau der jährlichen Steuerbescheinigung für Kapitalerträge mit detaillierter Aufschlüsselung von Erträgen, Freibeträgen, Vorabpauschale und gezahlten Steuern. Export-Funktion für Steuererklärung (Anlage KAP)
+- **Spenden-Optimierung (§ 10b EStG)** - Berechnung des maximalen Spendenabzugs (20 % des Gesamtbetrags der Einkünfte), zeitlich unbegrenzter Spendenvortrag in Folgejahre sowie Steuerersparnis-Vergleich zwischen Einmalspende und mehrjähriger Verteilung (`src/utils/donation-optimization.ts`, `src/utils/tax-constants.ts`)
 
 ### 📊 Planung & Analyse
 
