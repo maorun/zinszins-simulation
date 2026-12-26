@@ -4,6 +4,9 @@ import { Input } from '../../../components/ui/input'
 import { Label } from '../../../components/ui/label'
 import { Edit2 } from 'lucide-react'
 import { isEinmalzahlung, type SingleFormValue, type SparplanFormValue } from '../SparplanEingabe.helpers'
+import { handleNumberChange } from '../SparplanEingabe.utils'
+import { ArbeitnehmersparzulageFields } from './ArbeitnehmersparzulageFields'
+import { calculateArbeitnehmersparzulage } from '@domain/arbeitnehmersparzulage'
 import { SimulationAnnual, type SimulationAnnualType } from '@domain/types/simulation'
 import type { Sparplan } from '@domain/types/sparplan'
 
@@ -215,6 +218,44 @@ function SparplanCardHeader({
   )
 }
 
+function SparplanVlDetails({
+  sparplan,
+  simulationAnnual,
+}: {
+  sparplan: Sparplan
+  simulationAnnual: SimulationAnnualType
+}) {
+  if (!sparplan.vlAmount || sparplan.vlAmount <= 0) {
+    return null
+  }
+
+  const displayVl =
+    simulationAnnual === SimulationAnnual.monthly ? sparplan.vlAmount / 12 : sparplan.vlAmount
+  const formattedVl = displayVl.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'
+  const { annualBonus } = calculateArbeitnehmersparzulage({
+    annualVlAmount: sparplan.vlAmount,
+    taxableIncome: sparplan.vlTaxableIncome,
+    planningMode: sparplan.vlPlanningMode,
+  })
+  const formattedBonus =
+    annualBonus.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'
+
+  return (
+    <>
+      <div className="flex justify-between items-center">
+        <span className="text-sm font-medium text-gray-600">
+          {simulationAnnual === SimulationAnnual.yearly ? '🏛️ VL (jährlich):' : '🏛️ VL (monatlich):'}
+        </span>
+        <span className="text-sm font-semibold text-indigo-600">{formattedVl}</span>
+      </div>
+      <div className="flex justify-between items-center">
+        <span className="text-sm font-medium text-gray-600">🎁 Arbeitnehmersparzulage:</span>
+        <span className="text-sm font-semibold text-emerald-700">{formattedBonus} / Jahr</span>
+      </div>
+    </>
+  )
+}
+
 /**
  * Card details showing dates and amounts
  * Complexity: <8, Lines: <50
@@ -260,6 +301,7 @@ function SparplanCardDetails({
         </span>
         <span className="text-sm font-bold text-cyan-600">{formattedAmount}</span>
       </div>
+      {!isOneTimePayment && <SparplanVlDetails sparplan={sparplan} simulationAnnual={simulationAnnual} />}
     </div>
   )
 }
@@ -467,6 +509,15 @@ function EditFormFields({
         onSparplanFormChange={onSparplanFormChange}
         onSingleFormChange={onSingleFormChange}
       />
+      {!isOneTimePayment && (
+        <ArbeitnehmersparzulageFields
+          values={sparplanFormValues}
+          simulationAnnual={simulationAnnual}
+          onValueChange={values => onSparplanFormChange({ ...sparplanFormValues, ...values })}
+          handleNumberChange={handleNumberChange}
+          idPrefix="edit-sparplan"
+        />
+      )}
     </div>
   )
 }

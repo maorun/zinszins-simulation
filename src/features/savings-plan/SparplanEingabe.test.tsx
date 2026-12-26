@@ -188,4 +188,39 @@ describe('SparplanEingabe edit functionality', () => {
     expect(editButton).toBeDisabled()
     expect(deleteButton).toBeDisabled()
   })
+
+  it('should display VL amount and Arbeitnehmersparzulage on SparplanCard', () => {
+    const vlSparplans: Sparplan[] = [
+      {
+        id: 10,
+        start: new Date('2024-01-01'),
+        end: null,
+        einzahlung: 12000,
+        vlAmount: 400,
+        vlTaxableIncome: 35000,
+        vlPlanningMode: 'individual',
+      },
+      {
+        id: 11,
+        start: new Date('2024-01-01'),
+        end: null,
+        einzahlung: 12000,
+        vlAmount: 400,
+        vlTaxableIncome: 45000,
+        vlPlanningMode: 'individual',
+      },
+    ]
+
+    render(
+      <SparplanEingabe
+        dispatch={mockDispatch}
+        simulationAnnual={SimulationAnnual.yearly}
+        currentSparplans={vlSparplans}
+      />,
+    )
+
+    expect(screen.getAllByText(/400,00 €/)).toHaveLength(2)
+    expect(screen.getByText(/^80,00 € \/ Jahr$/)).toBeInTheDocument()
+    expect(screen.getByText(/^0,00 € \/ Jahr$/)).toBeInTheDocument()
+  })
 })
