@@ -43,15 +43,6 @@ Rules for this file:
 - **Goal:** Replace `useSimulation()` with the slice hooks of `src/state/hooks.ts`. Do one feature folder for each pull request. Start with `features/planning` and `features/withdrawal`, because they have the most callers.
 - **Acceptance test:** A test for each migrated folder checks that a change of an unrelated slice does not render the component again. The test count of `npm test` does not decrease.
 
-### Arbeitnehmersparzulage for vermögenswirksame Leistungen
-
-- **Rank:** Feature model. Total 22/40 (use 4, tax 6, harmony 5, safety 7). Effort S. Estimate.
-- **Area:** feature, tax, savings-plan.
-- **Code:** new file `src/domain/arbeitnehmersparzulage.ts`, `src/features/savings-plan/sparplan-forms/`.
-- **Problem:** The app does not show vermögenswirksame Leistungen in an equity fund savings plan and the state bonus for them.
-- **Goal:** Add an optional VL amount to a savings plan. Calculate the Arbeitnehmersparzulage of 20 % on up to 400 € per year. Apply the income limit of 40,000 € (single) and 80,000 € (couple).
-- **Acceptance test:** A test checks a bonus of 80 € for 400 € VL below the income limit. A test checks a bonus of 0 € above the income limit.
-
 ### Donation optimization
 
 - **Rank:** Feature model. Total 22/40 (use 5, tax 7, harmony 5, safety 5). Effort M. Estimate.

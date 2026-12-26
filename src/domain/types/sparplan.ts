@@ -84,6 +84,10 @@ export type Sparplan = {
   ter?: number // Total Expense Ratio (annual percentage, e.g., 0.75 for 0.75%)
   transactionCostPercent?: number // Transaction cost as percentage (e.g., 0.25 for 0.25%)
   transactionCostAbsolute?: number // Transaction cost as absolute amount (e.g., 1.5 for 1.50€)
+  // Vermögenswirksame Leistungen (VL) & Arbeitnehmersparzulage (§ 13 5. VermBG)
+  vlAmount?: number // Optional annual VL contribution in EUR
+  vlTaxableIncome?: number // Optional taxable income (zvE) in EUR for income limit check
+  vlPlanningMode?: 'individual' | 'couple' // Optional assessment mode (40,000 € single / 80,000 € couple)
   // Special events data
   eventType?: 'normal' | 'inheritance' | 'expense' | 'care_costs' | 'business_sale' | 'bu_case' // Event type classification
   specialEventData?: SpecialEventData // Additional data for special events

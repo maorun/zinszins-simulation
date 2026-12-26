@@ -18,6 +18,9 @@ export interface SparplanFormValue {
   transactionCostPercent: string
   transactionCostAbsolute: string
   incomePattern?: IncomePattern
+  vlAmount?: string
+  vlTaxableIncome?: string
+  vlPlanningMode?: 'individual' | 'couple'
 }
 
 // Parameters for creating a new sparplan
@@ -43,6 +46,16 @@ interface UpdateSparplanParams {
 }
 
 /**
+ * Parse annual VL amount from form string (converting monthly to annual if needed)
+ */
+function parseAnnualVlAmount(vlAmount: string | undefined, simulationAnnual: SimulationAnnualType): number | undefined {
+  if (!vlAmount) return undefined
+  const numeric = Number(vlAmount)
+  if (!Number.isFinite(numeric) || numeric <= 0) return undefined
+  return simulationAnnual === SimulationAnnual.monthly ? numeric * 12 : numeric
+}
+
+/**
  * Creates a new sparplan from form values
  * Complexity: <8, Lines: <50
  */
@@ -51,6 +64,8 @@ export function createNewSparplan(params: CreateSparplanParams): Sparplan[] {
 
   const yearlyAmount =
     simulationAnnual === SimulationAnnual.monthly ? Number(formValues.einzahlung) * 12 : Number(formValues.einzahlung)
+
+  const vlAmount = parseAnnualVlAmount(formValues.vlAmount, simulationAnnual)
 
   const newSparplan: Sparplan = {
     id: new Date().getTime(),
@@ -62,6 +77,9 @@ export function createNewSparplan(params: CreateSparplanParams): Sparplan[] {
     transactionCostAbsolute: formValues.transactionCostAbsolute
       ? Number(formValues.transactionCostAbsolute)
       : undefined,
+    vlAmount,
+    vlTaxableIncome: vlAmount !== undefined ? parseOptionalNumber(formValues.vlTaxableIncome) : undefined,
+    vlPlanningMode: vlAmount !== undefined ? formValues.vlPlanningMode : undefined,
     incomePattern: formValues.incomePattern,
   }
 
@@ -137,6 +155,8 @@ function createRegularSparplanUpdate(
       ? Number(sparplanFormValues.einzahlung) * 12
       : Number(sparplanFormValues.einzahlung)
 
+  const vlAmount = parseAnnualVlAmount(sparplanFormValues.vlAmount, simulationAnnual)
+
   return {
     ...editingSparplan,
     start: sparplanFormValues.start,
@@ -145,6 +165,9 @@ function createRegularSparplanUpdate(
     ter: parseOptionalNumber(sparplanFormValues.ter),
     transactionCostPercent: parseOptionalNumber(sparplanFormValues.transactionCostPercent),
     transactionCostAbsolute: parseOptionalNumber(sparplanFormValues.transactionCostAbsolute),
+    vlAmount,
+    vlTaxableIncome: vlAmount !== undefined ? parseOptionalNumber(sparplanFormValues.vlTaxableIncome) : undefined,
+    vlPlanningMode: vlAmount !== undefined ? sparplanFormValues.vlPlanningMode : undefined,
     incomePattern: sparplanFormValues.incomePattern,
   }
 }
@@ -192,6 +215,9 @@ export function getInitialSparplanFormValue(): SparplanFormValue {
     transactionCostPercent: '',
     transactionCostAbsolute: '',
     incomePattern: undefined,
+    vlAmount: '',
+    vlTaxableIncome: '',
+    vlPlanningMode: 'individual',
   }
 }
 
@@ -224,6 +250,21 @@ function calculateDisplayAmount(
 }
 
 /**
+ * Calculate display VL amount based on simulation type
+ */
+function calculateDisplayVlAmount(
+  vlAmount: number | undefined,
+  simulationAnnual: SimulationAnnualType,
+  isOneTime: boolean,
+): string {
+  if (vlAmount === undefined) return ''
+  if (simulationAnnual === SimulationAnnual.monthly && !isOneTime) {
+    return (vlAmount / 12).toString()
+  }
+  return vlAmount.toString()
+}
+
+/**
  * Convert optional number to string with fallback
  */
 function optionalNumberToString(value: number | undefined): string {
@@ -249,5 +290,8 @@ export function populateSparplanFormFromSparplan(
     transactionCostPercent: optionalNumberToString(sparplan.transactionCostPercent),
     transactionCostAbsolute: optionalNumberToString(sparplan.transactionCostAbsolute),
     incomePattern: sparplan.incomePattern,
+    vlAmount: calculateDisplayVlAmount(sparplan.vlAmount, simulationAnnual, isOneTime),
+    vlTaxableIncome: optionalNumberToString(sparplan.vlTaxableIncome),
+    vlPlanningMode: sparplan.vlPlanningMode ?? 'individual',
   }
 }

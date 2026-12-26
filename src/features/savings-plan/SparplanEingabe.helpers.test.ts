@@ -310,5 +310,23 @@ describe('SparplanEingabe.helpers', () => {
 
       expect(result.einzahlung).toBe('1200') // Not divided
     })
+
+    it('should populate VL fields and convert monthly VL for display', () => {
+      const sparplan: Sparplan = {
+        id: 1,
+        start: new Date('2024-01-01'),
+        end: null,
+        einzahlung: 1200,
+        vlAmount: 480,
+        vlTaxableIncome: 38000,
+        vlPlanningMode: 'couple',
+      }
+
+      const result = populateSparplanFormFromSparplan(sparplan, SimulationAnnual.monthly)
+
+      expect(result.vlAmount).toBe('40') // 480 / 12
+      expect(result.vlTaxableIncome).toBe('38000')
+      expect(result.vlPlanningMode).toBe('couple')
+    })
   })
 })

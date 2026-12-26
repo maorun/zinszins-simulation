@@ -2,6 +2,7 @@ import type { ChangeEvent } from 'react'
 import { type SparplanFormValue } from './SparplanEingabe.helpers'
 import { SparplanFormFields } from './sparplan-forms/SparplanFormFields'
 import { CostFactorFields } from './sparplan-forms/CostFactorFields'
+import { ArbeitnehmersparzulageFields } from './sparplan-forms/ArbeitnehmersparzulageFields'
 import { IncomePatternConfiguration } from './sparplan-forms/IncomePatternConfiguration'
 import { Button } from '../../components/ui/button'
 import { Card, CardContent } from '../../components/ui/card'
@@ -68,6 +69,37 @@ function SparplanFormButtons({
   )
 }
 
+function SparplanFormOptionalSections({
+  formValues,
+  simulationAnnual,
+  onFormChange,
+  handleNumberChange,
+}: Pick<SparplanFormCardProps, 'formValues' | 'simulationAnnual' | 'onFormChange' | 'handleNumberChange'>) {
+  return (
+    <>
+      <CostFactorFields
+        values={formValues}
+        onValueChange={values => onFormChange({ ...formValues, ...values })}
+        handleNumberChange={handleNumberChange}
+      />
+      <ArbeitnehmersparzulageFields
+        values={formValues}
+        simulationAnnual={simulationAnnual}
+        onValueChange={values => onFormChange({ ...formValues, ...values })}
+        handleNumberChange={handleNumberChange}
+      />
+      {simulationAnnual === SimulationAnnual.monthly && (
+        <div className="mb-4">
+          <IncomePatternConfiguration
+            incomePattern={formValues.incomePattern}
+            onChange={pattern => onFormChange({ ...formValues, incomePattern: pattern })}
+          />
+        </div>
+      )}
+    </>
+  )
+}
+
 /**
  * Form content for sparplan
  */
@@ -98,20 +130,12 @@ function SparplanForm({
         handleDateChange={handleDateChange}
         handleNumberChange={handleNumberChange}
       />
-      <CostFactorFields
-        values={formValues}
-        onValueChange={values => onFormChange({ ...formValues, ...values })}
+      <SparplanFormOptionalSections
+        formValues={formValues}
+        simulationAnnual={simulationAnnual}
+        onFormChange={onFormChange}
         handleNumberChange={handleNumberChange}
       />
-      {/* Income pattern configuration - only shown for monthly mode */}
-      {simulationAnnual === SimulationAnnual.monthly && (
-        <div className="mb-4">
-          <IncomePatternConfiguration
-            incomePattern={formValues.incomePattern}
-            onChange={pattern => onFormChange({ ...formValues, incomePattern: pattern })}
-          />
-        </div>
-      )}
       <SparplanFormButtons
         isEditMode={isEditMode}
         showCancelButton={showCancelButton}
