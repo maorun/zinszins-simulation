@@ -52,15 +52,6 @@ Rules for this file:
 - **Goal:** Add an optional VL amount to a savings plan. Calculate the Arbeitnehmersparzulage of 20 % on up to 400 € per year. Apply the income limit of 40,000 € (single) and 80,000 € (couple).
 - **Acceptance test:** A test checks a bonus of 80 € for 400 € VL below the income limit. A test checks a bonus of 0 € above the income limit.
 
-### Donation optimization
-
-- **Rank:** Feature model. Total 22/40 (use 5, tax 7, harmony 5, safety 5). Effort M. Estimate.
-- **Area:** feature, tax, optimization.
-- **Code:** new file `src/utils/donation-optimization.ts`, `src/utils/tax-constants.ts`.
-- **Problem:** The app does not show the effect of a donation on the tax.
-- **Goal:** Calculate the maximum deduction of 20 % of the total income. Compare one large donation with the same total over several years.
-- **Acceptance test:** A test checks that a donation above the limit gives the limit as deduction. A test checks the carry-forward into the next year.
-
 ## Priority 4
 
 ### Kinderabschlag in the care insurance
