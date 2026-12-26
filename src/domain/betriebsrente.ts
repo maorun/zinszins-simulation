@@ -5,6 +5,8 @@
  * during the contribution phase and deferred taxation during the payout phase.
  */
 
+import { PENSION_WERBUNGSKOSTEN_PAUSCHBETRAG } from './tax-constants'
+
 /**
  * Configuration for Betriebsrente (bAV)
  */
@@ -98,8 +100,11 @@ export interface BetriebsrentePensionTaxationResult {
   /** Full taxation (100% of bAV pension is taxable) */
   taxablePercentage: number
 
-  /** Taxable amount (equals gross pension for bAV) */
+  /** Taxable amount (gross pension minus Werbungskosten-Pauschbetrag) */
   taxableAmount: number
+
+  /** Deducted Werbungskosten-Pauschbetrag (§ 9a Nr. 3 EStG) in EUR */
+  werbungskostenPauschbetrag: number
 
   /** Income tax on pension */
   incomeTax: number
@@ -259,7 +264,8 @@ export function calculateBetriebsrentePensionTaxation(
   pensionIncreaseRate: number,
   personalTaxRate: number,
   inStatutoryHealthInsurance = true,
-  hasChildren = true
+  hasChildren = true,
+  werbungskostenPauschbetrag = PENSION_WERBUNGSKOSTEN_PAUSCHBETRAG
 ): BetriebsrentePensionTaxationResult {
   // Calculate adjusted pension amount based on years since start
   const yearsSinceStart = Math.max(0, year - pensionStartYear)
@@ -269,9 +275,11 @@ export function calculateBetriebsrentePensionTaxation(
   const grossAnnualPension = adjustedMonthlyPension * 12
   const grossMonthlyPension = adjustedMonthlyPension
 
-  // 100% of bAV pension is taxable
+  // 100% of bAV pension is taxable, minus Werbungskosten-Pauschbetrag (§ 9a Nr. 3 EStG)
   const taxablePercentage = 100
-  const taxableAmount = grossAnnualPension
+  const rawTaxableAmount = Math.max(0, grossAnnualPension)
+  const appliedWerbungskosten = Math.min(rawTaxableAmount, Math.max(0, werbungskostenPauschbetrag))
+  const taxableAmount = Math.max(0, rawTaxableAmount - appliedWerbungskosten)
 
   // Calculate income tax (simplified - assumes this is the only income or marginal rate)
   const incomeTax = taxableAmount * personalTaxRate
@@ -299,6 +307,7 @@ export function calculateBetriebsrentePensionTaxation(
     grossMonthlyPension,
     taxablePercentage,
     taxableAmount,
+    werbungskostenPauschbetrag: appliedWerbungskosten,
     incomeTax,
     healthInsuranceContribution,
     careInsuranceContribution,
@@ -357,7 +366,8 @@ function calculatePayoutPhaseTotals(
   payoutEndYear: number,
   pensionTaxRate: number,
   inStatutoryHealthInsurance: boolean,
-  hasChildren: boolean
+  hasChildren: boolean,
+  werbungskostenPauschbetrag = PENSION_WERBUNGSKOSTEN_PAUSCHBETRAG
 ): {
   totalGrossPension: number
   totalNetPension: number
@@ -377,7 +387,8 @@ function calculatePayoutPhaseTotals(
       config.pensionIncreaseRate,
       pensionTaxRate,
       inStatutoryHealthInsurance,
-      hasChildren
+      hasChildren,
+      werbungskostenPauschbetrag
     )
     totalGrossPension += taxation.grossAnnualPension
     totalNetPension += taxation.netAnnualPension
@@ -402,6 +413,7 @@ function calculatePayoutPhaseTotals(
  * @param socialSecurityRate - Social security rate during working years
  * @param inStatutoryHealthInsurance - Whether in statutory health insurance during retirement
  * @param hasChildren - Whether retiree has children (affects care insurance rate)
+ * @param werbungskostenPauschbetrag - Annual Werbungskosten-Pauschbetrag in EUR (default: 102)
  * @returns Total lifetime benefit analysis
  */
 export function calculateBetriebsrenteLifetimeBenefit(
@@ -413,7 +425,8 @@ export function calculateBetriebsrenteLifetimeBenefit(
   pensionTaxRate: number,
   socialSecurityRate = 0.20,
   inStatutoryHealthInsurance = true,
-  hasChildren = true
+  hasChildren = true,
+  werbungskostenPauschbetrag = PENSION_WERBUNGSKOSTEN_PAUSCHBETRAG
 ): BetriebsrenteLifetimeBenefitResult {
   // Calculate contribution phase
   const { totalContributions, totalTaxBenefitsContribution } = calculateContributionPhaseTotals(
@@ -431,7 +444,8 @@ export function calculateBetriebsrenteLifetimeBenefit(
       payoutEndYear,
       pensionTaxRate,
       inStatutoryHealthInsurance,
-      hasChildren
+      hasChildren,
+      werbungskostenPauschbetrag
     )
 
   // Net lifetime benefit = total pension received - employee contributions + tax benefits

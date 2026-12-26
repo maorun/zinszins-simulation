@@ -163,12 +163,13 @@ describe('betriebsrente', () => {
       expect(result.grossMonthlyPension).toBe(2000)
       expect(result.grossAnnualPension).toBe(24000)
       
-      // 100% taxable for bAV
+      // 100% taxable for bAV minus 102 EUR Werbungskosten-Pauschbetrag
       expect(result.taxablePercentage).toBe(100)
-      expect(result.taxableAmount).toBe(24000)
+      expect(result.werbungskostenPauschbetrag).toBe(102)
+      expect(result.taxableAmount).toBe(23898)
       
-      // Income tax: 24000 * 0.25 = 6000
-      expect(result.incomeTax).toBe(6000)
+      // Income tax: 23898 * 0.25 = 5974.5
+      expect(result.incomeTax).toBe(5974.5)
       
       // Health insurance: 24000 * 0.073 = 1752
       expect(result.healthInsuranceContribution).toBeCloseTo(1752, 0)
@@ -179,8 +180,8 @@ describe('betriebsrente', () => {
       // Total social security: 1752 + 732 = 2484
       expect(result.totalSocialSecurityContributions).toBeCloseTo(2484, 0)
       
-      // Net pension: 24000 - 6000 - 2484 = 15516
-      expect(result.netAnnualPension).toBeCloseTo(15516, 0)
+      // Net pension: 24000 - 5974.5 - 2484 = 15541.5
+      expect(result.netAnnualPension).toBeCloseTo(15541.5, 0)
     })
 
     it('should apply pension increase correctly', () => {
@@ -247,10 +248,10 @@ describe('betriebsrente', () => {
         2000, 2040, 2040, 0.01, 0.42, true, true
       )
 
-      // Low tax: 24000 * 0.15 = 3600
-      expect(lowTax.incomeTax).toBe(3600)
-      // High tax: 24000 * 0.42 = 10080
-      expect(highTax.incomeTax).toBe(10080)
+      // Low tax: (24000 - 102) * 0.15 = 3584.7
+      expect(lowTax.incomeTax).toBeCloseTo(3584.7, 2)
+      // High tax: (24000 - 102) * 0.42 = 10037.16
+      expect(highTax.incomeTax).toBeCloseTo(10037.16, 2)
 
       // Social security should be the same
       expect(lowTax.totalSocialSecurityContributions).toBeCloseTo(
@@ -260,6 +261,39 @@ describe('betriebsrente', () => {
 
       // Net pension should be higher with lower tax
       expect(lowTax.netAnnualPension).toBeGreaterThan(highTax.netAnnualPension)
+    })
+
+    it('should cap Werbungskosten-Pauschbetrag at gross annual pension when below 102 EUR', () => {
+      const tinyBav = calculateBetriebsrentePensionTaxation(
+        5, // 60 EUR/year < 102 EUR
+        2040,
+        2040,
+        0,
+        0.25,
+        false,
+        true
+      )
+
+      expect(tinyBav.werbungskostenPauschbetrag).toBe(60)
+      expect(tinyBav.taxableAmount).toBe(0)
+      expect(tinyBav.incomeTax).toBe(0)
+    })
+
+    it('should allow passing 0 Werbungskosten-Pauschbetrag when already used by another pension', () => {
+      const result = calculateBetriebsrentePensionTaxation(
+        2000,
+        2040,
+        2040,
+        0.01,
+        0.25,
+        true,
+        true,
+        0
+      )
+
+      expect(result.werbungskostenPauschbetrag).toBe(0)
+      expect(result.taxableAmount).toBe(24000)
+      expect(result.incomeTax).toBe(6000)
     })
   })
 

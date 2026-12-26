@@ -79,7 +79,7 @@ describe('Centralized Taxable Income Calculation', () => {
     expect(result[2041].einkommensteuer).toBe(expectedTax)
     expect(result[2041].statutoryPension!.incomeTax).toBe(0) // No individual tax
     expect(result[2041].statutoryPension!.netAnnualAmount).toBe(18000) // Gross amount
-    expect(pensionTaxableAmount).toBe(14400) // 18000 * 0.8
+    expect(pensionTaxableAmount).toBe(14298) // 18000 * 0.8 - 102 Werbungskosten-Pauschbetrag
   })
 
   it('should calculate combined income tax with other income sources', () => {
@@ -172,7 +172,7 @@ describe('Centralized Taxable Income Calculation', () => {
     expect(result[2041].einkommensteuer).toBe(expectedTax)
     expect(result[2041].statutoryPension!.incomeTax).toBe(0) // No individual tax
     expect(result[2041].otherIncome!.sourceCount).toBe(2)
-    expect(pensionTaxableAmount).toBe(12240) // 14400 * 0.85
+    expect(pensionTaxableAmount).toBe(12138) // 14400 * 0.85 - 102 Werbungskosten-Pauschbetrag
   })
 
   it('should apply Grundfreibetrag correctly when total income is below threshold', () => {

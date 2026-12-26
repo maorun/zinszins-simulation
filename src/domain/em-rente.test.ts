@@ -273,8 +273,9 @@ describe('EM-Rente (Erwerbsminderungsrente) Calculations', () => {
     it('should calculate taxation correctly', () => {
       const result = calculateEMRenteForYear(baseConfig, 2024, 25.0, 11604) // 25% tax rate, 11604€ Grundfreibetrag 2024
       
-      // Taxable amount should be 80% of gross annual pension
-      expect(result.taxableAmount).toBeCloseTo(result.grossAnnualPension * 0.8, 0)
+      // Taxable amount should be 80% of gross annual pension minus 102€ Werbungskosten-Pauschbetrag
+      expect(result.werbungskostenPauschbetrag).toBe(102)
+      expect(result.taxableAmount).toBeCloseTo(result.grossAnnualPension * 0.8 - 102, 0)
       
       // Income tax should only apply to amount above Grundfreibetrag
       if (result.taxableAmount > 11604) {
@@ -284,6 +285,29 @@ describe('EM-Rente (Erwerbsminderungsrente) Calculations', () => {
       
       // Net should be gross minus tax
       expect(result.netAnnualPension).toBeCloseTo(result.grossAnnualPension - result.incomeTax, 0)
+    })
+
+    it('should cap Werbungskosten-Pauschbetrag when EM-Rente taxable amount is below 102 EUR', () => {
+      const tinyConfig: EMRenteConfig = {
+        ...baseConfig,
+        accumulatedPensionPoints: 0.2,
+        contributionYears: 25,
+        applyZurechnungszeiten: false,
+        applyAbschlaege: false,
+        customPensionValue: 40, // 0.2 * 40 * 12 = 96 EUR/year, 80% = 76.80 EUR < 102 EUR
+      }
+      const result = calculateEMRenteForYear(tinyConfig, 2024)
+
+      expect(result.werbungskostenPauschbetrag).toBeCloseTo(76.8, 2)
+      expect(result.taxableAmount).toBe(0)
+    })
+
+    it('should allow passing 0 Werbungskosten-Pauschbetrag when already used by another pension', () => {
+      const withDeduction = calculateEMRenteForYear(baseConfig, 2024)
+      const withoutDeduction = calculateEMRenteForYear(baseConfig, 2024, 0, 0, 0)
+
+      expect(withoutDeduction.werbungskostenPauschbetrag).toBe(0)
+      expect(withoutDeduction.taxableAmount - withDeduction.taxableAmount).toBeCloseTo(102, 2)
     })
 
     it('should handle Hinzuverdienst within limits', () => {

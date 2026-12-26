@@ -15,7 +15,11 @@ import {
   estimateMonthlyPensionFromTaxReturn,
   estimateTaxablePercentageFromTaxReturn,
   convertLegacyToCoupleConfig,
+  applyPensionWerbungskostenPauschbetrag,
 } from './statutory-pension'
+import { calculateBetriebsrentePensionTaxation } from './betriebsrente'
+import { calculateEMRenteForYear, createDefaultEMRenteConfig } from './em-rente'
+import { PENSION_WERBUNGSKOSTEN_PAUSCHBETRAG } from './tax-constants'
 
 describe('statutory-pension', () => {
   describe('createDefaultStatutoryPensionConfig', () => {
@@ -187,7 +191,8 @@ describe('statutory-pension', () => {
 
       expect(result.grossAnnualAmount).toBe(18000) // 1500 * 12
       expect(result.grossMonthlyAmount).toBe(1500)
-      expect(result.taxableAmount).toBe(14400) // 18000 * 0.8
+      expect(result.werbungskostenPauschbetrag).toBe(102)
+      expect(result.taxableAmount).toBe(14298) // 18000 * 0.8 - 102
       expect(result.incomeTax).toBe(0) // No income tax rate provided
       expect(result.netAnnualAmount).toBe(18000)
       expect(result.adjustmentFactor).toBe(1)
@@ -205,7 +210,7 @@ describe('statutory-pension', () => {
       expect(result.grossAnnualAmount).toBeCloseTo(expectedAnnual, 2)
       expect(result.grossMonthlyAmount).toBeCloseTo(expectedMonthly, 2)
       expect(result.rentenfreibetrag).toBeCloseTo(expectedRentenfreibetrag, 2)
-      expect(result.taxableAmount).toBeCloseTo(expectedAnnual - expectedRentenfreibetrag, 2)
+      expect(result.taxableAmount).toBeCloseTo(expectedAnnual - expectedRentenfreibetrag - 102, 2)
       expect(result.adjustmentFactor).toBeCloseTo(expectedAdjustment, 4)
     })
 
@@ -222,13 +227,13 @@ describe('statutory-pension', () => {
       const result2024 = calculateStatutoryPensionForYear(config2023, 2024)
       const result2025 = calculateStatutoryPensionForYear(config2023, 2025)
 
-      // 2023 (start year): 82.5% of 12,000 = 9,900
-      expect(result2023.taxableAmount).toBeCloseTo(9900, 2)
+      // 2023 (start year): 82.5% of 12,000 = 9,900 - 102 = 9,798
+      expect(result2023.taxableAmount).toBeCloseTo(9798, 2)
 
       // 2024 (year after start): gross = 12,240, fixed Rentenfreibetrag = 12,240 * 17.5% = 2,142
       expect(result2024.grossAnnualAmount).toBeCloseTo(12240, 2)
       expect(result2024.rentenfreibetrag).toBeCloseTo(2142, 2)
-      expect(result2024.taxableAmount).toBeCloseTo(10098, 2)
+      expect(result2024.taxableAmount).toBeCloseTo(9996, 2) // 10098 - 102
 
       // 2025 (2% increase over 2024): gross increases by 244.80 EUR, Rentenfreibetrag stays 2,142 EUR
       // Taxable amount must increase by the full 244.80 EUR
@@ -266,12 +271,12 @@ describe('statutory-pension', () => {
 
       const result = calculateStatutoryPensionForYear(baseConfig, 2041, incomeTaxRate, grundfreibetrag)
 
-      const taxableAmount = 14400 // 18000 * 0.8
-      const taxableAboveAllowance = taxableAmount - grundfreibetrag // 14400 - 10000 = 4400
-      const expectedTax = taxableAboveAllowance * 0.25 // 4400 * 0.25 = 1100
+      const taxableAmount = 14298 // 18000 * 0.8 - 102 Werbungskosten-Pauschbetrag
+      const taxableAboveAllowance = taxableAmount - grundfreibetrag // 14298 - 10000 = 4298
+      const expectedTax = taxableAboveAllowance * 0.25 // 4298 * 0.25 = 1074.5
 
       expect(result.incomeTax).toBe(expectedTax)
-      expect(result.netAnnualAmount).toBe(18000 - expectedTax) // 18000 - 1100 = 16900
+      expect(result.netAnnualAmount).toBe(18000 - expectedTax) // 18000 - 1074.5 = 16925.5
     })
 
     it('should not apply tax when taxable amount is below grundfreibetrag', () => {
@@ -314,14 +319,14 @@ describe('statutory-pension', () => {
 
       const result = calculateStatutoryPension(baseConfig, 2041, 2043, incomeTaxRate, grundfreibetragPerYear)
 
-      // 2041: taxable 14400, above allowance 4400, tax 1100
-      expect(result[2041].incomeTax).toBe(1100)
+      // 2041: taxable 14298 (14400 - 102), above allowance 4298, tax 1074.5
+      expect(result[2041].incomeTax).toBe(1074.5)
 
-      // 2042: taxable 14544, above allowance 4044, tax 1011
-      expect(result[2042].incomeTax).toBeCloseTo(1011, 0)
+      // 2042: gross 18180, Rentenfreibetrag 3636, raw taxable 14544 - 102 = 14442, above allowance 3942, tax 985.5
+      expect(result[2042].incomeTax).toBeCloseTo(985.5, 2)
 
-      // 2043: gross 18361.80, fixed Rentenfreibetrag 3636, taxable 14725.80, above allowance 3725.80, tax 931.45
-      expect(result[2043].incomeTax).toBeCloseTo(931.45, 2)
+      // 2043: gross 18361.80, fixed Rentenfreibetrag 3636, taxable 14725.80 - 102 = 14623.80, above allowance 3623.80, tax 905.95
+      expect(result[2043].incomeTax).toBeCloseTo(905.95, 2)
     })
 
     it('should handle disabled pension correctly', () => {
@@ -368,7 +373,7 @@ describe('statutory-pension', () => {
 
       const result = calculateStatutoryPensionForYear(adjustedConfig, 2041)
       expect(result.grossAnnualAmount).toBe(19200)
-      expect(result.taxableAmount).toBe(15360)
+      expect(result.taxableAmount).toBe(15258) // 15360 - 102 Werbungskosten-Pauschbetrag
     })
   })
 })
@@ -525,3 +530,128 @@ describe('Couple Statutory Pension Calculations', () => {
     expect(coupleConfig.couple).toBeDefined()
   })
 })
+
+describe('Werbungskosten-Pauschbetrag for pensions (§ 9a Satz 1 Nr. 3 EStG)', () => {
+  it('should decrease the taxable part of a statutory pension by 102 EUR', () => {
+    const config: StatutoryPensionConfig = {
+      enabled: true,
+      startYear: 2041,
+      monthlyAmount: 1500, // 18,000 EUR/year
+      annualIncreaseRate: 1.0,
+      taxablePercentage: 80, // 14,400 EUR before Werbungskosten-Pauschbetrag
+    }
+
+    const withDeduction = calculateStatutoryPensionForYear(config, 2041)
+    const withoutDeduction = calculateStatutoryPensionForYear(config, 2041, 0, 0, 0)
+
+    expect(withDeduction.werbungskostenPauschbetrag).toBe(PENSION_WERBUNGSKOSTEN_PAUSCHBETRAG)
+    expect(withoutDeduction.taxableAmount - withDeduction.taxableAmount).toBe(102)
+    expect(withDeduction.taxableAmount).toBe(14298)
+  })
+
+  it('should cap Werbungskosten-Pauschbetrag at the taxable amount so it never becomes negative', () => {
+    const tinyPension: StatutoryPensionConfig = {
+      enabled: true,
+      startYear: 2041,
+      monthlyAmount: 5, // 60 EUR/year
+      annualIncreaseRate: 0,
+      taxablePercentage: 80, // 48 EUR raw taxable < 102 EUR
+    }
+
+    const result = calculateStatutoryPensionForYear(tinyPension, 2041)
+
+    expect(result.werbungskostenPauschbetrag).toBe(48)
+    expect(result.taxableAmount).toBe(0)
+  })
+
+  it('should deduct 102 EUR only one time when one person has two pensions', () => {
+    const statutoryConfig: StatutoryPensionConfig = {
+      enabled: true,
+      startYear: 2041,
+      monthlyAmount: 1500, // 18,000 EUR/year -> 14,400 EUR raw taxable
+      annualIncreaseRate: 0,
+      taxablePercentage: 80,
+    }
+
+    // First pension uses the 102 EUR Werbungskosten-Pauschbetrag
+    const statutoryResult = calculateStatutoryPensionForYear(statutoryConfig, 2041)
+    const remainingPauschbetrag = PENSION_WERBUNGSKOSTEN_PAUSCHBETRAG - statutoryResult.werbungskostenPauschbetrag
+
+    expect(remainingPauschbetrag).toBe(0)
+
+    // Second pension (e.g. Betriebsrente) of the same person gets 0 EUR remaining deduction
+    const bavResult = calculateBetriebsrentePensionTaxation(
+      500, // 6,000 EUR/year
+      2041,
+      2041,
+      0,
+      0.25,
+      true,
+      true,
+      remainingPauschbetrag,
+    )
+
+    expect(statutoryResult.taxableAmount).toBe(14298)
+    expect(bavResult.werbungskostenPauschbetrag).toBe(0)
+    expect(bavResult.taxableAmount).toBe(6000)
+    expect(statutoryResult.taxableAmount + bavResult.taxableAmount).toBe(14400 + 6000 - 102)
+
+    // Also verify via applyPensionWerbungskostenPauschbetrag helper with statutory + EM-Rente
+    const emConfig = {
+      ...createDefaultEMRenteConfig(),
+      enabled: true,
+      disabilityStartYear: 2041,
+      birthYear: 1996,
+      taxablePercentage: 80,
+    }
+    const emRaw = calculateEMRenteForYear(emConfig, 2041, 0, 0, 0).taxableAmount
+    const combined = applyPensionWerbungskostenPauschbetrag([14400, emRaw])
+
+    expect(combined.deductedAmount).toBe(102)
+    expect(combined.totalTaxableAmount).toBeCloseTo(14400 + emRaw - 102, 6)
+  })
+
+  it('should carry over unused Werbungskosten-Pauschbetrag when first pension taxable amount is below 102 EUR', () => {
+    const combined = applyPensionWerbungskostenPauschbetrag([60, 500])
+
+    expect(combined.taxableAmounts).toEqual([0, 458])
+    expect(combined.deductedAmount).toBe(102)
+    expect(combined.totalTaxableAmount).toBe(458)
+  })
+
+  it('should grant 102 EUR per person in couple mode', () => {
+    const config: CoupleStatutoryPensionConfig = {
+      enabled: true,
+      planningMode: 'couple',
+      couple: {
+        person1: {
+          ...createDefaultStatutoryPensionConfig(),
+          enabled: true,
+          startYear: 2041,
+          monthlyAmount: 1500, // 18,000 * 0.8 = 14,400 raw taxable
+          taxablePercentage: 80,
+          personId: 1,
+          personName: 'Person 1',
+        },
+        person2: {
+          ...createDefaultStatutoryPensionConfig(),
+          enabled: true,
+          startYear: 2041,
+          monthlyAmount: 1000, // 12,000 * 0.8 = 9,600 raw taxable
+          taxablePercentage: 80,
+          personId: 2,
+          personName: 'Person 2',
+        },
+      },
+    }
+
+    const result = calculateCoupleStatutoryPension(config, 2041, 2041)
+
+    expect(result[2041].person1!.werbungskostenPauschbetrag).toBe(102)
+    expect(result[2041].person1!.taxableAmount).toBe(14298)
+    expect(result[2041].person2!.werbungskostenPauschbetrag).toBe(102)
+    expect(result[2041].person2!.taxableAmount).toBe(9498)
+    expect(result[2041].combined.taxableAmount).toBe(14298 + 9498)
+  })
+})
+
