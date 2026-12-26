@@ -11,6 +11,8 @@
  * - Sonderausgaben/außergewöhnliche Belastungen: Tax deductions for alimony
  */
 
+import { getGrundfreibetragForYear } from '@domain/tax-years'
+
 /**
  * Type of alimony/support payment
  */
@@ -168,8 +170,8 @@ export function calculateTaxDeductibleAmount(payment: AlimonyPaymentConfig, annu
   // Spousal/separation support as außergewöhnliche Belastungen
   // Limited deduction under §33a EStG
   if (payment.taxTreatment === 'aussergewoehnliche_belastungen') {
-    // Simplified calculation: up to 10,908€ per year (2024) for adults
-    const maxDeductible = 10908
+    // Simplified calculation: up to the 2023 Grundfreibetrag per year for adults
+    const maxDeductible = getGrundfreibetragForYear(2023)
     return Math.min(annualAmount, maxDeductible) * payment.numberOfRecipients
   }
 

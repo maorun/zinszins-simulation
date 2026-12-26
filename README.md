@@ -79,6 +79,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Freibetrag** - Konfigurierbarer Sparerpauschbetrag (Standard: 2.000 €)
 - **Kapitalertragsteuer** - Inklusive Solidaritätszuschlag (Standard: 26,375%)
 - **Solidaritätszuschlag** - Berechnung nach § 3 Abs. 3 / § 4 SolzG 1995 mit jährlicher Freigrenze und Gleitzone (2021: 16.956 €, 2023: 17.543 €, 2024: 18.130 €, 2025: 19.950 €, 2026: 20.350 € Einzelveranlagung)
+- **Zentrale Steuerjahrestabelle** - Jährliche Steuerwerte (Grundfreibetrag, Basiszins, Einkommensteuertarif, Solidaritätszuschlag) zentral gebündelt in `src/domain/tax-years.ts`
 - **Teilfreistellung** - Für Aktien- und Immobilienfonds
 - **Verlusttopf** - Verlustverrechnung und Tax Loss Harvesting
 - **Kirchensteuer** - Optional mit Bundesland-spezifischen Sätzen

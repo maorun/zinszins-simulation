@@ -6,6 +6,8 @@
  * extraordinary income.
  */
 
+import { GRUNDFREIBETRAG_2024_INITIAL } from '@domain/tax-years'
+
 /**
  * §16 EStG Exemption amounts based on age
  * Full exemption (45,000€) applies if seller is 55+ or permanently disabled
@@ -25,7 +27,7 @@ export const BUSINESS_SALE_EXEMPTION = {
  * Progressive tax rates from 0% to 45%
  */
 export const INCOME_TAX_BRACKETS = [
-  { upTo: 11604, rate: 0 }, // Grundfreibetrag (basic allowance) - no tax
+  { upTo: GRUNDFREIBETRAG_2024_INITIAL, rate: 0 }, // Grundfreibetrag (basic allowance) - no tax
   { upTo: 17005, rate: 0.14 }, // Entry zone starts at 14%
   { upTo: 66760, rate: 0.24 }, // Progressive zone up to 24%
   { upTo: 277825, rate: 0.42 }, // Top rate zone

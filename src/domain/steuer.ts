@@ -1,11 +1,11 @@
 import { calculateIncomeTax, getIncomeTaxTariff } from '@domain/income-tax-tariff'
 import type { BasiszinsConfiguration } from '@domain/types/basiszins'
-import { OFFICIAL_BASISZINSEN } from '@domain/basiszins-table'
+import { GRUNDFREIBETRAG_2024_INITIAL, OFFICIAL_BASISZINSEN } from '@domain/tax-years'
 
 // German tax constants (as of 2024)
 export const GERMAN_TAX_CONSTANTS = {
   // Grundfreibetrag (Basic Tax Allowance) - per person
-  GRUNDFREIBETRAG_2024: 11604, // €11,604 per person in 2024
+  GRUNDFREIBETRAG_2024: GRUNDFREIBETRAG_2024_INITIAL, // €11,604 per person in 2024
 
   // Calculated values for different planning modes
   get GRUNDFREIBETRAG_INDIVIDUAL() {

@@ -25,15 +25,6 @@ Rules for this file:
 
 ## Priority 3
 
-### Central table of tax values per year
-
-- **Rank:** Maintenance model. Total 24/40 (reach 7, safety 8, speed 4, unblocks 5). Effort M. Estimate.
-- **Area:** tech-debt, tax, data.
-- **Code:** new file `src/domain/tax-years.ts`, `src/domain/steuer.ts`, `src/domain/withdrawal.ts`, `src/domain/tax-progression.ts`, `src/domain/abfindung.ts`, `src/domain/tax-constants.ts`.
-- **Problem:** Each module keeps its own copy of the Grundfreibetrag and the Basiszins. The default 11,604 € is in `tax-progression.ts` and `progressionsvorbehalt.ts`. The value 10,908 € is in `withdrawal.ts` and `abfindung.ts`. A yearly update must change many files.
-- **Goal:** Keep all tax values per year in one module. Each module gets the values from this module.
-- **Acceptance test:** A test checks that no file in `src/domain/` other than `tax-years.ts` contains the literals 10908 or 11604. The test count of `npm test` does not decrease.
-
 ### Architecture step 13: Migrate useSimulation callers to selector hooks
 
 - **Rank:** Maintenance model. Total 23/40 (reach 8, safety 4, speed 5, unblocks 6). Effort L. Estimate.
