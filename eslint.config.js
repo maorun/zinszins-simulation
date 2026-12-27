@@ -75,6 +75,7 @@ export default [
       'no-script-url': 'error',
 
       // Best Practices (Codacy recommendations)
+      'no-console': 'error',
       'no-debugger': 'error',
       'no-alert': 'warn',
       eqeqeq: ['error', 'always', { null: 'ignore' }],
@@ -117,6 +118,12 @@ export default [
       complexity: 'off',
       '@typescript-eslint/no-explicit-any': 'off',
       'no-console': 'off', // Allow console in tests for debugging
+    },
+  },
+  {
+    files: ['demos/**/*.ts'],
+    rules: {
+      'no-console': 'off', // Demo scripts output directly to stdout
     },
   },
   // Architecture boundary: only src/infrastructure/storage/ uses localStorage (see docs/ARCHITECTURE.md)

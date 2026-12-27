@@ -1,6 +1,7 @@
 import { useState, useMemo, useCallback } from 'react'
 import { optimizePortfolio, type OptimizationObjective, type OptimizationConfig, type OptimizationResult } from '../utils/portfolio-optimization'
 import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
+import { logError } from '../utils/logger'
 
 /**
  * Hook for portfolio optimization logic
@@ -33,7 +34,7 @@ export function usePortfolioOptimization(config: MultiAssetPortfolioConfig) {
       const result = optimizePortfolio(config, optimizationConfig)
       setOptimizationResult(result)
     } catch (error) {
-      console.error('Optimization failed:', error)
+      logError('Optimization failed:', 'usePortfolioOptimization', error instanceof Error ? error : undefined)
       setOptimizationResult(null)
     } finally {
       setIsOptimizing(false)

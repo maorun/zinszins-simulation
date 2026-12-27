@@ -18,6 +18,7 @@
 import type { SimulationData } from '~/contexts/helpers/config-types'
 import { getCurrentCapital } from '~/utils/milestone-tracker'
 import { getStorageItem, setStorageItem, removeStorageItem } from './storage-helpers'
+import { logError } from '~/utils/logger'
 
 /**
  * Goal priority levels
@@ -333,7 +334,7 @@ export function saveCustomGoals(goals: CustomGoal[]): void {
     const serialized = goals.map(serializeGoal)
     setStorageItem(STORAGE_KEY, JSON.stringify(serialized))
   } catch (error) {
-    console.error('Failed to save custom goals to localStorage:', error)
+    logError('Failed to save custom goals to localStorage:', 'custom-goals', error instanceof Error ? error : undefined)
   }
 }
 
@@ -350,7 +351,7 @@ export function loadCustomGoals(): CustomGoal[] {
     const parsed = JSON.parse(stored) as Array<Record<string, unknown>>
     return parsed.map(deserializeGoal)
   } catch (error) {
-    console.error('Failed to load custom goals from localStorage:', error)
+    logError('Failed to load custom goals from localStorage:', 'custom-goals', error instanceof Error ? error : undefined)
     return []
   }
 }
@@ -416,6 +417,10 @@ export function clearAllCustomGoals(): void {
   try {
     removeStorageItem(STORAGE_KEY)
   } catch (error) {
-    console.error('Failed to clear custom goals from localStorage:', error)
+    logError(
+      'Failed to clear custom goals from localStorage:',
+      'custom-goals',
+      error instanceof Error ? error : undefined,
+    )
   }
 }

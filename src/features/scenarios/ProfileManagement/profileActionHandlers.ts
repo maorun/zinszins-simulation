@@ -7,6 +7,7 @@ import {
   getProfileCount,
   type UserProfile,
 } from '~/infrastructure/storage/profile-storage'
+import { logError } from '~/utils/logger'
 
 interface ProfileActionHandlersParams {
   loadSavedConfiguration: () => void
@@ -39,7 +40,7 @@ function createSwitchProfileHandler(
         toast.error('Fehler beim Wechseln des Profils')
       }
     } catch (error) {
-      console.error('Failed to switch profile:', error)
+      logError('Failed to switch profile:', 'profileActionHandlers', error instanceof Error ? error : undefined)
       toast.error('Fehler beim Wechseln des Profils')
     }
   }
@@ -57,7 +58,7 @@ function createDuplicateProfileHandler(refreshProfiles: () => void) {
         toast.error('Fehler beim Duplizieren des Profils')
       }
     } catch (error) {
-      console.error('Failed to duplicate profile:', error)
+      logError('Failed to duplicate profile:', 'profileActionHandlers', error instanceof Error ? error : undefined)
       toast.error('Fehler beim Duplizieren des Profils')
     }
   }
@@ -99,7 +100,7 @@ function createConfirmDeleteProfileHandler(
         toast.error('Fehler beim Löschen des Profils')
       }
     } catch (error) {
-      console.error('Failed to delete profile:', error)
+      logError('Failed to delete profile:', 'profileActionHandlers', error instanceof Error ? error : undefined)
       toast.error('Fehler beim Löschen des Profils')
     } finally {
       setDeleteConfirmProfile(null)
@@ -127,7 +128,7 @@ function createConfirmClearAllProfilesHandler(
       refreshProfiles()
       toast.success('Alle Profile wurden gelöscht und auf Standardwerte zurückgesetzt.')
     } catch (error) {
-      console.error('Failed to clear all profiles:', error)
+      logError('Failed to clear all profiles:', 'profileActionHandlers', error instanceof Error ? error : undefined)
       toast.error('Fehler beim Löschen aller Profile')
     } finally {
       setIsClearAllConfirmOpen(false)

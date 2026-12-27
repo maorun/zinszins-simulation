@@ -1,4 +1,5 @@
 import { Component, ErrorInfo, ReactNode } from 'react'
+import { logError } from '../../utils/logger'
 
 interface Props {
   children: ReactNode
@@ -24,7 +25,7 @@ class ErrorBoundary extends Component<Props, State> {
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     // You can also log the error to an error reporting service
-    console.error('Uncaught error:', error, errorInfo)
+    logError('Uncaught error:', 'ErrorBoundary', error)
     this.setState({ errorInfo })
   }
 

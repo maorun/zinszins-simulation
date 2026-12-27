@@ -84,18 +84,23 @@ function outputToConsole(level: LogLevel, fullMessage: string, error?: Error): v
   switch (level) {
     case 'error':
       if (error) {
+        // eslint-disable-next-line no-console
         console.error(fullMessage, error)
       } else {
+        // eslint-disable-next-line no-console
         console.error(fullMessage)
       }
       break
     case 'warn':
+      // eslint-disable-next-line no-console
       console.warn(fullMessage)
       break
     case 'info':
+      // eslint-disable-next-line no-console
       console.info(fullMessage)
       break
     case 'debug':
+      // eslint-disable-next-line no-console
       console.debug(fullMessage)
       break
   }

@@ -9,6 +9,7 @@ import { EXPORT_ERRORS } from '~/utils/error-messages'
 import type { WithdrawalSegment } from '@domain/types/withdrawal'
 import type { SparplanElement, Sparplan } from '@domain/types/sparplan'
 import type { SimulationResultElement } from '@domain/types/simulation'
+import { logError } from '~/utils/logger'
 
 /**
  * Utility functions for exporting simulation data in CSV and Markdown formats
@@ -1442,7 +1443,7 @@ export async function copyTextToClipboard(content: string): Promise<boolean> {
     await navigator.clipboard.writeText(content)
     return true
   } catch (error) {
-    console.error('Failed to copy to clipboard:', error)
+    logError('Failed to copy to clipboard:', 'data-export', error instanceof Error ? error : undefined)
     return false
   }
 }

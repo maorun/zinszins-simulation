@@ -14,6 +14,7 @@ import { useTaxConfig } from '~/state'
 import { formatCurrency } from '~/utils/currency'
 import { Info, TrendingUp } from 'lucide-react'
 import { useFormId } from '~/utils/unique-id'
+import { logError } from '~/utils/logger'
 
 /**
  * Info message explaining the tax deferral calculator
@@ -290,7 +291,7 @@ export function TaxDeferralCalculatorCard() {
     try {
       return calculateTaxDeferralComparison(config)
     } catch (error) {
-      console.error('Tax deferral calculation error:', error)
+      logError('Tax deferral calculation error:', 'TaxDeferralCalculatorCard', error instanceof Error ? error : undefined)
       return null
     }
   }, [config])
