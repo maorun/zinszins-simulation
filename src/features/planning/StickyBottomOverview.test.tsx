@@ -1,16 +1,16 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
+import type { ReactElement } from 'react'
 import { StickyBottomOverview } from './StickyBottomOverview'
-import { useSimulation } from '../../contexts/useSimulation'
 import { getEnhancedOverviewSummary } from '../../utils/enhanced-summary'
+import { SimulationStoreContext, createInitialState, createSimulationStore, type SimulationStoreState } from '~/state'
+import { createDefaultConfiguration } from '~/contexts/helpers/default-config'
 
 // Mock the dependencies
-vi.mock('../../contexts/useSimulation')
 vi.mock('../../utils/enhanced-summary')
 
 describe('StickyBottomOverview - Withdrawal Phase Display', () => {
   const mockOverviewRef = { current: document.createElement('div') }
-  const mockUseSimulation = vi.mocked(useSimulation)
   const mockGetEnhancedOverviewSummary = vi.mocked(getEnhancedOverviewSummary)
 
   const mockSimulationData = {
@@ -27,15 +27,27 @@ describe('StickyBottomOverview - Withdrawal Phase Display', () => {
     jahreEntspharphase: 30,
   }
 
+  let defaultStoreState: Partial<SimulationStoreState>
+
+  const renderWithStore = (ui: ReactElement, overrides: Partial<SimulationStoreState> = {}) => {
+    const defaultConfig = createDefaultConfiguration()
+    const store = createSimulationStore({
+      ...createInitialState({ initialConfig: defaultConfig, extendedInitialConfig: defaultConfig, defaultConfig }),
+      ...defaultStoreState,
+      ...overrides,
+    })
+    return render(<SimulationStoreContext.Provider value={store}>{ui}</SimulationStoreContext.Provider>)
+  }
+
   beforeEach(() => {
-    mockUseSimulation.mockReturnValue({
-      simulationData: mockSimulationData,
+    defaultStoreState = {
+      simulationData: mockSimulationData as any,
       startEnd: [2040, 2080],
       withdrawalResults: null,
       rendite: 5,
       steuerlast: 26.375,
       teilfreistellungsquote: 30,
-    } as any)
+    }
 
     mockGetEnhancedOverviewSummary.mockReturnValue(mockEnhancedSummary as any)
 
@@ -54,16 +66,9 @@ describe('StickyBottomOverview - Withdrawal Phase Display', () => {
 
   describe('visibility conditions', () => {
     it('should not render when simulationData is not available', () => {
-      mockUseSimulation.mockReturnValue({
+      renderWithStore(<StickyBottomOverview overviewElementRef={mockOverviewRef} />, {
         simulationData: null,
-        startEnd: [2040, 2080],
-        withdrawalResults: null,
-        rendite: 5,
-        steuerlast: 26.375,
-        teilfreistellungsquote: 30,
-      } as any)
-
-      render(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
+      })
 
       expect(screen.queryByText('💸 Entsparphase')).not.toBeInTheDocument()
     })
@@ -71,7 +76,7 @@ describe('StickyBottomOverview - Withdrawal Phase Display', () => {
     it('should not render when enhancedSummary is not available', () => {
       mockGetEnhancedOverviewSummary.mockReturnValue(null as any)
 
-      render(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
+      renderWithStore(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
 
       expect(screen.queryByText('💸 Entsparphase')).not.toBeInTheDocument()
     })
@@ -82,7 +87,7 @@ describe('StickyBottomOverview - Withdrawal Phase Display', () => {
         endkapitalEntspharphase: undefined,
       } as any)
 
-      render(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
+      renderWithStore(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
 
       expect(screen.queryByText('💸 Entsparphase')).not.toBeInTheDocument()
     })
@@ -106,7 +111,7 @@ describe('StickyBottomOverview - Withdrawal Phase Display', () => {
 
       mockOverviewRef.current!.getBoundingClientRect = mockGetBoundingClientRect
 
-      render(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
+      renderWithStore(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
 
       expect(screen.queryByText('💸 Entsparphase')).not.toBeInTheDocument()
     })
@@ -135,7 +140,7 @@ describe('StickyBottomOverview - Withdrawal Phase Display', () => {
     })
 
     it('should render desktop withdrawal phase layout when all conditions are met', () => {
-      render(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
+      renderWithStore(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
 
       // Check title
       expect(screen.getByText('💸 Entsparphase (2041 - 2080)')).toBeInTheDocument()
@@ -159,7 +164,7 @@ describe('StickyBottomOverview - Withdrawal Phase Display', () => {
         monatlicheAuszahlung: undefined,
       } as any)
 
-      render(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
+      renderWithStore(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
 
       // Should still render the main elements
       expect(screen.getByText('💸 Entsparphase (2041 - 2080)')).toBeInTheDocument()
@@ -177,7 +182,7 @@ describe('StickyBottomOverview - Withdrawal Phase Display', () => {
         withdrawalSegments: [{ name: 'Phase 1' }, { name: 'Phase 2' }, { name: 'Phase 3' }],
       } as any)
 
-      render(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
+      renderWithStore(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
 
       // Should show segment count in title
       expect(screen.getByText('💸 Entsparphase (2041 - 2080)')).toBeInTheDocument()
@@ -217,7 +222,7 @@ describe('StickyBottomOverview - Withdrawal Phase Display', () => {
     })
 
     it('should render mobile withdrawal phase layout with compact formatting', () => {
-      render(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
+      renderWithStore(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
 
       // Check for mobile icons and compact currency formatting
       expect(screen.getByText('⏱️')).toBeInTheDocument()
@@ -239,7 +244,7 @@ describe('StickyBottomOverview - Withdrawal Phase Display', () => {
         withdrawalSegments: [{ name: 'Phase 1' }, { name: 'Phase 2' }],
       } as any)
 
-      render(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
+      renderWithStore(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
 
       // Should show segment count with year range
       expect(screen.getByText('2041 - 2080 (2)')).toBeInTheDocument()
@@ -275,7 +280,7 @@ describe('StickyBottomOverview - Withdrawal Phase Display', () => {
         endkapitalEntspharphase: 2300000, // 2.3M
       } as any)
 
-      render(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
+      renderWithStore(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
 
       expect(screen.getByText('1.5M €')).toBeInTheDocument()
       expect(screen.getByText('2.3M €')).toBeInTheDocument()
@@ -288,7 +293,7 @@ describe('StickyBottomOverview - Withdrawal Phase Display', () => {
         endkapitalEntspharphase: 123000, // 123k
       } as any)
 
-      render(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
+      renderWithStore(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
 
       expect(screen.getByText('85k €')).toBeInTheDocument()
       expect(screen.getByText('123k €')).toBeInTheDocument()
@@ -301,7 +306,7 @@ describe('StickyBottomOverview - Withdrawal Phase Display', () => {
         endkapitalEntspharphase: 750, // Small amount
       } as any)
 
-      render(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
+      renderWithStore(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
 
       expect(screen.getByText('500,00 €')).toBeInTheDocument()
       expect(screen.getByText('750,00 €')).toBeInTheDocument()
@@ -310,7 +315,7 @@ describe('StickyBottomOverview - Withdrawal Phase Display', () => {
 
   describe('event listener management', () => {
     it('should add and remove scroll event listener properly', () => {
-      const { unmount } = render(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
+      const { unmount } = renderWithStore(<StickyBottomOverview overviewElementRef={mockOverviewRef} />)
 
       // Should add event listeners
       expect(window.addEventListener).toHaveBeenCalledWith('scroll', expect.any(Function))

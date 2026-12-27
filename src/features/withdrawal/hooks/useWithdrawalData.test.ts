@@ -1,26 +1,30 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { renderHook } from '@testing-library/react'
+import { createElement, type ReactNode } from 'react'
 import { useWithdrawalData } from './useWithdrawalData'
 import type { WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
 import type { SparplanElement } from '@domain/types/sparplan'
+import { SimulationStoreContext, createInitialState, createSimulationStore } from '~/state'
+import { createDefaultConfiguration } from '~/contexts/helpers/default-config'
 
-// Mock the simulation context
-vi.mock('~/contexts/useSimulation', () => ({
-  useSimulation: vi.fn(() => ({
+const wrapper = ({ children }: { children: ReactNode }) => {
+  const defaultConfig = createDefaultConfiguration()
+  const store = createSimulationStore({
+    ...createInitialState({ initialConfig: defaultConfig, extendedInitialConfig: defaultConfig, defaultConfig }),
     steuerReduzierenEndkapitalEntspharphase: false,
     grundfreibetragAktiv: false,
     grundfreibetragBetrag: 11604,
     endOfLife: 2080,
-    lifeExpectancyTable: 'german_2020_22' as const,
+    lifeExpectancyTable: 'german_2020_22',
     customLifeExpectancy: undefined,
-    planningMode: 'individual' as const,
+    planningMode: 'individual',
     gender: undefined,
     birthYear: 1990,
     guenstigerPruefungAktiv: false,
     personalTaxRate: 0,
-    withdrawalMultiAssetConfig: undefined,
-  })),
-}))
+  })
+  return createElement(SimulationStoreContext.Provider, { value: store }, children)
+}
 
 // Helper to create mock SparplanElement
 const createMockElement = (
@@ -89,7 +93,7 @@ describe('useWithdrawalData', () => {
   }
 
   it('returns null when elements array is empty', () => {
-    const { result } = renderHook(() => useWithdrawalData([], 2040, mockConfig, 0.26375, 0.3, null))
+    const { result } = renderHook(() => useWithdrawalData([], 2040, mockConfig, 0.26375, 0.3, null), { wrapper })
 
     expect(result.current).toBeNull()
   })
@@ -97,8 +101,9 @@ describe('useWithdrawalData', () => {
   it('returns null when starting capital is zero or negative', () => {
     const elementsWithZeroCapital: SparplanElement[] = [createMockElement(2050, 1000, 1000, 2049)]
 
-    const { result } = renderHook(() =>
-      useWithdrawalData(elementsWithZeroCapital, 2040, mockConfig, 0.26375, 0.3, null),
+    const { result } = renderHook(
+      () => useWithdrawalData(elementsWithZeroCapital, 2040, mockConfig, 0.26375, 0.3, null),
+      { wrapper },
     )
 
     expect(result.current).toBeNull()
@@ -107,7 +112,9 @@ describe('useWithdrawalData', () => {
   it('returns withdrawal data when elements are valid', () => {
     const mockElements: SparplanElement[] = [createMockElement(2023, 10000, 50000, 2040)]
 
-    const { result } = renderHook(() => useWithdrawalData(mockElements, 2040, mockConfig, 0.26375, 0.3, null))
+    const { result } = renderHook(() => useWithdrawalData(mockElements, 2040, mockConfig, 0.26375, 0.3, null), {
+      wrapper,
+    })
 
     expect(result.current).not.toBeNull()
     if (result.current) {
@@ -123,7 +130,9 @@ describe('useWithdrawalData', () => {
   it('returns sorted withdrawal array in descending order by year', () => {
     const mockElements: SparplanElement[] = [createMockElement(2023, 10000, 50000, 2040)]
 
-    const { result } = renderHook(() => useWithdrawalData(mockElements, 2040, mockConfig, 0.26375, 0.3, null))
+    const { result } = renderHook(() => useWithdrawalData(mockElements, 2040, mockConfig, 0.26375, 0.3, null), {
+      wrapper,
+    })
 
     if (result.current && result.current.withdrawalArray.length > 1) {
       const years = result.current.withdrawalArray.map(item => item.year)
@@ -137,7 +146,7 @@ describe('useWithdrawalData', () => {
 
     const { result, rerender } = renderHook(
       ({ elements }) => useWithdrawalData(elements, 2040, mockConfig, 0.26375, 0.3, null),
-      { initialProps: { elements: initialElements } },
+      { initialProps: { elements: initialElements }, wrapper },
     )
 
     const firstResult = result.current

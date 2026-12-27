@@ -1,12 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import type { ReactElement } from 'react'
 import { EntnahmeSimulationsAusgabe } from './EntnahmeSimulationsAusgabe'
-
-// Mock the simulation context
-const mockUseSimulation = vi.fn()
-vi.mock('../../contexts/useSimulation', () => ({
-  useSimulation: () => mockUseSimulation(),
-}))
+import { SimulationStoreContext, createInitialState, createSimulationStore } from '~/state'
+import { createDefaultConfiguration } from '~/contexts/helpers/default-config'
 
 // Mock the hooks
 const mockUseWithdrawalConfig = vi.fn()
@@ -26,6 +23,16 @@ vi.mock('./hooks/useWithdrawalModals', () => ({
 }))
 
 describe('EntnahmeSimulationsAusgabe - Other Income Integration', () => {
+  const renderWithStore = (ui: ReactElement) => {
+    const defaultConfig = createDefaultConfiguration()
+    const store = createSimulationStore({
+      ...createInitialState({ initialConfig: defaultConfig, extendedInitialConfig: defaultConfig, defaultConfig }),
+      grundfreibetragAktiv: false,
+      grundfreibetragBetrag: 12000,
+    })
+    return render(<SimulationStoreContext.Provider value={store}>{ui}</SimulationStoreContext.Provider>)
+  }
+
   // Helper function to expand Variables section and Other Income section
   const expandVariablesAndOtherIncome = async () => {
     // Step 1: Expand the Variables section
@@ -44,12 +51,6 @@ describe('EntnahmeSimulationsAusgabe - Other Income Integration', () => {
   beforeEach(() => {
     // Reset all mocks
     vi.clearAllMocks()
-
-    // Setup default mock returns
-    mockUseSimulation.mockReturnValue({
-      grundfreibetragAktiv: false,
-      grundfreibetragBetrag: 12000,
-    })
 
     const mockCurrentConfig = {
       formValue: {
@@ -93,7 +94,7 @@ describe('EntnahmeSimulationsAusgabe - Other Income Integration', () => {
   })
 
   it('should render other income section', async () => {
-    render(
+    renderWithStore(
       <EntnahmeSimulationsAusgabe
         startEnd={[2025, 2080]}
         elemente={[]}
@@ -138,7 +139,7 @@ describe('EntnahmeSimulationsAusgabe - Other Income Integration', () => {
       updateFormValue: vi.fn(),
     })
 
-    render(
+    renderWithStore(
       <EntnahmeSimulationsAusgabe
         startEnd={[2025, 2080]}
         elemente={[]}
@@ -202,7 +203,7 @@ describe('EntnahmeSimulationsAusgabe - Other Income Integration', () => {
       updateFormValue: vi.fn(),
     })
 
-    render(
+    renderWithStore(
       <EntnahmeSimulationsAusgabe
         startEnd={[2025, 2080]}
         elemente={[]}
