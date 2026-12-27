@@ -4,16 +4,24 @@ import { describe, expect, it, vi } from 'vitest'
 import type { ReactNode } from 'react'
 import { createDefaultConfiguration } from '~/contexts/helpers/default-config'
 import { SimulationProvider } from '~/contexts/SimulationContext'
-import { useSimulation } from '~/contexts/useSimulation'
 import {
   SimulationStoreContext,
   createInitialState,
   createSetters,
   createSimulationStore,
   shallowEqual,
+  useGoalsAndInsurance,
+  useInflationConfig,
+  useLifePlanning,
+  usePerformSimulation,
+  useReturnConfig,
   useSavingsPlan,
+  useScenarioConfig,
+  useSimulationResults,
   useSimulationSelector,
+  useSimulationSetters,
   useSimulationStore,
+  useSimulationUpdate,
   useTaxConfig,
   useWithdrawalConfig,
 } from '.'
@@ -309,15 +317,17 @@ describe('selector hooks', () => {
   })
 })
 
-describe('compatibility with useSimulation', () => {
-  it('shares one state between useSimulation and the slice hooks', () => {
+describe('SimulationProvider store integration', () => {
+  it('shares one state between useSimulationStore and the slice hooks', () => {
     localStorage.clear()
     const wrapper = ({ children }: { children: ReactNode }) => <SimulationProvider>{children}</SimulationProvider>
-    const { result } = renderHook(() => ({ legacy: useSimulation(), tax: useTaxConfig() }), { wrapper })
+    const { result } = renderHook(() => ({ store: useSimulationStore(), setters: useSimulationSetters(), tax: useTaxConfig() }), {
+      wrapper,
+    })
 
-    act(() => result.current.legacy.setSteuerlast(17))
+    act(() => result.current.setters.setSteuerlast(17))
 
-    expect(result.current.legacy.steuerlast).toBe(17)
+    expect(result.current.store.getState().steuerlast).toBe(17)
     expect(result.current.tax.steuerlast).toBe(17)
   })
 
@@ -330,7 +340,8 @@ describe('compatibility with useSimulation', () => {
       return null
     }
     const Writer = () => {
-      const { setStartEnd, startEnd } = useSimulation()
+      const { startEnd } = useSavingsPlan()
+      const { setStartEnd } = useSimulationSetters()
       return <button onClick={() => setStartEnd([startEnd[0], startEnd[1] + 1])}>go</button>
     }
     render(
@@ -412,3 +423,93 @@ describe('initial state defaults', () => {
     })
   })
 })
+
+describe('slice and action hooks', () => {
+  it('useReturnConfig returns return configuration slice', () => {
+    const store = createStore()
+    const { result } = renderHook(() => useReturnConfig(), { wrapper: wrapperFor(store) })
+    expect(result.current.rendite).toBe(store.getState().rendite)
+    expect(result.current.returnMode).toBe(store.getState().returnMode)
+  })
+
+  it('useScenarioConfig returns scenario configuration slice', () => {
+    const store = createStore()
+    const { result } = renderHook(() => useScenarioConfig(), { wrapper: wrapperFor(store) })
+    expect(result.current.blackSwanReturns).toBe(store.getState().blackSwanReturns)
+    expect(result.current.inflationScenarioName).toBe(store.getState().inflationScenarioName)
+  })
+
+  it('useInflationConfig returns inflation configuration slice', () => {
+    const store = createStore()
+    const { result } = renderHook(() => useInflationConfig(), { wrapper: wrapperFor(store) })
+    expect(result.current.inflationAktivSparphase).toBe(store.getState().inflationAktivSparphase)
+    expect(result.current.inflationsrateSparphase).toBe(store.getState().inflationsrateSparphase)
+  })
+
+  it('useLifePlanning returns life planning slice', () => {
+    const store = createStore()
+    const { result } = renderHook(() => useLifePlanning(), { wrapper: wrapperFor(store) })
+    expect(result.current.endOfLife).toBe(store.getState().endOfLife)
+    expect(result.current.planningMode).toBe(store.getState().planningMode)
+  })
+
+  it('useWithdrawalConfig returns withdrawal configuration slice', () => {
+    const store = createStore()
+    const { result } = renderHook(() => useWithdrawalConfig(), { wrapper: wrapperFor(store) })
+    expect(result.current.careCostConfiguration).toBe(store.getState().careCostConfiguration)
+    expect(result.current.withdrawalConfig).toBe(store.getState().withdrawalConfig)
+  })
+
+  it('useGoalsAndInsurance returns goals and insurance slice', () => {
+    const store = createStore()
+    const { result } = renderHook(() => useGoalsAndInsurance(), { wrapper: wrapperFor(store) })
+    expect(result.current.financialGoals).toBe(store.getState().financialGoals)
+    expect(result.current.emergencyFundConfig).toBe(store.getState().emergencyFundConfig)
+  })
+
+  it('useSimulationResults returns simulation results slice', () => {
+    const store = createStore()
+    const { result } = renderHook(() => useSimulationResults(), { wrapper: wrapperFor(store) })
+    expect(result.current.simulationData).toBeNull()
+    expect(result.current.isLoading).toBe(false)
+    expect(result.current.withdrawalResults).toBeNull()
+  })
+
+  it('useSimulationUpdate updates store state with a stable callback', () => {
+    const store = createStore()
+    const { result, rerender } = renderHook(() => useSimulationUpdate(), { wrapper: wrapperFor(store) })
+    const initialUpdate = result.current
+
+    act(() => result.current({ rendite: 7.5 }))
+    rerender()
+
+    expect(result.current).toBe(initialUpdate)
+    expect(store.getState().rendite).toBe(7.5)
+  })
+
+  it('useSimulationSetters returns memoized setters', () => {
+    const store = createStore()
+    const { result, rerender } = renderHook(() => useSimulationSetters(), { wrapper: wrapperFor(store) })
+    const initialSetters = result.current
+
+    act(() => result.current.setRendite(6.5))
+    rerender()
+
+    expect(result.current).toBe(initialSetters)
+    expect(store.getState().rendite).toBe(6.5)
+  })
+
+  it('usePerformSimulation runs simulation and stores simulationData', async () => {
+    const store = createStore()
+    const { result } = renderHook(() => usePerformSimulation(), { wrapper: wrapperFor(store) })
+
+    await act(async () => {
+      await result.current({ rendite: 5 })
+    })
+
+    expect(store.getState().isLoading).toBe(false)
+    expect(store.getState().simulationData).not.toBeNull()
+    expect(store.getState().simulationData?.sparplanElements.length).toBeGreaterThan(0)
+  })
+})
+

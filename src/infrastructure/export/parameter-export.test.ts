@@ -1,7 +1,7 @@
 /// <reference types="@testing-library/jest-dom" />
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { createParameterExport, formatParametersForExport, copyParametersToClipboard, parseParameterImport } from './parameter-export'
-import type { SimulationContextState } from '~/contexts/SimulationContext'
+import type { SimulationStoreState } from '~/state'
 
 // Mock the navigator.clipboard API
 const mockClipboard = {
@@ -13,7 +13,7 @@ Object.assign(navigator, {
 })
 
 describe('Parameter Export', () => {
-  let mockContext: SimulationContextState
+  let mockContext: SimulationStoreState
 
   beforeEach(() => {
     mockClipboard.writeText.mockReset()
@@ -92,20 +92,6 @@ describe('Parameter Export', () => {
 
     describe('JSON parameter import/export', () => {
       it('round-trips the current configuration', () => {
-        mockContext.getCurrentConfiguration = vi.fn(() => ({
-          rendite: mockContext.rendite,
-          steuerlast: mockContext.steuerlast,
-          teilfreistellungsquote: mockContext.teilfreistellungsquote,
-          freibetragPerYear: mockContext.freibetragPerYear,
-          returnMode: mockContext.returnMode,
-          averageReturn: mockContext.averageReturn,
-          standardDeviation: mockContext.standardDeviation,
-          variableReturns: mockContext.variableReturns,
-          startEnd: mockContext.startEnd,
-          sparplan: mockContext.sparplan,
-          simulationAnnual: mockContext.simulationAnnual,
-        })) as any
-
         const file = createParameterExport(mockContext)
         const imported = parseParameterImport(JSON.stringify(file))
 
@@ -576,7 +562,7 @@ describe('Parameter Export', () => {
 })
 
 describe('Parameter Export Special Events', () => {
-  let mockContext: SimulationContextState
+  let mockContext: SimulationStoreState
 
   beforeEach(() => {
     // Create a minimal mock context with required properties for special events

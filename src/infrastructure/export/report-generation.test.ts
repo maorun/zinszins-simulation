@@ -11,7 +11,7 @@ import {
   generateAndDownloadReport,
   type ReportData,
 } from './report-generation'
-import type { SimulationContextState } from '~/contexts/SimulationContext'
+import type { SimulationStoreState } from '~/state'
 import { DEFAULT_REPORT_CONFIG, type ReportConfiguration } from '~/types/automated-report'
 import type { SimulationResultElement } from '@domain/types/simulation'
 
@@ -62,7 +62,7 @@ describe('report-generation', () => {
     },
   ]
 
-  const mockContext: Partial<SimulationContextState> = {
+  const mockContext: Partial<SimulationStoreState> = {
     rendite: 5,
     steuerlast: 26.375,
     teilfreistellungsquote: 30,
@@ -177,7 +177,7 @@ describe('report-generation', () => {
 
   describe('calculateTaxOverview', () => {
     it('should calculate tax overview correctly', () => {
-      const taxOverview = calculateTaxOverview(mockSimulationResults, mockContext as unknown as SimulationContextState)
+      const taxOverview = calculateTaxOverview(mockSimulationResults, mockContext as unknown as SimulationStoreState)
 
       expect(taxOverview.totalTaxes).toBe(40) // 15 + 25
       expect(taxOverview.vorabpauschale).toBe(30) // 10 + 20
@@ -186,7 +186,7 @@ describe('report-generation', () => {
     })
 
     it('should handle empty elements array', () => {
-      const taxOverview = calculateTaxOverview([], mockContext as unknown as SimulationContextState)
+      const taxOverview = calculateTaxOverview([], mockContext as unknown as SimulationStoreState)
 
       expect(taxOverview.totalTaxes).toBe(0)
       expect(taxOverview.vorabpauschale).toBe(0)
@@ -201,7 +201,7 @@ describe('report-generation', () => {
         freibetragPerYear: {},
       }
 
-      const taxOverview = calculateTaxOverview(mockSimulationResults, contextWithoutFreibetrag as unknown as SimulationContextState)
+      const taxOverview = calculateTaxOverview(mockSimulationResults, contextWithoutFreibetrag as unknown as SimulationStoreState)
 
       expect(taxOverview.freibetragRemaining).toBe(1990) // 2000 - 10 (default)
     })
@@ -209,7 +209,7 @@ describe('report-generation', () => {
 
   describe('generateReportMarkdown', () => {
     const reportData: ReportData = {
-      context: mockContext as unknown as SimulationContextState,
+      context: mockContext as unknown as SimulationStoreState,
       simulationResults: mockSimulationResults,
     }
 
@@ -266,7 +266,7 @@ describe('report-generation', () => {
 
   describe('generateAndDownloadReport', () => {
     const reportData: ReportData = {
-      context: mockContext as unknown as SimulationContextState,
+      context: mockContext as unknown as SimulationStoreState,
       simulationResults: mockSimulationResults,
     }
 

@@ -6,13 +6,13 @@
  * reducing code duplication and improving maintainability.
  */
 
-import type { SimulationContextState } from '../contexts/SimulationContext'
+import type { SimulationStoreState } from '~/state'
 import type { ExtendedSavedConfiguration } from '../contexts/helpers/config-types'
 
 /**
  * Extracts tax configuration from simulation context
  */
-function extractTaxConfig(context: SimulationContextState) {
+function extractTaxConfig(context: SimulationStoreState) {
   return {
     rendite: context.rendite,
     steuerlast: context.steuerlast,
@@ -33,7 +33,7 @@ function extractTaxConfig(context: SimulationContextState) {
 /**
  * Extracts asset and return configuration from simulation context
  */
-function extractAssetAndReturnConfig(context: SimulationContextState) {
+function extractAssetAndReturnConfig(context: SimulationStoreState) {
   return {
     assetClass: context.assetClass,
     customTeilfreistellungsquote: context.customTeilfreistellungsquote,
@@ -52,7 +52,7 @@ function extractAssetAndReturnConfig(context: SimulationContextState) {
 /**
  * Extracts time, savings, and inflation configuration from simulation context
  */
-function extractTimeAndSavingsConfig(context: SimulationContextState) {
+function extractTimeAndSavingsConfig(context: SimulationStoreState) {
   return {
     inflationAktivSparphase: context.inflationAktivSparphase,
     inflationsrateSparphase: context.inflationsrateSparphase,
@@ -66,7 +66,7 @@ function extractTimeAndSavingsConfig(context: SimulationContextState) {
 /**
  * Extracts life planning configuration from simulation context
  */
-function extractLifePlanningConfig(context: SimulationContextState) {
+function extractLifePlanningConfig(context: SimulationStoreState) {
   return {
     endOfLife: context.endOfLife,
     lifeExpectancyTable: context.lifeExpectancyTable,
@@ -83,7 +83,7 @@ function extractLifePlanningConfig(context: SimulationContextState) {
 /**
  * Extracts optional configurations from simulation context
  */
-function extractOptionalConfigs(context: SimulationContextState) {
+function extractOptionalConfigs(context: SimulationStoreState) {
   return {
     withdrawal: context.withdrawalConfig || undefined,
     statutoryPensionConfig: context.statutoryPensionConfig || undefined,
@@ -99,7 +99,7 @@ function extractOptionalConfigs(context: SimulationContextState) {
 }
 
 /**
- * Maps a SimulationContextState to ExtendedSavedConfiguration format
+ * Maps a SimulationStoreState to ExtendedSavedConfiguration format
  *
  * This function extracts all relevant properties from the simulation context
  * and converts them into the ExtendedSavedConfiguration format used for
@@ -116,7 +116,7 @@ function extractOptionalConfigs(context: SimulationContextState) {
  * ```
  */
 export function mapSimulationContextToConfig(
-  context: SimulationContextState
+  context: SimulationStoreState
 ): ExtendedSavedConfiguration {
   return {
     ...extractTaxConfig(context),

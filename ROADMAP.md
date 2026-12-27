@@ -25,15 +25,6 @@ Rules for this file:
 
 ## Priority 3
 
-### Architecture step 13: Migrate useSimulation callers to selector hooks
-
-- **Rank:** Maintenance model. Total 23/40 (reach 8, safety 4, speed 5, unblocks 6). Effort L. Estimate.
-- **Area:** architecture, tech-debt, performance.
-- **Code:** the callers of `useSimulation()` in `src/features/`, `src/hooks/`, `src/pages/HomePage.tsx` and `src/utils/config-mappers.ts`; `src/state/hooks.ts`.
-- **Problem:** About 66 files call `useSimulation()`. Each caller renders again on each store change. `docs/ARCHITECTURE.md` names this migration as open work.
-- **Goal:** Replace `useSimulation()` with the slice hooks of `src/state/hooks.ts`. Do one feature folder for each pull request. Start with `features/planning` and `features/withdrawal`, because they have the most callers.
-- **Acceptance test:** A test for each migrated folder checks that a change of an unrelated slice does not render the component again. The test count of `npm test` does not decrease.
-
 ## Priority 4
 
 ### Dark mode
@@ -46,15 +37,6 @@ Rules for this file:
 - **Acceptance test:** A component test checks that the toggle adds the `dark` class to the document root and saves the choice.
 
 ## Priority 5
-
-### Remove the useSimulation compatibility wrapper
-
-- **Rank:** Maintenance model. Total 13/40 (reach 5, safety 3, speed 3, unblocks 2). Effort S. Estimate.
-- **Area:** architecture, tech-debt.
-- **Code:** `src/contexts/useSimulation.ts`, `src/contexts/SimulationContext.tsx`, `src/contexts/SimulationContextValue.ts`.
-- **Problem:** `useSimulation()` returns all values and setters. After "Architecture step 13", no caller needs it.
-- **Goal:** Remove `useSimulation()` and the type `SimulationContextState`. Do this entry after "Architecture step 13".
-- **Acceptance test:** `rg "useSimulation\(" src` finds no match. The test count of `npm test` does not decrease.
 
 ## Rules for ranking
 

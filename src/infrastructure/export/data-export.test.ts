@@ -8,7 +8,7 @@ import {
   copyTextToClipboard,
   type ExportData,
 } from './data-export'
-import type { SimulationContextState } from '~/contexts/SimulationContext'
+import type { SimulationStoreState } from '~/state'
 import type { WithdrawalResult } from '@domain/withdrawal'
 import type { MockSavingsData } from '~/test-utils/types'
 import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
@@ -25,7 +25,7 @@ global.URL.createObjectURL = vi.fn()
 global.URL.revokeObjectURL = vi.fn()
 
 describe('data-export', () => {
-  let mockContext: SimulationContextState
+  let mockContext: SimulationStoreState
   let mockSavingsData: MockSavingsData
   let mockWithdrawalData: WithdrawalResult
 
@@ -63,8 +63,8 @@ describe('data-export', () => {
           rendite: 5.0,
           withdrawalFrequency: 'yearly' as const,
         },
-      } as unknown as Partial<SimulationContextState['withdrawalConfig']>,
-    } as unknown as Partial<SimulationContextState> as SimulationContextState
+      } as unknown as Partial<SimulationStoreState['withdrawalConfig']>,
+    } as unknown as Partial<SimulationStoreState> as SimulationStoreState
 
     mockSavingsData = {
       sparplanElements: [
@@ -286,7 +286,7 @@ describe('data-export', () => {
             returnConfig: { mode: 'fixed', fixedRate: 0.03 },
           },
         ],
-      } as unknown as SimulationContextState['withdrawalConfig']
+      } as unknown as SimulationStoreState['withdrawalConfig']
 
       const result = generateCalculationExplanations(mockContext)
 

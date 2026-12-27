@@ -4,13 +4,13 @@
 
 import { describe, it, expect } from 'vitest'
 import { mapSimulationContextToConfig } from './config-mappers'
-import type { SimulationContextState } from '../contexts/SimulationContext'
+import type { SimulationStoreState } from '~/state'
 
 describe('config-mappers', () => {
   describe('mapSimulationContextToConfig', () => {
-    it('should map all required fields from SimulationContextState', () => {
-      // Create a minimal valid SimulationContextState
-      const mockContext: SimulationContextState = {
+    it('should map all required fields from SimulationStoreState', () => {
+      // Create a minimal valid SimulationStoreState
+      const mockContext: SimulationStoreState = {
         rendite: 0.05,
         steuerlast: 0.26375,
         teilfreistellungsquote: 0.3,
@@ -22,7 +22,7 @@ describe('config-mappers', () => {
         startEnd: [2023, 2040] as [number, number],
         sparplan: [],
         simulationAnnual: 'jährlich',
-      } as unknown as SimulationContextState
+      } as unknown as SimulationStoreState
 
       const result = mapSimulationContextToConfig(mockContext)
 
@@ -41,7 +41,7 @@ describe('config-mappers', () => {
     })
 
     it('should map optional tax configuration fields', () => {
-      const mockContext: SimulationContextState = {
+      const mockContext: SimulationStoreState = {
         rendite: 0.05,
         steuerlast: 0.26375,
         teilfreistellungsquote: 0.3,
@@ -59,7 +59,7 @@ describe('config-mappers', () => {
         guenstigerPruefungAktiv: true,
         kirchensteuerAktiv: true,
         kirchensteuersatz: 0.08,
-      } as unknown as SimulationContextState
+      } as unknown as SimulationStoreState
 
       const result = mapSimulationContextToConfig(mockContext)
 
@@ -72,7 +72,7 @@ describe('config-mappers', () => {
     })
 
     it('should map asset configuration fields', () => {
-      const mockContext: SimulationContextState = {
+      const mockContext: SimulationStoreState = {
         rendite: 0.05,
         steuerlast: 0.26375,
         teilfreistellungsquote: 0.3,
@@ -90,7 +90,7 @@ describe('config-mappers', () => {
           { id: '1', name: 'Bank A', allocation: 0.5 },
           { id: '2', name: 'Bank B', allocation: 0.5 },
         ],
-      } as unknown as SimulationContextState
+      } as unknown as SimulationStoreState
 
       const result = mapSimulationContextToConfig(mockContext)
 
@@ -101,7 +101,7 @@ describe('config-mappers', () => {
     })
 
     it('should map inflation configuration fields', () => {
-      const mockContext: SimulationContextState = {
+      const mockContext: SimulationStoreState = {
         rendite: 0.05,
         steuerlast: 0.26375,
         teilfreistellungsquote: 0.3,
@@ -116,7 +116,7 @@ describe('config-mappers', () => {
         inflationAktivSparphase: true,
         inflationsrateSparphase: 0.02,
         inflationAnwendungSparphase: 'gesamtmenge',
-      } as unknown as SimulationContextState
+      } as unknown as SimulationStoreState
 
       const result = mapSimulationContextToConfig(mockContext)
 
@@ -126,7 +126,7 @@ describe('config-mappers', () => {
     })
 
     it('should map life planning configuration fields', () => {
-      const mockContext: SimulationContextState = {
+      const mockContext: SimulationStoreState = {
         rendite: 0.05,
         steuerlast: 0.26375,
         teilfreistellungsquote: 0.3,
@@ -147,7 +147,7 @@ describe('config-mappers', () => {
         birthYear: 1980,
         expectedLifespan: 90,
         useAutomaticCalculation: true,
-      } as unknown as SimulationContextState
+      } as unknown as SimulationStoreState
 
       const result = mapSimulationContextToConfig(mockContext)
 
@@ -163,7 +163,7 @@ describe('config-mappers', () => {
     })
 
     it('should convert null/undefined optional configs to undefined', () => {
-      const mockContext: SimulationContextState = {
+      const mockContext: SimulationStoreState = {
         rendite: 0.05,
         steuerlast: 0.26375,
         teilfreistellungsquote: 0.3,
@@ -180,7 +180,7 @@ describe('config-mappers', () => {
         termLifeInsuranceConfig: null,
         careInsuranceConfig: null,
         emRenteConfig: null,
-      } as unknown as SimulationContextState
+      } as unknown as SimulationStoreState
 
       const result = mapSimulationContextToConfig(mockContext)
 
@@ -198,7 +198,7 @@ describe('config-mappers', () => {
         rebalancing: { frequency: 'annually' as const },
       }
 
-      const mockContext: SimulationContextState = {
+      const mockContext: SimulationStoreState = {
         rendite: 0.05,
         steuerlast: 0.26375,
         teilfreistellungsquote: 0.3,
@@ -211,7 +211,7 @@ describe('config-mappers', () => {
         sparplan: [],
         simulationAnnual: 'jährlich',
         multiAssetConfig: mockMultiAssetConfig,
-      } as unknown as SimulationContextState
+      } as unknown as SimulationStoreState
 
       const result = mapSimulationContextToConfig(mockContext)
 
@@ -220,7 +220,7 @@ describe('config-mappers', () => {
     })
 
     it('should handle complete context with all optional fields', () => {
-      const completeContext: SimulationContextState = {
+      const completeContext: SimulationStoreState = {
         rendite: 0.05,
         steuerlast: 0.26375,
         teilfreistellungsquote: 0.3,
@@ -268,7 +268,7 @@ describe('config-mappers', () => {
         careInsuranceConfig: { dailyBenefit: 50 },
         alimonyConfig: { monthlyAmount: 500 },
         emRenteConfig: { monthlyAmount: 800 },
-      } as unknown as SimulationContextState
+      } as unknown as SimulationStoreState
 
       const result = mapSimulationContextToConfig(completeContext)
 

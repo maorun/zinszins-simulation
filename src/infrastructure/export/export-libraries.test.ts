@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { exportSavingsDataToPDF, exportWithdrawalDataToPDF, exportAllDataToPDF } from './pdf-export'
 import { generateSavingsExcelWithFormulas, generateWithdrawalExcelWithFormulas } from './excel-export'
 import type { ExportData, SavingsData } from './data-export'
-import type { SimulationContextState } from '~/contexts/SimulationContext'
+import type { SimulationStoreState } from '~/state'
 
 // This test runs with the real jspdf and @e965/xlsx libraries (no vi.mock).
 // It proves that the dynamic import() loads both libraries and that the functions return data.
@@ -14,7 +14,7 @@ const context = {
   teilfreistellungsquote: 30,
   freibetragPerYear: { 2023: 1000 },
   sparplan: [],
-} as unknown as SimulationContextState
+} as unknown as SimulationStoreState
 
 const savingsData: SavingsData = {
   sparplanElements: [

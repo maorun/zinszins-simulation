@@ -1,7 +1,6 @@
 import { useCallback, useState } from 'react'
 import { runPlan } from '@domain/engine/run-plan'
-import { createSetters, useSimulationStore, type SimulationStore } from '~/state'
-import type { SimulationContextState } from '~/contexts/SimulationContext'
+import { createSetters, useSimulationStore, type SimulationStore, type SimulationStoreState } from '~/state'
 import { buildPlanConfig } from '~/contexts/hooks/useSimulationExecution'
 import { createParameterExport, copyParametersToClipboard, parseParameterImport } from '~/infrastructure/export/parameter-export'
 import { loadAllConfigurations } from '~/contexts/hooks/config/loadConfigurationHelpers'
@@ -12,7 +11,7 @@ export interface ParameterExportState {
   lastExportResult: 'success' | 'error' | null
 }
 
-function downloadParameterFile(context: SimulationContextState) {
+function downloadParameterFile(context: SimulationStoreState) {
   const blob = new Blob([JSON.stringify(createParameterExport(context), null, 2)], { type: 'application/json' })
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
@@ -50,7 +49,7 @@ export function useParameterExport() {
     setState(prev => ({ ...prev, isExporting: true, lastExportResult: null }))
 
     try {
-      const success = await copyParametersToClipboard(store.getState() as unknown as SimulationContextState)
+      const success = await copyParametersToClipboard(store.getState())
       setState({
         isExporting: false,
         lastExportResult: success ? 'success' : 'error',
@@ -78,7 +77,7 @@ export function useParameterExport() {
   }, [store])
 
   const exportParametersFile = useCallback(() => {
-    downloadParameterFile(store.getState() as unknown as SimulationContextState)
+    downloadParameterFile(store.getState())
   }, [store])
 
   const importParametersFile = useCallback(async (file: File) => {

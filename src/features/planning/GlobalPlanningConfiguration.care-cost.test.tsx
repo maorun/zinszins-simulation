@@ -1,11 +1,12 @@
 import { describe, it, expect } from 'vitest'
 import { render, act } from '@testing-library/react'
 import { SimulationProvider } from '../../contexts/SimulationContext'
-import { useSimulation } from '../../contexts/useSimulation'
+import { useSimulationSetters, useWithdrawalConfig } from '~/state'
 
-// Mock the useSimulation hook to test context integration
+// Test component to verify care cost configuration in store context
 const TestComponent = () => {
-  const { careCostConfiguration, setCareCostConfiguration } = useSimulation()
+  const { careCostConfiguration } = useWithdrawalConfig()
+  const { setCareCostConfiguration } = useSimulationSetters()
 
   return (
     <div>

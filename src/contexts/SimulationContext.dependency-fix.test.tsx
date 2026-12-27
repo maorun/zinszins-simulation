@@ -3,11 +3,13 @@ import React from 'react'
 import { render, act } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import { SimulationProvider } from './SimulationContext'
-import { useSimulation } from './useSimulation'
+import { useLifePlanning, useSavingsPlan, useSimulationSetters } from '~/state'
 
 // Test component to track startEnd state changes
 const StartEndTracker = ({ onStartEndChange }: { onStartEndChange: (startEnd: [number, number]) => void }) => {
-  const { startEnd, setStartEnd, endOfLife } = useSimulation()
+  const { startEnd } = useSavingsPlan()
+  const { endOfLife } = useLifePlanning()
+  const { setStartEnd } = useSimulationSetters()
 
   React.useEffect(() => {
     onStartEndChange(startEnd)
@@ -70,7 +72,9 @@ describe('SimulationContext Dependency Fix', () => {
     const startEndChanges: Array<[number, number]> = []
 
     const TestComponent = () => {
-      const { startEnd, setEndOfLife, endOfLife } = useSimulation()
+      const { startEnd } = useSavingsPlan()
+      const { endOfLife } = useLifePlanning()
+      const { setEndOfLife } = useSimulationSetters()
 
       React.useEffect(() => {
         startEndChanges.push(startEnd)

@@ -1,5 +1,6 @@
-import type { SimulationContextState } from '~/contexts/SimulationContext'
+import type { SimulationStoreState } from '~/state'
 import { formatCurrency } from '~/utils/currency'
+import { mapSimulationContextToConfig } from '~/utils/config-mappers'
 import type { SavedConfiguration } from '~/infrastructure/storage/config-storage'
 import type { SpecialEventData, Sparplan } from '@domain/types/sparplan'
 import { logError } from '~/utils/logger'
@@ -12,11 +13,11 @@ export interface ParameterExportFile {
   configuration: SavedConfiguration
 }
 
-export function createParameterExport(context: SimulationContextState): ParameterExportFile {
+export function createParameterExport(context: SimulationStoreState): ParameterExportFile {
   return {
     version: PARAMETER_EXPORT_VERSION,
     exportedAt: new Date().toISOString(),
-    configuration: context.getCurrentConfiguration(),
+    configuration: mapSimulationContextToConfig(context),
   }
 }
 
@@ -70,7 +71,7 @@ function isValidYearRange(value: unknown): value is [number, number] {
 /**
  * Helper function to format basic financial parameters
  */
-function formatBasicParameters(context: SimulationContextState): string[] {
+function formatBasicParameters(context: SimulationStoreState): string[] {
   const lines: string[] = []
 
   lines.push(`Rendite: ${context.rendite.toFixed(2)} %`)
@@ -88,7 +89,7 @@ function formatBasicParameters(context: SimulationContextState): string[] {
 /**
  * Helper function to format inflation and return settings
  */
-function formatInflationAndReturns(context: SimulationContextState): string[] {
+function formatInflationAndReturns(context: SimulationStoreState): string[] {
   const lines: string[] = []
 
   // Inflation settings for savings phase
@@ -151,7 +152,7 @@ function formatTaxAllowances(freibetragPerYear: Record<number, number>): string[
 /**
  * Helper function to format withdrawal configuration
  */
-function formatWithdrawalConfiguration(context: SimulationContextState): string[] {
+function formatWithdrawalConfiguration(context: SimulationStoreState): string[] {
   const lines: string[] = []
   lines.push(`Entnahme-Konfiguration:`)
 
@@ -167,7 +168,7 @@ function formatWithdrawalConfiguration(context: SimulationContextState): string[
 /**
  * Helper function to format withdrawal config details when config exists
  */
-function formatWithdrawalConfigDetails(context: SimulationContextState): string[] {
+function formatWithdrawalConfigDetails(context: SimulationStoreState): string[] {
   const lines: string[] = []
   const wc = context.withdrawalConfig!
   const fv = wc.formValue
@@ -190,7 +191,7 @@ function formatWithdrawalConfigDetails(context: SimulationContextState): string[
 /**
  * Helper function to format default withdrawal config
  */
-function formatDefaultWithdrawalConfig(context: SimulationContextState): string[] {
+function formatDefaultWithdrawalConfig(context: SimulationStoreState): string[] {
   const lines: string[] = []
   const defaultEndOfLife = context.startEnd[1]
 
@@ -290,7 +291,7 @@ function formatWithdrawalStrategyDetails(fv: FormValue): string[] {
 /**
  * Helper function to format Grundfreibetrag configuration
  */
-function formatGrundfreibetragConfig(context: SimulationContextState, fv: FormValue): string[] {
+function formatGrundfreibetragConfig(context: SimulationStoreState, fv: FormValue): string[] {
   const lines: string[] = []
 
   if (context.grundfreibetragAktiv) {
@@ -417,7 +418,7 @@ function formatComparisonMode(wc: WithdrawalConfig): string[] {
  * Formats all simulation parameters into a human-readable German text format
  * for export to clipboard to help with development and bug reporting.
  */
-export function formatParametersForExport(context: SimulationContextState): string {
+export function formatParametersForExport(context: SimulationStoreState): string {
   const lines: string[] = []
 
   lines.push(...formatBasicParameters(context))
@@ -944,7 +945,7 @@ function formatSegmentTaxAndInflation(segment: {
  * Copies the formatted parameters to clipboard
  * Returns a promise that resolves to true if successful, false otherwise
  */
-export async function copyParametersToClipboard(context: SimulationContextState): Promise<boolean> {
+export async function copyParametersToClipboard(context: SimulationStoreState): Promise<boolean> {
   try {
     const formattedText = formatParametersForExport(context)
     await navigator.clipboard.writeText(formattedText)

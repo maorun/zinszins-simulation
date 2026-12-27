@@ -3,8 +3,7 @@
  */
 
 import { useState, useCallback } from 'react'
-import { useSimulationStore } from '~/state'
-import type { SimulationContextState } from '~/contexts/SimulationContext'
+import { useSimulationStore, type SimulationStoreState } from '~/state'
 import { DEFAULT_REPORT_CONFIG, type ReportConfiguration, type ReportGenerationResult } from '~/types/automated-report'
 import {
   loadReportConfig,
@@ -50,7 +49,7 @@ function extractSimulationResults(sparplanElements: unknown[]): SimulationResult
 /**
  * Prepares report data from simulation context
  */
-function prepareReportData(simulation: SimulationContextState): ReportData {
+function prepareReportData(simulation: SimulationStoreState): ReportData {
   const sparplanElements = simulation.simulationData?.sparplanElements || []
   const simulationResults = extractSimulationResults(sparplanElements)
 
@@ -120,7 +119,7 @@ export function useReportGeneration(): UseReportGenerationResult {
     setLastResult(null)
 
     try {
-      const reportData = prepareReportData(store.getState() as unknown as SimulationContextState)
+      const reportData = prepareReportData(store.getState())
       const result = await generateAndDownloadReport(reportData, config)
 
       setLastResult(result)
