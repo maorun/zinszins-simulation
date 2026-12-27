@@ -36,15 +36,6 @@ Rules for this file:
 
 ## Priority 4
 
-### Split withdrawal.ts into modules
-
-- **Rank:** Maintenance model. Total 20/40 (reach 6, safety 4, speed 6, unblocks 4). Effort L. Estimate.
-- **Area:** architecture, tech-debt, withdrawal.
-- **Code:** `src/domain/withdrawal.ts` (3,119 lines).
-- **Problem:** One file holds the withdrawal strategies, the segment logic, the income tax and the layer handling. A change in one part needs a review of the full file.
-- **Goal:** Move each part to its own module in `src/domain/withdrawal/`. Keep `calculateWithdrawal` as the public function. Do not change a calculation result.
-- **Acceptance test:** A snapshot test of `runPlan` for three predefined scenarios gives the same result before and after the change. The test count of `npm test` does not decrease.
-
 ## Priority 5
 
 ### Remove the useSimulation compatibility wrapper
