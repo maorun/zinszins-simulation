@@ -45,25 +45,7 @@ Rules for this file:
 - **Goal:** Move each part to its own module in `src/domain/withdrawal/`. Keep `calculateWithdrawal` as the public function. Do not change a calculation result.
 - **Acceptance test:** A snapshot test of `runPlan` for three predefined scenarios gives the same result before and after the change. The test count of `npm test` does not decrease.
 
-### Typecheck job in CI
-
-- **Rank:** Maintenance model. Total 19/40 (reach 6, safety 6, speed 4, unblocks 3). Effort S. Estimate.
-- **Area:** ci, tech-debt.
-- **Code:** `.github/workflows/ci.yml`, `package.json` (script `typecheck`).
-- **Problem:** `npm run typecheck` is a script of the project, but the CI workflow has the jobs build and lint only.
-- **Goal:** Add a CI job that runs `npm run typecheck`.
-- **Acceptance test:** A pull request with a type error fails the new job.
-
 ## Priority 5
-
-### Supported Node.js version and npm ci in CI
-
-- **Rank:** Maintenance model. Total 14/40 (reach 5, safety 5, speed 2, unblocks 2). Effort S. Estimate.
-- **Area:** ci, tech-debt.
-- **Code:** `.github/workflows/ci.yml`, `package.json` (`engines`), new file `.nvmrc`.
-- **Problem:** All CI jobs use Node.js 20. Node.js 20 has no support since April 2026. The jobs run `npm install` and can install other versions than `package-lock.json`.
-- **Goal:** Use Node.js 22 in all jobs and in `.nvmrc`. Set `engines` to `>=22`. Replace `npm install` with `npm ci`.
-- **Acceptance test:** All CI jobs pass with Node.js 22. A pull request with a lock file that does not match `package.json` fails the install step.
 
 ### Remove the useSimulation compatibility wrapper
 
