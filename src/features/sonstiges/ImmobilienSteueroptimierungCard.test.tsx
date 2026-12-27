@@ -1,20 +1,19 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { ImmobilienSteueroptimierungCard } from './ImmobilienSteueroptimierungCard'
-import { useSimulation } from '../../contexts/useSimulation'
+import { useTaxConfig } from '~/state'
 
-// Mock the useSimulation hook
-vi.mock('../../contexts/useSimulation', () => ({
-  useSimulation: vi.fn(),
+vi.mock('~/state', () => ({
+  useTaxConfig: vi.fn(),
 }))
 
 describe('ImmobilienSteueroptimierungCard', () => {
-  const mockUseSimulation = vi.mocked(useSimulation)
+  const mockUseTaxConfig = vi.mocked(useTaxConfig)
 
   beforeEach(() => {
-    mockUseSimulation.mockReturnValue({
+    mockUseTaxConfig.mockReturnValue({
       guenstigerPruefungAktiv: false,
-    } as ReturnType<typeof useSimulation>)
+    } as ReturnType<typeof useTaxConfig>)
   })
 
   it('should render the card with correct title', () => {
@@ -91,9 +90,9 @@ describe('ImmobilienSteueroptimierungCard', () => {
   })
 
   it('should show günstigerprüfung hint when active', () => {
-    mockUseSimulation.mockReturnValue({
+    mockUseTaxConfig.mockReturnValue({
       guenstigerPruefungAktiv: true,
-    } as ReturnType<typeof useSimulation>)
+    } as ReturnType<typeof useTaxConfig>)
 
     render(<ImmobilienSteueroptimierungCard />)
     const heading = screen.getByText(/Immobilien-Steueroptimierung/i)

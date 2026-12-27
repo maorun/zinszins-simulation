@@ -1,9 +1,24 @@
 import { renderHook } from '@testing-library/react'
 import { describe, test, expect, vi, beforeEach } from 'vitest'
 import { useDataAvailability } from './useDataAvailability'
-import * as useSimulationModule from '~/contexts/useSimulation'
+import * as stateHooks from '~/state'
 
-vi.mock('~/contexts/useSimulation')
+vi.mock('~/state')
+
+function mockState(
+  simulationData: unknown,
+  withdrawalResults: unknown,
+  withdrawalConfig: unknown,
+) {
+  vi.spyOn(stateHooks, 'useSimulationResults').mockReturnValue({
+    simulationData,
+    withdrawalResults,
+    isLoading: false,
+  } as never)
+  vi.spyOn(stateHooks, 'useWithdrawalConfig').mockReturnValue({
+    withdrawalConfig,
+  } as never)
+}
 
 describe('useDataAvailability', () => {
   beforeEach(() => {
@@ -11,11 +26,7 @@ describe('useDataAvailability', () => {
   })
 
   test('returns false for all flags when no data available', () => {
-    vi.spyOn(useSimulationModule, 'useSimulation').mockReturnValue({
-      simulationData: null,
-      withdrawalResults: null,
-      withdrawalConfig: null,
-    } as never)
+    mockState(null, null, null)
 
     const { result } = renderHook(() => useDataAvailability())
 
@@ -30,13 +41,7 @@ describe('useDataAvailability', () => {
   })
 
   test('detects savings data when sparplanElements exist', () => {
-    vi.spyOn(useSimulationModule, 'useSimulation').mockReturnValue({
-      simulationData: {
-        sparplanElements: [{} as never],
-      },
-      withdrawalResults: null,
-      withdrawalConfig: null,
-    } as never)
+    mockState({ sparplanElements: [{} as never] }, null, null)
 
     const { result } = renderHook(() => useDataAvailability())
 
@@ -45,13 +50,7 @@ describe('useDataAvailability', () => {
   })
 
   test('detects withdrawal data when withdrawalResults exist', () => {
-    vi.spyOn(useSimulationModule, 'useSimulation').mockReturnValue({
-      simulationData: null,
-      withdrawalResults: {
-        years: [],
-      } as never,
-      withdrawalConfig: null,
-    } as never)
+    mockState(null, { years: [] }, null)
 
     const { result } = renderHook(() => useDataAvailability())
 
@@ -61,13 +60,7 @@ describe('useDataAvailability', () => {
   })
 
   test('detects withdrawal config from formValue', () => {
-    vi.spyOn(useSimulationModule, 'useSimulation').mockReturnValue({
-      simulationData: null,
-      withdrawalResults: null,
-      withdrawalConfig: {
-        formValue: {},
-      } as never,
-    } as never)
+    mockState(null, null, { formValue: {} })
 
     const { result } = renderHook(() => useDataAvailability())
 
@@ -78,13 +71,7 @@ describe('useDataAvailability', () => {
   })
 
   test('detects withdrawal capability when savings data and config exist', () => {
-    vi.spyOn(useSimulationModule, 'useSimulation').mockReturnValue({
-      simulationData: {
-        sparplanElements: [{} as never],
-      },
-      withdrawalResults: null,
-      withdrawalConfig: {} as never,
-    } as never)
+    mockState({ sparplanElements: [{} as never] }, null, {})
 
     const { result } = renderHook(() => useDataAvailability())
 
@@ -93,14 +80,7 @@ describe('useDataAvailability', () => {
   })
 
   test('detects withdrawal config from segmented withdrawal', () => {
-    vi.spyOn(useSimulationModule, 'useSimulation').mockReturnValue({
-      simulationData: null,
-      withdrawalResults: null,
-      withdrawalConfig: {
-        useSegmentedWithdrawal: true,
-        withdrawalSegments: [],
-      } as never,
-    } as never)
+    mockState(null, null, { useSegmentedWithdrawal: true, withdrawalSegments: [] })
 
     const { result } = renderHook(() => useDataAvailability())
 

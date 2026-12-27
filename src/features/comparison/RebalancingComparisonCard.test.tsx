@@ -6,13 +6,6 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { RebalancingComparisonCard } from './RebalancingComparisonCard'
 
-// Mock the simulation context
-vi.mock('../../contexts/useSimulation', () => ({
-  useSimulation: () => ({
-    steuerlast: 0.26375,
-    teilfreistellungsquote: 0.3,
-  }),
-}))
 
 // Mock nesting utils
 vi.mock('../../lib/nesting-utils', () => ({

@@ -22,7 +22,16 @@ import {
   createComparison,
   createScenario,
 } from '../../utils/capital-growth-comparison'
-import { useSimulation } from '../../contexts/useSimulation'
+import {
+  useGoalsAndInsurance,
+  useInflationConfig,
+  useLifePlanning,
+  useReturnConfig,
+  useSavingsPlan,
+  useTaxConfig,
+  useWithdrawalConfig,
+} from '~/state'
+import type { SimulationContextState } from '../../contexts/SimulationContext'
 import { ScenarioComparisonChart } from './ScenarioComparisonChart'
 import { mapSimulationContextToConfig } from '../../utils/config-mappers'
 import { ComparisonScenarioCard } from './ComparisonScenarioCard'
@@ -364,16 +373,36 @@ function useComparisonState(baseConfig: ReturnType<typeof mapSimulationContextTo
   }
 }
 
+function useComparisonBaseConfig() {
+  const taxConfig = useTaxConfig()
+  const returnConfig = useReturnConfig()
+  const inflationConfig = useInflationConfig()
+  const savingsPlan = useSavingsPlan()
+  const lifePlanning = useLifePlanning()
+  const withdrawalConfig = useWithdrawalConfig()
+  const goalsAndInsurance = useGoalsAndInsurance()
+
+  return useMemo(
+    () =>
+      mapSimulationContextToConfig({
+        ...taxConfig,
+        ...returnConfig,
+        ...inflationConfig,
+        ...savingsPlan,
+        ...lifePlanning,
+        ...withdrawalConfig,
+        ...goalsAndInsurance,
+      } as unknown as SimulationContextState),
+    [taxConfig, returnConfig, inflationConfig, savingsPlan, lifePlanning, withdrawalConfig, goalsAndInsurance],
+  )
+}
+
 /**
  * Main component for scenario comparison
  * Orchestrates state management and coordinates sub-components
  */
 export function CapitalGrowthScenarioComparison() {
-  const simulationContext = useSimulation()
-  const baseConfig = useMemo(
-    () => mapSimulationContextToConfig(simulationContext),
-    [simulationContext]
-  )
+  const baseConfig = useComparisonBaseConfig()
 
   const {
     comparison,

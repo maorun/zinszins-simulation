@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import type { SegmentedComparisonStrategy, WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
-import { useSimulation } from '../../../contexts/useSimulation'
+import { useLifePlanning } from '~/state'
 import type { StatutoryPensionConfig } from '@domain/statutory-pension'
 import type { WithdrawalData } from '../../withdrawal/hooks/useWithdrawalCalculations.types'
 import { calculateSegmentedStrategyResult } from '../../withdrawal/hooks/useWithdrawalCalculations.helpers'
@@ -51,7 +51,7 @@ export function useSegmentedComparisonResults(
   effectiveStatutoryPensionConfig: StatutoryPensionConfig | null | undefined,
   withdrawalData: WithdrawalData,
 ) {
-  const { endOfLife, planningMode } = useSimulation()
+  const { endOfLife, planningMode } = useLifePlanning()
   const { useSegmentedComparisonMode, segmentedComparisonStrategies } = currentConfig
 
   return useMemo(() => {

@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { useSimulation } from '../../../contexts/useSimulation'
+import { useSimulationUpdate, useWithdrawalConfig } from '~/state'
 import { getDefaultAlimonyPayment, type AlimonyConfig, type AlimonyPaymentConfig } from '@domain/alimony'
 
 /**
@@ -7,13 +7,14 @@ import { getDefaultAlimonyPayment, type AlimonyConfig, type AlimonyPaymentConfig
  * Handles all state management for alimony planning
  */
 export function useAlimony() {
-  const { alimonyConfig, setAlimonyConfig } = useSimulation()
+  const { alimonyConfig } = useWithdrawalConfig()
+  const update = useSimulationUpdate()
 
   const updateConfig = useCallback(
     (updates: Partial<AlimonyConfig>) => {
-      setAlimonyConfig({ ...alimonyConfig, ...updates })
+      update({ alimonyConfig: { ...alimonyConfig, ...updates } })
     },
-    [alimonyConfig, setAlimonyConfig],
+    [alimonyConfig, update],
   )
 
   const handleToggleEnabled = useCallback((checked: boolean) => updateConfig({ enabled: checked }), [updateConfig])

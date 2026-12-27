@@ -3,22 +3,34 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import FinancialGoalsConfiguration from './FinancialGoalsConfiguration'
 import { SimulationProvider } from '../../contexts/SimulationContext'
 
-// Mock the simulation context with default values
-vi.mock('../../contexts/useSimulation', () => ({
-  useSimulation: () => ({
-    financialGoals: [],
-    setFinancialGoals: vi.fn(),
-    simulationData: {
-      data: [
-        {
-          jahr: 2040,
-          gesamtkapitalNachSteuern: 500000,
-        },
-      ],
-      sparplanElements: [],
-    },
-  }),
-}))
+vi.mock('~/state', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('~/state')>()
+  return {
+    ...actual,
+    useGoalsAndInsurance: () => ({
+      financialGoals: [],
+    }),
+    useSimulationResults: () => ({
+      simulationData: {
+        data: [
+          {
+            jahr: 2040,
+            gesamtkapitalNachSteuern: 500000,
+          },
+        ],
+        sparplanElements: [],
+      },
+    }),
+    useReturnConfig: () => ({
+      rendite: 5,
+    }),
+    useSavingsPlan: () => ({
+      sparplan: [{ einzahlung: 24000 }],
+      startEnd: [2024, 2040],
+    }),
+    useSimulationUpdate: () => vi.fn(),
+  }
+})
 
 describe('FinancialGoalsConfiguration', () => {
   beforeEach(async () => {

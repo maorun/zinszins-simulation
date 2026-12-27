@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Target, TrendingUp, Award } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card'
-import { useSimulation } from '../../contexts/useSimulation'
+import { useGoalsAndInsurance, useSimulationResults } from '~/state'
 import {
   type FinancialGoal,
   calculateGoalProgress,
@@ -142,7 +142,7 @@ function GoalKPICard({
  * Hook to get current capital from simulation data
  */
 function useCurrentCapital() {
-  const { simulationData } = useSimulation()
+  const { simulationData } = useSimulationResults()
 
   return useMemo(() => {
     if (!simulationData?.data || simulationData.data.length === 0) return 0
@@ -179,7 +179,7 @@ function useGoalMetrics(activeGoals: FinancialGoal[], currentCapital: number) {
  * Displays active financial goals with progress tracking
  */
 export function FinancialGoalsKPIDashboard() {
-  const { financialGoals = [] } = useSimulation()
+  const { financialGoals = [] } = useGoalsAndInsurance()
   const currentCapital = useCurrentCapital()
 
   const activeGoals = useMemo(() => financialGoals.filter(goal => goal.active), [financialGoals])

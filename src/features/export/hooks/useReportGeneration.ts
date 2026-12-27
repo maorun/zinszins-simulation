@@ -3,7 +3,8 @@
  */
 
 import { useState, useCallback } from 'react'
-import { useSimulation } from '~/contexts/useSimulation'
+import { useSimulationStore } from '~/state'
+import type { SimulationContextState } from '~/contexts/SimulationContext'
 import { DEFAULT_REPORT_CONFIG, type ReportConfiguration, type ReportGenerationResult } from '~/types/automated-report'
 import {
   loadReportConfig,
@@ -49,7 +50,7 @@ function extractSimulationResults(sparplanElements: unknown[]): SimulationResult
 /**
  * Prepares report data from simulation context
  */
-function prepareReportData(simulation: ReturnType<typeof useSimulation>): ReportData {
+function prepareReportData(simulation: SimulationContextState): ReportData {
   const sparplanElements = simulation.simulationData?.sparplanElements || []
   const simulationResults = extractSimulationResults(sparplanElements)
 
@@ -94,7 +95,7 @@ function createErrorResult(error: unknown, config: ReportConfiguration): ReportG
  * Integrates with the simulation context to access current portfolio data.
  */
 export function useReportGeneration(): UseReportGenerationResult {
-  const simulation = useSimulation()
+  const store = useSimulationStore()
   const [isGenerating, setIsGenerating] = useState(false)
   const [lastResult, setLastResult] = useState<ReportGenerationResult | null>(null)
   const [config, setConfig] = useState<ReportConfiguration>(() => loadReportConfig())
@@ -119,7 +120,7 @@ export function useReportGeneration(): UseReportGenerationResult {
     setLastResult(null)
 
     try {
-      const reportData = prepareReportData(simulation)
+      const reportData = prepareReportData(store.getState() as unknown as SimulationContextState)
       const result = await generateAndDownloadReport(reportData, config)
 
       setLastResult(result)
@@ -129,7 +130,7 @@ export function useReportGeneration(): UseReportGenerationResult {
     } finally {
       setIsGenerating(false)
     }
-  }, [isGenerating, simulation, config])
+  }, [isGenerating, store, config])
 
   return {
     isGenerating,

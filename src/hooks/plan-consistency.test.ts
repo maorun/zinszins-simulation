@@ -149,7 +149,7 @@ describe('plan consistency between screen and export', () => {
         ),
       { wrapper },
     )
-    const exported = renderHook(() => useDataExport())
+    const exported = renderHook(() => useDataExport(), { wrapper })
 
     await act(async () => {
       await exported.result.current.exportWithdrawalDataCSV()
@@ -166,8 +166,15 @@ describe('plan consistency between screen and export', () => {
   })
 
   it('gives a complete result in the export without a withdrawal form value', async () => {
-    mocks.context = { ...mocks.context, withdrawalConfig: {} }
-    const exported = renderHook(() => useDataExport())
+    const defaultConfig = createDefaultConfiguration()
+    const store = createSimulationStore({
+      ...createInitialState({ initialConfig: defaultConfig, extendedInitialConfig: defaultConfig, defaultConfig }),
+      ...(mocks.context as Partial<SimulationStoreState>),
+      withdrawalConfig: {} as WithdrawalConfiguration,
+    })
+    const wrapper = ({ children }: { children: ReactNode }) =>
+      createElement(SimulationStoreContext.Provider, { value: store }, children)
+    const exported = renderHook(() => useDataExport(), { wrapper })
 
     await act(async () => {
       await exported.result.current.exportWithdrawalDataCSV()

@@ -4,7 +4,14 @@ import { RetirementReadinessScore } from '../planning/RetirementReadinessScore'
 import { CollapsibleCardHeader, CollapsibleCardContent } from '../../components/ui/collapsible-card'
 import { Card } from '../../components/ui/card'
 import { Collapsible } from '../../components/ui/collapsible'
-import { useSimulation } from '../../contexts/useSimulation'
+import {
+  useLifePlanning,
+  useReturnConfig,
+  useSavingsPlan,
+  useSimulationResults,
+  useTaxConfig,
+  useWithdrawalConfig,
+} from '~/state'
 import { useOverviewYearRanges } from '../../hooks/useOverviewYearRanges'
 
 interface HomePageOverviewSectionProps {
@@ -12,16 +19,12 @@ interface HomePageOverviewSectionProps {
 }
 
 export function HomePageOverviewSection({ overviewRef }: HomePageOverviewSectionProps) {
-  const {
-    simulationData,
-    startEnd,
-    withdrawalResults,
-    rendite,
-    steuerlast,
-    teilfreistellungsquote,
-    withdrawalConfig,
-    endOfLife,
-  } = useSimulation()
+  const { simulationData, withdrawalResults } = useSimulationResults()
+  const { startEnd } = useSavingsPlan()
+  const { rendite } = useReturnConfig()
+  const { steuerlast, teilfreistellungsquote } = useTaxConfig()
+  const { withdrawalConfig } = useWithdrawalConfig()
+  const { endOfLife } = useLifePlanning()
 
   const { enhancedSummary, withdrawalEndYear } = useOverviewYearRanges(
     simulationData,

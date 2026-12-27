@@ -1,7 +1,7 @@
 import { useCallback } from 'react'
 import { Slider } from '../../../components/ui/slider'
 import { Label } from '../../../components/ui/label'
-import { useSimulation } from '../../../contexts/useSimulation'
+import { useLifePlanning, useSavingsPlan, useSimulationUpdate } from '~/state'
 import { convertSparplanToElements } from '@domain/sparplan-utils'
 
 const MIN_YEAR = 2024
@@ -53,8 +53,9 @@ function ZeitspanneSummary({ sparphaseEnde, endOfLife }: { sparphaseEnde: number
 }
 
 export function WizardStep1Zeitspanne() {
-  const { startEnd, setStartEnd, endOfLife, setEndOfLife, sparplan, simulationAnnual, setSparplanElemente } =
-    useSimulation()
+  const { startEnd, sparplan, simulationAnnual } = useSavingsPlan()
+  const { endOfLife } = useLifePlanning()
+  const update = useSimulationUpdate()
 
   const sparphaseEnde = startEnd[0]
 
@@ -62,17 +63,19 @@ export function WizardStep1Zeitspanne() {
     ([value]: number[]) => {
       const newEnd = Math.min(value, endOfLife - 1)
       const newStartEnd: [number, number] = [newEnd, startEnd[1]]
-      setStartEnd(newStartEnd)
-      setSparplanElemente(convertSparplanToElements(sparplan, newStartEnd, simulationAnnual))
+      update({
+        startEnd: newStartEnd,
+        sparplanElemente: convertSparplanToElements(sparplan, newStartEnd, simulationAnnual),
+      })
     },
-    [startEnd, endOfLife, setStartEnd, sparplan, simulationAnnual, setSparplanElemente],
+    [startEnd, endOfLife, sparplan, simulationAnnual, update],
   )
 
   const handleEndOfLifeChange = useCallback(
     ([value]: number[]) => {
-      setEndOfLife(Math.max(value, sparphaseEnde + 1))
+      update({ endOfLife: Math.max(value, sparphaseEnde + 1) })
     },
-    [sparphaseEnde, setEndOfLife],
+    [sparphaseEnde, update],
   )
 
   return (

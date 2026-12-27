@@ -10,7 +10,7 @@ import { SteuerKonfigurationSection } from './sonstiges-sections/SteuerKonfigura
 import { PlanningConfigurations } from './sonstiges-sections/PlanningConfigurations'
 import { RealEstateConfigurations } from '~/features/real-estate'
 import { AnalysenWerkzeugeSection } from './sonstiges-sections/AnalysenWerkzeugeSection'
-import { useSimulation } from '../../contexts/useSimulation'
+import { useLifePlanning, useSavingsPlan } from '~/state'
 import { convertSparplanElementsToSimulationResult } from '../../utils/chart-data-converter'
 import type { ReturnConfiguration } from '@domain/types/returns'
 
@@ -47,7 +47,8 @@ export function SonstigesView({
   handleApplyScenario,
   startOfIndependence,
 }: SonstigesViewProps) {
-  const { planningMode, sparplanElemente } = useSimulation()
+  const { planningMode } = useLifePlanning()
+  const { sparplanElemente } = useSavingsPlan()
 
   // Convert sparplan elements to simulation result for 3D visualization
   const simulationResult = useMemo(

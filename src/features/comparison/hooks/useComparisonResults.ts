@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import type { StatutoryPensionConfig } from '@domain/statutory-pension'
 import type { WithdrawalConfiguration, ComparisonStrategy } from '~/infrastructure/storage/config-storage'
-import { useSimulation } from '../../../contexts/useSimulation'
+import { useLifePlanning, useTaxConfig } from '~/state'
 import { calculateComparisonStrategy } from '@domain/engine/comparison'
 import type { WithdrawalData, CalculateComparisonStrategyParams } from '../../withdrawal/hooks/useWithdrawalCalculations.types'
 import { getEffectiveLifeExpectancyTable } from '@domain/engine/withdrawal-params'
@@ -15,15 +15,10 @@ function useComparisonSimulationValues() {
     steuerReduzierenEndkapitalEntspharphase,
     grundfreibetragAktiv,
     grundfreibetragBetrag,
-    endOfLife,
-    lifeExpectancyTable,
-    customLifeExpectancy,
-    planningMode,
-    gender,
-    birthYear,
     guenstigerPruefungAktiv,
     personalTaxRate,
-  } = useSimulation()
+  } = useTaxConfig()
+  const { endOfLife, lifeExpectancyTable, customLifeExpectancy, planningMode, gender, birthYear } = useLifePlanning()
 
   return useMemo(() => ({
     steuerReduzierenEndkapitalEntspharphase,

@@ -1,5 +1,8 @@
 import { useCallback, useState } from 'react'
-import { useSimulation } from '~/contexts/useSimulation'
+import { runPlan } from '@domain/engine/run-plan'
+import { createSetters, useSimulationStore, type SimulationStore } from '~/state'
+import type { SimulationContextState } from '~/contexts/SimulationContext'
+import { buildPlanConfig } from '~/contexts/hooks/useSimulationExecution'
 import { createParameterExport, copyParametersToClipboard, parseParameterImport } from '~/infrastructure/export/parameter-export'
 import { loadAllConfigurations } from '~/contexts/hooks/config/loadConfigurationHelpers'
 import { createDefaultConfiguration } from '~/contexts/helpers/default-config'
@@ -9,7 +12,7 @@ export interface ParameterExportState {
   lastExportResult: 'success' | 'error' | null
 }
 
-function downloadParameterFile(context: ReturnType<typeof useSimulation>) {
+function downloadParameterFile(context: SimulationContextState) {
   const blob = new Blob([JSON.stringify(createParameterExport(context), null, 2)], { type: 'application/json' })
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
@@ -19,17 +22,25 @@ function downloadParameterFile(context: ReturnType<typeof useSimulation>) {
   URL.revokeObjectURL(url)
 }
 
-async function loadParameterFile(file: File, context: ReturnType<typeof useSimulation>) {
+async function loadParameterFile(file: File, store: SimulationStore) {
   const configuration = parseParameterImport(await file.text())
-  loadAllConfigurations(configuration, createDefaultConfiguration(), context)
-  await context.performSimulation()
+  loadAllConfigurations(configuration, createDefaultConfiguration(), createSetters(store))
+  const state = store.getState()
+  const { savings } = runPlan(buildPlanConfig({ ...state, randomSeed: state.randomSeed }), {
+    yearToday: new Date().getFullYear(),
+    elements: state.sparplanElemente,
+    blackSwanReturns: state.blackSwanReturns,
+    inflationScenarioRates: state.inflationScenarioRates,
+    inflationScenarioReturnModifiers: state.inflationScenarioReturnModifiers,
+  })
+  store.update({ simulationData: { sparplanElements: savings }, isLoading: false })
 }
 
 /**
  * Custom hook for exporting simulation parameters to clipboard
  */
 export function useParameterExport() {
-  const context = useSimulation()
+  const store = useSimulationStore()
   const [state, setState] = useState<ParameterExportState>({
     isExporting: false,
     lastExportResult: null,
@@ -39,7 +50,7 @@ export function useParameterExport() {
     setState(prev => ({ ...prev, isExporting: true, lastExportResult: null }))
 
     try {
-      const success = await copyParametersToClipboard(context)
+      const success = await copyParametersToClipboard(store.getState() as unknown as SimulationContextState)
       setState({
         isExporting: false,
         lastExportResult: success ? 'success' : 'error',
@@ -64,20 +75,20 @@ export function useParameterExport() {
 
       return false
     }
-  }, [context])
+  }, [store])
 
   const exportParametersFile = useCallback(() => {
-    downloadParameterFile(context)
-  }, [context])
+    downloadParameterFile(store.getState() as unknown as SimulationContextState)
+  }, [store])
 
   const importParametersFile = useCallback(async (file: File) => {
     try {
-      await loadParameterFile(file, context)
+      await loadParameterFile(file, store)
       return true
     } catch {
       return false
     }
-  }, [context])
+  }, [store])
 
   return {
     exportParameters,
