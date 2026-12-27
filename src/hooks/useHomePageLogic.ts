@@ -1,44 +1,39 @@
 import { useMemo } from 'react'
-import { useSimulation } from '../contexts/useSimulation'
+import {
+  usePerformSimulation,
+  useReturnConfig,
+  useSavingsPlan,
+  useSimulationSelector,
+  useSimulationSetters,
+  type SimulationStoreState,
+} from '~/state'
 import { useScenarioApplication } from './useScenarioApplication'
 import { useReturnConfiguration } from './useReturnConfiguration'
 import { useHomePageRecalculation } from './useHomePageRecalculation'
 import { calculatePhaseDateRanges } from '../utils/phase-date-ranges'
 
-/**
- * Custom hook that sets up scenario application handler
- */
-function useScenarioHandler(simulationState: ReturnType<typeof useSimulation>) {
-  return useScenarioApplication({
-    setStartEnd: simulationState.setStartEnd,
-    setReturnMode: simulationState.setReturnMode,
-    setRendite: simulationState.setRendite,
-    setAverageReturn: simulationState.setAverageReturn,
-    setStandardDeviation: simulationState.setStandardDeviation,
-    setSteuerlast: simulationState.setSteuerlast,
-    setTeilfreistellungsquote: simulationState.setTeilfreistellungsquote,
-    setFreibetragPerYear: simulationState.setFreibetragPerYear,
-    setInflationAktivSparphase: simulationState.setInflationAktivSparphase,
-    setInflationsrateSparphase: simulationState.setInflationsrateSparphase,
-    setSparplan: simulationState.setSparplan,
-    performSimulation: simulationState.performSimulation,
-  })
-}
+const selectEndOfLife = (state: SimulationStoreState) => state.endOfLife
 
 /**
- * Custom hook that sets up return configuration
- * Memoized to prevent recalculation when dependencies haven't changed
+ * Custom hook that aggregates all HomePage-specific logic and handlers
  */
-function useReturnConfig(simulationState: ReturnType<typeof useSimulation>) {
-  return useReturnConfiguration({
-    returnMode: simulationState.returnMode,
-    rendite: simulationState.rendite,
-    averageReturn: simulationState.averageReturn,
-    standardDeviation: simulationState.standardDeviation,
-    randomSeed: simulationState.randomSeed,
-    variableReturns: simulationState.variableReturns,
-    historicalIndex: simulationState.historicalIndex,
-    multiAssetConfig: simulationState.multiAssetConfig,
+function useScenarioHandler(
+  setters: ReturnType<typeof useSimulationSetters>,
+  performSimulation: ReturnType<typeof usePerformSimulation>,
+) {
+  return useScenarioApplication({
+    setStartEnd: setters.setStartEnd,
+    setReturnMode: setters.setReturnMode,
+    setRendite: setters.setRendite,
+    setAverageReturn: setters.setAverageReturn,
+    setStandardDeviation: setters.setStandardDeviation,
+    setSteuerlast: setters.setSteuerlast,
+    setTeilfreistellungsquote: setters.setTeilfreistellungsquote,
+    setFreibetragPerYear: setters.setFreibetragPerYear,
+    setInflationAktivSparphase: setters.setInflationAktivSparphase,
+    setInflationsrateSparphase: setters.setInflationsrateSparphase,
+    setSparplan: setters.setSparplan,
+    performSimulation,
   })
 }
 
@@ -46,27 +41,30 @@ function useReturnConfig(simulationState: ReturnType<typeof useSimulation>) {
  * Custom hook that aggregates all HomePage-specific logic and handlers
  */
 export function useHomePageLogic() {
-  const simulationState = useSimulation()
+  const { sparplan, startEnd, simulationAnnual } = useSavingsPlan()
+  const returnConfigSlice = useReturnConfig()
+  const endOfLife = useSimulationSelector(selectEndOfLife)
+  const setters = useSimulationSetters()
+  const performSimulation = usePerformSimulation()
 
-  const { handleApplyScenario } = useScenarioHandler(simulationState)
-  const returnConfig = useReturnConfig(simulationState)
+  const { handleApplyScenario } = useScenarioHandler(setters, performSimulation)
+  const returnConfig = useReturnConfiguration(returnConfigSlice)
 
   const { handleRecalculate, handleSpecialEventsDispatch } = useHomePageRecalculation(
-    simulationState.sparplan,
-    simulationState.startEnd,
-    simulationState.simulationAnnual,
-    simulationState.setSparplanElemente,
-    simulationState.performSimulation,
+    sparplan,
+    startEnd,
+    simulationAnnual,
+    setters.setSparplanElemente,
+    performSimulation,
   )
 
   // Memoize phase date ranges calculation
   const phaseDateRanges = useMemo(
-    () => calculatePhaseDateRanges(simulationState.sparplan, simulationState.startEnd, simulationState.endOfLife),
-    [simulationState.sparplan, simulationState.startEnd, simulationState.endOfLife],
+    () => calculatePhaseDateRanges(sparplan, startEnd, endOfLife),
+    [sparplan, startEnd, endOfLife],
   )
 
   return {
-    ...simulationState,
     handleApplyScenario,
     returnConfig,
     handleRecalculate,
