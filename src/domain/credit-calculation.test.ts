@@ -4,6 +4,7 @@ import {
   calculateTotalInterest,
   generateAmortizationSchedule,
   calculateRemainingBalance,
+  calculateFollowUpFinancing,
   getDefaultCreditTerms,
 } from './credit-calculation'
 
@@ -240,6 +241,65 @@ describe('credit-calculation', () => {
           expect(schedule[i].beginningBalance).toBe(schedule[i - 1].endingBalance)
         }
       }
+    })
+  })
+
+  describe('calculateFollowUpFinancing', () => {
+    it('calculates remaining debt after 10 years and new payment for a follow-up rate of 4 %', () => {
+      const principal = 300000
+      const initialRate = 0.035
+      const termYears = 30
+      const zinsbindungYears = 10
+      const followUpRate = 0.04
+
+      const result = calculateFollowUpFinancing(principal, initialRate, termYears, zinsbindungYears, followUpRate)
+      const expectedRemainingDebt = calculateRemainingBalance(principal, initialRate, termYears, 120)
+      const expectedFollowUpPayment = calculateMonthlyPayment(expectedRemainingDebt, followUpRate, 20)
+
+      expect(result.hasFollowUpPeriod).toBe(true)
+      expect(result.initialMonthlyPayment).toBeCloseTo(1347.13, 2)
+      expect(result.remainingDebtAtEndOfZinsbindung).toBeCloseTo(expectedRemainingDebt, 2)
+      expect(result.remainingDebtAtEndOfZinsbindung).toBeCloseTo(232280.63, 2)
+      expect(result.remainingTermYears).toBe(20)
+      expect(result.followUpMonthlyPayment).toBeCloseTo(expectedFollowUpPayment, 2)
+      expect(result.followUpMonthlyPayment).toBeCloseTo(1407.57, 2)
+      expect(result.followUpMonthlyPayment).toBeGreaterThan(result.initialMonthlyPayment)
+    })
+
+    it('keeps single-rate behavior when zinsbindungYears or followUpInterestRate is not specified', () => {
+      const singleRatePayment = calculateMonthlyPayment(200000, 0.035, 20)
+      const singleRateInterest = calculateTotalInterest(200000, 0.035, 20)
+
+      const withoutOptions = calculateFollowUpFinancing(200000, 0.035, 20)
+      expect(withoutOptions.hasFollowUpPeriod).toBe(false)
+      expect(withoutOptions.initialMonthlyPayment).toBeCloseTo(singleRatePayment, 2)
+      expect(withoutOptions.followUpMonthlyPayment).toBeCloseTo(singleRatePayment, 2)
+      expect(withoutOptions.remainingDebtAtEndOfZinsbindung).toBe(0)
+      expect(withoutOptions.totalInterest).toBeCloseTo(singleRateInterest, 2)
+
+      const fullTermZinsbindung = calculateFollowUpFinancing(200000, 0.035, 20, 20, 0.04)
+      expect(fullTermZinsbindung.hasFollowUpPeriod).toBe(false)
+      expect(fullTermZinsbindung.totalInterest).toBeCloseTo(singleRateInterest, 2)
+    })
+
+    it('calculates total interest and amortization schedule across fixed-rate and follow-up periods', () => {
+      const principal = 300000
+      const initialRate = 0.035
+      const termYears = 30
+      const options = { zinsbindungYears: 10, followUpInterestRate: 0.04 }
+
+      const schedule = generateAmortizationSchedule(principal, initialRate, termYears, options)
+      const totalInterest = calculateTotalInterest(principal, initialRate, termYears, options)
+      const followUp = calculateFollowUpFinancing(principal, initialRate, termYears, 10, 0.04)
+
+      expect(schedule).toHaveLength(30)
+      expect(schedule[9].endingBalance).toBeCloseTo(followUp.remainingDebtAtEndOfZinsbindung, 0)
+      expect(schedule[0].payment).toBeCloseTo(followUp.initialMonthlyPayment * 12, 2)
+      expect(schedule[10].payment).toBeCloseTo(followUp.followUpMonthlyPayment * 12, 2)
+      expect(schedule[29].endingBalance).toBeCloseTo(0, 2)
+
+      const scheduleInterest = schedule.reduce((sum, entry) => sum + entry.interest, 0)
+      expect(totalInterest).toBeCloseTo(scheduleInterest, 0)
     })
   })
 })

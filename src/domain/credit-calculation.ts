@@ -21,10 +21,109 @@ export function calculateMonthlyPayment(principal: number, annualInterestRate: n
   return monthlyPayment
 }
 
+export type FollowUpFinancingOptions = {
+  zinsbindungYears?: number
+  followUpInterestRate?: number
+}
+
+export type FollowUpFinancingResult = {
+  initialMonthlyPayment: number
+  remainingDebtAtEndOfZinsbindung: number
+  followUpMonthlyPayment: number
+  remainingTermYears: number
+  totalInterest: number
+  totalPayments: number
+  hasFollowUpPeriod: boolean
+}
+
+function isValidFollowUpPeriod(
+  termYears: number,
+  zinsbindungYears?: number,
+  followUpInterestRate?: number,
+): boolean {
+  return (
+    zinsbindungYears !== undefined &&
+    zinsbindungYears > 0 &&
+    zinsbindungYears < termYears &&
+    followUpInterestRate !== undefined
+  )
+}
+
+/**
+ * Calculate follow-up financing details after a fixed-rate period (Zinsbindung).
+ * Falls back to single-rate calculation when zinsbindungYears or followUpInterestRate is not specified
+ * or when zinsbindungYears covers the full term.
+ */
+export function calculateFollowUpFinancing(
+  principal: number,
+  annualInterestRate: number,
+  termYears: number,
+  zinsbindungYears?: number,
+  followUpInterestRate?: number,
+): FollowUpFinancingResult {
+  const initialMonthlyPayment = calculateMonthlyPayment(principal, annualInterestRate, termYears)
+
+  if (!isValidFollowUpPeriod(termYears, zinsbindungYears, followUpInterestRate)) {
+    const totalPayments = initialMonthlyPayment * termYears * 12
+    return {
+      initialMonthlyPayment,
+      remainingDebtAtEndOfZinsbindung: 0,
+      followUpMonthlyPayment: initialMonthlyPayment,
+      remainingTermYears: 0,
+      totalInterest: totalPayments - principal,
+      totalPayments,
+      hasFollowUpPeriod: false,
+    }
+  }
+
+  const fixedYears = zinsbindungYears!
+  const newRate = followUpInterestRate!
+  const paymentsDuringFixedPeriod = fixedYears * 12
+  const remainingDebtAtEndOfZinsbindung = calculateRemainingBalance(
+    principal,
+    annualInterestRate,
+    termYears,
+    paymentsDuringFixedPeriod,
+  )
+  const remainingTermYears = termYears - fixedYears
+  const followUpMonthlyPayment = calculateMonthlyPayment(
+    remainingDebtAtEndOfZinsbindung,
+    newRate,
+    remainingTermYears,
+  )
+  const totalPayments =
+    initialMonthlyPayment * paymentsDuringFixedPeriod + followUpMonthlyPayment * remainingTermYears * 12
+
+  return {
+    initialMonthlyPayment,
+    remainingDebtAtEndOfZinsbindung,
+    followUpMonthlyPayment,
+    remainingTermYears,
+    totalInterest: totalPayments - principal,
+    totalPayments,
+    hasFollowUpPeriod: true,
+  }
+}
+
 /**
  * Calculate total interest paid over the life of a loan
  */
-export function calculateTotalInterest(principal: number, annualInterestRate: number, termYears: number): number {
+export function calculateTotalInterest(
+  principal: number,
+  annualInterestRate: number,
+  termYears: number,
+  followUpOptions?: FollowUpFinancingOptions,
+): number {
+  if (followUpOptions) {
+    return calculateFollowUpFinancing(
+      principal,
+      annualInterestRate,
+      termYears,
+      followUpOptions.zinsbindungYears,
+      followUpOptions.followUpInterestRate,
+    ).totalInterest
+  }
+
   const monthlyPayment = calculateMonthlyPayment(principal, annualInterestRate, termYears)
   const totalPayments = monthlyPayment * termYears * 12
   return totalPayments - principal
@@ -49,22 +148,6 @@ type YearlyAmortizationResult = {
   yearlyInterest: number
   yearlyPrincipal: number
   endingBalance: number
-}
-
-/**
- * Generate zero-interest amortization schedule
- * Used when loan has 0% interest rate
- */
-function generateZeroInterestSchedule(principal: number, termYears: number): AmortizationEntry[] {
-  const yearlyPayment = principal / termYears
-  return Array.from({ length: termYears }, (_, index) => ({
-    year: index + 1,
-    beginningBalance: principal - yearlyPayment * index,
-    payment: yearlyPayment,
-    principal: yearlyPayment,
-    interest: 0,
-    endingBalance: principal - yearlyPayment * (index + 1),
-  }))
 }
 
 /**
@@ -95,25 +178,19 @@ function calculateYearlyAmortization(
   return { yearlyInterest, yearlyPrincipal, endingBalance: currentBalance }
 }
 
-/**
- * Generate amortization schedule for a loan
- * Returns array of yearly payment breakdowns
- */
-export function generateAmortizationSchedule(
-  principal: number,
+function appendScheduleYears(
+  schedule: AmortizationEntry[],
+  startBalance: number,
+  startYear: number,
+  yearCount: number,
   annualInterestRate: number,
-  termYears: number,
-): AmortizationEntry[] {
-  if (annualInterestRate === 0) {
-    return generateZeroInterestSchedule(principal, termYears)
-  }
-
-  const monthlyPayment = calculateMonthlyPayment(principal, annualInterestRate, termYears)
+  monthlyPayment: number,
+): number {
+  let balance = startBalance
   const monthlyRate = annualInterestRate / 12
-  const schedule: AmortizationEntry[] = []
-  let balance = principal
 
-  for (let year = 1; year <= termYears; year++) {
+  for (let offset = 0; offset < yearCount; offset++) {
+    const year = startYear + offset
     const beginningBalance = balance
     const { yearlyInterest, yearlyPrincipal, endingBalance } = calculateYearlyAmortization(
       balance,
@@ -132,6 +209,69 @@ export function generateAmortizationSchedule(
 
     balance = endingBalance
   }
+
+  return balance
+}
+
+function generateZeroInterestSchedule(principal: number, termYears: number): AmortizationEntry[] {
+  const yearlyPayment = principal / termYears
+  return Array.from({ length: termYears }, (_, index) => ({
+    year: index + 1,
+    beginningBalance: principal - yearlyPayment * index,
+    payment: yearlyPayment,
+    principal: yearlyPayment,
+    interest: 0,
+    endingBalance: principal - yearlyPayment * (index + 1),
+  }))
+}
+
+/**
+ * Generate amortization schedule for a loan
+ * Returns array of yearly payment breakdowns
+ */
+export function generateAmortizationSchedule(
+  principal: number,
+  annualInterestRate: number,
+  termYears: number,
+  followUpOptions?: FollowUpFinancingOptions,
+): AmortizationEntry[] {
+  const hasFollowUp =
+    followUpOptions !== undefined &&
+    isValidFollowUpPeriod(termYears, followUpOptions.zinsbindungYears, followUpOptions.followUpInterestRate)
+
+  if (!hasFollowUp) {
+    if (annualInterestRate === 0) {
+      return generateZeroInterestSchedule(principal, termYears)
+    }
+    const schedule: AmortizationEntry[] = []
+    const monthlyPayment = calculateMonthlyPayment(principal, annualInterestRate, termYears)
+    appendScheduleYears(schedule, principal, 1, termYears, annualInterestRate, monthlyPayment)
+    return schedule
+  }
+
+  const schedule: AmortizationEntry[] = []
+  const zinsbindungYears = followUpOptions!.zinsbindungYears!
+  const followUpRate = followUpOptions!.followUpInterestRate!
+  const initialMonthlyPayment = calculateMonthlyPayment(principal, annualInterestRate, termYears)
+  const balanceAfterZinsbindung = appendScheduleYears(
+    schedule,
+    principal,
+    1,
+    zinsbindungYears,
+    annualInterestRate,
+    initialMonthlyPayment,
+  )
+
+  const remainingYears = termYears - zinsbindungYears
+  const followUpMonthlyPayment = calculateMonthlyPayment(balanceAfterZinsbindung, followUpRate, remainingYears)
+  appendScheduleYears(
+    schedule,
+    balanceAfterZinsbindung,
+    zinsbindungYears + 1,
+    remainingYears,
+    followUpRate,
+    followUpMonthlyPayment,
+  )
 
   return schedule
 }

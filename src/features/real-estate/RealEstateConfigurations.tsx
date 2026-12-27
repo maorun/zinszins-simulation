@@ -12,10 +12,13 @@ const ImmobilienLeverageComparison = lazy(() =>
 const ImmobilienTeilverkauf = lazy(() =>
   import('./teilverkauf/ImmobilienTeilverkauf').then(m => ({ default: m.ImmobilienTeilverkauf })),
 )
+const FollowUpFinancingCalculator = lazy(() =>
+  import('./FollowUpFinancingCalculator').then(m => ({ default: m.FollowUpFinancingCalculator })),
+)
 
 /**
  * Real Estate Configuration Sections
- * Groups together home ownership vs. renting comparison, leverage analysis, and partial sale with lifelong residence rights
+ * Groups together home ownership vs. renting comparison, leverage analysis, partial sale, and follow-up financing
  */
 export function RealEstateConfigurations() {
   return (
@@ -28,6 +31,9 @@ export function RealEstateConfigurations() {
 
       {/* Immobilien-Teilverkauf mit Nießbrauchrecht */}
       <ConfigurationSection Component={ImmobilienTeilverkauf} />
+
+      {/* Anschlussfinanzierung nach Zinsbindung */}
+      <ConfigurationSection Component={FollowUpFinancingCalculator} />
     </CollapsibleCategory>
   )
 }

@@ -63,15 +63,6 @@ Rules for this file:
 - **Goal:** Add a CI job that runs `npm run typecheck`.
 - **Acceptance test:** A pull request with a type error fails the new job.
 
-### Follow-up financing after the fixed-rate period
-
-- **Rank:** Feature model. Total 17/40 (use 5, tax 1, harmony 5, safety 6). Effort M. Estimate.
-- **Area:** feature, real-estate.
-- **Code:** `src/domain/credit-calculation.ts`, `src/features/real-estate/`.
-- **Problem:** The credit calculation uses one interest rate for the full term. A German mortgage has a fixed-rate period (Zinsbindung). After this period, the remaining debt needs a new rate.
-- **Goal:** Add the fixed-rate period and a follow-up rate. Calculate the remaining debt at the end of the period with `calculateRemainingBalance` and the new monthly payment.
-- **Acceptance test:** A test checks the remaining debt after 10 years and the new payment for a follow-up rate of 4 %.
-
 ### Remove the PWA service worker
 
 - **Rank:** Maintenance model. Total 16/40 (reach 4, safety 7, speed 3, unblocks 2). Effort S. Estimate.
