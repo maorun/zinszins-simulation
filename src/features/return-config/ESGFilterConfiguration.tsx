@@ -4,7 +4,7 @@ import { Label } from '../../components/ui/label'
 import { Switch } from '../../components/ui/switch'
 import { Slider } from '../../components/ui/slider'
 import { Info } from 'lucide-react'
-import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../../components/ui/tooltip'
 import { generateFormId } from '../../utils/unique-id'
 import type { ESGFilterConfig } from '@domain/esg-scoring'
 
@@ -295,17 +295,19 @@ function ESGFilterCardHeader() {
     <CardHeader>
       <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
         🌱 ESG-Filter (Nachhaltigkeits-Filter)
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Info className="h-4 w-4 cursor-help text-muted-foreground" />
-          </TooltipTrigger>
-          <TooltipContent className="max-w-sm">
-            <p>
-              Filtern Sie Anlageklassen nach ESG-Kriterien. Investitionen, die die Mindest-Scores nicht erfüllen, werden
-              ausgeschlossen.
-            </p>
-          </TooltipContent>
-        </Tooltip>
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Info className="h-4 w-4 cursor-help text-muted-foreground" />
+            </TooltipTrigger>
+            <TooltipContent className="max-w-sm">
+              <p>
+                Filtern Sie Anlageklassen nach ESG-Kriterien. Investitionen, die die Mindest-Scores nicht erfüllen, werden
+                ausgeschlossen.
+              </p>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
       </CardTitle>
       <CardDescription>Nachhaltigkeitskriterien nach EU-Standards (SFDR)</CardDescription>
     </CardHeader>

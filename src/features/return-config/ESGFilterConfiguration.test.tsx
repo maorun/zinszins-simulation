@@ -21,6 +21,12 @@ describe('ESGFilterConfiguration', () => {
     expect(screen.getByText(/Nachhaltigkeitskriterien nach EU-Standards/)).toBeInTheDocument()
   })
 
+  it('should render without an external TooltipProvider', () => {
+    render(<ESGFilterConfiguration config={createDefaultESGFilterConfig()} onConfigChange={vi.fn()} />)
+
+    expect(screen.getByText(/ESG-Filter \(Nachhaltigkeits-Filter\)/)).toBeInTheDocument()
+  })
+
   it('should render enable/disable switch', () => {
     renderESGFilterConfiguration()
 
