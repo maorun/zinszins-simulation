@@ -2,13 +2,12 @@
  * Hook to get current configuration for saving
  */
 
+import { useCallback } from 'react'
 import type { ExtendedSavedConfiguration } from '../contexts/helpers/config-types'
-import { useSimulation } from '../contexts/useSimulation'
-
-type SimulationState = ReturnType<typeof useSimulation>
+import { useSimulationStore, type SimulationStoreState } from '~/state'
 
 /** Extract basic financial configuration */
-function getBasicConfig(s: SimulationState) {
+function getBasicConfig(s: SimulationStoreState) {
   return {
     rendite: s.rendite,
     steuerlast: s.steuerlast,
@@ -30,7 +29,7 @@ function getBasicConfig(s: SimulationState) {
 }
 
 /** Extract return and investment configuration */
-function getReturnConfig(s: SimulationState) {
+function getReturnConfig(s: SimulationStoreState) {
   return {
     returnMode: s.returnMode,
     averageReturn: s.averageReturn,
@@ -50,7 +49,7 @@ function getReturnConfig(s: SimulationState) {
 }
 
 /** Extract life planning and advanced configuration */
-function getAdvancedConfig(s: SimulationState) {
+function getAdvancedConfig(s: SimulationStoreState) {
   return {
     endOfLife: s.endOfLife,
     lifeExpectancyTable: s.lifeExpectancyTable,
@@ -77,7 +76,7 @@ function getAdvancedConfig(s: SimulationState) {
 /**
  * Build complete configuration from simulation state
  */
-function buildConfigurationFromState(simulation: SimulationState): ExtendedSavedConfiguration {
+function buildConfigurationFromState(simulation: SimulationStoreState): ExtendedSavedConfiguration {
   return {
     ...getBasicConfig(simulation),
     ...getReturnConfig(simulation),
@@ -86,10 +85,10 @@ function buildConfigurationFromState(simulation: SimulationState): ExtendedSaved
 }
 
 /**
- * Hook to build current configuration from simulation context
+ * Hook to build current configuration from simulation store
  * Returns a function to get the configuration on demand to avoid unnecessary re-renders
  */
 export function useCurrentConfiguration(): () => ExtendedSavedConfiguration {
-  const simulation = useSimulation()
-  return () => buildConfigurationFromState(simulation)
+  const store = useSimulationStore()
+  return useCallback(() => buildConfigurationFromState(store.getState()), [store])
 }

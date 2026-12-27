@@ -110,8 +110,8 @@ function extractOptionalConfigs(context: SimulationContextState) {
  *
  * @example
  * ```typescript
- * const simulationContext = useSimulation()
- * const config = mapSimulationContextToConfig(simulationContext)
+ * const simulationState = useSimulationStore().getState()
+ * const config = mapSimulationContextToConfig(simulationState)
  * // config can now be used for storage, comparison, or export
  * ```
  */

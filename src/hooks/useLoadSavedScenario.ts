@@ -4,29 +4,30 @@
 
 import { useCallback } from 'react'
 import type { ExtendedSavedConfiguration } from '../contexts/helpers/config-types'
-import { useSimulation } from '../contexts/useSimulation'
+import { usePerformSimulation, useSimulationSetters } from '~/state'
 import { loadAllConfigurations } from '../contexts/hooks/config/loadConfigurationHelpers'
 import { createDefaultConfiguration } from '../contexts/helpers/default-config'
 
 /**
  * Hook to load saved scenario configurations
- * Applies configuration directly to simulation context
+ * Applies configuration directly to simulation store
  */
 export function useLoadSavedScenario() {
-  const simulation = useSimulation()
+  const setters = useSimulationSetters()
+  const performSimulation = usePerformSimulation()
 
   const handleLoadScenario = useCallback(
     (configuration: ExtendedSavedConfiguration) => {
       const defaultConfig = createDefaultConfiguration()
-      
+
       // Use existing configuration loading infrastructure
-      // The simulation context contains all setters required by loadAllConfigurations
-      loadAllConfigurations(configuration, defaultConfig, simulation)
-      
+      // SimulationSetters contains all setters required by loadAllConfigurations
+      loadAllConfigurations(configuration, defaultConfig, setters)
+
       // Trigger recalculation
-      setTimeout(() => simulation.performSimulation(), 100)
+      setTimeout(() => performSimulation(), 100)
     },
-    [simulation]
+    [setters, performSimulation],
   )
 
   return { handleLoadScenario }
