@@ -1,9 +1,11 @@
 import { Slider } from '../../components/ui/slider'
 import { Label } from '../../components/ui/label'
-import { useSimulation } from '../../contexts/useSimulation'
+import { usePerformSimulation, useReturnConfig, useSimulationSetters } from '~/state'
 
 const FixedReturnConfiguration = () => {
-  const { rendite, setRendite, performSimulation } = useSimulation()
+  const { rendite } = useReturnConfig()
+  const { setRendite } = useSimulationSetters()
+  const performSimulation = usePerformSimulation()
 
   return (
     <div className="space-y-2">

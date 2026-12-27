@@ -1,5 +1,7 @@
-import { useCallback, useContext, useRef, useSyncExternalStore } from 'react'
+import { useCallback, useContext, useMemo, useRef, useSyncExternalStore } from 'react'
+import { createPlanConfig, runPlan } from '@domain/engine/run-plan'
 import { SimulationStoreContext } from './SimulationStoreContext'
+import { createSetters, type SimulationSetters } from './setters'
 import { shallowEqual, type SimulationStore } from './simulation-store'
 import {
   GOALS_AND_INSURANCE_KEYS,
@@ -98,4 +100,62 @@ export const useSimulationResults = () => useSimulationSelector(selectSimulation
 /** Return the `update(patch)` action. The function stays the same between renders. */
 export function useSimulationUpdate(): SimulationStore['update'] {
   return useSimulationStore().update
+}
+
+/** Return stable `setX(value | updater)` setters for every state key without subscribing to state changes. */
+export function useSimulationSetters(): SimulationSetters {
+  const store = useSimulationStore()
+  return useMemo(() => createSetters(store), [store])
+}
+
+/** Return an action that runs the savings-phase simulation using the current store state without subscribing to changes. */
+export function usePerformSimulation() {
+  const store = useSimulationStore()
+  return useCallback(
+    async (overwrite: { rendite?: number } = {}) => {
+      const state = store.getState()
+      const yearToday = new Date().getFullYear()
+      store.update({ isLoading: true })
+      try {
+        const { savings } = runPlan(
+          createPlanConfig({
+            startEnd: state.startEnd,
+            rendite: state.rendite,
+            returnMode: state.returnMode,
+            averageReturn: state.averageReturn,
+            standardDeviation: state.standardDeviation,
+            randomSeed: state.randomSeed,
+            variableReturns: state.variableReturns,
+            historicalIndex: state.historicalIndex,
+            multiAssetConfig: state.multiAssetConfig,
+            simulationAnnual: state.simulationAnnual,
+            steuerlast: state.steuerlast,
+            teilfreistellungsquote: state.teilfreistellungsquote,
+            freibetragPerYear: state.freibetragPerYear,
+            basiszinsConfiguration: state.basiszinsConfiguration,
+            steuerReduzierenEndkapitalSparphase: state.steuerReduzierenEndkapitalSparphase,
+            inflationAktivSparphase: state.inflationAktivSparphase,
+            inflationsrateSparphase: state.inflationsrateSparphase,
+            inflationAnwendungSparphase: state.inflationAnwendungSparphase,
+            guenstigerPruefungAktiv: state.guenstigerPruefungAktiv,
+            personalTaxRate: state.personalTaxRate,
+          }),
+          {
+            yearToday,
+            renditeOverride: overwrite.rendite,
+            elements: state.sparplanElemente,
+            blackSwanReturns: state.blackSwanReturns,
+            inflationScenarioRates: state.inflationScenarioRates,
+            inflationScenarioReturnModifiers: state.inflationScenarioReturnModifiers,
+          },
+        )
+        store.update({ simulationData: { sparplanElements: savings } })
+      } catch (error) {
+        console.error('Simulation error:', error)
+      } finally {
+        store.update({ isLoading: false })
+      }
+    },
+    [store],
+  )
 }

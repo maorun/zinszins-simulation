@@ -1,18 +1,12 @@
-import { useSimulation } from '../../contexts/useSimulation'
+import { usePerformSimulation, useReturnConfig, useSimulationSetters } from '~/state'
 import AverageReturnSlider from './AverageReturnSlider'
 import RandomSeedInput from './RandomSeedInput'
 import StandardDeviationSlider from './StandardDeviationSlider'
 
 const RandomReturnConfiguration = () => {
-  const {
-    averageReturn,
-    setAverageReturn,
-    standardDeviation,
-    setStandardDeviation,
-    randomSeed,
-    setRandomSeed,
-    performSimulation,
-  } = useSimulation()
+  const { averageReturn, standardDeviation, randomSeed } = useReturnConfig()
+  const { setAverageReturn, setStandardDeviation, setRandomSeed } = useSimulationSetters()
+  const performSimulation = usePerformSimulation()
 
   return (
     <div className="space-y-6">

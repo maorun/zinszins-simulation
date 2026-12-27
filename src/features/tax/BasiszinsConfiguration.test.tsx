@@ -13,13 +13,19 @@ const sampleBasiszinsConfig: BasiszinsConfigType = {
   2025: { year: 2025, rate: 0.03, source: 'manual', lastUpdated: '2025-01-10T00:00:00.000Z' },
 }
 
-vi.mock('~/contexts/useSimulation', () => ({
-  useSimulation: () => ({
-    basiszinsConfiguration: sampleBasiszinsConfig,
-    setBasiszinsConfiguration: mockSetBasiszinsConfiguration,
-    performSimulation: mockPerformSimulation,
-  }),
-}))
+vi.mock('~/state', async importOriginal => {
+  const actual = await importOriginal<typeof import('~/state')>()
+  return {
+    ...actual,
+    useTaxConfig: () => ({
+      basiszinsConfiguration: sampleBasiszinsConfig,
+    }),
+    useSimulationSetters: () => ({
+      setBasiszinsConfiguration: mockSetBasiszinsConfiguration,
+    }),
+    usePerformSimulation: () => mockPerformSimulation,
+  }
+})
 
 describe('BasiszinsConfiguration', () => {
   beforeEach(() => {

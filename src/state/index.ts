@@ -6,6 +6,8 @@ export {
   useSimulationStore,
   useSimulationSelector,
   useSimulationUpdate,
+  useSimulationSetters,
+  usePerformSimulation,
   useTaxConfig,
   useReturnConfig,
   useScenarioConfig,

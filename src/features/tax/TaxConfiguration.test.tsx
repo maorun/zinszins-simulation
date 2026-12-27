@@ -25,9 +25,18 @@ const mockUseSimulation = {
   setFreistellungsauftragAccounts: vi.fn(),
 }
 
-vi.mock('~/contexts/useSimulation', () => ({
-  useSimulation: () => mockUseSimulation,
-}))
+vi.mock('~/state', async importOriginal => {
+  const actual = await importOriginal<typeof import('~/state')>()
+  return {
+    ...actual,
+    useTaxConfig: () => mockUseSimulation,
+    useSimulationSetters: () => mockUseSimulation,
+    usePerformSimulation: () => mockUseSimulation.performSimulation,
+    useSimulationResults: () => ({ simulationData: null, isLoading: false, withdrawalResults: null }),
+  }
+})
+
+import { SimulationProvider } from '~/contexts/SimulationContext'
 
 // Mock BasiszinsConfiguration to avoid complex dependencies
 vi.mock('./BasiszinsConfiguration', () => ({
@@ -54,7 +63,11 @@ describe('TaxConfiguration - Planning Mode Integration', () => {
   })
 
   it('displays individual planning mode values correctly', async () => {
-    render(<TaxConfiguration planningMode="individual" />)
+    render(
+      <SimulationProvider>
+        <TaxConfiguration planningMode="individual" />
+      </SimulationProvider>,
+    )
 
     await expandGrundfreibetragSection()
 
@@ -64,7 +77,11 @@ describe('TaxConfiguration - Planning Mode Integration', () => {
   })
 
   it('displays couple planning mode values correctly', async () => {
-    render(<TaxConfiguration planningMode="couple" />)
+    render(
+      <SimulationProvider>
+        <TaxConfiguration planningMode="couple" />
+      </SimulationProvider>,
+    )
 
     await expandGrundfreibetragSection()
 
@@ -77,7 +94,11 @@ describe('TaxConfiguration - Planning Mode Integration', () => {
     // Reset the mock state to simulate the switch being off initially
     vi.mocked(mockUseSimulation).grundfreibetragAktiv = false
 
-    render(<TaxConfiguration planningMode="individual" />)
+    render(
+      <SimulationProvider>
+        <TaxConfiguration planningMode="individual" />
+      </SimulationProvider>,
+    )
 
     await expandGrundfreibetragSection()
 
@@ -95,7 +116,11 @@ describe('TaxConfiguration - Planning Mode Integration', () => {
     // Reset the mock state to simulate the switch being off initially
     vi.mocked(mockUseSimulation).grundfreibetragAktiv = false
 
-    render(<TaxConfiguration planningMode="couple" />)
+    render(
+      <SimulationProvider>
+        <TaxConfiguration planningMode="couple" />
+      </SimulationProvider>,
+    )
 
     await expandGrundfreibetragSection()
 
@@ -108,7 +133,11 @@ describe('TaxConfiguration - Planning Mode Integration', () => {
   })
 
   it('shows correct reset button text for individual', async () => {
-    render(<TaxConfiguration planningMode="individual" />)
+    render(
+      <SimulationProvider>
+        <TaxConfiguration planningMode="individual" />
+      </SimulationProvider>,
+    )
 
     await expandGrundfreibetragSection()
 
@@ -117,7 +146,11 @@ describe('TaxConfiguration - Planning Mode Integration', () => {
   })
 
   it('shows correct reset button text for couple', async () => {
-    render(<TaxConfiguration planningMode="couple" />)
+    render(
+      <SimulationProvider>
+        <TaxConfiguration planningMode="couple" />
+      </SimulationProvider>,
+    )
 
     await expandGrundfreibetragSection()
 
@@ -126,7 +159,11 @@ describe('TaxConfiguration - Planning Mode Integration', () => {
   })
 
   it('resets to correct value when reset button is clicked for individual', async () => {
-    render(<TaxConfiguration planningMode="individual" />)
+    render(
+      <SimulationProvider>
+        <TaxConfiguration planningMode="individual" />
+      </SimulationProvider>,
+    )
 
     await expandGrundfreibetragSection()
 
@@ -140,7 +177,11 @@ describe('TaxConfiguration - Planning Mode Integration', () => {
   })
 
   it('resets to correct value when reset button is clicked for couple', async () => {
-    render(<TaxConfiguration planningMode="couple" />)
+    render(
+      <SimulationProvider>
+        <TaxConfiguration planningMode="couple" />
+      </SimulationProvider>,
+    )
 
     await expandGrundfreibetragSection()
 
@@ -154,7 +195,11 @@ describe('TaxConfiguration - Planning Mode Integration', () => {
   })
 
   it('defaults to individual planning mode when no prop is provided', async () => {
-    render(<TaxConfiguration />)
+    render(
+      <SimulationProvider>
+        <TaxConfiguration />
+      </SimulationProvider>,
+    )
 
     await expandGrundfreibetragSection()
 
@@ -167,7 +212,11 @@ describe('TaxConfiguration - Planning Mode Integration', () => {
     // Ensure Grundfreibetrag is activated for this test so the explanation text is visible
     vi.mocked(mockUseSimulation).grundfreibetragAktiv = true
 
-    render(<TaxConfiguration planningMode="couple" />)
+    render(
+      <SimulationProvider>
+        <TaxConfiguration planningMode="couple" />
+      </SimulationProvider>,
+    )
 
     await expandGrundfreibetragSection()
 

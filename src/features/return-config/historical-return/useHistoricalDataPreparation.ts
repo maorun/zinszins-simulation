@@ -1,11 +1,11 @@
-import { useSimulation } from '../../../contexts/useSimulation'
+import { useSavingsPlan } from '~/state'
 import { HISTORICAL_INDICES, getHistoricalReturns, isYearRangeAvailable } from '@domain/historical-data'
 
 /**
  * Custom hook for preparing historical data for display
  */
 export const useHistoricalDataPreparation = (selectedIndexId: string) => {
-  const { startEnd } = useSimulation()
+  const { startEnd } = useSavingsPlan()
 
   const currentIndex = HISTORICAL_INDICES.find(index => index.id === selectedIndexId)
   const simulationStartYear = new Date().getFullYear()

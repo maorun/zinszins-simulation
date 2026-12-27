@@ -10,7 +10,7 @@ import {
   createDefaultTaxDeferralConfig,
   type TaxDeferralConfig,
 } from '@domain/tax-deferral'
-import { useSimulation } from '~/contexts/useSimulation'
+import { useTaxConfig } from '~/state'
 import { formatCurrency } from '~/utils/currency'
 import { Info, TrendingUp } from 'lucide-react'
 import { useFormId } from '~/utils/unique-id'
@@ -243,7 +243,7 @@ function ResultsDisplay({ result }: ResultsDisplayProps) {
  * Hook to manage tax deferral calculator configuration
  */
 function useTaxDeferralConfig() {
-  const { steuerlast, teilfreistellungsquote, freibetragPerYear } = useSimulation()
+  const { steuerlast, teilfreistellungsquote, freibetragPerYear } = useTaxConfig()
   const currentYear = new Date().getFullYear()
 
   const [userConfig, setUserConfig] = useState(() => {
