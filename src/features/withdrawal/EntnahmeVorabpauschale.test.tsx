@@ -5,24 +5,6 @@ import { EntnahmeSimulationsAusgabe } from './EntnahmeSimulationsAusgabe'
 import type { SparplanElement } from '@domain/types/sparplan'
 import { SimulationProvider } from '~/contexts/SimulationContext'
 
-vi.mock('~/state', () => ({
-  useTaxConfig: () => ({
-    steuerReduzierenEndkapitalEntspharphase: false,
-    grundfreibetragAktiv: false,
-    grundfreibetragBetrag: 2000,
-    guenstigerPruefungAktiv: false,
-    personalTaxRate: 0,
-  }),
-  useLifePlanning: () => ({
-    endOfLife: 2050,
-    lifeExpectancyTable: 'german_2020_22' as const,
-    customLifeExpectancy: undefined,
-    planningMode: 'individual' as const,
-    gender: undefined,
-    birthYear: 1990,
-  }),
-}))
-
 describe('EntnahmeSimulationsAusgabe - Vorabpauschale Display', () => {
   const renderWithStore = (ui: ReactElement) => {
     return render(<SimulationProvider>{ui}</SimulationProvider>)

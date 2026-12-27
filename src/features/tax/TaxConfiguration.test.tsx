@@ -38,21 +38,6 @@ vi.mock('~/state', async importOriginal => {
 
 import { SimulationProvider } from '~/contexts/SimulationContext'
 
-vi.mock('~/state', () => ({
-  useSavingsPlan: () => ({
-    startEnd: [2024, 2040],
-  }),
-  useGoalsAndInsurance: () => ({
-    termLifeInsuranceConfig: null,
-  }),
-  useTaxConfig: () => ({
-    steuerlast: 26.375,
-    teilfreistellungsquote: 30,
-    freibetragPerYear: { 2023: 2000 },
-    guenstigerPruefungAktiv: false,
-  }),
-}))
-
 // Mock BasiszinsConfiguration to avoid complex dependencies
 vi.mock('./BasiszinsConfiguration', () => ({
   default: () => <div data-testid="basiszins-configuration">BasiszinsConfiguration</div>,
