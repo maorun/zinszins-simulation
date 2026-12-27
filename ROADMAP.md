@@ -72,15 +72,6 @@ Rules for this file:
 - **Goal:** Move the used constants and types to `src/domain/`. Forbid the alias `~/*` in the ESLint block for `src/domain/**`.
 - **Acceptance test:** `src/architecture/eslint-boundaries.test.ts` checks that a `~/utils` import in `src/domain/` gives an ESLint error.
 
-### Follow-up financing after the fixed-rate period
-
-- **Rank:** Feature model. Total 17/40 (use 5, tax 1, harmony 5, safety 6). Effort M. Estimate.
-- **Area:** feature, real-estate.
-- **Code:** `src/domain/credit-calculation.ts`, `src/features/real-estate/`.
-- **Problem:** The credit calculation uses one interest rate for the full term. A German mortgage has a fixed-rate period (Zinsbindung). After this period, the remaining debt needs a new rate.
-- **Goal:** Add the fixed-rate period and a follow-up rate. Calculate the remaining debt at the end of the period with `calculateRemainingBalance` and the new monthly payment.
-- **Acceptance test:** A test checks the remaining debt after 10 years and the new payment for a follow-up rate of 4 %.
-
 ### Remove the PWA service worker
 
 - **Rank:** Maintenance model. Total 16/40 (reach 4, safety 7, speed 3, unblocks 2). Effort S. Estimate.
