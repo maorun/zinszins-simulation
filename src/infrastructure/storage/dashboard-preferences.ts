@@ -6,6 +6,7 @@
  */
 
 import { loadFromStorage, saveToStorage, removeFromStorage } from './storage-helpers'
+import { logWarning } from '~/utils/logger'
 
 const DASHBOARD_PREFERENCES_KEY = 'dashboard-preferences'
 const STORAGE_VERSION = 1
@@ -96,13 +97,13 @@ export function loadDashboardPreferences(): DashboardPreferences {
 
   // Validate version
   if (stored.version !== STORAGE_VERSION) {
-    console.warn('Dashboard preferences version mismatch, using defaults')
+    logWarning('Dashboard preferences version mismatch, using defaults', 'dashboard-preferences')
     return getDefaultPreferences()
   }
 
   // Validate structure
   if (!stored.sections || !Array.isArray(stored.sections)) {
-    console.warn('Invalid dashboard preferences structure, using defaults')
+    logWarning('Invalid dashboard preferences structure, using defaults', 'dashboard-preferences')
     return getDefaultPreferences()
   }
 

@@ -13,6 +13,7 @@
 
 import type { WorkBook, WorkSheet } from '@e965/xlsx'
 import type { SimulationContextState } from '~/contexts/SimulationContext'
+import { logError } from '~/utils/logger'
 import type { SavingsData } from './data-export'
 import { formatNumberGerman, formatPercentageGerman } from '~/utils/currency'
 
@@ -119,7 +120,7 @@ export async function exportSavingsDataToExcel(savingsData: SavingsData, context
     const filename = `Sparphase_${context.startEnd[0]}-${context.startEnd[1]}.xlsx`
     await downloadExcelFile(wb, filename)
   } catch (error) {
-    console.error('Excel export failed:', error)
+    logError('Excel export failed:', 'excel-export', error instanceof Error ? error : undefined)
     throw new Error('Excel-Export fehlgeschlagen')
   }
 }
@@ -231,7 +232,7 @@ export async function exportWithdrawalDataToExcel(withdrawalData: WithdrawalData
     const filename = `Entnahmephase_${startYear}-${endYear}.xlsx`
     await downloadExcelFile(wb, filename)
   } catch (error) {
-    console.error('Excel export failed:', error)
+    logError('Excel export failed:', 'excel-export', error instanceof Error ? error : undefined)
     throw new Error('Excel-Export fehlgeschlagen')
   }
 }
@@ -265,7 +266,7 @@ export async function exportCompleteDataToExcel(
     const filename = `Komplett_${context.startEnd[0]}-${context.endOfLife}.xlsx`
     await downloadExcelFile(wb, filename)
   } catch (error) {
-    console.error('Excel export failed:', error)
+    logError('Excel export failed:', 'excel-export', error instanceof Error ? error : undefined)
     throw new Error('Excel-Export fehlgeschlagen')
   }
 }

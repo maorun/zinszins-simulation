@@ -6,6 +6,7 @@
 import { SCENARIOS_STORAGE_KEY, COMPARISONS_STORAGE_KEY, type SavedScenario, type ScenarioComparison } from '~/types/scenario-comparison'
 import type { ExtendedSavedConfiguration } from '~/contexts/helpers/config-types'
 import { getStorageItem, setStorageItem } from './storage-helpers'
+import { logError } from '~/utils/logger'
 
 /**
  * Generate a unique ID for a scenario
@@ -32,7 +33,7 @@ export function loadSavedScenarios(): SavedScenario[] {
     const scenarios = JSON.parse(stored) as SavedScenario[]
     return Array.isArray(scenarios) ? scenarios : []
   } catch (error) {
-    console.error('Error loading saved scenarios:', error)
+    logError('Error loading saved scenarios:', 'scenario-storage', error instanceof Error ? error : undefined)
     return []
   }
 }
@@ -116,7 +117,7 @@ export function loadSavedComparisons(): ScenarioComparison[] {
     const comparisons = JSON.parse(stored) as ScenarioComparison[]
     return Array.isArray(comparisons) ? comparisons : []
   } catch (error) {
-    console.error('Error loading saved comparisons:', error)
+    logError('Error loading saved comparisons:', 'scenario-storage', error instanceof Error ? error : undefined)
     return []
   }
 }
@@ -131,7 +132,7 @@ export function saveComparison(name: string, scenarioIds: string[]): ScenarioCom
     .filter((s): s is SavedScenario => s !== undefined)
   
   if (selectedScenarios.length < 2) {
-    console.error('Need at least 2 scenarios for comparison')
+    logError('Need at least 2 scenarios for comparison', 'scenario-storage')
     return null
   }
   
@@ -215,7 +216,7 @@ export function importScenariosFromJSON(json: string): SavedScenario[] {
     
     return newScenarios
   } catch (error) {
-    console.error('Error importing scenarios:', error)
+    logError('Error importing scenarios:', 'scenario-storage', error instanceof Error ? error : undefined)
     throw error
   }
 }

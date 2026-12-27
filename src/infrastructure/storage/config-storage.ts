@@ -3,6 +3,7 @@ import { parseSimulationConfig, type SimulationConfig } from '@domain/types/simu
 import { createDefaultConfiguration } from '~/contexts/helpers/default-config'
 import { getStorageItem, setStorageItem, removeStorageItem } from './storage-helpers'
 import { CONFIGURATION_VERSION, migrateData } from './migrations'
+import { logError, logWarning } from '~/utils/logger'
 export type { WithdrawalReturnMode, WithdrawalFrequency, WithdrawalFormValue, ComparisonStrategy, SegmentedComparisonStrategy, WithdrawalConfiguration } from '~/domain/types/withdrawal'
 
 /**
@@ -25,7 +26,7 @@ export function saveConfiguration(config: SavedConfiguration): void {
     }
     setStorageItem(STORAGE_KEY, JSON.stringify(dataToSave))
   } catch (error) {
-    console.error('Failed to save configuration to localStorage:', error)
+    logError('Failed to save configuration to localStorage:', 'config-storage', error instanceof Error ? error : undefined)
   }
 }
 
@@ -111,16 +112,16 @@ export function loadConfiguration(): SavedConfiguration | null {
 
     // Check version compatibility
     if (!parsedData || parsedData.version !== STORAGE_VERSION || !parsedData.config) {
-      console.warn('Configuration version unknown, using defaults')
+      logWarning('Configuration version unknown, using defaults', 'config-storage')
       return null
     }
 
     // Validate with zod. Replace missing or invalid fields with the defaults.
     const validatedConfig = parseSimulationConfig(parsedData.config, createDefaultConfiguration(), (fields) =>
-      console.warn(`Configuration fields replaced with defaults: ${fields.join(', ')}`),
+      logWarning(`Configuration fields replaced with defaults: ${fields.join(', ')}`, 'config-storage'),
     )
     if (!validatedConfig) {
-      console.warn('Configuration is invalid, using defaults')
+      logWarning('Configuration is invalid, using defaults', 'config-storage')
       return null
     }
 
@@ -129,7 +130,7 @@ export function loadConfiguration(): SavedConfiguration | null {
     migratedConfig = migrateEndOfLifeSettings(migratedConfig)
     return migratedConfig
   } catch (error) {
-    console.error('Failed to load configuration from localStorage:', error)
+    logError('Failed to load configuration from localStorage:', 'config-storage', error instanceof Error ? error : undefined)
     return null
   }
 }
@@ -141,7 +142,7 @@ export function clearConfiguration(): void {
   try {
     removeStorageItem(STORAGE_KEY)
   } catch (error) {
-    console.error('Failed to clear configuration from localStorage:', error)
+    logError('Failed to clear configuration from localStorage:', 'config-storage', error instanceof Error ? error : undefined)
   }
 }
 

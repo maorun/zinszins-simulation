@@ -17,6 +17,7 @@ import { createDefaultRebalancingTaxConfig, createDefaultTransactionCostConfig }
 import type { AssetClass } from '@domain/multi-asset-portfolio'
 import { formatCurrency, formatPercentage } from '../../utils/currency'
 import { useNestingLevel } from '../../lib/nesting-utils'
+import { logError } from '../../utils/logger'
 
 interface ComparisonConfig {
   initialValue: number
@@ -418,7 +419,7 @@ function useRebalancingComparison(config: ComparisonConfig) {
 
       setResults(comparisonResults)
     } catch (err) {
-      console.error('Error running comparison:', err)
+      logError('Error running comparison:', 'RebalancingComparisonCard', err instanceof Error ? err : undefined)
       setError('Fehler beim Vergleich der Strategien')
     } finally {
       setIsComparing(false)

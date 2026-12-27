@@ -7,6 +7,7 @@ import {
   type StatutoryHealthInsuranceStatus,
 } from '@domain/health-care-insurance'
 import { createCouplePreviewConfig, createIndividualPreviewConfig } from './health-insurance-config-builders'
+import { logError } from '../../../utils/logger'
 
 interface HealthCareInsuranceFormValues {
   enabled: boolean
@@ -78,7 +79,11 @@ export function useHealthInsurancePreviewCalculation({
         )
       }
     } catch (error) {
-      console.error('Error calculating health insurance preview:', error)
+      logError(
+        'Error calculating health insurance preview:',
+        'useHealthInsurancePreviewCalculation',
+        error instanceof Error ? error : undefined,
+      )
       return null
     }
   }, [values, planningMode, birthYear, spouseBirthYear, currentYear, withdrawalAmount])

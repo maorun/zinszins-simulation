@@ -9,6 +9,7 @@ import { MultiAssetLoadingState } from './multi-asset/MultiAssetLoadingState'
 import { MultiAssetContent } from './MultiAssetContent'
 import { usePortfolioMetrics } from '../../hooks/usePortfolioMetrics'
 import { useMultiAssetHandlers } from '../../hooks/useMultiAssetHandlers'
+import { logWarning } from '../../utils/logger'
 
 interface MultiAssetPortfolioConfigurationProps {
   /** Current multi-asset portfolio configuration */
@@ -29,7 +30,10 @@ function useSafeMultiAssetConfig(
   const safeValues = values || createDefaultMultiAssetConfig()
 
   if (!safeValues || typeof safeValues !== 'object' || !safeValues.assetClasses) {
-    console.warn('MultiAssetPortfolioConfiguration received invalid values, using default config')
+    logWarning(
+      'MultiAssetPortfolioConfiguration received invalid values, using default config',
+      'MultiAssetPortfolioConfiguration',
+    )
     const fallbackConfig = createDefaultMultiAssetConfig()
     onChange?.(fallbackConfig)
     return null

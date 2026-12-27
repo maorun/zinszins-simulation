@@ -2,6 +2,7 @@ import type { SimulationContextState } from '~/contexts/SimulationContext'
 import { formatCurrency } from '~/utils/currency'
 import type { SavedConfiguration } from '~/infrastructure/storage/config-storage'
 import type { SpecialEventData, Sparplan } from '@domain/types/sparplan'
+import { logError } from '~/utils/logger'
 
 export const PARAMETER_EXPORT_VERSION = 1
 
@@ -949,7 +950,7 @@ export async function copyParametersToClipboard(context: SimulationContextState)
     await navigator.clipboard.writeText(formattedText)
     return true
   } catch (error) {
-    console.error('Failed to copy parameters to clipboard:', error)
+    logError('Failed to copy parameters to clipboard:', undefined, error instanceof Error ? error : undefined)
     return false
   }
 }

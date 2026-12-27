@@ -99,3 +99,16 @@ describe('ESLint boundary of the export libraries', { timeout: FIRST_LINT_TIMEOU
     expect(await lintRuleIds(code, EXPORT_FILE)).not.toContain('no-restricted-imports')
   })
 })
+
+describe('ESLint no-console rule', { timeout: FIRST_LINT_TIMEOUT_MS }, () => {
+  test('forbids console calls in non-test files of src/', async () => {
+    const code = `export function logSomething() {\n  console.log('hello')\n}\n`
+    expect(await lintRuleIds(code, OUTSIDE_FILE)).toContain('no-console')
+  })
+
+  test('allows console calls in test files of src/', async () => {
+    const code = `export function logSomething() {\n  console.log('hello')\n}\n`
+    expect(await lintRuleIds(code, 'src/components/boundary-probe.test.ts')).not.toContain('no-console')
+  })
+})
+
