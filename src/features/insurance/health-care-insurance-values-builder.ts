@@ -58,9 +58,10 @@ function buildRetirementAndCareValues(
   startOfIndependence: number,
 ) {
   return {
-    retirementStartYear: config?.retirementStartYear || startOfIndependence,
-    additionalCareInsuranceForChildless: config?.additionalCareInsuranceForChildless || false,
-    additionalCareInsuranceAge: config?.additionalCareInsuranceAge || 23,
+    retirementStartYear: getValueOrDefault(config?.retirementStartYear, startOfIndependence),
+    additionalCareInsuranceForChildless: getValueOrDefault(config?.additionalCareInsuranceForChildless, false),
+    additionalCareInsuranceAge: getValueOrDefault(config?.additionalCareInsuranceAge, 23),
+    numberOfChildrenUnder25: getValueOrDefault(config?.numberOfChildrenUnder25, 0),
   }
 }
 
@@ -82,6 +83,7 @@ function buildPerson1Values(config: WithdrawalFormValue['healthCareInsuranceConf
     person1WithdrawalShare: person1?.withdrawalShare,
     person1OtherIncomeAnnual: person1?.otherIncomeAnnual,
     person1AdditionalCareInsuranceForChildless: person1?.additionalCareInsuranceForChildless,
+    person1NumberOfChildrenUnder25: getValueOrDefault(person1?.numberOfChildrenUnder25, 0),
   }
 }
 
@@ -92,6 +94,7 @@ function buildPerson2Values(config: WithdrawalFormValue['healthCareInsuranceConf
     person2WithdrawalShare: person2?.withdrawalShare,
     person2OtherIncomeAnnual: person2?.otherIncomeAnnual,
     person2AdditionalCareInsuranceForChildless: person2?.additionalCareInsuranceForChildless,
+    person2NumberOfChildrenUnder25: getValueOrDefault(person2?.numberOfChildrenUnder25, 0),
   }
 }
 

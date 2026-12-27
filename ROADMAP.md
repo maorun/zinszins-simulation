@@ -36,15 +36,6 @@ Rules for this file:
 
 ## Priority 4
 
-### Kinderabschlag in the care insurance
-
-- **Rank:** Feature model. Total 20/40 (use 4, tax 3, harmony 6, safety 7). Effort S. Estimate.
-- **Area:** feature, insurance.
-- **Code:** `src/domain/health-care-insurance.ts`, `src/domain/care-insurance.ts`, `src/features/insurance/health-insurance/`.
-- **Problem:** The app uses the surcharge for childless persons only. Since July 2023, the care insurance contribution decreases by 0.25 percentage points for each child from the second to the fifth child under 25.
-- **Goal:** Add the number of children under 25 for each person. Apply the reduction to the care insurance contribution.
-- **Acceptance test:** A test checks a reduction of 0.5 percentage points for three children under 25. A test checks no reduction for a child of 25 or older.
-
 ### Split withdrawal.ts into modules
 
 - **Rank:** Maintenance model. Total 20/40 (reach 6, safety 4, speed 6, unblocks 4). Effort L. Estimate.

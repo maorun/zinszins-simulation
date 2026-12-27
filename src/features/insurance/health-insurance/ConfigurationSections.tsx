@@ -33,10 +33,12 @@ interface ConfigurationSectionsProps {
   person1WithdrawalShare?: number
   person1OtherIncomeAnnual?: number
   person1AdditionalCareInsuranceForChildless?: boolean
+  person1NumberOfChildrenUnder25?: number
   person2Name?: string
   person2WithdrawalShare?: number
   person2OtherIncomeAnnual?: number
   person2AdditionalCareInsuranceForChildless?: boolean
+  person2NumberOfChildrenUnder25?: number
   onCoupleStrategyChange?: (strategy: 'individual' | 'family' | 'optimize') => void
   onFamilyInsuranceThresholdRegularChange?: (amount: number) => void
   onFamilyInsuranceThresholdMiniJobChange?: (amount: number) => void
@@ -44,15 +46,19 @@ interface ConfigurationSectionsProps {
   onPerson1WithdrawalShareChange?: (share: number) => void
   onPerson1OtherIncomeAnnualChange?: (amount: number) => void
   onPerson1AdditionalCareInsuranceForChildlessChange?: (enabled: boolean) => void
+  onPerson1NumberOfChildrenUnder25Change?: (count: number) => void
   onPerson2NameChange?: (name: string) => void
   onPerson2WithdrawalShareChange?: (share: number) => void
   onPerson2OtherIncomeAnnualChange?: (amount: number) => void
   onPerson2AdditionalCareInsuranceForChildlessChange?: (enabled: boolean) => void
+  onPerson2NumberOfChildrenUnder25Change?: (count: number) => void
   // Additional care insurance for individual mode
   additionalCareInsuranceForChildless: boolean
   additionalCareInsuranceAge: number
+  numberOfChildrenUnder25?: number
   onAdditionalCareInsuranceForChildlessChange: (enabled: boolean) => void
   onAdditionalCareInsuranceAgeChange: (age: number) => void
+  onNumberOfChildrenUnder25Change?: (count: number) => void
 }
 
 /**
@@ -110,10 +116,12 @@ const COUPLE_CONFIG_DEFAULTS = {
   person1WithdrawalShare: 0.5,
   person1OtherIncomeAnnual: 0,
   person1AdditionalCareInsuranceForChildless: false,
+  person1NumberOfChildrenUnder25: 0,
   person2Name: '',
   person2WithdrawalShare: 0.5,
   person2OtherIncomeAnnual: 0,
   person2AdditionalCareInsuranceForChildless: false,
+  person2NumberOfChildrenUnder25: 0,
 }
 
 /**
@@ -127,6 +135,8 @@ function applyPerson1Defaults(props: ConfigurationSectionsProps) {
     person1AdditionalCareInsuranceForChildless:
       props.person1AdditionalCareInsuranceForChildless ??
       COUPLE_CONFIG_DEFAULTS.person1AdditionalCareInsuranceForChildless,
+    person1NumberOfChildrenUnder25:
+      props.person1NumberOfChildrenUnder25 ?? COUPLE_CONFIG_DEFAULTS.person1NumberOfChildrenUnder25,
   }
 }
 
@@ -141,6 +151,8 @@ function applyPerson2Defaults(props: ConfigurationSectionsProps) {
     person2AdditionalCareInsuranceForChildless:
       props.person2AdditionalCareInsuranceForChildless ??
       COUPLE_CONFIG_DEFAULTS.person2AdditionalCareInsuranceForChildless,
+    person2NumberOfChildrenUnder25:
+      props.person2NumberOfChildrenUnder25 ?? COUPLE_CONFIG_DEFAULTS.person2NumberOfChildrenUnder25,
   }
 }
 
@@ -181,10 +193,12 @@ function renderCoupleSection(props: ConfigurationSectionsProps) {
       person1WithdrawalShare={person1Defaults.person1WithdrawalShare}
       person1OtherIncomeAnnual={person1Defaults.person1OtherIncomeAnnual}
       person1AdditionalCareInsuranceForChildless={person1Defaults.person1AdditionalCareInsuranceForChildless}
+      person1NumberOfChildrenUnder25={person1Defaults.person1NumberOfChildrenUnder25}
       person2Name={person2Defaults.person2Name}
       person2WithdrawalShare={person2Defaults.person2WithdrawalShare}
       person2OtherIncomeAnnual={person2Defaults.person2OtherIncomeAnnual}
       person2AdditionalCareInsuranceForChildless={person2Defaults.person2AdditionalCareInsuranceForChildless}
+      person2NumberOfChildrenUnder25={person2Defaults.person2NumberOfChildrenUnder25}
       onCoupleStrategyChange={props.onCoupleStrategyChange!}
       onFamilyInsuranceThresholdRegularChange={props.onFamilyInsuranceThresholdRegularChange!}
       onFamilyInsuranceThresholdMiniJobChange={props.onFamilyInsuranceThresholdMiniJobChange!}
@@ -192,10 +206,12 @@ function renderCoupleSection(props: ConfigurationSectionsProps) {
       onPerson1WithdrawalShareChange={props.onPerson1WithdrawalShareChange!}
       onPerson1OtherIncomeAnnualChange={props.onPerson1OtherIncomeAnnualChange!}
       onPerson1AdditionalCareInsuranceForChildlessChange={props.onPerson1AdditionalCareInsuranceForChildlessChange!}
+      onPerson1NumberOfChildrenUnder25Change={props.onPerson1NumberOfChildrenUnder25Change}
       onPerson2NameChange={props.onPerson2NameChange!}
       onPerson2WithdrawalShareChange={props.onPerson2WithdrawalShareChange!}
       onPerson2OtherIncomeAnnualChange={props.onPerson2OtherIncomeAnnualChange!}
       onPerson2AdditionalCareInsuranceForChildlessChange={props.onPerson2AdditionalCareInsuranceForChildlessChange!}
+      onPerson2NumberOfChildrenUnder25Change={props.onPerson2NumberOfChildrenUnder25Change}
     />
   )
 }
@@ -212,8 +228,10 @@ function renderIndividualCareSection(props: ConfigurationSectionsProps) {
     <AdditionalCareInsurance
       additionalCareInsuranceForChildless={props.additionalCareInsuranceForChildless}
       additionalCareInsuranceAge={props.additionalCareInsuranceAge}
+      numberOfChildrenUnder25={props.numberOfChildrenUnder25}
       onAdditionalCareInsuranceForChildlessChange={props.onAdditionalCareInsuranceForChildlessChange}
       onAdditionalCareInsuranceAgeChange={props.onAdditionalCareInsuranceAgeChange}
+      onNumberOfChildrenUnder25Change={props.onNumberOfChildrenUnder25Change}
     />
   )
 }

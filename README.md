@@ -215,7 +215,7 @@ Umfassende Planung der Entnahmephase mit deutschen Steuerbesonderheiten:
 #### Gesundheit & Pflege
 
 - **Krankenversicherung** - GKV (inkl. Unterscheidung zwischen KVdR/Pflichtversicherung ohne und freiwilliger Versicherung mit Beiträgen auf Kapitalerträge bis zur Beitragsbemessungsgrenze) und PKV im Ruhestand
-- **Pflegeversicherung** - Pflichtbeiträge und Zusatzversicherungen
+- **Pflegeversicherung** - Pflichtbeiträge (inkl. Beitragszuschlag für Kinderlose sowie Kinderabschlag nach § 55 Abs. 3 SGB XI: −0,25 Prozentpunkte je Kind vom 2. bis 5. Kind unter 25 Jahren, max. −1,00 Prozentpunkte je Person) und Zusatzversicherungen
 - **Pflegephasen-Planung** - Erhöhter Kapitalbedarf bei Pflegebedürftigkeit
 
 #### Versicherungen im Ruhestand

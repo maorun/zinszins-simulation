@@ -24,6 +24,7 @@ interface HealthCareInsuranceFormValues {
   retirementStartYear: number
   additionalCareInsuranceForChildless: boolean
   additionalCareInsuranceAge: number
+  numberOfChildrenUnder25?: number
   coupleStrategy?: 'individual' | 'family' | 'optimize'
   familyInsuranceThresholdRegular?: number
   familyInsuranceThresholdMiniJob?: number
@@ -31,10 +32,12 @@ interface HealthCareInsuranceFormValues {
   person1WithdrawalShare?: number
   person1OtherIncomeAnnual?: number
   person1AdditionalCareInsuranceForChildless?: boolean
+  person1NumberOfChildrenUnder25?: number
   person2Name?: string
   person2WithdrawalShare?: number
   person2OtherIncomeAnnual?: number
   person2AdditionalCareInsuranceForChildless?: boolean
+  person2NumberOfChildrenUnder25?: number
 }
 
 interface HealthCareInsuranceCardProps {
