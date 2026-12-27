@@ -26,8 +26,36 @@ describe('Deutsche Bundesbank API Service', () => {
   })
 
   describe('fetchBasiszinsFromBundesbank', () => {
-    it('should try real APIs and fall back to historical data', async () => {
-      // Mock all API calls to fail so we test the fallback
+    it('should return API data when Bundesbank SDMX API succeeds', async () => {
+      const csvResponse = [
+        'TIME_PERIOD,OBS_VALUE',
+        '2023,2.55',
+        '2024,2.29',
+        '2025,2.53',
+      ].join('\n')
+
+      mockFetch.mockResolvedValue({
+        ok: true,
+        text: () => Promise.resolve(csvResponse),
+      })
+
+      const result = await fetchBasiszinsFromBundesbank(2023, 2025)
+
+      expect(mockFetch).toHaveBeenCalledTimes(1)
+      expect(mockFetch).toHaveBeenCalledWith(expect.stringContaining('api.bundesbank.de'), expect.any(Object))
+      expect(result).toHaveLength(3)
+      expect(result[0]).toEqual({
+        year: 2023,
+        rate: 0.0255,
+        source: 'api',
+        lastUpdated: expect.any(String),
+      })
+      expect(result[1].source).toBe('api')
+      expect(result[2].source).toBe('api')
+    })
+
+    it('should try Bundesbank API first and fall back to local official table', async () => {
+      // Mock API call to fail so we test the fallback
       mockFetch.mockRejectedValue(new Error('API not available'))
 
       const result = await fetchBasiszinsFromBundesbank(2018, 2024)
@@ -40,12 +68,13 @@ describe('Deutsche Bundesbank API Service', () => {
         lastUpdated: expect.any(String),
       })
 
-      // Should have tried the real API endpoints
-      expect(mockFetch).toHaveBeenCalledTimes(2) // Bundesbank, ECB (no longer BMF theoretical endpoint)
+      // Should only call the single verified Bundesbank SDMX endpoint (no ECB or BMF calls)
+      expect(mockFetch).toHaveBeenCalledTimes(1)
+      expect(mockFetch).toHaveBeenCalledWith(expect.stringContaining('api.bundesbank.de'), expect.any(Object))
     })
 
-    it('should attempt to call real APIs before falling back', async () => {
-      // Mock API responses that return insufficient data, forcing fallback
+    it('should attempt to call Bundesbank API before falling back on insufficient data', async () => {
+      // Mock API response that returns insufficient data, forcing fallback
       mockFetch.mockResolvedValue({
         ok: true,
         text: () => Promise.resolve('TIME_PERIOD,OBS_VALUE\n'), // Empty data
@@ -54,34 +83,36 @@ describe('Deutsche Bundesbank API Service', () => {
       const result = await fetchBasiszinsFromBundesbank(2023, 2024)
 
       expect(result).toHaveLength(2)
-      expect(result[0].source).toBe('fallback') // Falls back when APIs return insufficient data
+      expect(result[0].source).toBe('fallback') // Falls back when API returns insufficient data
 
-      // Should have attempted multiple API calls
+      expect(mockFetch).toHaveBeenCalledTimes(1)
       expect(mockFetch).toHaveBeenCalledWith(expect.stringContaining('api.bundesbank.de'), expect.any(Object))
     })
 
-    it('should handle custom year ranges', async () => {
+    it('should handle custom year ranges and not invent future estimates on fallback', async () => {
       // Mock API failure to test fallback
       mockFetch.mockRejectedValue(new Error('API not available'))
 
-      const result = await fetchBasiszinsFromBundesbank(2022, 2023)
+      const result = await fetchBasiszinsFromBundesbank(2022, 2035)
 
-      expect(result).toHaveLength(2)
+      // Only years present in OFFICIAL_BASISZINSEN (2022..2026) are returned
+      expect(result.every(item => item.source === 'fallback')).toBe(true)
       expect(result[0].year).toBe(2022)
-      expect(result[1].year).toBe(2023)
+      expect(result.some(item => item.year > 2026)).toBe(false)
     })
 
     it('should handle invalid API responses gracefully', async () => {
-      // Mock invalid CSV data
+      // Mock invalid HTTP response
       mockFetch.mockResolvedValue({
         ok: false,
         status: 404,
         statusText: 'Not Found',
       })
 
-      // Should fallback to next API and eventually historical data
+      // Should fallback to local official table
       const result = await fetchBasiszinsFromBundesbank(2022, 2023)
 
+      expect(mockFetch).toHaveBeenCalledTimes(1)
       expect(result).toHaveLength(2)
       expect(result[0].source).toBe('fallback')
     })

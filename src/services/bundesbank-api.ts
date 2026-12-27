@@ -50,19 +50,11 @@ export async function fetchBasiszinsFromBundesbank(startYear?: number, endYear?:
     const fromYear = startYear || 2018
     const toYear = endYear || currentYear
 
-    // Try to fetch from real Bundesbank API first
+    // Try to fetch from Deutsche Bundesbank SDMX API first
     const apiData = await tryFetchFromAPI(() => fetchFromBundesbankSDMX(fromYear, toYear), 'Deutsche Bundesbank API')
     if (apiData) return apiData
 
-    // Try to fetch from ECB API as alternative
-    const ecbData = await tryFetchFromAPI(() => fetchFromECBAPI(fromYear, toYear), 'ECB API')
-    if (ecbData) return ecbData
-
-    // Try to fetch from Ministry of Finance data source
-    const bmfData = await tryFetchFromAPI(() => fetchFromMinistryOfFinance(fromYear, toYear), 'Ministry of Finance')
-    if (bmfData) return bmfData
-
-    // Fallback to local historical data
+    // Fallback to local official BMF table
     return getFallbackRates(fromYear, toYear)
   } catch (error) {
     console.error('Failed to fetch Basiszins data from any source:', error)
@@ -75,16 +67,11 @@ export async function fetchBasiszinsFromBundesbank(startYear?: number, endYear?:
  * Uses the official Time Series Database (TSDB) web service
  */
 async function fetchFromBundesbankSDMX(fromYear: number, toYear: number): Promise<BasiszinsData[]> {
-  // Bundesbank SDMX API base URL - real endpoint
+  // Bundesbank SDMX API base URL
   const baseUrl = 'https://api.bundesbank.de/bbk/sdmx/v1/data'
 
-  // Note: The actual series key for Basiszins needs to be determined
-  // For government bond yields (which might correlate with Basiszins):
-  // BBK01.WU3141 - 10-year government bond yields
-  // BBK01.SU0500 - Money market rates
-  // The exact series for "Basiszins zur Berechnung der Vorabpauschale" needs verification
-
-  const seriesKey = 'BBK01.SU0500' // Money market rate as closest proxy
+  // BBK01.SU0500: Bundesbank money market rate as proxy; falls back to official BMF table if unavailable
+  const seriesKey = 'BBK01.SU0500'
 
   // Build the SDMX query with annual data
   const startPeriod = fromYear.toString()
@@ -112,88 +99,6 @@ async function fetchFromBundesbankSDMX(fromYear: number, toYear: number): Promis
   }
 
   return parseSDMXCSVData(csvData, 'api')
-}
-
-/**
- * Fetches Basiszins data from European Central Bank API as alternative
- * ECB provides reference rates that could be used as proxy for Basiszins
- */
-async function fetchFromECBAPI(fromYear: number, toYear: number): Promise<BasiszinsData[]> {
-  // ECB Statistical Data Warehouse API
-  const baseUrl = 'https://data.ecb.europa.eu/api/v1/data'
-
-  // Using ECB reference rates or government bond yields
-  // Key structure: dataset.frequency.ref_area.currency.maturity.data_type_fm
-  const seriesKey = 'YC/A/EA/EUR/L40/RY' // Euro area yield curve, annual, 10Y
-
-  const startPeriod = fromYear.toString()
-  const endPeriod = toYear.toString()
-
-  const url = `${baseUrl}/${seriesKey}?startPeriod=${startPeriod}&endPeriod=${endPeriod}&format=csvdata`
-
-  const response = await fetch(url, {
-    headers: {
-      Accept: 'text/csv',
-      'User-Agent': 'Zinszins-Simulation/1.0 (German Tax Calculator)',
-    },
-    ...(typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? { signal: AbortSignal.timeout(10000) } : {}),
-  })
-
-  if (!response.ok) {
-    throw new Error(`ECB API returned ${response.status}: ${response.statusText}`)
-  }
-
-  const csvData = await response.text()
-  return parseSDMXCSVData(csvData, 'api')
-}
-
-/**
- * Provides enhanced fallback data that simulates official government sources
- * Uses deterministic estimates for future years instead of making theoretical API calls
- */
-async function fetchFromMinistryOfFinance(fromYear: number, toYear: number): Promise<BasiszinsData[]> {
-  // Instead of making HTTP requests to theoretical endpoints,
-  // provide enhanced fallback data with deterministic estimates
-  return getEnhancedFallbackData(fromYear, toYear)
-}
-
-/**
- * Enhanced fallback data that includes deterministic estimates for future years
- */
-function getEnhancedFallbackData(fromYear: number, toYear: number): BasiszinsData[] {
-  const results: BasiszinsData[] = []
-  const currentYear = new Date().getFullYear()
-
-  for (let year = fromYear; year <= toYear; year++) {
-    let rate = getHistoricalBasiszinsFallback(year)
-
-    // For future years, provide deterministic estimates based on economic trends
-    if (rate === null && year > currentYear) {
-      // Use the last known rate as base for future estimates
-      const lastKnownRate = getHistoricalBasiszinsFallback(currentYear) || OFFICIAL_BASISZINSEN[LATEST_OFFICIAL_BASISZINS_YEAR]
-
-      // Apply deterministic variations for future years based on year difference
-      const yearDiff = year - currentYear
-
-      // Deterministic variation based on year offset
-      // Uses sine function to create realistic economic cycle patterns
-      const cyclicalVariation = Math.sin(yearDiff * 0.5) * 0.003 // ±0.3% cyclical
-      const trendVariation = yearDiff * 0.0002 // Small positive trend 0.02% per year
-
-      rate = Math.max(0, Math.min(0.1, lastKnownRate + trendVariation + cyclicalVariation))
-    }
-
-    if (rate !== null) {
-      results.push({
-        year,
-        rate,
-        source: 'fallback',
-        lastUpdated: new Date().toISOString(),
-      })
-    }
-  }
-
-  return results
 }
 
 /**
