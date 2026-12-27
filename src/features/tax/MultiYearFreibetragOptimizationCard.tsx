@@ -11,7 +11,7 @@ import {
   type MultiYearFreibetragOptimizationConfig,
   type MultiYearOptimizationResult,
 } from '@domain/multi-year-freibetrag-optimization'
-import { useSimulation } from '~/contexts/useSimulation'
+import { useTaxConfig } from '~/state'
 import { formatCurrency } from '~/utils/currency'
 import { Calendar, Info } from 'lucide-react'
 import { useFormId } from '~/utils/unique-id'
@@ -209,13 +209,13 @@ function ResultsDisplay({ result, config }: ResultsDisplayProps) {
 /**
  * Create default configuration from simulation context
  */
-function createDefaultConfig(simulation: ReturnType<typeof useSimulation>): MultiYearFreibetragOptimizationConfig {
+function createDefaultConfig(taxConfig: ReturnType<typeof useTaxConfig>): MultiYearFreibetragOptimizationConfig {
   const currentYear = new Date().getFullYear()
   const freibetragPerYear: { [year: number]: number } = {}
-  const firstYearFreibetrag = simulation.freibetragPerYear[currentYear] || 2000
+  const firstYearFreibetrag = taxConfig.freibetragPerYear[currentYear] || 2000
 
   for (let i = 0; i < 20; i++) {
-    freibetragPerYear[currentYear + i] = simulation.freibetragPerYear[currentYear + i] || firstYearFreibetrag
+    freibetragPerYear[currentYear + i] = taxConfig.freibetragPerYear[currentYear + i] || firstYearFreibetrag
   }
 
   return {
@@ -225,8 +225,8 @@ function createDefaultConfig(simulation: ReturnType<typeof useSimulation>): Mult
     optimizationHorizonYears: 10,
     startYear: currentYear,
     freibetragPerYear,
-    capitalGainsTaxRate: simulation.steuerlast / 100,
-    teilfreistellung: simulation.teilfreistellungsquote / 100,
+    capitalGainsTaxRate: taxConfig.steuerlast / 100,
+    teilfreistellung: taxConfig.teilfreistellungsquote / 100,
   }
 }
 
@@ -273,8 +273,8 @@ function HorizonComparisonSection({
  */
 export function MultiYearFreibetragOptimizationCard() {
   const [isOpen, setIsOpen] = useState(false)
-  const simulation = useSimulation()
-  const [config, setConfig] = useState<MultiYearFreibetragOptimizationConfig>(() => createDefaultConfig(simulation))
+  const taxConfig = useTaxConfig()
+  const [config, setConfig] = useState<MultiYearFreibetragOptimizationConfig>(() => createDefaultConfig(taxConfig))
 
   const result = useMemo(() => optimizeMultiYearFreibetrag(config), [config])
   const horizonComparison = useMemo(() => {

@@ -1,7 +1,7 @@
-import { useSimulation } from '~/contexts/useSimulation'
+import { usePerformSimulation, useSimulationSetters, useTaxConfig } from '~/state'
 import { NestingProvider } from '~/lib/nesting-context'
 import BasiszinsConfiguration from './BasiszinsConfiguration'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { getGrundfreibetragForPlanningMode, isStandardGrundfreibetragValue } from '@domain/steuer'
 import { TooltipProvider } from '~/components/ui/tooltip'
 import { GrundfreibetragConfiguration } from './tax-config/GrundfreibetragConfiguration'
@@ -39,10 +39,15 @@ interface TaxConfigurationProps {
   planningMode?: 'individual' | 'couple'
 }
 
+type TaxSimulation = ReturnType<typeof useTaxConfig> &
+  ReturnType<typeof useSimulationSetters> & {
+    performSimulation: ReturnType<typeof usePerformSimulation>
+  }
+
 function useAutoUpdateGrundfreibetrag(
   planningMode: 'individual' | 'couple',
   recommendedGrundfreibetrag: number,
-  simulation: ReturnType<typeof useSimulation>,
+  simulation: TaxSimulation,
 ) {
   useEffect(() => {
     const { grundfreibetragAktiv, grundfreibetragBetrag, setGrundfreibetragBetrag, performSimulation } = simulation
@@ -58,7 +63,13 @@ function useAutoUpdateGrundfreibetrag(
 }
 
 const TaxConfiguration = ({ planningMode = 'individual' }: TaxConfigurationProps) => {
-  const simulation = useSimulation()
+  const taxConfig = useTaxConfig()
+  const setters = useSimulationSetters()
+  const performSimulation = usePerformSimulation()
+  const simulation = useMemo<TaxSimulation>(
+    () => ({ ...taxConfig, ...setters, performSimulation }),
+    [taxConfig, setters, performSimulation],
+  )
   const { currentConfig, updateFormValue } = useWithdrawalConfig()
   const recommendedGrundfreibetrag = getGrundfreibetragForPlanningMode(planningMode)
   const [progressionsvorbehaltConfig, setProgressionsvorbehaltConfig] =
@@ -102,7 +113,7 @@ const TaxConfiguration = ({ planningMode = 'individual' }: TaxConfigurationProps
 }
 
 interface TaxConfigurationCardsProps {
-  simulation: ReturnType<typeof useSimulation>
+  simulation: TaxSimulation
   currentConfig: ReturnType<typeof useWithdrawalConfig>['currentConfig']
   planningMode: 'individual' | 'couple'
   recommendedGrundfreibetrag: number
@@ -124,7 +135,7 @@ function FreistellungsauftragSection({
   simulation,
 }: {
   planningMode: 'individual' | 'couple'
-  simulation: ReturnType<typeof useSimulation>
+  simulation: TaxSimulation
 }) {
   const totalFreibetrag = getTotalFreibetrag(planningMode)
 
@@ -149,7 +160,7 @@ function TaxSuggestionsSection({
   simulation,
   planningMode,
 }: {
-  simulation: ReturnType<typeof useSimulation>
+  simulation: TaxSimulation
   planningMode: 'individual' | 'couple'
 }) {
   return (
@@ -162,7 +173,7 @@ function TaxSuggestionsSection({
   )
 }
 
-function TaxOptimizationCards({ simulation }: { simulation: ReturnType<typeof useSimulation> }) {
+function TaxOptimizationCards({ simulation }: { simulation: TaxSimulation }) {
   return (
     <>
       <TaxStatementSimulatorCard />

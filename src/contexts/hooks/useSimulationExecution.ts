@@ -5,6 +5,7 @@ import { createPlanConfig, runPlan } from '@domain/engine/run-plan'
 import type { SimulationAnnualType } from '@domain/types/simulation'
 import type { ReturnMode } from '@domain/types/returns'
 import type { SparplanElement } from '@domain/types/sparplan'
+import { logError } from '../../utils/logger'
 
 export interface SimulationExecutionState {
   rendite: number
@@ -83,7 +84,7 @@ export function useSimulationExecution(
         })
         setSimulationData({ sparplanElements: savings })
       } catch (error) {
-        console.error('Simulation error:', error)
+        logError('Simulation error:', undefined, error instanceof Error ? error : undefined)
       } finally {
         setIsLoading(false)
       }

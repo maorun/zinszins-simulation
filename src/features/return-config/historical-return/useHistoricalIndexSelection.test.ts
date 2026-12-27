@@ -1,11 +1,13 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook } from '@testing-library/react'
 import { useHistoricalIndexSelection } from './useHistoricalIndexSelection'
-import * as useSimulationModule from '../../../contexts/useSimulation'
+import * as stateModule from '~/state'
 
-// Mock the useSimulation hook
-vi.mock('../../../contexts/useSimulation', () => ({
-  useSimulation: vi.fn(),
+// Mock the state hooks
+vi.mock('~/state', () => ({
+  useReturnConfig: vi.fn(),
+  useSimulationSetters: vi.fn(),
+  usePerformSimulation: vi.fn(),
 }))
 
 describe('useHistoricalIndexSelection', () => {
@@ -14,19 +16,19 @@ describe('useHistoricalIndexSelection', () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
-    vi.spyOn(useSimulationModule, 'useSimulation').mockReturnValue({
+    vi.spyOn(stateModule, 'useReturnConfig').mockReturnValue({
       historicalIndex: 'dax',
+    } as unknown as ReturnType<typeof stateModule.useReturnConfig>)
+    vi.spyOn(stateModule, 'useSimulationSetters').mockReturnValue({
       setHistoricalIndex: mockSetHistoricalIndex,
-      performSimulation: mockPerformSimulation,
-    } as unknown as ReturnType<typeof useSimulationModule.useSimulation>)
+    } as unknown as ReturnType<typeof stateModule.useSimulationSetters>)
+    vi.spyOn(stateModule, 'usePerformSimulation').mockReturnValue(mockPerformSimulation)
   })
 
   it('should initialize with default index if no historicalIndex is set', () => {
-    vi.spyOn(useSimulationModule, 'useSimulation').mockReturnValue({
+    vi.spyOn(stateModule, 'useReturnConfig').mockReturnValue({
       historicalIndex: '',
-      setHistoricalIndex: mockSetHistoricalIndex,
-      performSimulation: mockPerformSimulation,
-    } as unknown as ReturnType<typeof useSimulationModule.useSimulation>)
+    } as unknown as ReturnType<typeof stateModule.useReturnConfig>)
 
     const { result } = renderHook(() => useHistoricalIndexSelection())
 
@@ -34,11 +36,9 @@ describe('useHistoricalIndexSelection', () => {
   })
 
   it('should initialize with the current historicalIndex from context', () => {
-    vi.spyOn(useSimulationModule, 'useSimulation').mockReturnValue({
+    vi.spyOn(stateModule, 'useReturnConfig').mockReturnValue({
       historicalIndex: 'sp500',
-      setHistoricalIndex: mockSetHistoricalIndex,
-      performSimulation: mockPerformSimulation,
-    } as unknown as ReturnType<typeof useSimulationModule.useSimulation>)
+    } as unknown as ReturnType<typeof stateModule.useReturnConfig>)
 
     const { result } = renderHook(() => useHistoricalIndexSelection())
 

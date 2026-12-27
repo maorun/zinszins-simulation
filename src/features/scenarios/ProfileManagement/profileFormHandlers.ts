@@ -1,6 +1,7 @@
 import { toast } from 'sonner'
 import { createProfile, updateProfile, setActiveProfile, type UserProfile } from '~/infrastructure/storage/profile-storage'
 import type { SavedConfiguration } from '~/infrastructure/storage/config-storage'
+import { logError } from '~/utils/logger'
 
 interface ProfileFormData {
   name: string
@@ -42,7 +43,7 @@ function executeProfileCreation(
     setFormData({ name: '', description: '' })
     toast.success(`Profil "${newProfile.name}" wurde erstellt und aktiviert`)
   } catch (error) {
-    console.error('Failed to create profile:', error)
+    logError('Failed to create profile:', 'profileFormHandlers', error instanceof Error ? error : undefined)
     toast.error('Fehler beim Erstellen des Profils')
   }
 }
@@ -77,7 +78,7 @@ function executeProfileEdit(
       toast.error('Fehler beim Aktualisieren des Profils')
     }
   } catch (error) {
-    console.error('Failed to edit profile:', error)
+    logError('Failed to edit profile:', 'profileFormHandlers', error instanceof Error ? error : undefined)
     toast.error('Fehler beim Aktualisieren des Profils')
   }
 }

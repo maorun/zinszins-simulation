@@ -1,11 +1,13 @@
 import { useState } from 'react'
-import { useSimulation } from '~/contexts/useSimulation'
+import { usePerformSimulation, useSimulationSetters, useTaxConfig } from '~/state'
 
 /**
  * Custom hook that manages basiszins state
  */
 export function useBasiszinsState() {
-  const { basiszinsConfiguration, setBasiszinsConfiguration, performSimulation } = useSimulation()
+  const { basiszinsConfiguration } = useTaxConfig()
+  const { setBasiszinsConfiguration } = useSimulationSetters()
+  const performSimulation = usePerformSimulation()
 
   const [isLoading, setIsLoading] = useState(false)
   const [lastApiUpdate, setLastApiUpdate] = useState<string | null>(null)

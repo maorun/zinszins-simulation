@@ -4,6 +4,7 @@ import type { SimulationContextState } from '~/contexts/SimulationContext'
 import { runPlan } from '@domain/engine/run-plan'
 import { createFallbackWithdrawalConfiguration } from '@domain/engine/withdrawal-params'
 import { mapSimulationContextToConfig } from '~/utils/config-mappers'
+import { logError } from '~/utils/logger'
 import {
   exportSavingsDataToCSV,
   exportWithdrawalDataToCSV,
@@ -169,7 +170,7 @@ async function performSavingsCSVExport(context: SimulationContextState, updateSt
     setResultStateHelper(updateState, true, 'csv')
     return true
   } catch (error) {
-    console.error('Failed to export savings data as CSV:', error)
+    logError('Failed to export savings data as CSV:', 'useDataExport', error instanceof Error ? error : undefined)
     setResultStateHelper(updateState, false, 'csv')
     return false
   }
@@ -247,7 +248,7 @@ async function performWithdrawalCSVExport(
     setResultStateHelper(updateState, true, 'csv')
     return true
   } catch (error) {
-    console.error('Failed to export withdrawal data as CSV:', error)
+    logError('Failed to export withdrawal data as CSV:', 'useDataExport', error instanceof Error ? error : undefined)
     setResultStateHelper(updateState, false, 'csv')
     return false
   }
@@ -273,7 +274,7 @@ async function performAllDataCSVExport(context: SimulationContextState, updateSt
     setResultStateHelper(updateState, true, 'csv')
     return true
   } catch (error) {
-    console.error('Failed to export all data as CSV:', error)
+    logError('Failed to export all data as CSV:', 'useDataExport', error instanceof Error ? error : undefined)
     setResultStateHelper(updateState, false, 'csv')
     return false
   }
@@ -302,7 +303,7 @@ async function performMarkdownExport(context: SimulationContextState, updateStat
     setResultStateHelper(updateState, true, 'markdown')
     return true
   } catch (error) {
-    console.error('Failed to export data as Markdown:', error)
+    logError('Failed to export data as Markdown:', 'useDataExport', error instanceof Error ? error : undefined)
     setResultStateHelper(updateState, false, 'markdown')
     return false
   }
@@ -320,7 +321,7 @@ async function performClipboardCopy(context: SimulationContextState, updateState
     setResultStateHelper(updateState, success, 'clipboard')
     return success
   } catch (error) {
-    console.error('Failed to copy calculation explanations:', error)
+    logError('Failed to copy calculation explanations:', 'useDataExport', error instanceof Error ? error : undefined)
     setResultStateHelper(updateState, false, 'clipboard')
     return false
   }
@@ -341,7 +342,7 @@ async function performSavingsExcelExport(context: SimulationContextState, update
     setResultStateHelper(updateState, true, 'excel')
     return true
   } catch (error) {
-    console.error('Failed to export savings data as Excel:', error)
+    logError('Failed to export savings data as Excel:', 'useDataExport', error instanceof Error ? error : undefined)
     setResultStateHelper(updateState, false, 'excel')
     return false
   }
@@ -364,7 +365,7 @@ async function performWithdrawalExcelExport(context: SimulationContextState, upd
     setResultStateHelper(updateState, true, 'excel')
     return true
   } catch (error) {
-    console.error('Failed to export withdrawal data as Excel:', error)
+    logError('Failed to export withdrawal data as Excel:', 'useDataExport', error instanceof Error ? error : undefined)
     setResultStateHelper(updateState, false, 'excel')
     return false
   }
@@ -391,7 +392,7 @@ async function performAllDataExcelExport(context: SimulationContextState, update
     setResultStateHelper(updateState, true, 'excel')
     return true
   } catch (error) {
-    console.error('Failed to export all data as Excel:', error)
+    logError('Failed to export all data as Excel:', 'useDataExport', error instanceof Error ? error : undefined)
     setResultStateHelper(updateState, false, 'excel')
     return false
   }
@@ -421,7 +422,7 @@ async function performSavingsPDFExport(context: SimulationContextState, updateSt
     setResultStateHelper(updateState, true, 'pdf')
     return true
   } catch (error) {
-    console.error('Failed to export savings data as PDF:', error)
+    logError('Failed to export savings data as PDF:', 'useDataExport', error instanceof Error ? error : undefined)
     setResultStateHelper(updateState, false, 'pdf')
     return false
   }
@@ -455,7 +456,7 @@ async function performWithdrawalPDFExport(context: SimulationContextState, updat
     setResultStateHelper(updateState, true, 'pdf')
     return true
   } catch (error) {
-    console.error('Failed to export withdrawal data as PDF:', error)
+    logError('Failed to export withdrawal data as PDF:', 'useDataExport', error instanceof Error ? error : undefined)
     setResultStateHelper(updateState, false, 'pdf')
     return false
   }
@@ -492,7 +493,7 @@ async function performAllDataPDFExport(context: SimulationContextState, updateSt
     setResultStateHelper(updateState, true, 'pdf')
     return true
   } catch (error) {
-    console.error('Failed to export all data as PDF:', error)
+    logError('Failed to export all data as PDF:', 'useDataExport', error instanceof Error ? error : undefined)
     setResultStateHelper(updateState, false, 'pdf')
     return false
   }

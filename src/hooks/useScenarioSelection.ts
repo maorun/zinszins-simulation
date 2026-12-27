@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { toast } from 'sonner'
 import type { FinancialScenario } from '../data/scenarios'
+import { logError } from '../utils/logger'
 
 /**
  * Custom hook to manage scenario selection and application logic
@@ -23,7 +24,7 @@ export function useScenarioSelection(onApplyScenario: (scenario: FinancialScenar
       setIsDetailsOpen(false)
       toast.success(`Szenario "${selectedScenario.name}" wurde angewendet`)
     } catch (error) {
-      console.error('Failed to apply scenario:', error)
+      logError('Failed to apply scenario:', 'useScenarioSelection', error instanceof Error ? error : undefined)
       toast.error('Fehler beim Anwenden des Szenarios')
     }
   }

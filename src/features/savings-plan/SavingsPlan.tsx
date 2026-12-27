@@ -2,12 +2,14 @@ import { SparplanEingabe } from './SparplanEingabe'
 import { SparplanSimulationsAusgabe } from './SparplanSimulationsAusgabe'
 import { RiskAssessment } from '~/features/risk'
 import { ReturnConfiguration } from '~/features/return-config'
-import { useSimulation } from '../../contexts/useSimulation'
+import { useSavingsPlan, useSimulationResults, useSimulationUpdate } from '~/state'
 import { convertSparplanToElements } from '@domain/sparplan-utils'
 import { CollapsibleCard, CollapsibleCardContent, CollapsibleCardHeader } from '../../components/ui/collapsible-card'
 
 const SavingsPlan = () => {
-  const { setSparplan, sparplan, startEnd, simulationAnnual, setSparplanElemente, simulationData } = useSimulation()
+  const { sparplan, startEnd, simulationAnnual } = useSavingsPlan()
+  const { simulationData } = useSimulationResults()
+  const update = useSimulationUpdate()
 
   return (
     <div className="space-y-4">
@@ -17,9 +19,11 @@ const SavingsPlan = () => {
         <CollapsibleCardHeader>💼 Sparpläne erstellen</CollapsibleCardHeader>
         <CollapsibleCardContent>
           <SparplanEingabe
-            dispatch={sparplan => {
-              setSparplan(sparplan)
-              setSparplanElemente(convertSparplanToElements(sparplan, startEnd, simulationAnnual))
+            dispatch={nextSparplan => {
+              update({
+                sparplan: nextSparplan,
+                sparplanElemente: convertSparplanToElements(nextSparplan, startEnd, simulationAnnual),
+              })
             }}
             simulationAnnual={simulationAnnual}
             currentSparplans={sparplan}

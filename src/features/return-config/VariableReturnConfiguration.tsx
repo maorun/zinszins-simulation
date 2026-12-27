@@ -1,9 +1,12 @@
 import { Slider } from '../../components/ui/slider'
 import { Label } from '../../components/ui/label'
-import { useSimulation } from '../../contexts/useSimulation'
+import { usePerformSimulation, useReturnConfig, useSavingsPlan, useSimulationSetters } from '~/state'
 
 const VariableReturnConfiguration = () => {
-  const { variableReturns, setVariableReturns, startEnd, performSimulation } = useSimulation()
+  const { variableReturns } = useReturnConfig()
+  const { startEnd } = useSavingsPlan()
+  const { setVariableReturns } = useSimulationSetters()
+  const performSimulation = usePerformSimulation()
 
   const yearToday = new Date().getFullYear()
 

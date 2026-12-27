@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { BarChart3 } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card'
-import { useSimulation } from '../../contexts/useSimulation'
+import { useSimulationResults } from '~/state'
 import { calculatePortfolioPerformance } from '@domain/portfolio-performance'
 import { PerformanceBadge } from './portfolio-dashboard/PerformanceBadge'
 import { ReturnMetricsSection } from './portfolio-dashboard/ReturnMetricsSection'
@@ -14,7 +14,7 @@ import { InterpretationGuide } from './portfolio-dashboard/InterpretationGuide'
  * Displays comprehensive Key Performance Indicators for the portfolio
  */
 export function PortfolioPerformanceDashboard() {
-  const { simulationData } = useSimulation()
+  const { simulationData } = useSimulationResults()
 
   // Calculate portfolio performance metrics
   const metrics = useMemo(() => {

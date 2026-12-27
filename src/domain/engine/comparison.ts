@@ -7,6 +7,7 @@ import { calculateWithdrawal, calculateWithdrawalDuration, type WithdrawalResult
 import type { ReturnConfiguration } from '@domain/types/returns'
 import type { ComparisonStrategy } from '@domain/types/withdrawal'
 import { buildComparisonWithdrawalParams, type CalculateComparisonStrategyParams } from './withdrawal-params'
+import { logError } from '../../utils/logger'
 
 export interface ComparisonStrategyResult {
   strategy: ComparisonStrategy
@@ -48,7 +49,11 @@ export function calculateComparisonStrategy(params: CalculateComparisonStrategyP
     const { result } = calculateWithdrawal(buildComparisonWithdrawalParams(params, returnConfig))
     return { strategy, ...calculateWithdrawalMetrics(result, startOfIndependence) }
   } catch (error) {
-    console.error(`Error calculating withdrawal for strategy ${strategy.name}:`, error)
+    logError(
+      `Error calculating withdrawal for strategy ${strategy.name}:`,
+      'comparison',
+      error instanceof Error ? error : undefined,
+    )
     return {
       strategy,
       finalCapital: 0,

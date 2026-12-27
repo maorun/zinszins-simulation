@@ -3,17 +3,23 @@ import { describe, it, expect, vi } from 'vitest'
 import SavingsPhaseMonteCarloAnalysis from './SavingsPhaseMonteCarloAnalysis'
 import { SimulationProvider } from '../../contexts/SimulationContext'
 
-// Mock the useSimulation hook
-vi.mock('../../contexts/useSimulation', () => ({
-  useSimulation: () => ({
-    simulationData: {
-      sparplanElements: [],
-    },
-    averageReturn: 7,
-    standardDeviation: 15,
-    randomSeed: 123,
-  }),
-}))
+// Mock the state slice hooks
+vi.mock('~/state', async importOriginal => {
+  const actual = await importOriginal<typeof import('~/state')>()
+  return {
+    ...actual,
+    useSimulationResults: () => ({
+      simulationData: {
+        sparplanElements: [],
+      },
+    }),
+    useReturnConfig: () => ({
+      averageReturn: 7,
+      standardDeviation: 15,
+      randomSeed: 123,
+    }),
+  }
+})
 
 describe('SavingsPhaseMonteCarloAnalysis', () => {
   it('renders the savings phase Monte Carlo analysis', () => {
