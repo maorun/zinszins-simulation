@@ -13,15 +13,28 @@ export function SourceBadge({ source }: SourceBadgeProps) {
   }
 
   const labels = {
-    api: '🏛️ API',
+    api: '🏛️ Bundesbank-API',
     manual: '✏️ Manuell',
-    fallback: '📋 Standard',
+    fallback: '📋 Offizielle Tabelle',
+  }
+
+  const descriptions = {
+    api: 'Automatisch über die Deutsche Bundesbank SDMX-API abgerufen',
+    manual: 'Manuell vom Benutzer eingetragen',
+    fallback: 'Lokale offizielle BMF-Basiszins-Tabelle (Fallback)',
   }
 
   const styleClass = styles[source] || styles.fallback
   const label = labels[source] || labels.fallback
+  const description = descriptions[source] || descriptions.fallback
 
   return (
-    <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${styleClass}`}>{label}</span>
+    <span
+      title={description}
+      data-source={source}
+      className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${styleClass}`}
+    >
+      {label}
+    </span>
   )
 }

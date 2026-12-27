@@ -65,15 +65,6 @@ Rules for this file:
 - **Goal:** Remove `useSimulation()` and the type `SimulationContextState`. Do this entry after "Architecture step 13".
 - **Acceptance test:** `rg "useSimulation\(" src` finds no match. The test count of `npm test` does not decrease.
 
-### Clean up the Basiszins API sources
-
-- **Rank:** Maintenance model. Total 13/40 (reach 3, safety 6, speed 2, unblocks 2). Effort S. Estimate.
-- **Area:** tech-debt, data.
-- **Code:** `src/services/bundesbank-api.ts` (`fetchFromBundesbankSDMX`, `fetchFromECBAPI`, `fetchFromMinistryOfFinance`).
-- **Problem:** The code tries three remote sources one after the other. A comment states that the series key of the Bundesbank API is not known. The user does not see which source gave the value.
-- **Goal:** Keep only sources with a verified endpoint. Show the source of each Basiszins value in the tax configuration.
-- **Acceptance test:** A test with a mocked `fetch` checks the order of the sources and the fallback to the local table. A component test checks the display of the source.
-
 ### Replace console calls with the logger
 
 - **Rank:** Maintenance model. Total 12/40 (reach 5, safety 3, speed 3, unblocks 1). Effort M. Estimate.
