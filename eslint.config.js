@@ -176,8 +176,8 @@ export default [
           patterns: [
             { group: ['react/*', 'react-dom/*'], message: 'src/domain/ must not import React.' },
             {
-              group: ['~/components', '~/components/*', '~/hooks', '~/hooks/*', '~/contexts', '~/contexts/*'],
-              message: 'src/domain/ must not import UI code.',
+              group: ['~/*'],
+              message: 'src/domain/ must not import from outside src/domain/.',
             },
           ],
         },
