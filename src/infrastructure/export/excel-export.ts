@@ -12,7 +12,7 @@
  */
 
 import type { WorkBook, WorkSheet } from '@e965/xlsx'
-import type { SimulationContextState } from '~/contexts/SimulationContext'
+import type { SimulationStoreState } from '~/state'
 import { logError } from '~/utils/logger'
 import type { SavingsData } from './data-export'
 import { formatNumberGerman, formatPercentageGerman } from '~/utils/currency'
@@ -29,7 +29,7 @@ async function loadXLSX(): Promise<XLSXModule> {
 /**
  * Generate summary sheet data
  */
-function generateSummarySheetData(context: SimulationContextState): string[][] {
+function generateSummarySheetData(context: SimulationStoreState): string[][] {
   return [
     ['Zinseszins-Simulation - Sparphase', ''],
     ['', ''],
@@ -79,7 +79,7 @@ function applyCurrencyFormat(XLSX: XLSXModule, sheet: WorkSheet, columns: number
 /**
  * Generate Excel workbook with formulas for savings phase
  */
-export async function generateSavingsExcelWithFormulas(savingsData: SavingsData, context: SimulationContextState): Promise<WorkBook> {
+export async function generateSavingsExcelWithFormulas(savingsData: SavingsData, context: SimulationStoreState): Promise<WorkBook> {
   const XLSX = await loadXLSX()
   const wb = XLSX.utils.book_new()
 
@@ -114,7 +114,7 @@ export async function downloadExcelFile(wb: WorkBook, filename: string): Promise
 /**
  * Export savings data as Excel file with formulas
  */
-export async function exportSavingsDataToExcel(savingsData: SavingsData, context: SimulationContextState): Promise<void> {
+export async function exportSavingsDataToExcel(savingsData: SavingsData, context: SimulationStoreState): Promise<void> {
   try {
     const wb = await generateSavingsExcelWithFormulas(savingsData, context)
     const filename = `Sparphase_${context.startEnd[0]}-${context.startEnd[1]}.xlsx`
@@ -147,7 +147,7 @@ interface WithdrawalDataForExcel {
  */
 function getWithdrawalYearRange(
   withdrawalData: WithdrawalDataForExcel,
-  context: SimulationContextState,
+  context: SimulationStoreState,
 ): [number, number] {
   const startYear = withdrawalData.years?.[0]?.year || context.startEnd[1]
   const endYear = withdrawalData.years?.[withdrawalData.years.length - 1]?.year || context.endOfLife
@@ -159,7 +159,7 @@ function getWithdrawalYearRange(
  */
 function generateWithdrawalSummaryData(
   withdrawalData: WithdrawalDataForExcel,
-  context: SimulationContextState,
+  context: SimulationStoreState,
 ): string[][] {
   const [startYear, endYear] = getWithdrawalYearRange(withdrawalData, context)
 
@@ -197,7 +197,7 @@ function generateWithdrawalYearlyRows(years: WithdrawalDataForExcel['years']): n
  */
 export async function generateWithdrawalExcelWithFormulas(
   withdrawalData: WithdrawalDataForExcel,
-  context: SimulationContextState,
+  context: SimulationStoreState,
 ): Promise<WorkBook> {
   const XLSX = await loadXLSX()
   const wb = XLSX.utils.book_new()
@@ -225,7 +225,7 @@ export async function generateWithdrawalExcelWithFormulas(
 /**
  * Export withdrawal data as Excel file with formulas
  */
-export async function exportWithdrawalDataToExcel(withdrawalData: WithdrawalDataForExcel, context: SimulationContextState): Promise<void> {
+export async function exportWithdrawalDataToExcel(withdrawalData: WithdrawalDataForExcel, context: SimulationStoreState): Promise<void> {
   try {
     const wb = await generateWithdrawalExcelWithFormulas(withdrawalData, context)
     const [startYear, endYear] = getWithdrawalYearRange(withdrawalData, context)
@@ -243,7 +243,7 @@ export async function exportWithdrawalDataToExcel(withdrawalData: WithdrawalData
 export async function exportCompleteDataToExcel(
   savingsData: SavingsData,
   withdrawalData: WithdrawalDataForExcel,
-  context: SimulationContextState,
+  context: SimulationStoreState,
 ): Promise<void> {
   try {
     const XLSX = await loadXLSX()

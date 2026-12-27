@@ -1,4 +1,4 @@
-import type { SimulationContextState } from '~/contexts/SimulationContext'
+import type { SimulationStoreState } from '~/state'
 import type { WithdrawalResult, WithdrawalResultElement } from '@domain/withdrawal'
 import type { OtherIncomeSource } from '@domain/other-income'
 import type { WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
@@ -22,7 +22,7 @@ export interface SavingsData {
 export interface ExportData {
   savingsData?: SavingsData
   withdrawalData?: WithdrawalResult
-  context: SimulationContextState
+  context: SimulationStoreState
 }
 
 /**
@@ -189,7 +189,7 @@ function processSimulationElement(
  */
 function exportSimulationStructure(
   simulationElements: SparplanElement[],
-  context: SimulationContextState,
+  context: SimulationStoreState,
   lines: string[],
 ) {
   // Collect all years from all simulation elements
@@ -320,7 +320,7 @@ function extractMockFinancialData(element: SparplanElement): MockFinancialData {
  * @param context - Simulation context with configuration and settings
  * @param lines - Array of CSV lines to append export data to
  */
-function exportMockStructure(simulationElements: SparplanElement[], context: SimulationContextState, lines: string[]) {
+function exportMockStructure(simulationElements: SparplanElement[], context: SimulationStoreState, lines: string[]) {
   let cumulativeContributions = 0
 
   for (const element of simulationElements) {
@@ -906,7 +906,7 @@ function formatIncomeSourceDetails(source: OtherIncomeSource): string[] {
 /**
  * Add other income sources section to markdown lines
  */
-function addOtherIncomeSection(context: SimulationContextState, lines: string[]): void {
+function addOtherIncomeSection(context: SimulationStoreState, lines: string[]): void {
   const withdrawalConfig = context.withdrawalConfig
   if (!withdrawalConfig?.otherIncomeConfig?.enabled || withdrawalConfig.otherIncomeConfig.sources.length === 0) {
     return
@@ -1096,7 +1096,7 @@ function addSavingsPhaseMockData(sparplanElements: SparplanElement[], lines: str
  */
 function addWithdrawalPhaseSection(
   withdrawalData: WithdrawalResult | undefined,
-  context: SimulationContextState,
+  context: SimulationStoreState,
   lines: string[],
 ): void {
   if (!withdrawalData || isEmpty(withdrawalData)) {
@@ -1120,7 +1120,7 @@ function addWithdrawalPhaseSection(
 /**
  * Add withdrawal parameters section
  */
-function addWithdrawalParametersSection(context: SimulationContextState, lines: string[]): void {
+function addWithdrawalParametersSection(context: SimulationStoreState, lines: string[]): void {
   const withdrawalConfig = context.withdrawalConfig
   if (!withdrawalConfig?.formValue) {
     return
@@ -1312,7 +1312,7 @@ function addWithdrawalStrategySection(params: AddWithdrawalStrategyParams, lines
 /**
  * Generate calculation explanations text
  */
-export function generateCalculationExplanations(context: SimulationContextState): string {
+export function generateCalculationExplanations(context: SimulationStoreState): string {
   const lines: string[] = []
 
   lines.push('Berechnungsdetails und Formeln')

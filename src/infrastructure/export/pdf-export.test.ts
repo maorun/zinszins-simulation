@@ -6,7 +6,7 @@ import {
   downloadPDFBlob,
 } from './pdf-export'
 import type { ExportData } from './data-export'
-import type { SimulationContextState } from '~/contexts/SimulationContext'
+import type { SimulationStoreState } from '~/state'
 
 // Mock jsPDF
 vi.mock('jspdf', () => ({
@@ -30,7 +30,7 @@ vi.mock('jspdf', () => ({
 }))
 
 describe('PDF Export', () => {
-  const mockContext: Partial<SimulationContextState> = {
+  const mockContext: Partial<SimulationStoreState> = {
     startEnd: [2023, 2040],
     rendite: 5,
     steuerlast: 26.375,
@@ -82,7 +82,7 @@ describe('PDF Export', () => {
     it('should generate a PDF blob for savings data', async () => {
       const exportData: ExportData = {
         savingsData: mockSavingsData,
-        context: mockContext as SimulationContextState,
+        context: mockContext as SimulationStoreState,
       }
 
       const result = await exportSavingsDataToPDF(exportData)
@@ -122,7 +122,7 @@ describe('PDF Export', () => {
             },
           ],
         },
-        context: mockContext as SimulationContextState,
+        context: mockContext as SimulationStoreState,
       }
 
       const result = await exportSavingsDataToPDF(exportData)
@@ -135,7 +135,7 @@ describe('PDF Export', () => {
     it('should generate a PDF blob for withdrawal data', async () => {
       const exportData: ExportData = {
         withdrawalData: mockWithdrawalData,
-        context: mockContext as SimulationContextState,
+        context: mockContext as SimulationStoreState,
       }
 
       const result = await exportWithdrawalDataToPDF(exportData)
@@ -164,7 +164,7 @@ describe('PDF Export', () => {
             zinsen: 5040,
           },
         },
-        context: mockContext as SimulationContextState,
+        context: mockContext as SimulationStoreState,
       }
 
       const result = await exportWithdrawalDataToPDF(exportData)
@@ -178,7 +178,7 @@ describe('PDF Export', () => {
       const exportData: ExportData = {
         savingsData: mockSavingsData,
         withdrawalData: mockWithdrawalData,
-        context: mockContext as SimulationContextState,
+        context: mockContext as SimulationStoreState,
       }
 
       const result = await exportAllDataToPDF(exportData)

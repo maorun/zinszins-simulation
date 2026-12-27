@@ -1,5 +1,5 @@
 import type { jsPDF } from 'jspdf'
-import type { SimulationContextState } from '~/contexts/SimulationContext'
+import type { SimulationStoreState } from '~/state'
 import type { WithdrawalResult } from '@domain/withdrawal'
 import type { ExportData } from './data-export'
 import { formatCurrency, formatPercentage } from '~/utils/currency'
@@ -66,7 +66,7 @@ function addSectionHeader(doc: jsPDF, text: string, yPos: number): number {
 /**
  * Add parameter section to PDF
  */
-function addParameterSection(doc: jsPDF, context: SimulationContextState, yPos: number): number {
+function addParameterSection(doc: jsPDF, context: SimulationStoreState, yPos: number): number {
   yPos = addSectionHeader(doc, 'Simulationsparameter', yPos)
 
   doc.setFontSize(10)
@@ -95,7 +95,7 @@ function addParameterSection(doc: jsPDF, context: SimulationContextState, yPos: 
 /**
  * Add savings plan summary to PDF
  */
-function addSavingsPlanSummary(doc: jsPDF, context: SimulationContextState, yPos: number): number {
+function addSavingsPlanSummary(doc: jsPDF, context: SimulationStoreState, yPos: number): number {
   if (!context.sparplan || context.sparplan.length === 0) {
     return yPos
   }

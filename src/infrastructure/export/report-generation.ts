@@ -2,7 +2,7 @@
  * Service for generating automated reports from simulation data
  */
 
-import type { SimulationContextState } from '~/contexts/SimulationContext'
+import type { SimulationStoreState } from '~/state'
 import type { ReportConfiguration, ReportContentSelection, ReportGenerationResult } from '~/types/automated-report'
 import type { WithdrawalResult } from '@domain/withdrawal'
 import { formatCurrency, formatPercentage, formatNumberGerman } from '~/utils/currency'
@@ -21,7 +21,7 @@ import type { SimulationResultElement } from '@domain/types/simulation'
  * Uses simulation result elements which have all calculated values
  */
 export interface ReportData {
-  context: SimulationContextState
+  context: SimulationStoreState
   simulationResults: SimulationResultElement[]
   withdrawalData?: WithdrawalResult
 }
@@ -149,7 +149,7 @@ export function calculatePerformanceMetrics(
  */
 export function calculateTaxOverview(
   simulationResults: SimulationResultElement[],
-  context: SimulationContextState,
+  context: SimulationStoreState,
 ): TaxOverview {
   if (!simulationResults || simulationResults.length === 0) {
     return {

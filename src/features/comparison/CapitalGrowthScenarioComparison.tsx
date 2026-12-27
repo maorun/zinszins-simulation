@@ -30,8 +30,8 @@ import {
   useSavingsPlan,
   useTaxConfig,
   useWithdrawalConfig,
+  type SimulationStoreState,
 } from '~/state'
-import type { SimulationContextState } from '../../contexts/SimulationContext'
 import { ScenarioComparisonChart } from './ScenarioComparisonChart'
 import { mapSimulationContextToConfig } from '../../utils/config-mappers'
 import { ComparisonScenarioCard } from './ComparisonScenarioCard'
@@ -392,7 +392,7 @@ function useComparisonBaseConfig() {
         ...lifePlanning,
         ...withdrawalConfig,
         ...goalsAndInsurance,
-      } as unknown as SimulationContextState),
+      } as unknown as SimulationStoreState),
     [taxConfig, returnConfig, inflationConfig, savingsPlan, lifePlanning, withdrawalConfig, goalsAndInsurance],
   )
 }

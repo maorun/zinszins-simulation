@@ -5,7 +5,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, act, waitFor } from '@testing-library/react'
 import { useReportGeneration } from './useReportGeneration'
-import type { SimulationContextState } from '~/contexts/SimulationContext'
+import type { SimulationStoreState } from '~/state'
 
 const mockGetState = vi.hoisted(() =>
   vi.fn(() => ({
@@ -30,7 +30,7 @@ const mockGetState = vi.hoisted(() =>
     startEnd: [2024, 2040],
     simulationAnnual: 'yearly',
     sparplan: [],
-  } as unknown as SimulationContextState)),
+  } as unknown as SimulationStoreState)),
 )
 
 vi.mock('~/state', () => ({
@@ -190,7 +190,7 @@ describe('useReportGeneration', () => {
           zinsen: 5000,
         },
       },
-    } as unknown as SimulationContextState)
+    } as unknown as SimulationStoreState)
 
     const { result } = renderHook(() => useReportGeneration())
 

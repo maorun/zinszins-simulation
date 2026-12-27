@@ -12,7 +12,7 @@ import {
   exportCompleteDataToExcel,
   downloadExcelFile,
 } from './excel-export'
-import type { SimulationContextState } from '~/contexts/SimulationContext'
+import type { SimulationStoreState } from '~/state'
 import type { SavingsData } from './data-export'
 import type { SparplanElement } from '@domain/types/sparplan'
 import type { SimulationResult } from '@domain/types/simulation'
@@ -47,7 +47,7 @@ function createMockSimulationResult(): SimulationResult {
 }
 
 describe('excel-export', () => {
-  let mockContext: SimulationContextState
+  let mockContext: SimulationStoreState
   let mockSavingsData: SavingsData
 
   beforeEach(() => {
@@ -60,7 +60,7 @@ describe('excel-export', () => {
       startEnd: [2023, 2040] as [number, number],
       simulationAnnual: 'yearly',
       endOfLife: 2050,
-    } as unknown as SimulationContextState
+    } as unknown as SimulationStoreState
 
     // Create mock savings data with proper SparplanElement structure
     const sparplanElement1: SparplanElement = {

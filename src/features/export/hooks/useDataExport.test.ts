@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
 import { useDataExport } from './useDataExport'
-import type { SimulationContextState } from '~/contexts/SimulationContext'
+import type { SimulationStoreState } from '~/state'
 
 // Mock the useSimulation hook
 const mockContext = {
@@ -61,7 +61,7 @@ const mockContext = {
       withdrawalFrequency: 'yearly' as const,
     },
   },
-} as unknown as SimulationContextState
+} as unknown as SimulationStoreState
 
 vi.mock('~/state', () => ({
   useSimulationStore: () => ({

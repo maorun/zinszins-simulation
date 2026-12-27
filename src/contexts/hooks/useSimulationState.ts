@@ -4,7 +4,7 @@ import { createSetters, type SimulationStore } from '~/state'
 /**
  * Read the whole store and add the setters.
  * The result has the shape of the former `useState` composition: the values and one setter for each value.
- * Only `SimulationProvider` uses it. The consumers use `useSimulation()` or a selector hook.
+ * Only `SimulationProvider` uses it. The consumers use the selector hooks in `~/state`.
  */
 export function useSimulationState(store: SimulationStore) {
   const values = useSyncExternalStore(store.subscribe, store.getState, store.getState)

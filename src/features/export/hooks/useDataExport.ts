@@ -1,6 +1,5 @@
 import { useCallback, useState } from 'react'
-import { useSimulationStore } from '~/state'
-import type { SimulationContextState } from '~/contexts/SimulationContext'
+import { useSimulationStore, type SimulationStoreState } from '~/state'
 import { runPlan } from '@domain/engine/run-plan'
 import { createFallbackWithdrawalConfiguration } from '@domain/engine/withdrawal-params'
 import { mapSimulationContextToConfig } from '~/utils/config-mappers'
@@ -38,7 +37,7 @@ export interface DataExportState {
  * Calculate the withdrawal with the engine, with the same configuration as the screen.
  * Without a withdrawal form value, the 4 % rule with 5 % return and the global end year applies.
  */
-function generateWithdrawalFromConfig(elements: SavingsData['sparplanElements'], context: SimulationContextState) {
+function generateWithdrawalFromConfig(elements: SavingsData['sparplanElements'], context: SimulationStoreState) {
   const config = mapSimulationContextToConfig(context)
   const hasFormValue = Boolean(context.withdrawalConfig?.formValue)
   const planConfig = hasFormValue
@@ -55,7 +54,7 @@ function generateWithdrawalFromConfig(elements: SavingsData['sparplanElements'],
 /**
  * Helper function to get or generate withdrawal data for export
  */
-function getWithdrawalDataForExport(savingsData: SavingsData | undefined, context: SimulationContextState) {
+function getWithdrawalDataForExport(savingsData: SavingsData | undefined, context: SimulationStoreState) {
   // Return existing results if available
   if (context.withdrawalResults) {
     return context.withdrawalResults
@@ -75,7 +74,7 @@ function getWithdrawalDataForExport(savingsData: SavingsData | undefined, contex
 function validateExportData(
   savingsData: SavingsData | undefined,
   withdrawalData: ExportData['withdrawalData'] | undefined,
-  context: SimulationContextState,
+  context: SimulationStoreState,
 ) {
   if (!savingsData?.sparplanElements && !withdrawalData && !context.withdrawalConfig?.formValue) {
     throw new Error(EXPORT_ERRORS.NO_SIMULATION_DATA)
@@ -95,7 +94,7 @@ function shouldAddPhaseSeparator(hasSavings: boolean, hasWithdrawal: boolean): b
 function buildCombinedCSVContent(
   savingsData: SavingsData | undefined,
   withdrawalData: ExportData['withdrawalData'] | undefined,
-  context: SimulationContextState,
+  context: SimulationStoreState,
 ): string {
   const parts: string[] = []
   const hasSavings = Boolean(savingsData?.sparplanElements)
@@ -124,7 +123,7 @@ function buildCombinedCSVContent(
 /**
  * Helper to check data availability
  */
-function checkDataAvailability(context: SimulationContextState) {
+function checkDataAvailability(context: SimulationStoreState) {
   return {
     hasSavingsData: (context.simulationData?.sparplanElements?.length ?? 0) > 0,
     hasWithdrawalData: context.withdrawalResults && Object.keys(context.withdrawalResults).length > 0,
@@ -135,7 +134,7 @@ function checkDataAvailability(context: SimulationContextState) {
 /**
  * Helper to calculate savings phase filename
  */
-function getSavingsPhaseFilename(context: SimulationContextState): string {
+function getSavingsPhaseFilename(context: SimulationStoreState): string {
   const currentYear = new Date().getFullYear()
   const savingsStartYear = Math.min(
     currentYear,
@@ -149,7 +148,7 @@ function getSavingsPhaseFilename(context: SimulationContextState): string {
 /**
  * Export savings data to CSV
  */
-async function performSavingsCSVExport(context: SimulationContextState, updateState: StateUpdater): Promise<boolean> {
+async function performSavingsCSVExport(context: SimulationStoreState, updateState: StateUpdater): Promise<boolean> {
   setExportingStateHelper(updateState, 'csv')
 
   try {
@@ -179,7 +178,7 @@ async function performSavingsCSVExport(context: SimulationContextState, updateSt
 /**
  * Helper to generate withdrawal data from the simulated savings elements
  */
-function generateWithdrawalDataFromConfig(context: SimulationContextState) {
+function generateWithdrawalDataFromConfig(context: SimulationStoreState) {
   if (!context.withdrawalConfig?.formValue || !context.simulationData?.sparplanElements) {
     return null
   }
@@ -190,7 +189,7 @@ function generateWithdrawalDataFromConfig(context: SimulationContextState) {
 /**
  * Helper to generate withdrawal data with default strategy
  */
-function generateWithdrawalDataWithDefault(context: SimulationContextState) {
+function generateWithdrawalDataWithDefault(context: SimulationStoreState) {
   if (!context.simulationData?.sparplanElements || !context.withdrawalConfig) {
     return null
   }
@@ -201,7 +200,7 @@ function generateWithdrawalDataWithDefault(context: SimulationContextState) {
 /**
  * Helper to get or generate withdrawal data for export
  */
-function getWithdrawalDataHelper(context: SimulationContextState) {
+function getWithdrawalDataHelper(context: SimulationStoreState) {
   // Return existing withdrawal results if available
   if (context.withdrawalResults) {
     return context.withdrawalResults
@@ -221,7 +220,7 @@ function getWithdrawalDataHelper(context: SimulationContextState) {
  * Export withdrawal data to CSV
  */
 async function performWithdrawalCSVExport(
-  context: SimulationContextState,
+  context: SimulationStoreState,
   updateState: StateUpdater,
 ): Promise<boolean> {
   setExportingStateHelper(updateState, 'csv')
@@ -257,7 +256,7 @@ async function performWithdrawalCSVExport(
 /**
  * Export all data (savings + withdrawal) to CSV
  */
-async function performAllDataCSVExport(context: SimulationContextState, updateState: StateUpdater): Promise<boolean> {
+async function performAllDataCSVExport(context: SimulationStoreState, updateState: StateUpdater): Promise<boolean> {
   setExportingStateHelper(updateState, 'csv')
 
   try {
@@ -283,7 +282,7 @@ async function performAllDataCSVExport(context: SimulationContextState, updateSt
 /**
  * Export data to Markdown format
  */
-async function performMarkdownExport(context: SimulationContextState, updateState: StateUpdater): Promise<boolean> {
+async function performMarkdownExport(context: SimulationStoreState, updateState: StateUpdater): Promise<boolean> {
   setExportingStateHelper(updateState, 'markdown')
 
   try {
@@ -312,7 +311,7 @@ async function performMarkdownExport(context: SimulationContextState, updateStat
 /**
  * Copy calculation explanations to clipboard
  */
-async function performClipboardCopy(context: SimulationContextState, updateState: StateUpdater): Promise<boolean> {
+async function performClipboardCopy(context: SimulationStoreState, updateState: StateUpdater): Promise<boolean> {
   setExportingStateHelper(updateState, 'clipboard')
 
   try {
@@ -330,7 +329,7 @@ async function performClipboardCopy(context: SimulationContextState, updateState
 /**
  * Export savings data as Excel
  */
-async function performSavingsExcelExport(context: SimulationContextState, updateState: StateUpdater): Promise<boolean> {
+async function performSavingsExcelExport(context: SimulationStoreState, updateState: StateUpdater): Promise<boolean> {
   setExportingStateHelper(updateState, 'excel')
 
   try {
@@ -351,7 +350,7 @@ async function performSavingsExcelExport(context: SimulationContextState, update
 /**
  * Export withdrawal data as Excel
  */
-async function performWithdrawalExcelExport(context: SimulationContextState, updateState: StateUpdater): Promise<boolean> {
+async function performWithdrawalExcelExport(context: SimulationStoreState, updateState: StateUpdater): Promise<boolean> {
   setExportingStateHelper(updateState, 'excel')
 
   try {
@@ -374,7 +373,7 @@ async function performWithdrawalExcelExport(context: SimulationContextState, upd
 /**
  * Export all data (savings + withdrawal) as Excel
  */
-async function performAllDataExcelExport(context: SimulationContextState, updateState: StateUpdater): Promise<boolean> {
+async function performAllDataExcelExport(context: SimulationStoreState, updateState: StateUpdater): Promise<boolean> {
   setExportingStateHelper(updateState, 'excel')
 
   try {
@@ -401,7 +400,7 @@ async function performAllDataExcelExport(context: SimulationContextState, update
 /**
  * Export savings data as PDF
  */
-async function performSavingsPDFExport(context: SimulationContextState, updateState: StateUpdater): Promise<boolean> {
+async function performSavingsPDFExport(context: SimulationStoreState, updateState: StateUpdater): Promise<boolean> {
   setExportingStateHelper(updateState, 'pdf')
 
   try {
@@ -431,7 +430,7 @@ async function performSavingsPDFExport(context: SimulationContextState, updateSt
 /**
  * Export withdrawal data as PDF
  */
-async function performWithdrawalPDFExport(context: SimulationContextState, updateState: StateUpdater): Promise<boolean> {
+async function performWithdrawalPDFExport(context: SimulationStoreState, updateState: StateUpdater): Promise<boolean> {
   setExportingStateHelper(updateState, 'pdf')
 
   try {
@@ -465,7 +464,7 @@ async function performWithdrawalPDFExport(context: SimulationContextState, updat
 /**
  * Export all data (savings + withdrawal) as PDF
  */
-async function performAllDataPDFExport(context: SimulationContextState, updateState: StateUpdater): Promise<boolean> {
+async function performAllDataPDFExport(context: SimulationStoreState, updateState: StateUpdater): Promise<boolean> {
   setExportingStateHelper(updateState, 'pdf')
 
   try {
@@ -502,7 +501,7 @@ async function performAllDataPDFExport(context: SimulationContextState, updateSt
 /**
  * Helper function to prepare data for markdown export
  */
-function prepareMarkdownExportData(context: SimulationContextState) {
+function prepareMarkdownExportData(context: SimulationStoreState) {
   const {
     hasSavingsData,
     hasWithdrawalData: initialWithdrawalData,
@@ -566,8 +565,8 @@ function setResultStateHelper(
  * Helper to create export callback with context and state
  */
 function createExportCallback(
-  exportFn: (context: SimulationContextState, updateState: StateUpdater) => Promise<boolean>,
-  getContext: () => SimulationContextState,
+  exportFn: (context: SimulationStoreState, updateState: StateUpdater) => Promise<boolean>,
+  getContext: () => SimulationStoreState,
   updateState: StateUpdater,
 ) {
   return async () => exportFn(getContext(), updateState)
@@ -578,7 +577,7 @@ function createExportCallback(
  * Performance optimization: useCallback prevents recreation of export functions on every render,
  * which is important as these are passed to UI components that would re-render unnecessarily.
  */
-function useCSVExports(getContext: () => SimulationContextState, updateState: StateUpdater) {
+function useCSVExports(getContext: () => SimulationStoreState, updateState: StateUpdater) {
   return {
     exportSavingsDataCSV: useCallback(
       () => createExportCallback(performSavingsCSVExport, getContext, updateState)(),
@@ -599,7 +598,7 @@ function useCSVExports(getContext: () => SimulationContextState, updateState: St
  * Create Excel export callbacks.
  * Performance optimization: useCallback prevents recreation of export functions on every render.
  */
-function useExcelExports(getContext: () => SimulationContextState, updateState: StateUpdater) {
+function useExcelExports(getContext: () => SimulationStoreState, updateState: StateUpdater) {
   return {
     exportSavingsDataExcel: useCallback(
       () => createExportCallback(performSavingsExcelExport, getContext, updateState)(),
@@ -620,7 +619,7 @@ function useExcelExports(getContext: () => SimulationContextState, updateState: 
  * Create PDF export callbacks.
  * Performance optimization: useCallback prevents recreation of export functions on every render.
  */
-function usePDFExports(getContext: () => SimulationContextState, updateState: StateUpdater) {
+function usePDFExports(getContext: () => SimulationStoreState, updateState: StateUpdater) {
   return {
     exportSavingsDataPDF: useCallback(
       () => createExportCallback(performSavingsPDFExport, getContext, updateState)(),
@@ -648,7 +647,7 @@ function usePDFExports(getContext: () => SimulationContextState, updateState: St
  */
 export function useDataExport() {
   const store = useSimulationStore()
-  const getContext = useCallback(() => store.getState() as unknown as SimulationContextState, [store])
+  const getContext = useCallback(() => store.getState(), [store])
   const [state, setState] = useState<DataExportState>({
     isExporting: false,
     lastExportResult: null,

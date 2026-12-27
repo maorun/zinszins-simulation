@@ -2,8 +2,15 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import { describe, it, expect, beforeEach } from 'vitest'
 import { SimulationProvider } from './SimulationContext'
-import { useSimulation } from './useSimulation'
-import { useEffect } from 'react'
+import {
+  usePerformSimulation,
+  useReturnConfig,
+  useSavingsPlan,
+  useSimulationResults,
+  useSimulationSetters,
+  useTaxConfig,
+} from '~/state'
+import { useEffect, useMemo } from 'react'
 import type { SimulationContextTestData } from '../test-utils/types'
 
 // Mock Vercel Analytics
@@ -13,7 +20,27 @@ vi.mock('@vercel/analytics/react', () => ({
 
 // Test component to access simulation context
 const TestContextComponent = ({ onContextData }: { onContextData: (data: unknown) => void }) => {
-  const simulationContext = useSimulation()
+  const { startEnd, simulationAnnual } = useSavingsPlan()
+  const { rendite } = useReturnConfig()
+  const { steuerlast, teilfreistellungsquote } = useTaxConfig()
+  const { simulationData, isLoading } = useSimulationResults()
+  const { setSparplanElemente } = useSimulationSetters()
+  const performSimulation = usePerformSimulation()
+
+  const simulationContext = useMemo(
+    () => ({
+      startEnd,
+      simulationAnnual,
+      rendite,
+      steuerlast,
+      teilfreistellungsquote,
+      simulationData,
+      isLoading,
+      setSparplanElemente,
+      performSimulation,
+    }),
+    [startEnd, simulationAnnual, rendite, steuerlast, teilfreistellungsquote, simulationData, isLoading, setSparplanElemente, performSimulation],
+  )
 
   useEffect(() => {
     onContextData(simulationContext)
@@ -171,7 +198,7 @@ describe('Cross-Component State Management Integration Tests', () => {
   it('handles context state changes without memory leaks', async () => {
     let renderCount = 0
     const TestComponent = () => {
-      useSimulation()
+      useTaxConfig()
       renderCount++
 
       return <div data-testid="render-count">{renderCount}</div>
