@@ -25,6 +25,7 @@ interface HealthCareInsuranceFormValues {
   retirementStartYear: number
   additionalCareInsuranceForChildless: boolean
   additionalCareInsuranceAge: number
+  numberOfChildrenUnder25?: number
   // Couple-specific fields
   coupleStrategy?: 'individual' | 'family' | 'optimize'
   familyInsuranceThresholdRegular?: number
@@ -33,10 +34,12 @@ interface HealthCareInsuranceFormValues {
   person1WithdrawalShare?: number
   person1OtherIncomeAnnual?: number
   person1AdditionalCareInsuranceForChildless?: boolean
+  person1NumberOfChildrenUnder25?: number
   person2Name?: string
   person2WithdrawalShare?: number
   person2OtherIncomeAnnual?: number
   person2AdditionalCareInsuranceForChildless?: boolean
+  person2NumberOfChildrenUnder25?: number
 }
 
 export interface HealthCareInsuranceChangeHandlers {
@@ -54,6 +57,7 @@ export interface HealthCareInsuranceChangeHandlers {
   onRetirementStartYearChange: (year: number) => void
   onAdditionalCareInsuranceForChildlessChange: (enabled: boolean) => void
   onAdditionalCareInsuranceAgeChange: (age: number) => void
+  onNumberOfChildrenUnder25Change?: (count: number) => void
   // Couple-specific handlers
   onCoupleStrategyChange?: (strategy: 'individual' | 'family' | 'optimize') => void
   onFamilyInsuranceThresholdRegularChange?: (amount: number) => void
@@ -62,10 +66,12 @@ export interface HealthCareInsuranceChangeHandlers {
   onPerson1WithdrawalShareChange?: (share: number) => void
   onPerson1OtherIncomeAnnualChange?: (amount: number) => void
   onPerson1AdditionalCareInsuranceForChildlessChange?: (enabled: boolean) => void
+  onPerson1NumberOfChildrenUnder25Change?: (count: number) => void
   onPerson2NameChange?: (name: string) => void
   onPerson2WithdrawalShareChange?: (share: number) => void
   onPerson2OtherIncomeAnnualChange?: (amount: number) => void
   onPerson2AdditionalCareInsuranceForChildlessChange?: (enabled: boolean) => void
+  onPerson2NumberOfChildrenUnder25Change?: (count: number) => void
 }
 
 interface HealthCareInsuranceConfigurationProps {

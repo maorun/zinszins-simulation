@@ -52,6 +52,10 @@ export interface CoupleHealthInsuranceConfig {
     otherIncomeAnnual: number
     /** Additional care insurance for childless */
     additionalCareInsuranceForChildless: boolean
+    /** Number of children under 25 years old (for Kinderabschlag in care insurance) */
+    numberOfChildrenUnder25?: number
+    /** Optional birth years of children (used to determine children under 25 per simulation year) */
+    childrenBirthYears?: number[]
   }
 
   /** Person 2 configuration */
@@ -66,6 +70,10 @@ export interface CoupleHealthInsuranceConfig {
     otherIncomeAnnual: number
     /** Additional care insurance for childless */
     additionalCareInsuranceForChildless: boolean
+    /** Number of children under 25 years old (for Kinderabschlag in care insurance) */
+    numberOfChildrenUnder25?: number
+    /** Optional birth years of children (used to determine children under 25 per simulation year) */
+    childrenBirthYears?: number[]
   }
 }
 
@@ -124,6 +132,12 @@ export interface HealthCareInsuranceConfig {
 
   /** Age at which additional care insurance applies */
   additionalCareInsuranceAge: number
+
+  /** Number of children under 25 years old (for Kinderabschlag in care insurance, § 55 Abs. 3 SGB XI) */
+  numberOfChildrenUnder25?: number
+
+  /** Optional birth years of children (used to determine children under 25 per simulation year) */
+  childrenBirthYears?: number[]
 
   /** Couple configuration (only used when planningMode is 'couple') */
   coupleConfig?: CoupleHealthInsuranceConfig
@@ -192,6 +206,9 @@ export interface HealthCareInsuranceYearResult {
 
   /** Whether additional care insurance for childless was applied */
   appliedAdditionalCareInsurance: boolean
+
+  /** Applied care insurance reduction for children under 25 (Kinderabschlag, in percentage points) */
+  careInsuranceChildReduction?: number
 
   /** For private insurance: inflation adjustment factor applied */
   inflationAdjustmentFactor?: number
@@ -373,18 +390,73 @@ function calculateStatutoryRates(
   return { healthRate, careRate }
 }
 
+const CARE_INSURANCE_CHILD_DISCOUNT_PER_CHILD = 0.25
+const CARE_INSURANCE_MAX_DISCOUNT_CHILDREN = 4
+const CARE_INSURANCE_CHILD_AGE_LIMIT = 25
+
 /**
- * Apply additional care insurance for childless individuals
+ * Count children under 25 years old from an array of ages
+ */
+export function countChildrenUnder25(childrenAges: number[]): number {
+  return childrenAges.filter((age) => age >= 0 && age < CARE_INSURANCE_CHILD_AGE_LIMIT).length
+}
+
+/**
+ * Calculate care insurance contribution rate reduction (Kinderabschlag, § 55 Abs. 3 SGB XI)
+ * Since July 2023 (PUEG): -0.25 percentage points per child from the 2nd to the 5th child under 25 (max -1.00%).
+ */
+export function calculateCareInsuranceChildReduction(numberOfChildrenUnder25: number): number {
+  if (!Number.isFinite(numberOfChildrenUnder25) || numberOfChildrenUnder25 <= 1) {
+    return 0
+  }
+  const eligibleDiscountChildren = Math.min(
+    Math.floor(numberOfChildrenUnder25) - 1,
+    CARE_INSURANCE_MAX_DISCOUNT_CHILDREN,
+  )
+  return Math.round(eligibleDiscountChildren * CARE_INSURANCE_CHILD_DISCOUNT_PER_CHILD * 100) / 100
+}
+
+function getEffectiveChildrenUnder25(config: HealthCareInsuranceConfig, year?: number): number {
+  if (config.childrenBirthYears && config.childrenBirthYears.length > 0 && year !== undefined) {
+    const ages = config.childrenBirthYears.map((birthYear) => year - birthYear)
+    return countChildrenUnder25(ages)
+  }
+  return Math.max(0, Math.floor(config.numberOfChildrenUnder25 ?? 0))
+}
+
+function hasAnyChildren(config: HealthCareInsuranceConfig): boolean {
+  return (
+    (config.numberOfChildrenUnder25 ?? 0) > 0 ||
+    Boolean(config.childrenBirthYears && config.childrenBirthYears.length > 0)
+  )
+}
+
+/**
+ * Apply additional care insurance for childless individuals or Kinderabschlag for parents
  */
 function applyAdditionalCareInsurance(
   config: HealthCareInsuranceConfig,
   currentAge: number,
   careRate: number,
-): { careRate: number; applied: boolean } {
-  if (config.additionalCareInsuranceForChildless && currentAge >= config.additionalCareInsuranceAge) {
-    return { careRate: careRate + 0.6, applied: true }
+  year?: number,
+): { careRate: number; applied: boolean; childReduction: number } {
+  const childrenUnder25 = getEffectiveChildrenUnder25(config, year)
+  const childReduction = calculateCareInsuranceChildReduction(childrenUnder25)
+
+  if (childReduction > 0) {
+    const reducedRate = Math.max(0, Math.round((careRate - childReduction) * 10000) / 10000)
+    return { careRate: reducedRate, applied: false, childReduction }
   }
-  return { careRate, applied: false }
+
+  if (
+    !hasAnyChildren(config) &&
+    config.additionalCareInsuranceForChildless &&
+    currentAge >= config.additionalCareInsuranceAge
+  ) {
+    return { careRate: Math.round((careRate + 0.6) * 10000) / 10000, applied: true, childReduction: 0 }
+  }
+
+  return { careRate, applied: false, childReduction: 0 }
 }
 
 /**
@@ -397,6 +469,7 @@ function calculateStatutoryInsuranceResult(
   currentAge: number,
   isRetirementPhase: boolean,
   capitalIncome = 0,
+  year?: number,
 ): HealthCareInsuranceYearResult {
   const { baseIncome, capitalIncomeIncluded } = calculateStatutoryBaseIncome(
     config,
@@ -405,7 +478,7 @@ function calculateStatutoryInsuranceResult(
     capitalIncome,
   )
   const { healthRate, careRate: initialCareRate } = calculateStatutoryRates(config, isRetirementPhase)
-  const { careRate, applied } = applyAdditionalCareInsurance(config, currentAge, initialCareRate)
+  const { careRate, applied, childReduction } = applyAdditionalCareInsurance(config, currentAge, initialCareRate, year)
 
   const healthInsuranceAnnual = baseIncome * (healthRate / 100)
   const careInsuranceAnnual = baseIncome * (careRate / 100)
@@ -424,6 +497,7 @@ function calculateStatutoryInsuranceResult(
     baseIncomeForCalculation: baseIncome,
     includesEmployerContribution: !isRetirementPhase || config.includeEmployerContribution,
     appliedAdditionalCareInsurance: applied,
+    careInsuranceChildReduction: childReduction,
     usedFixedAmounts: false,
     statutoryStatus: config.statutoryStatus || 'kvdr',
     capitalIncomeIncluded,
@@ -535,6 +609,7 @@ export function calculateHealthCareInsuranceForYear(
       currentAge,
       isRetirementPhase,
       capitalIncome,
+      year,
     )
   }
 
@@ -585,11 +660,15 @@ function calculatePersonHealthInsurance(
   currentAge: number,
   additionalCareInsuranceForChildless: boolean,
   capitalIncome = 0,
+  numberOfChildrenUnder25 = 0,
+  childrenBirthYears?: number[],
 ): HealthCareInsuranceYearResult {
   // Create individual config for this person
   const personConfig: HealthCareInsuranceConfig = {
     ...config,
     additionalCareInsuranceForChildless,
+    numberOfChildrenUnder25,
+    childrenBirthYears,
   }
 
   const totalIncome = allocatedIncome + otherIncome
@@ -873,6 +952,8 @@ function calculateIndividualResults(
     person1Age,
     coupleConfig.person1.additionalCareInsuranceForChildless,
     capitalIncome * coupleConfig.person1.withdrawalShare,
+    coupleConfig.person1.numberOfChildrenUnder25 ?? 0,
+    coupleConfig.person1.childrenBirthYears,
   )
 
   const person2IndividualResult = calculatePersonHealthInsurance(
@@ -883,6 +964,8 @@ function calculateIndividualResults(
     person2Age,
     coupleConfig.person2.additionalCareInsuranceForChildless,
     capitalIncome * coupleConfig.person2.withdrawalShare,
+    coupleConfig.person2.numberOfChildrenUnder25 ?? 0,
+    coupleConfig.person2.childrenBirthYears,
   )
 
   return { person1IndividualResult, person2IndividualResult }
@@ -1104,12 +1187,14 @@ export function createDefaultCoupleHealthInsuranceConfig(): CoupleHealthInsuranc
       withdrawalShare: 0.5, // 50% of withdrawal
       otherIncomeAnnual: 0,
       additionalCareInsuranceForChildless: false,
+      numberOfChildrenUnder25: 0,
     },
     person2: {
       name: 'Person 2',
       withdrawalShare: 0.5, // 50% of withdrawal
       otherIncomeAnnual: 0,
       additionalCareInsuranceForChildless: false,
+      numberOfChildrenUnder25: 0,
     },
   }
 }
@@ -1134,6 +1219,7 @@ export function createDefaultHealthCareInsuranceConfig(): HealthCareInsuranceCon
     retirementStartYear: 2041,
     additionalCareInsuranceForChildless: false,
     additionalCareInsuranceAge: 23,
+    numberOfChildrenUnder25: 0,
     // Couple configuration
     coupleConfig: createDefaultCoupleHealthInsuranceConfig(),
     // Backward compatibility and additional properties

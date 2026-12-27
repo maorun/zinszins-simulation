@@ -18,6 +18,7 @@ interface HealthCareInsuranceFormValues {
   retirementStartYear: number
   additionalCareInsuranceForChildless: boolean
   additionalCareInsuranceAge: number
+  numberOfChildrenUnder25?: number
   coupleStrategy?: 'individual' | 'family' | 'optimize'
   familyInsuranceThresholdRegular?: number
   familyInsuranceThresholdMiniJob?: number
@@ -25,10 +26,12 @@ interface HealthCareInsuranceFormValues {
   person1WithdrawalShare?: number
   person1OtherIncomeAnnual?: number
   person1AdditionalCareInsuranceForChildless?: boolean
+  person1NumberOfChildrenUnder25?: number
   person2Name?: string
   person2WithdrawalShare?: number
   person2OtherIncomeAnnual?: number
   person2AdditionalCareInsuranceForChildless?: boolean
+  person2NumberOfChildrenUnder25?: number
 }
 
 interface ConfigurationSectionsWrapperProps {
@@ -72,10 +75,12 @@ function extractCoupleProps(values: HealthCareInsuranceFormValues, onChange: Hea
     person1WithdrawalShare: values.person1WithdrawalShare,
     person1OtherIncomeAnnual: values.person1OtherIncomeAnnual,
     person1AdditionalCareInsuranceForChildless: values.person1AdditionalCareInsuranceForChildless,
+    person1NumberOfChildrenUnder25: values.person1NumberOfChildrenUnder25,
     person2Name: values.person2Name,
     person2WithdrawalShare: values.person2WithdrawalShare,
     person2OtherIncomeAnnual: values.person2OtherIncomeAnnual,
     person2AdditionalCareInsuranceForChildless: values.person2AdditionalCareInsuranceForChildless,
+    person2NumberOfChildrenUnder25: values.person2NumberOfChildrenUnder25,
     onCoupleStrategyChange: onChange.onCoupleStrategyChange,
     onFamilyInsuranceThresholdRegularChange: onChange.onFamilyInsuranceThresholdRegularChange,
     onFamilyInsuranceThresholdMiniJobChange: onChange.onFamilyInsuranceThresholdMiniJobChange,
@@ -83,10 +88,12 @@ function extractCoupleProps(values: HealthCareInsuranceFormValues, onChange: Hea
     onPerson1WithdrawalShareChange: onChange.onPerson1WithdrawalShareChange,
     onPerson1OtherIncomeAnnualChange: onChange.onPerson1OtherIncomeAnnualChange,
     onPerson1AdditionalCareInsuranceForChildlessChange: onChange.onPerson1AdditionalCareInsuranceForChildlessChange,
+    onPerson1NumberOfChildrenUnder25Change: onChange.onPerson1NumberOfChildrenUnder25Change,
     onPerson2NameChange: onChange.onPerson2NameChange,
     onPerson2WithdrawalShareChange: onChange.onPerson2WithdrawalShareChange,
     onPerson2OtherIncomeAnnualChange: onChange.onPerson2OtherIncomeAnnualChange,
     onPerson2AdditionalCareInsuranceForChildlessChange: onChange.onPerson2AdditionalCareInsuranceForChildlessChange,
+    onPerson2NumberOfChildrenUnder25Change: onChange.onPerson2NumberOfChildrenUnder25Change,
   }
 }
 
@@ -100,8 +107,10 @@ export function ConfigurationSectionsWrapper({ values, onChange, planningMode }:
     insuranceType: values.insuranceType,
     additionalCareInsuranceForChildless: values.additionalCareInsuranceForChildless,
     additionalCareInsuranceAge: values.additionalCareInsuranceAge,
+    numberOfChildrenUnder25: values.numberOfChildrenUnder25,
     onAdditionalCareInsuranceForChildlessChange: onChange.onAdditionalCareInsuranceForChildlessChange,
     onAdditionalCareInsuranceAgeChange: onChange.onAdditionalCareInsuranceAgeChange,
+    onNumberOfChildrenUnder25Change: onChange.onNumberOfChildrenUnder25Change,
   }
 
   return (

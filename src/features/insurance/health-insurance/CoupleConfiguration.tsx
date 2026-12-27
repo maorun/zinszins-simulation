@@ -1,3 +1,4 @@
+import { calculateCareInsuranceChildReduction } from '@domain/health-care-insurance'
 import { Input } from '../../../components/ui/input'
 import { Label } from '../../../components/ui/label'
 import { RadioTile, RadioTileGroup } from '../../../components/ui/radio-tile'
@@ -40,10 +41,12 @@ interface CoupleConfigurationProps {
   person1WithdrawalShare: number
   person1OtherIncomeAnnual: number
   person1AdditionalCareInsuranceForChildless: boolean
+  person1NumberOfChildrenUnder25?: number
   person2Name: string
   person2WithdrawalShare: number
   person2OtherIncomeAnnual: number
   person2AdditionalCareInsuranceForChildless: boolean
+  person2NumberOfChildrenUnder25?: number
   onCoupleStrategyChange: (strategy: 'individual' | 'family' | 'optimize') => void
   onFamilyInsuranceThresholdRegularChange: (amount: number) => void
   onFamilyInsuranceThresholdMiniJobChange: (amount: number) => void
@@ -51,10 +54,12 @@ interface CoupleConfigurationProps {
   onPerson1WithdrawalShareChange: (share: number) => void
   onPerson1OtherIncomeAnnualChange: (amount: number) => void
   onPerson1AdditionalCareInsuranceForChildlessChange: (enabled: boolean) => void
+  onPerson1NumberOfChildrenUnder25Change?: (count: number) => void
   onPerson2NameChange: (name: string) => void
   onPerson2WithdrawalShareChange: (share: number) => void
   onPerson2OtherIncomeAnnualChange: (amount: number) => void
   onPerson2AdditionalCareInsuranceForChildlessChange: (enabled: boolean) => void
+  onPerson2NumberOfChildrenUnder25Change?: (count: number) => void
 }
 
 interface PersonsSectionProps {
@@ -62,18 +67,22 @@ interface PersonsSectionProps {
   person1WithdrawalShare: number
   person1OtherIncomeAnnual: number
   person1AdditionalCareInsuranceForChildless: boolean
+  person1NumberOfChildrenUnder25?: number
   person2Name: string
   person2WithdrawalShare: number
   person2OtherIncomeAnnual: number
   person2AdditionalCareInsuranceForChildless: boolean
+  person2NumberOfChildrenUnder25?: number
   onPerson1NameChange: (name: string) => void
   onPerson1WithdrawalShareChange: (share: number) => void
   onPerson1OtherIncomeAnnualChange: (amount: number) => void
   onPerson1AdditionalCareInsuranceForChildlessChange: (enabled: boolean) => void
+  onPerson1NumberOfChildrenUnder25Change?: (count: number) => void
   onPerson2NameChange: (name: string) => void
   onPerson2WithdrawalShareChange: (share: number) => void
   onPerson2OtherIncomeAnnualChange: (amount: number) => void
   onPerson2AdditionalCareInsuranceForChildlessChange: (enabled: boolean) => void
+  onPerson2NumberOfChildrenUnder25Change?: (count: number) => void
 }
 
 function PersonsSection(props: PersonsSectionProps) {
@@ -88,10 +97,12 @@ function PersonsSection(props: PersonsSectionProps) {
           withdrawalShare={props.person1WithdrawalShare}
           otherIncomeAnnual={props.person1OtherIncomeAnnual}
           additionalCareInsuranceForChildless={props.person1AdditionalCareInsuranceForChildless}
+          numberOfChildrenUnder25={props.person1NumberOfChildrenUnder25 ?? 0}
           onNameChange={props.onPerson1NameChange}
           onWithdrawalShareChange={props.onPerson1WithdrawalShareChange}
           onOtherIncomeAnnualChange={props.onPerson1OtherIncomeAnnualChange}
           onAdditionalCareInsuranceForChildlessChange={props.onPerson1AdditionalCareInsuranceForChildlessChange}
+          onNumberOfChildrenUnder25Change={props.onPerson1NumberOfChildrenUnder25Change}
         />
 
         <PersonConfiguration
@@ -100,10 +111,12 @@ function PersonsSection(props: PersonsSectionProps) {
           withdrawalShare={props.person2WithdrawalShare}
           otherIncomeAnnual={props.person2OtherIncomeAnnual}
           additionalCareInsuranceForChildless={props.person2AdditionalCareInsuranceForChildless}
+          numberOfChildrenUnder25={props.person2NumberOfChildrenUnder25 ?? 0}
           onNameChange={props.onPerson2NameChange}
           onWithdrawalShareChange={props.onPerson2WithdrawalShareChange}
           onOtherIncomeAnnualChange={props.onPerson2OtherIncomeAnnualChange}
           onAdditionalCareInsuranceForChildlessChange={props.onPerson2AdditionalCareInsuranceForChildlessChange}
+          onNumberOfChildrenUnder25Change={props.onPerson2NumberOfChildrenUnder25Change}
         />
       </div>
     </div>
@@ -145,18 +158,22 @@ export function CoupleConfiguration(props: CoupleConfigurationProps) {
     person1WithdrawalShare: props.person1WithdrawalShare,
     person1OtherIncomeAnnual: props.person1OtherIncomeAnnual,
     person1AdditionalCareInsuranceForChildless: props.person1AdditionalCareInsuranceForChildless,
+    person1NumberOfChildrenUnder25: props.person1NumberOfChildrenUnder25,
     person2Name: props.person2Name,
     person2WithdrawalShare: props.person2WithdrawalShare,
     person2OtherIncomeAnnual: props.person2OtherIncomeAnnual,
     person2AdditionalCareInsuranceForChildless: props.person2AdditionalCareInsuranceForChildless,
+    person2NumberOfChildrenUnder25: props.person2NumberOfChildrenUnder25,
     onPerson1NameChange: props.onPerson1NameChange,
     onPerson1WithdrawalShareChange: props.onPerson1WithdrawalShareChange,
     onPerson1OtherIncomeAnnualChange: props.onPerson1OtherIncomeAnnualChange,
     onPerson1AdditionalCareInsuranceForChildlessChange: props.onPerson1AdditionalCareInsuranceForChildlessChange,
+    onPerson1NumberOfChildrenUnder25Change: props.onPerson1NumberOfChildrenUnder25Change,
     onPerson2NameChange: props.onPerson2NameChange,
     onPerson2WithdrawalShareChange: props.onPerson2WithdrawalShareChange,
     onPerson2OtherIncomeAnnualChange: props.onPerson2OtherIncomeAnnualChange,
     onPerson2AdditionalCareInsuranceForChildlessChange: props.onPerson2AdditionalCareInsuranceForChildlessChange,
+    onPerson2NumberOfChildrenUnder25Change: props.onPerson2NumberOfChildrenUnder25Change,
   }
 
   return (
@@ -230,10 +247,12 @@ interface PersonConfigurationProps {
   withdrawalShare: number
   otherIncomeAnnual: number
   additionalCareInsuranceForChildless: boolean
+  numberOfChildrenUnder25: number
   onNameChange: (name: string) => void
   onWithdrawalShareChange: (share: number) => void
   onOtherIncomeAnnualChange: (amount: number) => void
   onAdditionalCareInsuranceForChildlessChange: (enabled: boolean) => void
+  onNumberOfChildrenUnder25Change?: (count: number) => void
 }
 
 interface WithdrawalShareSliderProps {
@@ -289,21 +308,57 @@ function OtherIncomeInput({ personNumber, otherIncomeAnnual, onOtherIncomeAnnual
   )
 }
 
+interface ChildrenUnder25InputProps {
+  personNumber: 1 | 2
+  numberOfChildrenUnder25: number
+  onNumberOfChildrenUnder25Change?: (count: number) => void
+}
+
+function ChildrenUnder25Input({
+  personNumber,
+  numberOfChildrenUnder25,
+  onNumberOfChildrenUnder25Change,
+}: ChildrenUnder25InputProps) {
+  const reduction = calculateCareInsuranceChildReduction(numberOfChildrenUnder25)
+  return (
+    <div className="space-y-2">
+      <Label htmlFor={`person${personNumber}-children-under-25`}>Kinder unter 25 Jahren</Label>
+      <Input
+        id={`person${personNumber}-children-under-25`}
+        type="number"
+        min={0}
+        max={10}
+        value={numberOfChildrenUnder25}
+        onChange={e => onNumberOfChildrenUnder25Change?.(Math.max(0, Math.floor(Number(e.target.value) || 0)))}
+        className="w-24"
+      />
+      {reduction > 0 && (
+        <div className="text-xs text-muted-foreground">
+          Kinderabschlag: −{reduction.toFixed(2).replace('.', ',')} Prozentpunkte
+        </div>
+      )}
+    </div>
+  )
+}
+
 interface AdditionalCareSwitchProps {
   personNumber: 1 | 2
   additionalCareInsuranceForChildless: boolean
+  disabled?: boolean
   onAdditionalCareInsuranceForChildlessChange: (enabled: boolean) => void
 }
 
 function AdditionalCareSwitch({
   personNumber,
   additionalCareInsuranceForChildless,
+  disabled = false,
   onAdditionalCareInsuranceForChildlessChange,
 }: AdditionalCareSwitchProps) {
   return (
     <div className="flex items-center space-x-2">
       <Switch
-        checked={additionalCareInsuranceForChildless}
+        checked={!disabled && additionalCareInsuranceForChildless}
+        disabled={disabled}
         onCheckedChange={onAdditionalCareInsuranceForChildlessChange}
         id={`person${personNumber}-additional-care`}
       />
@@ -314,50 +369,68 @@ function AdditionalCareSwitch({
   )
 }
 
+function PersonNameInput({
+  personNumber,
+  name,
+  onNameChange,
+}: {
+  personNumber: 1 | 2
+  name: string
+  onNameChange: (name: string) => void
+}) {
+  const defaultName = personNumber === 1 ? 'Anna' : 'Max'
+  return (
+    <div className="space-y-2">
+      <Label htmlFor={`person${personNumber}-name`}>Name (optional)</Label>
+      <Input
+        id={`person${personNumber}-name`}
+        type="text"
+        value={name}
+        onChange={e => onNameChange(e.target.value)}
+        placeholder={`z.B. ${defaultName}`}
+      />
+    </div>
+  )
+}
+
 function PersonConfiguration({
   personNumber,
   name,
   withdrawalShare,
   otherIncomeAnnual,
   additionalCareInsuranceForChildless,
+  numberOfChildrenUnder25,
   onNameChange,
   onWithdrawalShareChange,
   onOtherIncomeAnnualChange,
   onAdditionalCareInsuranceForChildlessChange,
+  onNumberOfChildrenUnder25Change,
 }: PersonConfigurationProps) {
   const colorClass = personNumber === 1 ? 'text-blue-700' : 'text-purple-700'
-  const defaultName = personNumber === 1 ? 'Anna' : 'Max'
 
   return (
     <div className="space-y-4 p-3 bg-white rounded border">
       <h6 className={`font-medium text-sm ${colorClass}`}>👤 Person {personNumber}</h6>
-
-      <div className="space-y-2">
-        <Label htmlFor={`person${personNumber}-name`}>Name (optional)</Label>
-        <Input
-          id={`person${personNumber}-name`}
-          type="text"
-          value={name}
-          onChange={e => onNameChange(e.target.value)}
-          placeholder={`z.B. ${defaultName}`}
-        />
-      </div>
-
+      <PersonNameInput personNumber={personNumber} name={name} onNameChange={onNameChange} />
       <WithdrawalShareSlider
         personNumber={personNumber}
         withdrawalShare={withdrawalShare}
         onWithdrawalShareChange={onWithdrawalShareChange}
       />
-
       <OtherIncomeInput
         personNumber={personNumber}
         otherIncomeAnnual={otherIncomeAnnual}
         onOtherIncomeAnnualChange={onOtherIncomeAnnualChange}
       />
-
+      <ChildrenUnder25Input
+        personNumber={personNumber}
+        numberOfChildrenUnder25={numberOfChildrenUnder25}
+        onNumberOfChildrenUnder25Change={onNumberOfChildrenUnder25Change}
+      />
       <AdditionalCareSwitch
         personNumber={personNumber}
         additionalCareInsuranceForChildless={additionalCareInsuranceForChildless}
+        disabled={numberOfChildrenUnder25 > 0}
         onAdditionalCareInsuranceForChildlessChange={onAdditionalCareInsuranceForChildlessChange}
       />
     </div>

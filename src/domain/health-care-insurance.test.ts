@@ -4,6 +4,8 @@ import {
   calculateHealthCareInsurance,
   calculateCoupleHealthInsuranceForYear,
   calculateCoupleHealthCareInsurance,
+  calculateCareInsuranceChildReduction,
+  countChildrenUnder25,
   createDefaultHealthCareInsuranceConfig,
   createDefaultCoupleHealthInsuranceConfig,
   createDefaultFamilyInsuranceThresholds,
@@ -780,6 +782,117 @@ describe('Health Care Insurance Calculations', () => {
 
         expect(result[2041].baseIncomeForCalculation).toBe(30000)
         expect(result[2042].baseIncomeForCalculation).toBe(25000)
+      })
+    })
+
+    describe('Kinderabschlag in care insurance (§ 55 Abs. 3 SGB XI)', () => {
+      it('should calculate reduction of 0.25 percentage points per child from 2nd to 5th child under 25', () => {
+        expect(calculateCareInsuranceChildReduction(0)).toBe(0)
+        expect(calculateCareInsuranceChildReduction(1)).toBe(0)
+        expect(calculateCareInsuranceChildReduction(2)).toBe(0.25)
+        expect(calculateCareInsuranceChildReduction(3)).toBe(0.5)
+        expect(calculateCareInsuranceChildReduction(4)).toBe(0.75)
+        expect(calculateCareInsuranceChildReduction(5)).toBe(1.0)
+        expect(calculateCareInsuranceChildReduction(6)).toBe(1.0)
+      })
+
+      it('should count only children under 25 years old', () => {
+        expect(countChildrenUnder25([25])).toBe(0)
+        expect(countChildrenUnder25([26, 30])).toBe(0)
+        expect(countChildrenUnder25([10, 20, 24, 25])).toBe(3)
+      })
+
+      it('should apply a reduction of 0.5 percentage points for three children under 25', () => {
+        const config: HealthCareInsuranceConfig = {
+          ...createDefaultHealthCareInsuranceConfig(),
+          enabled: true,
+          insuranceType: 'statutory',
+          statutoryCareInsuranceRate: 3.05,
+          retirementStartYear: 2041,
+          numberOfChildrenUnder25: 3,
+        }
+
+        const result = calculateHealthCareInsuranceForYear(config, 2041, 50000, 0, 45)
+
+        expect(result.careInsuranceChildReduction).toBe(0.5)
+        expect(result.effectiveCareInsuranceRate).toBe(2.55)
+        expect(result.appliedAdditionalCareInsurance).toBe(false)
+        expect(result.careInsuranceAnnual).toBeCloseTo(50000 * 0.0255, 2)
+      })
+
+      it('should cap the reduction at 1.0 percentage point for 5 or more children under 25', () => {
+        const config: HealthCareInsuranceConfig = {
+          ...createDefaultHealthCareInsuranceConfig(),
+          enabled: true,
+          insuranceType: 'statutory',
+          statutoryCareInsuranceRate: 3.05,
+          retirementStartYear: 2041,
+          numberOfChildrenUnder25: 6,
+        }
+
+        const result = calculateHealthCareInsuranceForYear(config, 2041, 50000, 0, 45)
+
+        expect(result.careInsuranceChildReduction).toBe(1.0)
+        expect(result.effectiveCareInsuranceRate).toBe(2.05)
+        expect(result.careInsuranceAnnual).toBeCloseTo(50000 * 0.0205, 2)
+      })
+
+      it('should apply no reduction for a child of 25 or older', () => {
+        const config: HealthCareInsuranceConfig = {
+          ...createDefaultHealthCareInsuranceConfig(),
+          enabled: true,
+          insuranceType: 'statutory',
+          statutoryCareInsuranceRate: 3.05,
+          additionalCareInsuranceForChildless: true,
+          retirementStartYear: 2041,
+          childrenBirthYears: [2015], // Age 25 in 2040, age 26 in 2041
+        }
+
+        const result = calculateHealthCareInsuranceForYear(config, 2040, 50000, 0, 50)
+
+        expect(result.careInsuranceChildReduction).toBe(0)
+        expect(result.effectiveCareInsuranceRate).toBe(3.05)
+        expect(result.appliedAdditionalCareInsurance).toBe(false)
+        expect(result.careInsuranceAnnual).toBeCloseTo(50000 * 0.0305, 2)
+      })
+
+      it('should apply Kinderabschlag per person in couple mode', () => {
+        const config: HealthCareInsuranceConfig = {
+          ...createDefaultHealthCareInsuranceConfig(),
+          enabled: true,
+          planningMode: 'couple',
+          insuranceType: 'statutory',
+          statutoryCareInsuranceRate: 3.05,
+          retirementStartYear: 2041,
+          coupleConfig: {
+            ...createDefaultCoupleHealthInsuranceConfig(),
+            strategy: 'individual',
+            person1: {
+              name: 'Person 1',
+              birthYear: 1980,
+              withdrawalShare: 0.5,
+              otherIncomeAnnual: 0,
+              additionalCareInsuranceForChildless: false,
+              numberOfChildrenUnder25: 3,
+            },
+            person2: {
+              name: 'Person 2',
+              birthYear: 1980,
+              withdrawalShare: 0.5,
+              otherIncomeAnnual: 0,
+              additionalCareInsuranceForChildless: true,
+              numberOfChildrenUnder25: 0,
+            },
+          },
+        }
+
+        const result = calculateCoupleHealthInsuranceForYear(config, 2041, 60000, 0)
+
+        expect(result.person1.healthInsuranceResult.careInsuranceChildReduction).toBe(0.5)
+        expect(result.person1.healthInsuranceResult.effectiveCareInsuranceRate).toBe(2.55)
+        expect(result.person2.healthInsuranceResult.careInsuranceChildReduction).toBe(0)
+        expect(result.person2.healthInsuranceResult.appliedAdditionalCareInsurance).toBe(true)
+        expect(result.person2.healthInsuranceResult.effectiveCareInsuranceRate).toBe(3.65)
       })
     })
   })

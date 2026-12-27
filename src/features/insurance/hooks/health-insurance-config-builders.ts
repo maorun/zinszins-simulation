@@ -14,6 +14,7 @@ interface HealthCareInsuranceFormValues {
   statutoryMaximumIncomeBase: number
   additionalCareInsuranceForChildless: boolean
   additionalCareInsuranceAge: number
+  numberOfChildrenUnder25?: number
   // Couple-specific fields
   coupleStrategy?: 'individual' | 'family' | 'optimize'
   familyInsuranceThresholdRegular?: number
@@ -22,10 +23,12 @@ interface HealthCareInsuranceFormValues {
   person1WithdrawalShare?: number
   person1OtherIncomeAnnual?: number
   person1AdditionalCareInsuranceForChildless?: boolean
+  person1NumberOfChildrenUnder25?: number
   person2Name?: string
   person2WithdrawalShare?: number
   person2OtherIncomeAnnual?: number
   person2AdditionalCareInsuranceForChildless?: boolean
+  person2NumberOfChildrenUnder25?: number
 }
 
 /**
@@ -38,6 +41,7 @@ function createPerson1Config(values: HealthCareInsuranceFormValues, birthYear?: 
     withdrawalShare: values.person1WithdrawalShare || 0.5,
     otherIncomeAnnual: values.person1OtherIncomeAnnual || 0,
     additionalCareInsuranceForChildless: values.person1AdditionalCareInsuranceForChildless || false,
+    numberOfChildrenUnder25: values.person1NumberOfChildrenUnder25 ?? 0,
   }
 }
 
@@ -51,6 +55,7 @@ function createPerson2Config(values: HealthCareInsuranceFormValues, spouseBirthY
     withdrawalShare: values.person2WithdrawalShare || 0.5,
     otherIncomeAnnual: values.person2OtherIncomeAnnual || 0,
     additionalCareInsuranceForChildless: values.person2AdditionalCareInsuranceForChildless || false,
+    numberOfChildrenUnder25: values.person2NumberOfChildrenUnder25 ?? 0,
   }
 }
 
@@ -108,5 +113,6 @@ export function createIndividualPreviewConfig(values: HealthCareInsuranceFormVal
     statutoryMaximumIncomeBase: values.statutoryMaximumIncomeBase,
     additionalCareInsuranceForChildless: values.additionalCareInsuranceForChildless,
     additionalCareInsuranceAge: values.additionalCareInsuranceAge,
+    numberOfChildrenUnder25: values.numberOfChildrenUnder25 ?? 0,
   }
 }
