@@ -2,7 +2,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/ca
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../../components/ui/collapsible'
 import { ChevronDown } from 'lucide-react'
 import { NestingProvider } from '../../lib/nesting-context'
-import { useSimulation } from '../../contexts/useSimulation'
+import { useLifePlanning, useGoalsAndInsurance, useSimulationUpdate } from '~/state'
 import { useNavigationItem } from '../../hooks/useNavigationItem'
 import TimeRangeConfiguration from './TimeRangeConfiguration'
 import { TaxConfiguration } from '~/features/tax'
@@ -10,7 +10,9 @@ import SimulationConfiguration from './SimulationConfiguration'
 import { BenchmarkConfiguration } from '~/features/return-config'
 
 const SimulationParameters = () => {
-  const { planningMode, benchmarkConfig, setBenchmarkConfig } = useSimulation()
+  const { planningMode } = useLifePlanning()
+  const { benchmarkConfig } = useGoalsAndInsurance()
+  const update = useSimulationUpdate()
   const navigationRef = useNavigationItem({
     id: 'configuration',
     title: 'Konfiguration',
@@ -40,7 +42,7 @@ const SimulationParameters = () => {
                 <TaxConfiguration planningMode={planningMode} />
                 <BenchmarkConfiguration
                   benchmarkConfig={benchmarkConfig}
-                  onBenchmarkConfigChange={setBenchmarkConfig}
+                  onBenchmarkConfigChange={config => update({ benchmarkConfig: config })}
                   nestingLevel={1}
                 />
               </div>

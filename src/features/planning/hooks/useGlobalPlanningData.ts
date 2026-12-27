@@ -1,52 +1,66 @@
-import { useSimulation } from '../../../contexts/useSimulation'
+import { useMemo } from 'react'
+import {
+  useLifePlanning,
+  useWithdrawalConfig,
+  useGoalsAndInsurance,
+  useSimulationUpdate,
+  type SimulationStoreState,
+} from '~/state'
+
+function useGlobalPlanningSetters() {
+  const update = useSimulationUpdate()
+
+  return useMemo(
+    () => ({
+      setEndOfLife: (value: number) => update({ endOfLife: Math.round(value) }),
+      setLifeExpectancyTable: (value: SimulationStoreState['lifeExpectancyTable']) =>
+        update({ lifeExpectancyTable: value }),
+      setCustomLifeExpectancy: (value?: number) => update({ customLifeExpectancy: value }),
+      setExpectedLifespan: (value?: number) => update({ expectedLifespan: value }),
+      setUseAutomaticCalculation: (value: boolean) => update({ useAutomaticCalculation: value }),
+      setBirthYear: (value?: number) => update({ birthYear: value }),
+      setPlanningMode: (value: SimulationStoreState['planningMode']) => update({ planningMode: value }),
+      setGender: (value?: SimulationStoreState['gender']) => update({ gender: value }),
+      setSpouse: (value?: SimulationStoreState['spouse']) => update({ spouse: value }),
+      setCoupleStatutoryPensionConfig: (value: SimulationStoreState['coupleStatutoryPensionConfig']) =>
+        update({ coupleStatutoryPensionConfig: value }),
+      setCareCostConfiguration: (value: SimulationStoreState['careCostConfiguration']) =>
+        update({ careCostConfiguration: value }),
+      setTermLifeInsuranceConfig: (value: SimulationStoreState['termLifeInsuranceConfig']) =>
+        update({ termLifeInsuranceConfig: value }),
+      setCareInsuranceConfig: (value: SimulationStoreState['careInsuranceConfig']) =>
+        update({ careInsuranceConfig: value }),
+      setEMRenteConfig: (value: SimulationStoreState['emRenteConfig']) => update({ emRenteConfig: value }),
+    }),
+    [update],
+  )
+}
 
 /**
  * Custom hook that extracts and organizes all the simulation context data
  * needed by the GlobalPlanningConfiguration component.
  */
 export function useGlobalPlanningData() {
-  const simulation = useSimulation()
+  const life = useLifePlanning()
+  const { coupleStatutoryPensionConfig, careCostConfiguration, emRenteConfig } = useWithdrawalConfig()
+  const { termLifeInsuranceConfig, careInsuranceConfig } = useGoalsAndInsurance()
+  const setters = useGlobalPlanningSetters()
 
-  // Life expectancy related state
-  const lifeExpectancy = {
-    globalEndOfLife: simulation.endOfLife,
-    lifeExpectancyTable: simulation.lifeExpectancyTable,
-    customLifeExpectancy: simulation.customLifeExpectancy,
-    setEndOfLife: simulation.setEndOfLife,
-    setLifeExpectancyTable: simulation.setLifeExpectancyTable,
-    setCustomLifeExpectancy: simulation.setCustomLifeExpectancy,
-    expectedLifespan: simulation.expectedLifespan,
-    setExpectedLifespan: simulation.setExpectedLifespan,
-    useAutomaticCalculation: simulation.useAutomaticCalculation,
-    setUseAutomaticCalculation: simulation.setUseAutomaticCalculation,
+  return {
+    globalEndOfLife: life.endOfLife,
+    lifeExpectancyTable: life.lifeExpectancyTable,
+    customLifeExpectancy: life.customLifeExpectancy,
+    expectedLifespan: life.expectedLifespan,
+    useAutomaticCalculation: life.useAutomaticCalculation,
+    birthYear: life.birthYear,
+    planningMode: life.planningMode,
+    gender: life.gender,
+    spouse: life.spouse,
+    coupleStatutoryPensionConfig,
+    careCostConfiguration,
+    termLifeInsuranceConfig,
+    careInsuranceConfig,
+    emRenteConfig,
+    ...setters,
   }
-
-  // Personal and planning mode state
-  const planning = {
-    birthYear: simulation.birthYear,
-    setBirthYear: simulation.setBirthYear,
-    planningMode: simulation.planningMode,
-    setPlanningMode: simulation.setPlanningMode,
-    gender: simulation.gender,
-    setGender: simulation.setGender,
-    spouse: simulation.spouse,
-    setSpouse: simulation.setSpouse,
-  }
-
-  // Configuration state
-  const configs = {
-    coupleStatutoryPensionConfig: simulation.coupleStatutoryPensionConfig,
-    setCoupleStatutoryPensionConfig: simulation.setCoupleStatutoryPensionConfig,
-    careCostConfiguration: simulation.careCostConfiguration,
-    setCareCostConfiguration: simulation.setCareCostConfiguration,
-    termLifeInsuranceConfig: simulation.termLifeInsuranceConfig,
-    setTermLifeInsuranceConfig: simulation.setTermLifeInsuranceConfig,
-    careInsuranceConfig: simulation.careInsuranceConfig,
-    setCareInsuranceConfig: simulation.setCareInsuranceConfig,
-    emRenteConfig: simulation.emRenteConfig,
-    setEMRenteConfig: simulation.setEMRenteConfig,
-  }
-
-  return { ...lifeExpectancy, ...planning, ...configs }
 }
-

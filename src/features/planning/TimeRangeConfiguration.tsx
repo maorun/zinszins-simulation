@@ -3,7 +3,7 @@ import { Collapsible, CollapsibleContent } from '../../components/ui/collapsible
 import { CollapsibleCardHeader } from '../../components/ui/collapsible-card'
 import { Button } from '../../components/ui/button'
 import { Plus, Minus } from 'lucide-react'
-import { useSimulation } from '../../contexts/useSimulation'
+import { useSavingsPlan, useSimulationUpdate } from '~/state'
 import { useNestingLevel } from '../../lib/nesting-utils'
 import { Zeitspanne } from './Zeitspanne'
 import { convertSparplanToElements } from '@domain/sparplan-utils'
@@ -33,15 +33,18 @@ function YearAdjustmentControls({
 }
 
 const TimeRangeConfiguration = () => {
-  const { startEnd, setStartEnd, sparplan, simulationAnnual, setSparplanElemente } = useSimulation()
+  const { startEnd, sparplan, simulationAnnual } = useSavingsPlan()
+  const update = useSimulationUpdate()
   const nestingLevel = useNestingLevel()
 
   const handleStartEndChange = useCallback(
     (val: [number, number]) => {
-      setStartEnd(val)
-      setSparplanElemente(convertSparplanToElements(sparplan, val, simulationAnnual))
+      update({
+        startEnd: val,
+        sparplanElemente: convertSparplanToElements(sparplan, val, simulationAnnual),
+      })
     },
-    [setStartEnd, setSparplanElemente, sparplan, simulationAnnual],
+    [update, sparplan, simulationAnnual],
   )
 
   const handleYearAdjustment = useCallback(

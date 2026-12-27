@@ -1,16 +1,15 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
+import type { ReactElement } from 'react'
 import { EntnahmeSimulationsAusgabe } from './EntnahmeSimulationsAusgabe'
 import type { SparplanElement } from '@domain/types/sparplan'
-
-// Mock the simulation context
-vi.mock('../../contexts/useSimulation', () => ({
-  useSimulation: () => ({
-    simulationData: null,
-  }),
-}))
+import { SimulationProvider } from '~/contexts/SimulationContext'
 
 describe('EntnahmeSimulationsAusgabe - Vorabpauschale Display', () => {
+  const renderWithStore = (ui: ReactElement) => {
+    return render(<SimulationProvider>{ui}</SimulationProvider>)
+  }
+
   const mockElements: SparplanElement[] = [
     {
       type: 'sparplan',
@@ -39,7 +38,7 @@ describe('EntnahmeSimulationsAusgabe - Vorabpauschale Display', () => {
   }
 
   it('displays Vorabpauschale information in withdrawal results', () => {
-    render(<EntnahmeSimulationsAusgabe {...defaultProps} />)
+    renderWithStore(<EntnahmeSimulationsAusgabe {...defaultProps} />)
 
     // The component should render withdrawal simulation results
     // Since we're testing the Vorabpauschale display functionality,
@@ -53,7 +52,7 @@ describe('EntnahmeSimulationsAusgabe - Vorabpauschale Display', () => {
   })
 
   it('shows Vorabpauschale explanation modal when info icon is clicked', () => {
-    render(<EntnahmeSimulationsAusgabe {...defaultProps} />)
+    renderWithStore(<EntnahmeSimulationsAusgabe {...defaultProps} />)
 
     // This test verifies the modal functionality exists
     // The actual modal opening would require withdrawal data to be present
@@ -61,7 +60,7 @@ describe('EntnahmeSimulationsAusgabe - Vorabpauschale Display', () => {
   })
 
   it('includes Vorabpauschale in table columns when data is available', () => {
-    render(<EntnahmeSimulationsAusgabe {...defaultProps} />)
+    renderWithStore(<EntnahmeSimulationsAusgabe {...defaultProps} />)
 
     // The table structure should support Vorabpauschale columns
     // This is a structural test to ensure the component can handle the data

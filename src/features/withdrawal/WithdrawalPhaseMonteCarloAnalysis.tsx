@@ -1,9 +1,10 @@
-import { useSimulation } from '../../contexts/useSimulation'
+import { useSimulationResults, useReturnConfig } from '~/state'
 import { MonteCarloAnalysisDisplay } from '~/features/risk'
 import type { RandomReturnConfig } from '@domain/types/returns'
 
 const WithdrawalPhaseMonteCarloAnalysis = () => {
-  const { simulationData, randomSeed } = useSimulation()
+  const { simulationData } = useSimulationResults()
+  const { randomSeed } = useReturnConfig()
 
   if (!simulationData) return null
 

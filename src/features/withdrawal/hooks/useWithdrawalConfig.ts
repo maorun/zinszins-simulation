@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react'
-import { useSimulation } from '~/contexts/useSimulation'
+import { useWithdrawalConfig as useWithdrawalConfigSlice, useSimulationUpdate } from '~/state'
 import { createDefaultWithdrawalSegment } from '@domain/segmented-withdrawal'
 import type {
   WithdrawalReturnMode,
@@ -221,7 +221,12 @@ function createDefaultFormValue(): WithdrawalFormValue {
  * Not the same as `useWithdrawalConfig` in `~/state`, which returns the withdrawal slice of the store.
  */
 export function useWithdrawalConfig() {
-  const { withdrawalConfig, setWithdrawalConfig } = useSimulation()
+  const { withdrawalConfig } = useWithdrawalConfigSlice()
+  const update = useSimulationUpdate()
+  const setWithdrawalConfig = useCallback(
+    (config: WithdrawalConfiguration | null) => update({ withdrawalConfig: config }),
+    [update],
+  )
 
   // Initialize withdrawal config if not exists or update current form values
   const currentConfig = useMemo(() => {

@@ -1,10 +1,13 @@
-import { useSimulation } from '../../contexts/useSimulation'
+import { useSavingsPlan, useSimulationResults, useTaxConfig, useLifePlanning, useSimulationUpdate } from '~/state'
 import { EntnahmeSimulationsAusgabe } from './EntnahmeSimulationsAusgabe'
 import { RiskAssessment } from '~/features/risk'
 
 const WithdrawalPlan = () => {
-  const { startEnd, simulationData, setStartEnd, setWithdrawalResults, steuerlast, teilfreistellungsquote, endOfLife } =
-    useSimulation()
+  const { startEnd } = useSavingsPlan()
+  const { simulationData } = useSimulationResults()
+  const { steuerlast, teilfreistellungsquote } = useTaxConfig()
+  const { endOfLife } = useLifePlanning()
+  const update = useSimulationUpdate()
 
   if (!simulationData) return null
 
@@ -13,8 +16,8 @@ const WithdrawalPlan = () => {
       <EntnahmeSimulationsAusgabe
         startEnd={[startEnd[0], endOfLife]}
         elemente={simulationData.sparplanElements}
-        dispatchEnd={val => setStartEnd([val[0], endOfLife])}
-        onWithdrawalResultsChange={setWithdrawalResults}
+        dispatchEnd={val => update({ startEnd: [val[0], endOfLife] })}
+        onWithdrawalResultsChange={results => update({ withdrawalResults: results })}
         steuerlast={steuerlast / 100}
         teilfreistellungsquote={teilfreistellungsquote / 100}
       />

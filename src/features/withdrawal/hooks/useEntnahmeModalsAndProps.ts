@@ -11,7 +11,7 @@ import type {
   SegmentedComparisonStrategy,
   WithdrawalReturnMode,
 } from '~/infrastructure/storage/config-storage'
-import type { SimulationContextState } from '~/contexts/SimulationContext'
+import type { SimulationStoreState } from '~/state'
 import type { WithdrawalSegment } from '@domain/types/withdrawal'
 
 /**
@@ -32,9 +32,22 @@ interface ConfigValues {
   segmentedComparisonStrategies: SegmentedComparisonStrategy[]
 }
 
+interface EntnahmeSimulationSlice {
+  grundfreibetragAktiv: boolean
+  grundfreibetragBetrag: number
+  withdrawalMultiAssetConfig: SimulationStoreState['withdrawalMultiAssetConfig']
+  setWithdrawalMultiAssetConfig: (config: SimulationStoreState['withdrawalMultiAssetConfig']) => void
+  endOfLife: number
+  planningMode: SimulationStoreState['planningMode']
+  birthYear?: number
+  spouse?: SimulationStoreState['spouse']
+  coupleStatutoryPensionConfig: SimulationStoreState['coupleStatutoryPensionConfig']
+  setCoupleStatutoryPensionConfig: (config: SimulationStoreState['coupleStatutoryPensionConfig']) => void
+}
+
 interface UseEntnahmeModalsAndPropsParams {
   configValues: ConfigValues
-  simulationContext: SimulationContextState
+  simulationContext: EntnahmeSimulationSlice
   currentConfig: WithdrawalConfiguration
   updateConfig: (updates: Partial<WithdrawalConfiguration>) => void
   updateFormValue: (updates: Partial<WithdrawalFormValue>) => void

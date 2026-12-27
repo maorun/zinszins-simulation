@@ -7,12 +7,15 @@
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
+import { createElement, type ReactNode } from 'react'
 import { useWithdrawalData } from '../features/withdrawal/hooks/useWithdrawalData'
 import { useDataExport } from '~/features/export/hooks/useDataExport'
 import { exportWithdrawalDataToCSV } from '~/infrastructure/export/data-export'
 import type { SparplanElement } from '@domain/types/sparplan'
 import type { WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
 import type { WithdrawalResult } from '@domain/withdrawal'
+import { SimulationStoreContext, createInitialState, createSimulationStore, type SimulationStoreState } from '~/state'
+import { createDefaultConfiguration } from '~/contexts/helpers/default-config'
 
 const mocks = vi.hoisted(() => ({ context: {} as Record<string, unknown> }))
 
@@ -126,15 +129,25 @@ describe('plan consistency between screen and export', () => {
   })
 
   it('gives the same final capital on the screen and in the export', async () => {
-    const screen = renderHook(() =>
-      useWithdrawalData(
-        savingsElements,
-        START_OF_INDEPENDENCE,
-        withdrawalConfig,
-        STEUERLAST_PERCENT / 100,
-        TEILFREISTELLUNG_PERCENT / 100,
-        null,
-      ),
+    const defaultConfig = createDefaultConfiguration()
+    const store = createSimulationStore({
+      ...createInitialState({ initialConfig: defaultConfig, extendedInitialConfig: defaultConfig, defaultConfig }),
+      ...(mocks.context as Partial<SimulationStoreState>),
+    })
+    const wrapper = ({ children }: { children: ReactNode }) =>
+      createElement(SimulationStoreContext.Provider, { value: store }, children)
+
+    const screen = renderHook(
+      () =>
+        useWithdrawalData(
+          savingsElements,
+          START_OF_INDEPENDENCE,
+          withdrawalConfig,
+          STEUERLAST_PERCENT / 100,
+          TEILFREISTELLUNG_PERCENT / 100,
+          null,
+        ),
+      { wrapper },
     )
     const exported = renderHook(() => useDataExport())
 

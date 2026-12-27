@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { getTotalCapitalAtYear, calculateWithdrawalDuration, type WithdrawalResult } from '@domain/withdrawal'
 import type { WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
-import { useSimulation } from '~/contexts/useSimulation'
+import { useTaxConfig, useLifePlanning, useReturnConfig } from '~/state'
 import type { StatutoryPensionConfig } from '@domain/statutory-pension'
 import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 import { createPlanConfig, runPlan } from '@domain/engine/run-plan'
@@ -110,22 +110,22 @@ function buildWithdrawalResult(params: BuildWithdrawalResultParams): WithdrawalR
  * Extract and destructure simulation context values
  */
 function useSimulationValuesForWithdrawal() {
-  const simulationContext = useSimulation()
-  
   const {
     steuerReduzierenEndkapitalEntspharphase,
     grundfreibetragAktiv,
     grundfreibetragBetrag,
+    guenstigerPruefungAktiv,
+    personalTaxRate,
+  } = useTaxConfig()
+  const {
     endOfLife,
     lifeExpectancyTable,
     customLifeExpectancy,
     planningMode,
     gender,
     birthYear,
-    guenstigerPruefungAktiv,
-    personalTaxRate,
-    withdrawalMultiAssetConfig,
-  } = simulationContext
+  } = useLifePlanning()
+  const { withdrawalMultiAssetConfig } = useReturnConfig()
 
   return useMemo(() => ({
     steuerReduzierenEndkapitalEntspharphase,

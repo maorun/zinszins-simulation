@@ -1,5 +1,5 @@
 import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
-import { useSimulation } from '~/contexts/useSimulation'
+import { useLifePlanning } from '~/state'
 import { RMDStartAgeConfig } from './RMDStartAgeConfig'
 import { RMDLifeExpectancyTableConfig } from './RMDLifeExpectancyTableConfig'
 import { RMDCustomLifeExpectancyConfig } from './RMDCustomLifeExpectancyConfig'
@@ -31,7 +31,7 @@ export function RMDWithdrawalConfiguration({
   values,
   onChange,
 }: RMDWithdrawalConfigurationProps) {
-  const { lifeExpectancyTable, customLifeExpectancy } = useSimulation()
+  const { lifeExpectancyTable, customLifeExpectancy } = useLifePlanning()
 
   const isFormMode = formValue !== undefined && updateFormValue !== undefined
   const isDirectMode = values !== undefined && onChange !== undefined

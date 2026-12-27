@@ -1,48 +1,43 @@
 /// <reference types="@testing-library/jest-dom" />
 import { render, screen, fireEvent } from '@testing-library/react'
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
 import TimeRangeConfiguration from './TimeRangeConfiguration'
-import { SimulationProvider } from '../../contexts/SimulationContext'
-import { useSimulation } from '../../contexts/useSimulation'
-
-// Mock the useSimulation hook to track calls
-const mockPerformSimulation = vi.fn()
-const mockSetStartEnd = vi.fn()
-const mockSetSparplanElemente = vi.fn()
-
-vi.mock('../../contexts/useSimulation', () => ({
-  useSimulation: vi.fn(),
-}))
+import { SimulationStoreContext, createInitialState, createSimulationStore } from '~/state'
+import { createDefaultConfiguration } from '~/contexts/helpers/default-config'
 
 describe('TimeRangeConfiguration', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-
-    // Setup the mock implementation
-    vi.mocked(useSimulation).mockReturnValue({
-      startEnd: [2040, 2069] as [number, number],
-      setStartEnd: mockSetStartEnd,
-      sparplan: [],
-      simulationAnnual: 'yearly' as any,
-      setSparplanElemente: mockSetSparplanElemente,
-      performSimulation: mockPerformSimulation,
-    } as any)
   })
 
   it('renders the time range configuration section', () => {
+    const defaultConfig = createDefaultConfiguration()
+    const store = createSimulationStore({
+      ...createInitialState({ initialConfig: defaultConfig, extendedInitialConfig: defaultConfig, defaultConfig }),
+      startEnd: [2040, 2069],
+    })
     render(
-      <SimulationProvider>
+      <SimulationStoreContext.Provider value={store}>
         <TimeRangeConfiguration />
-      </SimulationProvider>,
+      </SimulationStoreContext.Provider>,
     )
     expect(screen.getAllByText(/Sparphase-Ende/)[0]).toBeInTheDocument()
   })
 
   it('should call performSimulation after changing start end year', async () => {
+    const defaultConfig = createDefaultConfiguration()
+    const store = createSimulationStore({
+      ...createInitialState({ initialConfig: defaultConfig, extendedInitialConfig: defaultConfig, defaultConfig }),
+      startEnd: [2040, 2069],
+      sparplan: [],
+      simulationAnnual: 'yearly',
+    })
+    const updateSpy = vi.spyOn(store, 'update')
+
     render(
-      <SimulationProvider>
+      <SimulationStoreContext.Provider value={store}>
         <TimeRangeConfiguration />
-      </SimulationProvider>,
+      </SimulationStoreContext.Provider>,
     )
 
     // Find and expand the configuration section
@@ -63,13 +58,11 @@ describe('TimeRangeConfiguration', () => {
     // Click the plus button to change the year
     fireEvent.click(plusButton!)
 
-    // Verify that setStartEnd was called with a changed value (could be +1 or -1)
-    expect(mockSetStartEnd).toHaveBeenCalled()
-    const [newStartEnd] = mockSetStartEnd.mock.calls[0]
+    // Verify that startEnd and sparplanElemente were updated in the store
+    expect(updateSpy).toHaveBeenCalled()
+    const newStartEnd = store.getState().startEnd
     expect(newStartEnd[0]).not.toBe(2040) // Should be different from the original 2040
     expect(newStartEnd[1]).toBe(2069) // End year should remain the same
-
-    // Verify that setSparplanElemente was also called
-    expect(mockSetSparplanElemente).toHaveBeenCalled()
+    expect(updateSpy.mock.calls.some(([patch]) => 'sparplanElemente' in patch)).toBe(true)
   })
 })
