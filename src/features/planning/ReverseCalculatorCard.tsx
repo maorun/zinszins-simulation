@@ -11,7 +11,7 @@ import {
   getDefaultReverseCalculatorConfig,
   type ReverseCalculatorConfig,
 } from '@domain/reverse-calculator'
-import { useSimulation } from '../../contexts/useSimulation'
+import { useTaxConfig } from '~/state'
 import { formatCurrency } from '../../utils/currency'
 import { logError } from '../../utils/logger'
 import { Info, Calculator } from 'lucide-react'
@@ -242,7 +242,7 @@ function SensitivityDisplay({ analysis, mode }: SensitivityDisplayProps) {
  * Reverse Calculator Card - Calculate required savings rate to reach a target capital
  */
 export function ReverseCalculatorCard() {
-  const { steuerlast, teilfreistellungsquote, basiszinsConfiguration } = useSimulation()
+  const { steuerlast, teilfreistellungsquote, basiszinsConfiguration } = useTaxConfig()
 
   const defaultConfig = useMemo(() => createDefaultConfig(steuerlast, teilfreistellungsquote, basiszinsConfiguration), [
     steuerlast,
@@ -296,7 +296,7 @@ export function ReverseCalculatorCard() {
 function createDefaultConfig(
   steuerlast: number,
   teilfreistellungsquote: number,
-  basiszinsConfiguration: ReturnType<typeof useSimulation>['basiszinsConfiguration'],
+  basiszinsConfiguration: ReturnType<typeof useTaxConfig>['basiszinsConfiguration'],
 ): ReverseCalculatorConfig {
   const config = getDefaultReverseCalculatorConfig()
   config.taxRate = steuerlast / 100

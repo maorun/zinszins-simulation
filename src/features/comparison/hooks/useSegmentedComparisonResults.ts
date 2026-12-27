@@ -5,6 +5,7 @@ import type { StatutoryPensionConfig } from '@domain/statutory-pension'
 import type { WithdrawalData } from '../../withdrawal/hooks/useWithdrawalCalculations.types'
 import { calculateSegmentedStrategyResult } from '../../withdrawal/hooks/useWithdrawalCalculations.helpers'
 import type { SparplanElement } from '@domain/types/sparplan'
+import { logError } from '../../../utils/logger'
 
 function safelyCalculateSegmentedStrategy(
   strategy: SegmentedComparisonStrategy,
@@ -26,7 +27,11 @@ function safelyCalculateSegmentedStrategy(
       effectiveStatutoryPensionConfig,
     )
   } catch (error) {
-    console.error(`Error calculating segmented withdrawal for strategy ${strategy.name}:`, error)
+    logError(
+      `Error calculating segmented withdrawal for strategy ${strategy.name}:`,
+      'useSegmentedComparisonResults',
+      error instanceof Error ? error : undefined,
+    )
     return {
       strategy,
       finalCapital: 0,

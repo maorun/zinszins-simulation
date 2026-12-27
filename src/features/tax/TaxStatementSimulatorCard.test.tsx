@@ -5,11 +5,10 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { TaxStatementSimulatorCard } from './TaxStatementSimulatorCard'
-import { SimulationProvider } from '~/contexts/SimulationContext'
 
-// Mock useSimulation hook with proper return value
-vi.mock('~/contexts/useSimulation', () => ({
-  useSimulation: () => ({
+// Mock state slice hooks
+vi.mock('~/state', () => ({
+  useSimulationResults: () => ({
     simulationData: {
       sparplanElements: [
         {
@@ -39,6 +38,10 @@ vi.mock('~/contexts/useSimulation', () => ({
         },
       ],
     },
+    isLoading: false,
+    withdrawalResults: null,
+  }),
+  useTaxConfig: () => ({
     steuerlast: 0.26375,
     teilfreistellungsquote: 0.3,
     kirchensteuerAktiv: false,
@@ -49,11 +52,7 @@ vi.mock('~/contexts/useSimulation', () => ({
 
 describe('TaxStatementSimulatorCard', () => {
   const renderComponent = () => {
-    return render(
-      <SimulationProvider>
-        <TaxStatementSimulatorCard />
-      </SimulationProvider>,
-    )
+    return render(<TaxStatementSimulatorCard />)
   }
 
   describe('Component Rendering', () => {

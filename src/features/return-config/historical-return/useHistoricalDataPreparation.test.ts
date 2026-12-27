@@ -1,19 +1,19 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook } from '@testing-library/react'
 import { useHistoricalDataPreparation } from './useHistoricalDataPreparation'
-import * as useSimulationModule from '../../../contexts/useSimulation'
+import * as stateModule from '~/state'
 
-// Mock the useSimulation hook
-vi.mock('../../../contexts/useSimulation', () => ({
-  useSimulation: vi.fn(),
+// Mock the useSavingsPlan hook
+vi.mock('~/state', () => ({
+  useSavingsPlan: vi.fn(),
 }))
 
 describe('useHistoricalDataPreparation', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    vi.spyOn(useSimulationModule, 'useSimulation').mockReturnValue({
+    vi.spyOn(stateModule, 'useSavingsPlan').mockReturnValue({
       startEnd: [2024, 2040],
-    } as unknown as ReturnType<typeof useSimulationModule.useSimulation>)
+    } as unknown as ReturnType<typeof stateModule.useSavingsPlan>)
   })
 
   it('should find the current index based on selectedIndexId', () => {
@@ -38,9 +38,9 @@ describe('useHistoricalDataPreparation', () => {
   })
 
   it('should check data availability correctly for valid range', () => {
-    vi.spyOn(useSimulationModule, 'useSimulation').mockReturnValue({
+    vi.spyOn(stateModule, 'useSavingsPlan').mockReturnValue({
       startEnd: [2023, 2024], // End year 2023 is within DAX range (2000-2023)
-    } as unknown as ReturnType<typeof useSimulationModule.useSimulation>)
+    } as unknown as ReturnType<typeof stateModule.useSavingsPlan>)
 
     const { result } = renderHook(() => useHistoricalDataPreparation('dax'))
 

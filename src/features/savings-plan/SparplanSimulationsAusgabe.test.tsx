@@ -1,22 +1,9 @@
 import { render, screen } from '@testing-library/react'
-import { vi, describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { SparplanSimulationsAusgabe } from './SparplanSimulationsAusgabe'
 import type { SparplanElement } from '@domain/types/sparplan'
 
-// Mock the simulation context
-const mockUseSimulation = vi.fn()
-vi.mock('../../contexts/useSimulation', () => ({
-  useSimulation: () => mockUseSimulation(),
-}))
-
 describe('SparplanSimulationsAusgabe', () => {
-  beforeEach(() => {
-    mockUseSimulation.mockReturnValue({
-      inflationAktivSparphase: false,
-      inflationAnwendungSparphase: 'sparplan',
-      inflationsrateSparphase: 2,
-    })
-  })
 
   describe('component behavior without elements', () => {
     it('should render without crashing when no elements provided', () => {

@@ -6,6 +6,7 @@
  */
 
 import * as React from 'react'
+import { logWarning } from './logger'
 
 /**
  * Counter for generating unique IDs
@@ -141,7 +142,7 @@ function isTestEnvironment(): boolean {
  */
 export function clearRegisteredIds(): void {
   if (!isTestEnvironment()) {
-    console.warn('clearRegisteredIds should only be used in test environments')
+    logWarning('clearRegisteredIds should only be used in test environments', 'unique-id')
   }
   usedIds.clear()
   idCounter = 0

@@ -1,4 +1,4 @@
-import { useSimulation } from '~/contexts/useSimulation'
+import { useSimulationUpdate } from '~/state'
 import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 import type { RMDChangeHandlers } from './RMDWithdrawalConfiguration.helpers'
 
@@ -10,7 +10,7 @@ interface UseRMDHandlersParams {
 }
 
 export function useRMDHandlers({ isFormMode, formValue, updateFormValue, onChange }: UseRMDHandlersParams) {
-  const { setLifeExpectancyTable, setCustomLifeExpectancy } = useSimulation()
+  const update = useSimulationUpdate()
 
   const handleAgeChange = (age: number) => {
     if (isFormMode && updateFormValue && formValue) {
@@ -22,7 +22,7 @@ export function useRMDHandlers({ isFormMode, formValue, updateFormValue, onChang
 
   const handleTableChange = (table: 'german_2020_22' | 'german_male_2020_22' | 'german_female_2020_22' | 'custom') => {
     if (isFormMode) {
-      setLifeExpectancyTable(table)
+      update({ lifeExpectancyTable: table })
     } else if (onChange) {
       onChange.onLifeExpectancyTableChange(table)
     }
@@ -30,7 +30,7 @@ export function useRMDHandlers({ isFormMode, formValue, updateFormValue, onChang
 
   const handleCustomLifeExpectancyChange = (years: number) => {
     if (isFormMode) {
-      setCustomLifeExpectancy(years)
+      update({ customLifeExpectancy: years })
     } else if (onChange) {
       onChange.onCustomLifeExpectancyChange(years)
     }

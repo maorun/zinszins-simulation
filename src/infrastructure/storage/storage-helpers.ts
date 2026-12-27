@@ -5,6 +5,8 @@
  * Provides safe JSON serialization/deserialization and version checking support.
  */
 
+import { logError, logWarning } from '~/utils/logger'
+
 /**
  * Interface for versioned storage data
  */
@@ -79,7 +81,7 @@ export function loadFromStorage<T>(key: string): T | null {
     }
     return JSON.parse(data) as T
   } catch (error) {
-    console.error(`Failed to load ${key} from localStorage:`, error)
+    logError(`Failed to load ${key} from localStorage:`, undefined, error instanceof Error ? error : undefined)
     return null
   }
 }
@@ -101,7 +103,7 @@ export function saveToStorage<T>(key: string, data: T): void {
   try {
     localStorage.setItem(key, JSON.stringify(data))
   } catch (error) {
-    console.error(`Failed to save ${key} to localStorage:`, error)
+    logError(`Failed to save ${key} to localStorage:`, undefined, error instanceof Error ? error : undefined)
   }
 }
 
@@ -140,7 +142,7 @@ export function loadVersionedStorage<T extends VersionedStorage>(
     // Check version compatibility
     const storedVersion = data[versionField]
     if (storedVersion !== expectedVersion) {
-      console.warn(
+      logWarning(
         `Storage version mismatch for ${key}: expected ${expectedVersion}, got ${storedVersion}. Using default value.`
       )
       return defaultValue
@@ -148,7 +150,7 @@ export function loadVersionedStorage<T extends VersionedStorage>(
 
     return data
   } catch (error) {
-    console.error(`Failed to load versioned storage for ${key}:`, error)
+    logError(`Failed to load versioned storage for ${key}:`, undefined, error instanceof Error ? error : undefined)
     return defaultValue
   }
 }
@@ -190,7 +192,7 @@ export function removeFromStorage(key: string): void {
   try {
     localStorage.removeItem(key)
   } catch (error) {
-    console.error(`Failed to remove ${key} from localStorage:`, error)
+    logError(`Failed to remove ${key} from localStorage:`, undefined, error instanceof Error ? error : undefined)
   }
 }
 
@@ -208,6 +210,6 @@ export function clearStorage(): void {
   try {
     localStorage.clear()
   } catch (error) {
-    console.error('Failed to clear localStorage:', error)
+    logError('Failed to clear localStorage:', undefined, error instanceof Error ? error : undefined)
   }
 }

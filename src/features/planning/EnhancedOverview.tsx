@@ -1,19 +1,22 @@
 import { SavingsPhaseSection } from './overview/SavingsPhaseSection'
 import { WithdrawalPhaseSection } from './overview/WithdrawalPhaseSection'
-import { useSimulation } from '../../contexts/useSimulation'
+import {
+  useSimulationResults,
+  useSavingsPlan,
+  useReturnConfig,
+  useTaxConfig,
+  useWithdrawalConfig,
+  useLifePlanning,
+} from '~/state'
 import { useOverviewYearRanges } from '../../hooks/useOverviewYearRanges'
 
 export function EnhancedOverview() {
-  const {
-    simulationData,
-    startEnd,
-    withdrawalResults,
-    rendite,
-    steuerlast,
-    teilfreistellungsquote,
-    withdrawalConfig,
-    endOfLife,
-  } = useSimulation()
+  const { simulationData, withdrawalResults } = useSimulationResults()
+  const { startEnd } = useSavingsPlan()
+  const { rendite } = useReturnConfig()
+  const { steuerlast, teilfreistellungsquote } = useTaxConfig()
+  const { withdrawalConfig } = useWithdrawalConfig()
+  const { endOfLife } = useLifePlanning()
 
   const { enhancedSummary, savingsStartYear, savingsEndYear, withdrawalEndYear } = useOverviewYearRanges(
     simulationData,

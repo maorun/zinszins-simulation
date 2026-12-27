@@ -3,11 +3,11 @@ import { Button } from '../../components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../../components/ui/collapsible'
 import { ChevronDown } from 'lucide-react'
 import { SparplanSimulationsAusgabe } from './SparplanSimulationsAusgabe'
-import { useSimulation } from '../../contexts/useSimulation'
+import { useSimulationResults } from '~/state'
 import { useNestingLevel } from '../../lib/nesting-utils'
 
 const SavingsPlanSimulation = () => {
-  const { simulationData } = useSimulation()
+  const { simulationData } = useSimulationResults()
   const nestingLevel = useNestingLevel()
 
   if (!simulationData) return null

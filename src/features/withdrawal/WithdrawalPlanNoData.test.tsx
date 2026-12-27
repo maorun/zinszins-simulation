@@ -1,18 +1,22 @@
 /// <reference types="@testing-library/jest-dom" />
 import { render } from '@testing-library/react'
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import WithdrawalPlan from './WithdrawalPlan'
-import * as useSimulation from '../../contexts/useSimulation'
+import { SimulationStoreContext, createInitialState, createSimulationStore } from '~/state'
+import { createDefaultConfiguration } from '~/contexts/helpers/default-config'
 
 describe('WithdrawalPlan without simulation data', () => {
   it('renders nothing', () => {
-    const useSimulationSpy = vi.spyOn(useSimulation, 'useSimulation')
-    useSimulationSpy.mockReturnValue({
+    const defaultConfig = createDefaultConfiguration()
+    const store = createSimulationStore({
+      ...createInitialState({ initialConfig: defaultConfig, extendedInitialConfig: defaultConfig, defaultConfig }),
       simulationData: null,
-    } as any)
-
-    const { container } = render(<WithdrawalPlan />)
+    })
+    const { container } = render(
+      <SimulationStoreContext.Provider value={store}>
+        <WithdrawalPlan />
+      </SimulationStoreContext.Provider>,
+    )
     expect(container).toBeEmptyDOMElement()
-    useSimulationSpy.mockRestore()
   })
 })

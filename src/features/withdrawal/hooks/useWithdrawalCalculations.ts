@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import type { WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
-import { useSimulation } from '~/contexts/useSimulation'
+import { useLifePlanning, useWithdrawalConfig } from '~/state'
 import { convertCoupleToLegacyConfig } from '@domain/engine/withdrawal-params'
 import { useWithdrawalData } from './useWithdrawalData'
 import { useComparisonResults } from '~/features/comparison/hooks/useComparisonResults'
@@ -14,12 +14,8 @@ export function useWithdrawalCalculations(
   steuerlast: number,
   teilfreistellungsquote: number,
 ) {
-  const {
-    planningMode,
-    // spouse - used indirectly in couple planning calculations
-    statutoryPensionConfig,
-    coupleStatutoryPensionConfig,
-  } = useSimulation()
+  const { planningMode } = useLifePlanning()
+  const { statutoryPensionConfig, coupleStatutoryPensionConfig } = useWithdrawalConfig()
   // Convert couple statutory pension config to legacy format for withdrawal calculations
   // Performance optimization: useMemo prevents unnecessary recalculation when dependencies haven't changed.
   // This is particularly important as conversion is used in multiple downstream calculations.

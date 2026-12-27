@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react'
-import { useSimulation } from '../../../contexts/useSimulation'
+import { useGoalsAndInsurance, useSimulationResults, useSimulationUpdate } from '~/state'
 import {
   calculateEmergencyFundStatus,
   getRecommendedMonths,
@@ -34,14 +34,16 @@ function useComputedValues(emergencyFundConfig: EmergencyFundConfig, simulationD
  * Handles all state management and calculations for emergency fund planning
  */
 export function useEmergencyFund() {
-  const { emergencyFundConfig, setEmergencyFundConfig, simulationData } = useSimulation()
+  const { emergencyFundConfig } = useGoalsAndInsurance()
+  const { simulationData } = useSimulationResults()
+  const update = useSimulationUpdate()
   const { currentCapital, fundStatus, recommendedMonths } = useComputedValues(emergencyFundConfig, simulationData)
 
   const updateConfig = useCallback(
     (updates: Partial<EmergencyFundConfig>) => {
-      setEmergencyFundConfig({ ...emergencyFundConfig, ...updates })
+      update({ emergencyFundConfig: { ...emergencyFundConfig, ...updates } })
     },
-    [emergencyFundConfig, setEmergencyFundConfig],
+    [emergencyFundConfig, update],
   )
 
   const handleToggleEnabled = useCallback((checked: boolean) => updateConfig({ enabled: checked }), [updateConfig])

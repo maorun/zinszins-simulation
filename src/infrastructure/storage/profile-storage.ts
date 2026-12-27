@@ -1,5 +1,6 @@
 import type { SavedConfiguration } from './config-storage'
 import { loadFromStorage, saveToStorage, removeStorageItem } from './storage-helpers'
+import { logError, logWarning } from '~/utils/logger'
 
 /**
  * Interface for a user profile
@@ -72,7 +73,7 @@ export function loadProfileStorage(): ProfileStorage | null {
 
   // Check version compatibility
   if (savedData.version !== PROFILE_STORAGE_VERSION) {
-    console.warn('Profile storage version mismatch, ignoring saved profiles')
+    logWarning('Profile storage version mismatch, ignoring saved profiles', 'profile-storage')
     return null
   }
 
@@ -251,7 +252,11 @@ export function clearAllProfiles(): void {
   try {
     removeStorageItem(PROFILE_STORAGE_KEY)
   } catch (error) {
-    console.error('Failed to clear profile storage from localStorage:', error)
+    logError(
+      'Failed to clear profile storage from localStorage:',
+      'profile-storage',
+      error instanceof Error ? error : undefined,
+    )
   }
 }
 

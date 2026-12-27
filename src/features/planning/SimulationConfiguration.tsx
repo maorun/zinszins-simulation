@@ -2,13 +2,14 @@ import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/ca
 import { Button } from '../../components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../../components/ui/collapsible'
 import { ChevronDown } from 'lucide-react'
-import { useSimulation } from '../../contexts/useSimulation'
+import { useSavingsPlan, useSimulationUpdate } from '~/state'
 import { useNestingLevel } from '../../lib/nesting-utils'
 import { convertSparplanToElements } from '@domain/sparplan-utils'
 import CalculationModeSwitch from './CalculationModeSwitch'
 
 const SimulationConfiguration = () => {
-  const { simulationAnnual, setSimulationAnnual, setSparplanElemente, sparplan, startEnd } = useSimulation()
+  const { simulationAnnual, sparplan, startEnd } = useSavingsPlan()
+  const update = useSimulationUpdate()
   const nestingLevel = useNestingLevel()
 
   return (
@@ -31,8 +32,10 @@ const SimulationConfiguration = () => {
                 simulationAnnual={simulationAnnual}
                 onToggle={checked => {
                   const value: import('@domain/types/simulation').SimulationAnnualType = checked ? 'monthly' : 'yearly'
-                  setSimulationAnnual(value)
-                  setSparplanElemente(convertSparplanToElements(sparplan, startEnd, value))
+                  update({
+                    simulationAnnual: value,
+                    sparplanElemente: convertSparplanToElements(sparplan, startEnd, value),
+                  })
                 }}
               />
             </div>

@@ -2,12 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render } from '@testing-library/react'
 import { EntnahmeSimulationsAusgabe } from './EntnahmeSimulationsAusgabe'
 import type { SparplanElement } from '@domain/types/sparplan'
-
-// Mock the simulation context
-const mockUseSimulation = vi.fn()
-vi.mock('../../contexts/useSimulation', () => ({
-  useSimulation: () => mockUseSimulation(),
-}))
+import { SimulationStoreContext, createInitialState, createSimulationStore } from '~/state'
+import { createDefaultConfiguration } from '~/contexts/helpers/default-config'
 
 // Mock the hooks
 const mockUseWithdrawalConfig = vi.fn()
@@ -52,22 +48,6 @@ describe('EntnahmeSimulationsAusgabe - Global Statutory Pension Integration', ()
   beforeEach(() => {
     vi.clearAllMocks()
 
-    // Mock with global statutory pension configuration
-    mockUseSimulation.mockReturnValue({
-      grundfreibetragAktiv: false,
-      grundfreibetragBetrag: 12000,
-      endOfLife: 2080,
-      statutoryPensionConfig: {
-        enabled: true,
-        startYear: 2041,
-        monthlyAmount: 1500,
-        annualIncreaseRate: 1.0,
-        taxablePercentage: 80,
-        retirementAge: 67,
-      },
-      birthYear: 1974,
-    })
-
     mockUseWithdrawalModals.mockReturnValue({
       showCalculationModal: false,
       setShowCalculationModal: vi.fn(),
@@ -87,6 +67,23 @@ describe('EntnahmeSimulationsAusgabe - Global Statutory Pension Integration', ()
   })
 
   it('should integrate with global statutory pension configuration', () => {
+    const defaultConfig = createDefaultConfiguration()
+    const store = createSimulationStore({
+      ...createInitialState({ initialConfig: defaultConfig, extendedInitialConfig: defaultConfig, defaultConfig }),
+      grundfreibetragAktiv: false,
+      grundfreibetragBetrag: 12000,
+      endOfLife: 2080,
+      statutoryPensionConfig: {
+        enabled: true,
+        startYear: 2041,
+        monthlyAmount: 1500,
+        annualIncreaseRate: 1.0,
+        taxablePercentage: 80,
+        retirementAge: 67,
+      },
+      birthYear: 1974,
+    })
+
     const mockCurrentConfig = {
       formValue: {
         endOfLife: 2080,
@@ -118,18 +115,19 @@ describe('EntnahmeSimulationsAusgabe - Global Statutory Pension Integration', ()
     })
 
     render(
-      <EntnahmeSimulationsAusgabe
-        elemente={mockElements}
-        startEnd={[2040, 2080]}
-        onWithdrawalResultsChange={mockOnWithdrawalResultsChange}
-        dispatchEnd={mockDispatchEnd}
-        steuerlast={26.375}
-        teilfreistellungsquote={30}
-      />,
+      <SimulationStoreContext.Provider value={store}>
+        <EntnahmeSimulationsAusgabe
+          elemente={mockElements}
+          startEnd={[2040, 2080]}
+          onWithdrawalResultsChange={mockOnWithdrawalResultsChange}
+          dispatchEnd={mockDispatchEnd}
+          steuerlast={26.375}
+          teilfreistellungsquote={30}
+        />
+      </SimulationStoreContext.Provider>,
     )
 
     // Verify withdrawal calculations use global statutory pension config
     expect(mockUseWithdrawalCalculations).toHaveBeenCalled()
-    expect(mockUseSimulation).toHaveBeenCalled()
   })
 })

@@ -1,24 +1,22 @@
 import { render, screen } from '@testing-library/react'
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import WithdrawalPhaseMonteCarloAnalysis from './WithdrawalPhaseMonteCarloAnalysis'
-import { SimulationProvider } from '../../contexts/SimulationContext'
-
-// Mock the useSimulation hook
-vi.mock('../../contexts/useSimulation', () => ({
-  useSimulation: () => ({
-    simulationData: {
-      sparplanElements: [],
-    },
-    randomSeed: 123,
-  }),
-}))
+import { SimulationStoreContext, createInitialState, createSimulationStore } from '~/state'
+import { createDefaultConfiguration } from '~/contexts/helpers/default-config'
 
 describe('WithdrawalPhaseMonteCarloAnalysis', () => {
   it('renders the withdrawal phase Monte Carlo analysis', () => {
+    const defaultConfig = createDefaultConfiguration()
+    const store = createSimulationStore({
+      ...createInitialState({ initialConfig: defaultConfig, extendedInitialConfig: defaultConfig, defaultConfig }),
+      simulationData: { sparplanElements: [] },
+      randomSeed: 123,
+    })
+
     render(
-      <SimulationProvider>
+      <SimulationStoreContext.Provider value={store}>
         <WithdrawalPhaseMonteCarloAnalysis />
-      </SimulationProvider>,
+      </SimulationStoreContext.Provider>,
     )
 
     expect(screen.getByText('📊 Monte Carlo Analyse - Entnahmephase')).toBeInTheDocument()

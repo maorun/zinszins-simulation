@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, type RefObject, type ReactElement } from 'react'
-import { useSimulation } from '../../contexts/useSimulation'
+import { useSimulationResults, useSavingsPlan, useReturnConfig, useTaxConfig, useLifePlanning } from '~/state'
 import { getEnhancedOverviewSummary } from '../../utils/enhanced-summary'
 import type { EnhancedSummary } from '../../utils/summary-utils'
 
@@ -186,8 +186,11 @@ export function StickyBottomOverview({ overviewElementRef }: StickyBottomOvervie
   const isMobile = useIsMobile()
   const isSticky = useIsSticky(overviewElementRef)
 
-  const { simulationData, startEnd, withdrawalResults, rendite, steuerlast, teilfreistellungsquote, endOfLife } =
-    useSimulation()
+  const { simulationData, withdrawalResults } = useSimulationResults()
+  const { startEnd } = useSavingsPlan()
+  const { rendite } = useReturnConfig()
+  const { steuerlast, teilfreistellungsquote } = useTaxConfig()
+  const { endOfLife } = useLifePlanning()
 
   const enhancedSummary = useMemo(() => {
     return getEnhancedOverviewSummary(

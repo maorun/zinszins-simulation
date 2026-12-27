@@ -1,5 +1,5 @@
 import { useMemo, type RefObject } from 'react'
-import { useSimulation } from '../../contexts/useSimulation'
+import { useSimulationResults, useSavingsPlan, useReturnConfig, useTaxConfig, useLifePlanning } from '~/state'
 import { getEnhancedOverviewSummary } from '../../utils/enhanced-summary'
 import { formatCompactCurrency } from '../../utils/currency'
 import { getYearsRange } from '../../utils/years-range'
@@ -118,8 +118,11 @@ function AnsparenContent({
 export function StickyOverview({ overviewElementRef }: StickyOverviewProps) {
   const isMobile = useMobileDetection()
   const isSticky = useStickyBehavior(overviewElementRef)
-  const { simulationData, startEnd, withdrawalResults, rendite, steuerlast, teilfreistellungsquote, endOfLife } =
-    useSimulation()
+  const { simulationData, withdrawalResults } = useSimulationResults()
+  const { startEnd } = useSavingsPlan()
+  const { rendite } = useReturnConfig()
+  const { steuerlast, teilfreistellungsquote } = useTaxConfig()
+  const { endOfLife } = useLifePlanning()
 
   const enhancedSummary = useMemo(
     () =>

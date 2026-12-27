@@ -15,7 +15,7 @@ import { Info, FileText, Download } from 'lucide-react'
 import { Button } from '~/components/ui/button'
 import { generateFormId } from '~/utils/unique-id'
 import { formatCurrency } from '~/utils/currency'
-import { useSimulation } from '~/contexts/useSimulation'
+import { useSimulationResults, useTaxConfig } from '~/state'
 import { convertSparplanElementsToSimulationResult } from '~/utils/chart-data-converter'
 import {
   generateTaxStatement,
@@ -282,14 +282,15 @@ offiziellen Bescheinigungen Ihrer Bank.
  * Custom hook for tax statement data
  */
 function useTaxStatementData() {
-  const simulation = useSimulation()
+  const { simulationData } = useSimulationResults()
+  const { steuerlast, freibetragPerYear, teilfreistellungsquote, kirchensteuerAktiv, kirchensteuersatz } = useTaxConfig()
   const [selectedYear, setSelectedYear] = useState<string>('')
 
   // Convert simulation data to SimulationResult format
   const simulationResult = useMemo(() => {
-    if (!simulation.simulationData?.sparplanElements) return null
-    return convertSparplanElementsToSimulationResult(simulation.simulationData.sparplanElements)
-  }, [simulation.simulationData])
+    if (!simulationData?.sparplanElements) return null
+    return convertSparplanElementsToSimulationResult(simulationData.sparplanElements)
+  }, [simulationData])
 
   // Get available years from simulation results
   const availableYears = useMemo(() => {
@@ -307,19 +308,19 @@ function useTaxStatementData() {
   // Generate tax statement config
   const taxStatementConfig: TaxStatementConfig = useMemo(
     () => ({
-      capitalGainsTaxRate: simulation.steuerlast,
-      annualAllowance: simulation.freibetragPerYear?.[parseInt(selectedYear)] || 1000,
-      partialExemptionRate: simulation.teilfreistellungsquote,
-      churchTaxActive: simulation.kirchensteuerAktiv,
-      churchTaxRate: simulation.kirchensteuersatz,
+      capitalGainsTaxRate: steuerlast,
+      annualAllowance: freibetragPerYear?.[parseInt(selectedYear)] || 1000,
+      partialExemptionRate: teilfreistellungsquote,
+      churchTaxActive: kirchensteuerAktiv,
+      churchTaxRate: kirchensteuersatz,
     }),
     [
-      simulation.steuerlast,
-      simulation.freibetragPerYear,
+      steuerlast,
+      freibetragPerYear,
       selectedYear,
-      simulation.teilfreistellungsquote,
-      simulation.kirchensteuerAktiv,
-      simulation.kirchensteuersatz,
+      teilfreistellungsquote,
+      kirchensteuerAktiv,
+      kirchensteuersatz,
     ],
   )
 

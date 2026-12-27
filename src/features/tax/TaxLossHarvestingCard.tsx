@@ -6,7 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs'
 import { TaxLossHarvestingSection } from './tax-config/TaxLossHarvestingSection'
 import { PortfolioTrackerSection } from './tax-config/PortfolioTrackerSection'
 import { calculateTaxLossHarvesting, getDefaultTaxLossHarvestingConfig } from '@domain/tax-loss-harvesting'
-import { useSimulation } from '~/contexts/useSimulation'
+import { useTaxConfig } from '~/state'
 import { formatCurrency } from '~/utils/currency'
 
 interface TaxLossHarvestingConfig {
@@ -77,7 +77,7 @@ function ResultsDisplay({ result }: ResultsDisplayProps) {
  * through Verlustverrechnung (loss offsetting)
  */
 export function TaxLossHarvestingCard() {
-  const { steuerlast, teilfreistellungsquote } = useSimulation()
+  const { steuerlast, teilfreistellungsquote } = useTaxConfig()
   const currentYear = new Date().getFullYear()
   const [config, setConfig] = useState<TaxLossHarvestingConfig>(() => getDefaultTaxLossHarvestingConfig(currentYear))
 

@@ -4,6 +4,7 @@
 
 import { DEFAULT_REPORT_CONFIG, type ReportConfiguration } from '~/types/automated-report'
 import { getStorageItem, setStorageItem, removeStorageItem } from './storage-helpers'
+import { logError } from '~/utils/logger'
 
 const REPORT_CONFIG_STORAGE_KEY = 'zinszins-report-config'
 
@@ -18,7 +19,7 @@ export function saveReportConfig(config: ReportConfiguration): boolean {
     setStorageItem(REPORT_CONFIG_STORAGE_KEY, serialized)
     return true
   } catch (error) {
-    console.error('Failed to save report configuration:', error)
+    logError('Failed to save report configuration:', 'report-config-storage', error instanceof Error ? error : undefined)
     return false
   }
 }
@@ -44,7 +45,7 @@ export function loadReportConfig(): ReportConfiguration {
       },
     }
   } catch (error) {
-    console.error('Failed to load report configuration:', error)
+    logError('Failed to load report configuration:', 'report-config-storage', error instanceof Error ? error : undefined)
     return DEFAULT_REPORT_CONFIG
   }
 }
@@ -58,9 +59,15 @@ export function clearReportConfig(): boolean {
     removeStorageItem(REPORT_CONFIG_STORAGE_KEY)
     return true
   } catch (error) {
-    console.error('Failed to clear report configuration:', error)
+    logError('Failed to clear report configuration:', 'report-config-storage', error instanceof Error ? error : undefined)
     return false
   }
+}
+
+const FREQUENCY_INTERVAL_DAYS: Partial<Record<ReportConfiguration['frequency'], number>> = {
+  monthly: 30,
+  quarterly: 90,
+  yearly: 365,
 }
 
 /**
@@ -81,19 +88,14 @@ export function shouldGenerateReport(config: ReportConfiguration): boolean {
     const lastGenerated = new Date(config.lastGenerated)
     const now = new Date()
     const daysSinceLastReport = Math.floor((now.getTime() - lastGenerated.getTime()) / (1000 * 60 * 60 * 24))
-
-    switch (config.frequency) {
-      case 'monthly':
-        return daysSinceLastReport >= 30
-      case 'quarterly':
-        return daysSinceLastReport >= 90
-      case 'yearly':
-        return daysSinceLastReport >= 365
-      default:
-        return false
-    }
+    const requiredDays = FREQUENCY_INTERVAL_DAYS[config.frequency]
+    return requiredDays !== undefined && daysSinceLastReport >= requiredDays
   } catch (error) {
-    console.error('Failed to check report generation schedule:', error)
+    logError(
+      'Failed to check report generation schedule:',
+      'report-config-storage',
+      error instanceof Error ? error : undefined,
+    )
     return false
   }
 }

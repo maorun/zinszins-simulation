@@ -6,6 +6,7 @@
  */
 
 import { getStorageItem, setStorageItem, removeStorageItem } from './storage-helpers'
+import { logError } from '~/utils/logger'
 
 const TUTORIAL_PROGRESS_KEY = 'tutorial-progress'
 
@@ -38,7 +39,7 @@ export function getTutorialProgress(): TutorialProgress {
     const progress = JSON.parse(stored) as TutorialProgress
     return progress
   } catch (error) {
-    console.error('Error reading tutorial progress:', error)
+    logError('Error reading tutorial progress:', 'tutorial-progress', error instanceof Error ? error : undefined)
     return {
       completedTutorials: [],
       lastUpdated: Date.now(),
@@ -57,7 +58,7 @@ export function saveTutorialProgress(progress: TutorialProgress): void {
     }
     setStorageItem(TUTORIAL_PROGRESS_KEY, JSON.stringify(updatedProgress))
   } catch (error) {
-    console.error('Error saving tutorial progress:', error)
+    logError('Error saving tutorial progress:', 'tutorial-progress', error instanceof Error ? error : undefined)
   }
 }
 

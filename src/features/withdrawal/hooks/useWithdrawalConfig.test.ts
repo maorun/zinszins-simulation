@@ -1,29 +1,32 @@
 import { renderHook, act } from '@testing-library/react'
 import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { createElement, type ReactNode } from 'react'
 import { useWithdrawalConfig } from './useWithdrawalConfig'
-import { SimulationProvider } from '~/contexts/SimulationContext'
+import { SimulationStoreContext, createInitialState, createSimulationStore } from '~/state'
+import { createDefaultConfiguration } from '~/contexts/helpers/default-config'
 import type { SegmentedComparisonStrategy } from '~/infrastructure/storage/config-storage'
 
-// Mock the simulation context
-const mockSetWithdrawalConfig = vi.fn()
-
-vi.mock('~/contexts/useSimulation', () => ({
-  useSimulation: vi.fn(() => ({
-    withdrawalConfig: null,
-    setWithdrawalConfig: mockSetWithdrawalConfig,
-    endOfLife: 2080,
-  })),
-}))
-
 describe('useWithdrawalConfig', () => {
+  const createTestWrapper = () => {
+    const defaultConfig = createDefaultConfiguration()
+    const store = createSimulationStore({
+      ...createInitialState({ initialConfig: defaultConfig, extendedInitialConfig: defaultConfig, defaultConfig }),
+      withdrawalConfig: null,
+      endOfLife: 2080,
+    })
+    const updateSpy = vi.spyOn(store, 'update')
+    const wrapper = ({ children }: { children: ReactNode }) =>
+      createElement(SimulationStoreContext.Provider, { value: store }, children)
+    return { store, updateSpy, wrapper }
+  }
+
   beforeEach(() => {
-    mockSetWithdrawalConfig.mockClear()
+    vi.clearAllMocks()
   })
 
   it('creates default configuration when none exists', () => {
-    const { result } = renderHook(() => useWithdrawalConfig(), {
-      wrapper: SimulationProvider,
-    })
+    const { wrapper } = createTestWrapper()
+    const { result } = renderHook(() => useWithdrawalConfig(), { wrapper })
 
     expect(result.current.currentConfig).toBeDefined()
     // endOfLife is now managed globally, not in formValue
@@ -32,9 +35,8 @@ describe('useWithdrawalConfig', () => {
   })
 
   it('provides update functions', () => {
-    const { result } = renderHook(() => useWithdrawalConfig(), {
-      wrapper: SimulationProvider,
-    })
+    const { wrapper } = createTestWrapper()
+    const { result } = renderHook(() => useWithdrawalConfig(), { wrapper })
 
     expect(typeof result.current.updateConfig).toBe('function')
     expect(typeof result.current.updateFormValue).toBe('function')
@@ -45,9 +47,8 @@ describe('useWithdrawalConfig', () => {
   })
 
   it('creates default comparison strategies', () => {
-    const { result } = renderHook(() => useWithdrawalConfig(), {
-      wrapper: SimulationProvider,
-    })
+    const { wrapper } = createTestWrapper()
+    const { result } = renderHook(() => useWithdrawalConfig(), { wrapper })
 
     expect(result.current.currentConfig.comparisonStrategies).toHaveLength(3)
     expect(result.current.currentConfig.comparisonStrategies[0].name).toBe('3% Regel')
@@ -56,18 +57,16 @@ describe('useWithdrawalConfig', () => {
   })
 
   it('creates default withdrawal segments', () => {
-    const { result } = renderHook(() => useWithdrawalConfig(), {
-      wrapper: SimulationProvider,
-    })
+    const { wrapper } = createTestWrapper()
+    const { result } = renderHook(() => useWithdrawalConfig(), { wrapper })
 
     expect(result.current.currentConfig.withdrawalSegments).toHaveLength(1)
     expect(result.current.currentConfig.withdrawalSegments[0].name).toBe('Hauptphase')
   })
 
   it('sets default values correctly', () => {
-    const { result } = renderHook(() => useWithdrawalConfig(), {
-      wrapper: SimulationProvider,
-    })
+    const { wrapper } = createTestWrapper()
+    const { result } = renderHook(() => useWithdrawalConfig(), { wrapper })
 
     const config = result.current.currentConfig
     expect(config.withdrawalReturnMode).toBe('random')
@@ -81,9 +80,8 @@ describe('useWithdrawalConfig', () => {
 
   describe('segmented comparison strategies', () => {
     it('can add a segmented comparison strategy', () => {
-      const { result } = renderHook(() => useWithdrawalConfig(), {
-        wrapper: SimulationProvider,
-      })
+      const { updateSpy, wrapper } = createTestWrapper()
+      const { result } = renderHook(() => useWithdrawalConfig(), { wrapper })
 
       const testStrategy: SegmentedComparisonStrategy = {
         id: 'test-strategy',
@@ -113,10 +111,9 @@ describe('useWithdrawalConfig', () => {
         result.current.addSegmentedComparisonStrategy(testStrategy)
       })
 
-      // Check that the function was called (since we're mocking the context)
-      expect(mockSetWithdrawalConfig).toHaveBeenCalled()
-      const lastCall = mockSetWithdrawalConfig.mock.calls[mockSetWithdrawalConfig.mock.calls.length - 1]
-      expect(lastCall[0]).toEqual(
+      expect(updateSpy).toHaveBeenCalled()
+      const lastCall = updateSpy.mock.calls[updateSpy.mock.calls.length - 1]
+      expect(lastCall[0].withdrawalConfig).toEqual(
         expect.objectContaining({
           segmentedComparisonStrategies: [testStrategy],
         }),
@@ -124,15 +121,8 @@ describe('useWithdrawalConfig', () => {
     })
 
     it('can update a segmented comparison strategy', () => {
-      const { result } = renderHook(() => useWithdrawalConfig(), {
-        wrapper: SimulationProvider,
-      })
-
-      // Mock that we have an existing strategy
-      mockSetWithdrawalConfig.mockImplementation(_newConfig => {
-        // For testing purposes, we don't actually update the state
-        // but we can verify the call was made correctly
-      })
+      const { updateSpy, wrapper } = createTestWrapper()
+      const { result } = renderHook(() => useWithdrawalConfig(), { wrapper })
 
       act(() => {
         result.current.updateSegmentedComparisonStrategy('test-strategy', {
@@ -140,25 +130,23 @@ describe('useWithdrawalConfig', () => {
         })
       })
 
-      expect(mockSetWithdrawalConfig).toHaveBeenCalled()
+      expect(updateSpy).toHaveBeenCalled()
     })
 
     it('can remove a segmented comparison strategy', () => {
-      const { result } = renderHook(() => useWithdrawalConfig(), {
-        wrapper: SimulationProvider,
-      })
+      const { updateSpy, wrapper } = createTestWrapper()
+      const { result } = renderHook(() => useWithdrawalConfig(), { wrapper })
 
       act(() => {
         result.current.removeSegmentedComparisonStrategy('test-strategy')
       })
 
-      expect(mockSetWithdrawalConfig).toHaveBeenCalled()
+      expect(updateSpy).toHaveBeenCalled()
     })
 
     it('handles undefined segmentedComparisonStrategies gracefully', () => {
-      const { result } = renderHook(() => useWithdrawalConfig(), {
-        wrapper: SimulationProvider,
-      })
+      const { updateSpy, wrapper } = createTestWrapper()
+      const { result } = renderHook(() => useWithdrawalConfig(), { wrapper })
 
       // These operations should not throw even if the array is undefined
       expect(() => {
@@ -174,13 +162,12 @@ describe('useWithdrawalConfig', () => {
       }).not.toThrow()
 
       // Both calls should have been made
-      expect(mockSetWithdrawalConfig).toHaveBeenCalledTimes(2)
+      expect(updateSpy).toHaveBeenCalledTimes(2)
     })
 
     it('helper functions exist and are callable', () => {
-      const { result } = renderHook(() => useWithdrawalConfig(), {
-        wrapper: SimulationProvider,
-      })
+      const { wrapper } = createTestWrapper()
+      const { result } = renderHook(() => useWithdrawalConfig(), { wrapper })
 
       // Test that all helper functions exist
       expect(typeof result.current.addSegmentedComparisonStrategy).toBe('function')
