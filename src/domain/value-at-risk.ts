@@ -14,7 +14,15 @@
  * 3. Monte Carlo VaR: Uses simulation results
  */
 
-import { PERCENTILE_CONSTANTS } from '~/utils/business-constants'
+/**
+ * Percentile constants for value-at-risk and confidence level calculations
+ */
+export const PERCENTILE_CONSTANTS = {
+  /**
+   * Base value for percentile calculations (100%)
+   */
+  BASE: 100,
+} as const
 
 /**
  * VaR confidence levels commonly used in finance

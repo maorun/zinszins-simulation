@@ -35,6 +35,8 @@ describe('ESLint boundaries of src/domain', { timeout: FIRST_LINT_TIMEOUT_MS }, 
     ['~/components index', `import { Foo } from '~/components'\nexport const a = Foo\n`],
     ['~/hooks', `import { useFoo } from '~/hooks/useFoo'\nexport const a = useFoo\n`],
     ['~/contexts', `import { useSimulation } from '~/contexts/useSimulation'\nexport const a = useSimulation\n`],
+    ['~/utils', `import { DEFAULT_TAX_RATES } from '~/utils/business-constants'\nexport const a = DEFAULT_TAX_RATES\n`],
+    ['~/types', `import type { ReadonlyRecord } from '~/types'\nexport type A = ReadonlyRecord<string, string>\n`],
   ])('forbids the import of %s', async (_name, code) => {
     const errors = await lintErrors(code, DOMAIN_FILE)
     const restricted = errors.filter(error => error.ruleId === 'no-restricted-imports')

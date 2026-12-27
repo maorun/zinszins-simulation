@@ -6,7 +6,7 @@
  */
 
 import { simulate } from '@domain/simulate'
-import { DEFAULT_TAX_RATES } from '~/utils/business-constants'
+import { DEFAULT_TAX_RATES } from '@domain/tax-constants'
 import type { SimulationAnnualType } from '@domain/types/simulation'
 import type { SparplanElement } from '@domain/types/sparplan'
 import type { ReturnConfiguration } from '@domain/types/returns'

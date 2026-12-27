@@ -6,7 +6,7 @@ Write this file in ASD-STE100 Simplified Technical English.
 
 ## Current state (December 2026)
 
-- `src/domain/` holds the pure calculation modules, for example `simulate.ts`, `random-returns.ts` and `withdrawal-strategy-*.ts`. The alias `@domain/*` points to this folder. Three non-test files still import from outside: `value-at-risk.ts` and `sensitivity-analysis.ts` use `~/utils/business-constants`, and `withdrawal-strategy-utils.ts` uses `~/types`.
+- `src/domain/` holds the pure calculation modules, for example `simulate.ts`, `random-returns.ts` and `withdrawal-strategy-*.ts`. The alias `@domain/*` points to this folder. No file in `src/domain/` imports from `~/*`.
 - `src/infrastructure/storage/` holds all `localStorage` access. `storage-helpers.ts` is the only file that calls `localStorage`. `migrations.ts` holds one migration function for each storage version. `loadConfiguration` applies them before the version check.
 - `src/infrastructure/export/` holds the export code: `pdf-export.ts`, `excel-export.ts`, `data-export.ts`, `parameter-export.ts` and `report-generation.ts`. Only `pdf-export.ts` and `excel-export.ts` use `jspdf` and `@e965/xlsx`. They load both with `await import(...)` inside the export function, so each library has its own chunk. The PDF and Excel export functions are `async`. `DataExport.tsx` is in `src/features/export/`.
 - `src/utils/` holds helpers, for example `calculation-colors.ts` and `currency.ts`.

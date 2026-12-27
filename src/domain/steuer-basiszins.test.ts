@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { getBasiszinsForYear, calculateVorabpauschale } from './steuer'
 import { OFFICIAL_BASISZINSEN } from './basiszins-table'
-import type { BasiszinsConfiguration } from '~/services/bundesbank-api'
+import type { BasiszinsConfiguration } from '@domain/types/basiszins'
 
 describe('Steuer Helper - Basiszins Configuration', () => {
   describe('official BMF values', () => {

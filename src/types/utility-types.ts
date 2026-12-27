@@ -80,11 +80,7 @@ export interface ConfigBase {
  */
 export type Result<T, E = Error> = { success: true; data: T } | { success: false; error: E }
 
-/**
- * Readonly record type
- * Useful for constant lookups
- */
-export type ReadonlyRecord<K extends string | number | symbol, V> = Readonly<Record<K, V>>
+export type { ReadonlyRecord } from '@domain/types/utility-types'
 
 /**
  * Nullable type helper

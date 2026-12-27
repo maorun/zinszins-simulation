@@ -54,15 +54,6 @@ Rules for this file:
 - **Goal:** Add a CI job that runs `npm run typecheck`.
 - **Acceptance test:** A pull request with a type error fails the new job.
 
-### Remove domain imports from outside src/domain
-
-- **Rank:** Maintenance model. Total 18/40 (reach 4, safety 6, speed 3, unblocks 5). Effort S. Estimate.
-- **Area:** architecture, tech-debt.
-- **Code:** `src/domain/value-at-risk.ts`, `src/domain/sensitivity-analysis.ts`, `src/domain/withdrawal-strategy-utils.ts`, `src/utils/business-constants.ts`, `eslint.config.js`.
-- **Problem:** Three domain files import from `~/utils/business-constants` and `~/types`. `docs/ARCHITECTURE.md` allows only imports from `domain/`. The ESLint block for `src/domain/**` does not find these imports.
-- **Goal:** Move the used constants and types to `src/domain/`. Forbid the alias `~/*` in the ESLint block for `src/domain/**`.
-- **Acceptance test:** `src/architecture/eslint-boundaries.test.ts` checks that a `~/utils` import in `src/domain/` gives an ESLint error.
-
 ### Remove the PWA service worker
 
 - **Rank:** Maintenance model. Total 16/40 (reach 4, safety 7, speed 3, unblocks 2). Effort S. Estimate.
