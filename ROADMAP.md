@@ -54,15 +54,6 @@ Rules for this file:
 - **Goal:** Add a CI job that runs `npm run typecheck`.
 - **Acceptance test:** A pull request with a type error fails the new job.
 
-### Remove the PWA service worker
-
-- **Rank:** Maintenance model. Total 16/40 (reach 4, safety 7, speed 3, unblocks 2). Effort S. Estimate.
-- **Area:** tech-debt, privacy.
-- **Code:** `src/pwa.ts`, `src/main.tsx`, `vite.config.ts` (`VitePWA`), `package.json` (`vite-plugin-pwa`).
-- **Problem:** `FEATURES.md` excludes PWA functions. The app still registers a service worker. A cached old version can show old tax values after a deploy.
-- **Goal:** Remove the service worker and the plugin. Add a small script that unregisters an existing service worker in the browser of the user.
-- **Acceptance test:** A test checks that `main.tsx` does not import `pwa.ts`. `npm run build` gives no `sw.js` file.
-
 ## Priority 5
 
 ### Supported Node.js version and npm ci in CI
