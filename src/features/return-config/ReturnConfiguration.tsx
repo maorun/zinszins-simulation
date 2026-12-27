@@ -1,4 +1,4 @@
-import { useSimulation } from '../../contexts/useSimulation'
+import { useInflationConfig, usePerformSimulation, useReturnConfig, useSimulationSetters } from '~/state'
 import { CollapsibleCard, CollapsibleCardContent, CollapsibleCardHeader } from '../../components/ui/collapsible-card'
 import ReturnModeSelector from './return-configuration/ReturnModeSelector'
 import InflationConfiguration from './return-configuration/InflationConfiguration'
@@ -6,22 +6,24 @@ import ReturnModeContent from './return-configuration/ReturnModeContent'
 import { useReturnConfigurationHandlers } from './return-configuration/useReturnConfigurationHandlers'
 
 const ReturnConfiguration = () => {
-  const simulation = useSimulation()
+  const { returnMode, multiAssetConfig } = useReturnConfig()
+  const { inflationAktivSparphase, inflationsrateSparphase, inflationAnwendungSparphase } = useInflationConfig()
   const {
-    returnMode,
-    inflationAktivSparphase,
-    inflationsrateSparphase,
-    inflationAnwendungSparphase,
-    multiAssetConfig,
-  } = simulation
+    setReturnMode,
+    setInflationAktivSparphase,
+    setInflationsrateSparphase,
+    setInflationAnwendungSparphase,
+    setMultiAssetConfig,
+  } = useSimulationSetters()
+  const performSimulation = usePerformSimulation()
 
   const handlers = useReturnConfigurationHandlers({
-    setReturnMode: simulation.setReturnMode,
-    setInflationAktivSparphase: simulation.setInflationAktivSparphase,
-    setInflationsrateSparphase: simulation.setInflationsrateSparphase,
-    setInflationAnwendungSparphase: simulation.setInflationAnwendungSparphase,
-    setMultiAssetConfig: simulation.setMultiAssetConfig,
-    performSimulation: simulation.performSimulation,
+    setReturnMode,
+    setInflationAktivSparphase,
+    setInflationsrateSparphase,
+    setInflationAnwendungSparphase,
+    setMultiAssetConfig,
+    performSimulation,
   })
 
   return (

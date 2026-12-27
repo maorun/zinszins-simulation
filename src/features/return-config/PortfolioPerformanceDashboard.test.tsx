@@ -1,11 +1,13 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { PortfolioPerformanceDashboard } from './PortfolioPerformanceDashboard'
-import { useSimulation } from '../../contexts/useSimulation'
+import { useSimulationResults } from '~/state'
 import type { SimulationData } from '../../contexts/helpers/config-types'
 
-// Mock the useSimulation hook
-vi.mock('../../contexts/useSimulation')
+// Mock the useSimulationResults hook
+vi.mock('~/state', () => ({
+  useSimulationResults: vi.fn(),
+}))
 
 describe('PortfolioPerformanceDashboard', () => {
   const mockSimulationData: SimulationData = {
@@ -24,7 +26,7 @@ describe('PortfolioPerformanceDashboard', () => {
   }
 
   it('should render nothing when simulationData is null', () => {
-    vi.mocked(useSimulation).mockReturnValue({
+    vi.mocked(useSimulationResults).mockReturnValue({
       simulationData: null,
     } as any)
 
@@ -33,7 +35,7 @@ describe('PortfolioPerformanceDashboard', () => {
   })
 
   it('should render nothing when sparplanElements is empty', () => {
-    vi.mocked(useSimulation).mockReturnValue({
+    vi.mocked(useSimulationResults).mockReturnValue({
       simulationData: { sparplanElements: [] },
     } as any)
 
@@ -42,7 +44,7 @@ describe('PortfolioPerformanceDashboard', () => {
   })
 
   it('should render the component with title and description', () => {
-    vi.mocked(useSimulation).mockReturnValue({
+    vi.mocked(useSimulationResults).mockReturnValue({
       simulationData: mockSimulationData,
     } as any)
 
@@ -53,7 +55,7 @@ describe('PortfolioPerformanceDashboard', () => {
   })
 
   it('should display return metrics', () => {
-    vi.mocked(useSimulation).mockReturnValue({
+    vi.mocked(useSimulationResults).mockReturnValue({
       simulationData: mockSimulationData,
     } as any)
 
@@ -66,7 +68,7 @@ describe('PortfolioPerformanceDashboard', () => {
   })
 
   it('should display risk metrics', () => {
-    vi.mocked(useSimulation).mockReturnValue({
+    vi.mocked(useSimulationResults).mockReturnValue({
       simulationData: mockSimulationData,
     } as any)
 
@@ -79,7 +81,7 @@ describe('PortfolioPerformanceDashboard', () => {
   })
 
   it('should display additional metrics', () => {
-    vi.mocked(useSimulation).mockReturnValue({
+    vi.mocked(useSimulationResults).mockReturnValue({
       simulationData: mockSimulationData,
     } as any)
 
@@ -92,7 +94,7 @@ describe('PortfolioPerformanceDashboard', () => {
   })
 
   it('should display interpretation guide', () => {
-    vi.mocked(useSimulation).mockReturnValue({
+    vi.mocked(useSimulationResults).mockReturnValue({
       simulationData: mockSimulationData,
     } as any)
 
@@ -106,7 +108,7 @@ describe('PortfolioPerformanceDashboard', () => {
   })
 
   it('should display annualized return badge', () => {
-    vi.mocked(useSimulation).mockReturnValue({
+    vi.mocked(useSimulationResults).mockReturnValue({
       simulationData: mockSimulationData,
     } as any)
 
@@ -116,7 +118,7 @@ describe('PortfolioPerformanceDashboard', () => {
   })
 
   it('should display Sharpe ratio badge', () => {
-    vi.mocked(useSimulation).mockReturnValue({
+    vi.mocked(useSimulationResults).mockReturnValue({
       simulationData: mockSimulationData,
     } as any)
 
@@ -141,7 +143,7 @@ describe('PortfolioPerformanceDashboard', () => {
       ],
     }
 
-    vi.mocked(useSimulation).mockReturnValue({
+    vi.mocked(useSimulationResults).mockReturnValue({
       simulationData: lossData,
     } as any)
 
@@ -168,7 +170,7 @@ describe('PortfolioPerformanceDashboard', () => {
       ],
     }
 
-    vi.mocked(useSimulation).mockReturnValue({
+    vi.mocked(useSimulationResults).mockReturnValue({
       simulationData: consistentGrowthData,
     } as any)
 
@@ -179,7 +181,7 @@ describe('PortfolioPerformanceDashboard', () => {
   })
 
   it('should display year information for best and worst years', () => {
-    vi.mocked(useSimulation).mockReturnValue({
+    vi.mocked(useSimulationResults).mockReturnValue({
       simulationData: mockSimulationData,
     } as any)
 
@@ -195,7 +197,7 @@ describe('PortfolioPerformanceDashboard', () => {
   })
 
   it('should show proper color coding for badges', () => {
-    vi.mocked(useSimulation).mockReturnValue({
+    vi.mocked(useSimulationResults).mockReturnValue({
       simulationData: mockSimulationData,
     } as any)
 

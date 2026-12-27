@@ -5,7 +5,7 @@ import { ScenarioManagement } from '../scenarios/ScenarioManagement'
 import { MilestoneTrackerCard, CustomGoalTrackerCard } from '~/features/goals'
 import { useCurrentConfiguration } from '../../hooks/useCurrentConfiguration'
 import { useLoadSavedScenario } from '../../hooks/useLoadSavedScenario'
-import { useSimulation } from '../../contexts/useSimulation'
+import { useSimulationResults } from '~/state'
 
 /**
  * Sparen View - Core savings functionality
@@ -14,7 +14,7 @@ import { useSimulation } from '../../contexts/useSimulation'
 export function SparenView() {
   const getCurrentConfiguration = useCurrentConfiguration()
   const { handleLoadScenario } = useLoadSavedScenario()
-  const { simulationData } = useSimulation()
+  const { simulationData } = useSimulationResults()
   
   // Memoize current configuration to avoid unnecessary recalculations on every render
   const currentConfig = useMemo(() => getCurrentConfiguration(), [getCurrentConfiguration])
