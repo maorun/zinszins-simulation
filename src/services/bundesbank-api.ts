@@ -5,6 +5,7 @@
 
 import type { BasiszinsData, BasiszinsConfiguration } from '../domain/types/basiszins'
 import { OFFICIAL_BASISZINSEN, LATEST_OFFICIAL_BASISZINS_YEAR } from '../domain/basiszins-table'
+import { logError, logWarning } from '../utils/logger'
 export type { BasiszinsData, BasiszinsConfiguration } from '../domain/types/basiszins'
 
 /**
@@ -21,7 +22,7 @@ async function tryFetchFromAPI(
     }
     return null
   } catch (error) {
-    console.warn(`${source} not available:`, error instanceof Error ? error.message : error)
+    logWarning(`${source} not available: ${error instanceof Error ? error.message : String(error)}`, 'bundesbank-api')
     return null
   }
 }
@@ -57,7 +58,11 @@ export async function fetchBasiszinsFromBundesbank(startYear?: number, endYear?:
     // Fallback to local official BMF table
     return getFallbackRates(fromYear, toYear)
   } catch (error) {
-    console.error('Failed to fetch Basiszins data from any source:', error)
+    logError(
+      'Failed to fetch Basiszins data from any source:',
+      'bundesbank-api',
+      error instanceof Error ? error : undefined,
+    )
     throw new Error('Basiszins data could not be retrieved from any available source')
   }
 }
@@ -120,7 +125,7 @@ function findColumnIndices(headerLine: string): { timeIndex: number; valueIndex:
 
   // Try default positions if not found
   if (timeIndex === -1 || valueIndex === -1) {
-    console.warn('Could not identify time and value columns in CSV:', headerLine)
+    logWarning(`Could not identify time and value columns in CSV: ${headerLine}`, 'bundesbank-api')
     return { timeIndex: 0, valueIndex: 1 }
   }
 
@@ -270,7 +275,7 @@ export async function refreshBasiszinsFromAPI(config: BasiszinsConfiguration): P
 
     return updatedConfig
   } catch (error) {
-    console.error('Failed to refresh Basiszins data:', error)
+    logError('Failed to refresh Basiszins data:', 'bundesbank-api', error instanceof Error ? error : undefined)
     throw new Error('Aktualisierung der Basiszins-Daten fehlgeschlagen. Bitte versuchen Sie es später erneut.')
   }
 }

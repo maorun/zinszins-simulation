@@ -17,6 +17,7 @@ import { useSimulation } from '../../contexts/useSimulation'
 import { formatCurrency } from '../../utils/currency'
 import { Info, TrendingUp, PiggyBank, Wallet, ArrowRight, Award, AlertCircle } from 'lucide-react'
 import { useFormId } from '../../utils/unique-id'
+import { logError } from '../../utils/logger'
 
 /**
  * Info message explaining the Rürup vs. ETF comparison
@@ -579,7 +580,7 @@ export function RuerupVsEtfComparisonCard() {
     try {
       return compareRuerupVsEtf(config)
     } catch (error) {
-      console.error('Rürup vs. ETF comparison error:', error)
+      logError('Rürup vs. ETF comparison error:', 'RuerupVsEtfComparisonCard', error instanceof Error ? error : undefined)
       return null
     }
   }, [config])

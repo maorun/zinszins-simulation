@@ -56,15 +56,6 @@ Rules for this file:
 - **Goal:** Remove `useSimulation()` and the type `SimulationContextState`. Do this entry after "Architecture step 13".
 - **Acceptance test:** `rg "useSimulation\(" src` finds no match. The test count of `npm test` does not decrease.
 
-### Replace console calls with the logger
-
-- **Rank:** Maintenance model. Total 12/40 (reach 5, safety 3, speed 3, unblocks 1). Effort M. Estimate.
-- **Area:** tech-debt.
-- **Code:** `src/utils/logger.ts`, `eslint.config.js`, about 75 `console` calls in non-test files of `src/`.
-- **Problem:** Non-test code calls `console` directly, although `src/utils/logger.ts` exists. ESLint does not forbid `console` in non-test files.
-- **Goal:** Replace each direct `console` call with the logger. Set `no-console` to `error` for non-test files.
-- **Acceptance test:** `npm run lint` fails for a new `console.log` in a non-test file of `src/`.
-
 ## Rules for ranking
 
 Rate each entry with one of two models. Each model has four criteria. Each criterion has a value from 0 to 10. The total score is the sum, with a maximum of 40.
