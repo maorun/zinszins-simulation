@@ -1,5 +1,6 @@
 import { useCallback, useContext, useMemo, useRef, useSyncExternalStore } from 'react'
 import { createPlanConfig, runPlan } from '@domain/engine/run-plan'
+import { logError } from '~/utils/logger'
 import { SimulationStoreContext } from './SimulationStoreContext'
 import { createSetters, type SimulationSetters } from './setters'
 import { shallowEqual, type SimulationStore } from './simulation-store'
@@ -151,7 +152,7 @@ export function usePerformSimulation() {
         )
         store.update({ simulationData: { sparplanElements: savings } })
       } catch (error) {
-        console.error('Simulation error:', error)
+        logError('Simulation error:', undefined, error instanceof Error ? error : undefined)
       } finally {
         store.update({ isLoading: false })
       }
