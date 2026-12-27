@@ -4,14 +4,17 @@ import userEvent from '@testing-library/user-event'
 import { RuerupVsEtfComparisonCard } from './RuerupVsEtfComparisonCard'
 import { SimulationProvider } from '../../contexts/SimulationContext'
 
-// Mock the useSimulation hook with default values
-vi.mock('../../contexts/useSimulation', () => ({
-  useSimulation: () => ({
-    steuerlast: 26.375,
-    teilfreistellungsquote: 30,
-    freibetragPerYear: { 2024: 1000 },
-  }),
-}))
+vi.mock('~/state', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('~/state')>()
+  return {
+    ...actual,
+    useTaxConfig: () => ({
+      steuerlast: 26.375,
+      teilfreistellungsquote: 30,
+      freibetragPerYear: { 2024: 1000 },
+    }),
+  }
+})
 
 function renderRuerupVsEtfComparisonCard() {
   return render(

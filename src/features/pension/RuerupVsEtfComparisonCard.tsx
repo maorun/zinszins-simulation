@@ -13,7 +13,7 @@ import {
   type RuerupVsEtfComparison,
   type InvestmentResult,
 } from '@domain/ruerup-vs-etf-comparison'
-import { useSimulation } from '../../contexts/useSimulation'
+import { useTaxConfig } from '~/state'
 import { formatCurrency } from '../../utils/currency'
 import { Info, TrendingUp, PiggyBank, Wallet, ArrowRight, Award, AlertCircle } from 'lucide-react'
 import { useFormId } from '../../utils/unique-id'
@@ -521,7 +521,7 @@ function ResultsDisplay({ result }: ResultsDisplayProps) {
  * Hook to manage Rürup vs. ETF comparison configuration
  */
 function useRuerupVsEtfConfig() {
-  const { steuerlast, teilfreistellungsquote, freibetragPerYear } = useSimulation()
+  const { steuerlast, teilfreistellungsquote, freibetragPerYear } = useTaxConfig()
   const currentYear = new Date().getFullYear()
 
   const [userConfig, setUserConfig] = useState(() => {

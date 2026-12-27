@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { Card, CardContent } from '../../components/ui/card'
 import { Collapsible, CollapsibleContent } from '../../components/ui/collapsible'
 import { CollapsibleCardHeader } from '../../components/ui/collapsible-card'
-import { useSimulation } from '../../contexts/useSimulation'
+import { useGoalsAndInsurance, useSavingsPlan } from '~/state'
 import { useWithdrawalConfig } from '~/features/withdrawal'
 import { formatCurrency } from '../../utils/currency'
 import {
@@ -193,26 +193,27 @@ function SummaryDisplay({ summary }: SummaryDisplayProps) {
  * Displays aggregated insurance costs and optimization recommendations
  */
 export function InsuranceCostOverview() {
-  const simulation = useSimulation()
+  const { startEnd } = useSavingsPlan()
+  const { termLifeInsuranceConfig, careInsuranceConfig } = useGoalsAndInsurance()
   const { currentConfig } = useWithdrawalConfig()
 
   const summary = useMemo(() => {
-    const startYear = simulation.startEnd?.[0] || new Date().getFullYear()
-    const endYear = simulation.startEnd?.[1] || startYear + 15
+    const startYear = startEnd?.[0] || new Date().getFullYear()
+    const endYear = startEnd?.[1] || startYear + 15
 
     return calculateInsuranceCostSummary(
       startYear,
       endYear,
       currentConfig.formValue.healthCareInsuranceConfig,
-      simulation.termLifeInsuranceConfig || undefined,
-      simulation.careInsuranceConfig || undefined,
+      termLifeInsuranceConfig || undefined,
+      careInsuranceConfig || undefined,
       undefined, // otherIncomeSources not currently accessible here
     )
   }, [
-    simulation.startEnd,
+    startEnd,
     currentConfig.formValue.healthCareInsuranceConfig,
-    simulation.termLifeInsuranceConfig,
-    simulation.careInsuranceConfig,
+    termLifeInsuranceConfig,
+    careInsuranceConfig,
   ])
 
   const recommendations = useMemo(() => {

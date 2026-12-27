@@ -1,4 +1,4 @@
-import { useSimulation } from '~/contexts/useSimulation'
+import { useSimulationResults, useWithdrawalConfig } from '~/state'
 import { SimulationData } from '~/contexts/helpers/config-types'
 import { WithdrawalConfiguration } from '~/infrastructure/storage/config-storage'
 import { WithdrawalResult } from '@domain/withdrawal'
@@ -37,7 +37,8 @@ const checkWithdrawalConfigFromStorage = (withdrawalConfig?: WithdrawalConfigura
  * Hook to check what data is available for export
  */
 export function useDataAvailability(): DataAvailability {
-  const { simulationData, withdrawalResults, withdrawalConfig } = useSimulation()
+  const { simulationData, withdrawalResults } = useSimulationResults()
+  const { withdrawalConfig } = useWithdrawalConfig()
 
   const hasSavingsData = checkSavingsData(simulationData)
   const hasWithdrawalData = checkWithdrawalData(withdrawalResults)

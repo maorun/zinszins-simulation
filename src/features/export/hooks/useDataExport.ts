@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { useSimulation } from '~/contexts/useSimulation'
+import { useSimulationStore } from '~/state'
 import type { SimulationContextState } from '~/contexts/SimulationContext'
 import { runPlan } from '@domain/engine/run-plan'
 import { createFallbackWithdrawalConfiguration } from '@domain/engine/withdrawal-params'
@@ -566,10 +566,10 @@ function setResultStateHelper(
  */
 function createExportCallback(
   exportFn: (context: SimulationContextState, updateState: StateUpdater) => Promise<boolean>,
-  context: SimulationContextState,
+  getContext: () => SimulationContextState,
   updateState: StateUpdater,
 ) {
-  return async () => exportFn(context, updateState)
+  return async () => exportFn(getContext(), updateState)
 }
 
 /**
@@ -577,19 +577,19 @@ function createExportCallback(
  * Performance optimization: useCallback prevents recreation of export functions on every render,
  * which is important as these are passed to UI components that would re-render unnecessarily.
  */
-function useCSVExports(context: SimulationContextState, updateState: StateUpdater) {
+function useCSVExports(getContext: () => SimulationContextState, updateState: StateUpdater) {
   return {
     exportSavingsDataCSV: useCallback(
-      () => createExportCallback(performSavingsCSVExport, context, updateState)(),
-      [context, updateState],
+      () => createExportCallback(performSavingsCSVExport, getContext, updateState)(),
+      [getContext, updateState],
     ),
     exportWithdrawalDataCSV: useCallback(
-      () => createExportCallback(performWithdrawalCSVExport, context, updateState)(),
-      [context, updateState],
+      () => createExportCallback(performWithdrawalCSVExport, getContext, updateState)(),
+      [getContext, updateState],
     ),
     exportAllDataCSV: useCallback(
-      () => createExportCallback(performAllDataCSVExport, context, updateState)(),
-      [context, updateState],
+      () => createExportCallback(performAllDataCSVExport, getContext, updateState)(),
+      [getContext, updateState],
     ),
   }
 }
@@ -598,19 +598,19 @@ function useCSVExports(context: SimulationContextState, updateState: StateUpdate
  * Create Excel export callbacks.
  * Performance optimization: useCallback prevents recreation of export functions on every render.
  */
-function useExcelExports(context: SimulationContextState, updateState: StateUpdater) {
+function useExcelExports(getContext: () => SimulationContextState, updateState: StateUpdater) {
   return {
     exportSavingsDataExcel: useCallback(
-      () => createExportCallback(performSavingsExcelExport, context, updateState)(),
-      [context, updateState],
+      () => createExportCallback(performSavingsExcelExport, getContext, updateState)(),
+      [getContext, updateState],
     ),
     exportWithdrawalDataExcel: useCallback(
-      () => createExportCallback(performWithdrawalExcelExport, context, updateState)(),
-      [context, updateState],
+      () => createExportCallback(performWithdrawalExcelExport, getContext, updateState)(),
+      [getContext, updateState],
     ),
     exportAllDataExcel: useCallback(
-      () => createExportCallback(performAllDataExcelExport, context, updateState)(),
-      [context, updateState],
+      () => createExportCallback(performAllDataExcelExport, getContext, updateState)(),
+      [getContext, updateState],
     ),
   }
 }
@@ -619,19 +619,19 @@ function useExcelExports(context: SimulationContextState, updateState: StateUpda
  * Create PDF export callbacks.
  * Performance optimization: useCallback prevents recreation of export functions on every render.
  */
-function usePDFExports(context: SimulationContextState, updateState: StateUpdater) {
+function usePDFExports(getContext: () => SimulationContextState, updateState: StateUpdater) {
   return {
     exportSavingsDataPDF: useCallback(
-      () => createExportCallback(performSavingsPDFExport, context, updateState)(),
-      [context, updateState],
+      () => createExportCallback(performSavingsPDFExport, getContext, updateState)(),
+      [getContext, updateState],
     ),
     exportWithdrawalDataPDF: useCallback(
-      () => createExportCallback(performWithdrawalPDFExport, context, updateState)(),
-      [context, updateState],
+      () => createExportCallback(performWithdrawalPDFExport, getContext, updateState)(),
+      [getContext, updateState],
     ),
     exportAllDataPDF: useCallback(
-      () => createExportCallback(performAllDataPDFExport, context, updateState)(),
-      [context, updateState],
+      () => createExportCallback(performAllDataPDFExport, getContext, updateState)(),
+      [getContext, updateState],
     ),
   }
 }
@@ -646,7 +646,8 @@ function usePDFExports(context: SimulationContextState, updateState: StateUpdate
  * @returns Object containing export functions and export state
  */
 export function useDataExport() {
-  const context = useSimulation()
+  const store = useSimulationStore()
+  const getContext = useCallback(() => store.getState() as unknown as SimulationContextState, [store])
   const [state, setState] = useState<DataExportState>({
     isExporting: false,
     lastExportResult: null,
@@ -658,17 +659,17 @@ export function useDataExport() {
     setState(prev => ({ ...prev, ...updates }))
   }, [])
 
-  const csvExports = useCSVExports(context, updateState)
-  const excelExports = useExcelExports(context, updateState)
-  const pdfExports = usePDFExports(context, updateState)
+  const csvExports = useCSVExports(getContext, updateState)
+  const excelExports = useExcelExports(getContext, updateState)
+  const pdfExports = usePDFExports(getContext, updateState)
 
   const exportDataMarkdown = useCallback(
-    () => createExportCallback(performMarkdownExport, context, updateState)(),
-    [context, updateState],
+    () => createExportCallback(performMarkdownExport, getContext, updateState)(),
+    [getContext, updateState],
   )
   const copyCalculationExplanations = useCallback(
-    () => createExportCallback(performClipboardCopy, context, updateState)(),
-    [context, updateState],
+    () => createExportCallback(performClipboardCopy, getContext, updateState)(),
+    [getContext, updateState],
   )
 
   return { ...csvExports, ...excelExports, ...pdfExports, exportDataMarkdown, copyCalculationExplanations, ...state }

@@ -7,10 +7,11 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { InsuranceCostOverview } from './InsuranceCostOverview'
 
-// Mock the simulation context
-vi.mock('../../contexts/useSimulation', () => ({
-  useSimulation: vi.fn(() => ({
+vi.mock('~/state', () => ({
+  useSavingsPlan: vi.fn(() => ({
     startEnd: [2024, 2040],
+  })),
+  useGoalsAndInsurance: vi.fn(() => ({
     termLifeInsuranceConfig: {
       name: 'Test RLV',
       startYear: 2024,

@@ -63,8 +63,10 @@ const mockContext = {
   },
 } as unknown as SimulationContextState
 
-vi.mock('~/contexts/useSimulation', () => ({
-  useSimulation: () => mockContext,
+vi.mock('~/state', () => ({
+  useSimulationStore: () => ({
+    getState: () => mockContext,
+  }),
 }))
 
 // Mock the export utility functions

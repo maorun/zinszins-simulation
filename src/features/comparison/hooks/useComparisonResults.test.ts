@@ -5,20 +5,21 @@ import type { WithdrawalConfiguration, ComparisonStrategy } from '~/infrastructu
 import type { WithdrawalData } from '../../withdrawal/hooks/useWithdrawalCalculations.types'
 import type { SparplanElement } from '@domain/types/sparplan'
 
-// Mock the simulation context
-vi.mock('../../../contexts/useSimulation', () => ({
-  useSimulation: vi.fn(() => ({
+vi.mock('~/state', () => ({
+  useTaxConfig: vi.fn(() => ({
     steuerReduzierenEndkapitalEntspharphase: false,
     grundfreibetragAktiv: false,
     grundfreibetragBetrag: 2000,
+    guenstigerPruefungAktiv: false,
+    personalTaxRate: 0,
+  })),
+  useLifePlanning: vi.fn(() => ({
     endOfLife: 2050,
     lifeExpectancyTable: 'german_2020_22' as const,
     customLifeExpectancy: undefined,
     planningMode: 'individual' as const,
     gender: undefined,
     birthYear: 1990,
-    guenstigerPruefungAktiv: false,
-    personalTaxRate: 0,
   })),
 }))
 

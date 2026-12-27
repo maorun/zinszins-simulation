@@ -1,7 +1,14 @@
+import { useCallback } from 'react'
 import { useNestingLevel } from '../../lib/nesting-utils'
 import { useNavigationItem } from '../../hooks/useNavigationItem'
-import type { UserProfile } from '~/infrastructure/storage/profile-storage'
-import { useSimulation } from '../../contexts/useSimulation'
+import { loadConfiguration, type SavedConfiguration } from '~/infrastructure/storage/config-storage'
+import { getActiveProfile, hasProfiles, type UserProfile } from '~/infrastructure/storage/profile-storage'
+import { createSetters, useSimulationStore } from '~/state'
+import { createDefaultConfiguration } from '../../contexts/helpers/default-config'
+import type { DefaultConfiguration, ExtendedSavedConfiguration } from '../../contexts/helpers/config-types'
+import { buildCompleteConfiguration } from '../../contexts/hooks/config/buildCurrentConfig'
+import { loadAllConfigurations } from '../../contexts/hooks/config/loadConfigurationHelpers'
+import { resetAllConfigurations } from '../../contexts/hooks/config/resetConfigurationHelpers'
 import { ProfileCardInfo } from './ProfileManagement/ProfileCardInfo'
 import { ProfileCardActions } from './ProfileManagement/ProfileCardActions'
 import { ProfileContentArea } from './ProfileManagement/ProfileContentArea'
@@ -96,12 +103,38 @@ function ProfileList({
   )
 }
 
+function useProfileConfigActions() {
+  const store = useSimulationStore()
+  const getCurrentConfiguration = useCallback((): SavedConfiguration => {
+    const s = store.getState()
+    return buildCompleteConfiguration({
+      ...s,
+      randomSeed: s.randomSeed,
+      customLifeExpectancy: s.customLifeExpectancy,
+      gender: s.gender,
+      spouse: s.spouse,
+      birthYear: s.birthYear,
+      expectedLifespan: s.expectedLifespan,
+    })
+  }, [store])
+  const loadSavedConfiguration = useCallback(() => {
+    const savedConfig = hasProfiles() ? (getActiveProfile()?.configuration ?? null) : loadConfiguration()
+    if (!savedConfig) return
+    const defaultConfig = createDefaultConfiguration() as unknown as DefaultConfiguration
+    loadAllConfigurations(savedConfig as ExtendedSavedConfiguration, defaultConfig, createSetters(store))
+  }, [store])
+  const resetToDefaults = useCallback(() => {
+    resetAllConfigurations(createDefaultConfiguration(), createSetters(store))
+  }, [store])
+  return { getCurrentConfiguration, loadSavedConfiguration, resetToDefaults }
+}
+
 /**
  * Profile Management Component
  * Provides comprehensive profile management including create, edit, switch, duplicate, and delete
  */
 export default function ProfileManagement() {
-  const { getCurrentConfiguration, loadSavedConfiguration, resetToDefaults } = useSimulation()
+  const { getCurrentConfiguration, loadSavedConfiguration, resetToDefaults } = useProfileConfigActions()
   const nestingLevel = useNestingLevel()
   const state = useProfileState()
 

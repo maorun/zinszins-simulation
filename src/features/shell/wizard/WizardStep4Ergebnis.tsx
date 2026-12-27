@@ -1,6 +1,13 @@
 import { useMemo } from 'react'
 import { Button } from '../../../components/ui/button'
-import { useSimulation } from '../../../contexts/useSimulation'
+import {
+  useLifePlanning,
+  useReturnConfig,
+  useSavingsPlan,
+  useSimulationResults,
+  useTaxConfig,
+  useWithdrawalConfig,
+} from '~/state'
 import { getEnhancedOverviewSummary } from '../../../utils/enhanced-summary'
 import { formatCurrency } from '../../../utils/currency'
 import type { EnhancedSummary } from '../../../utils/summary-utils'
@@ -103,7 +110,12 @@ function ErgebnisEmpty() {
 }
 
 export function WizardStep4Ergebnis({ onSwitchToAdvanced }: WizardStep4ErgebnisProps) {
-  const { simulationData, withdrawalResults, withdrawalConfig, startEnd, endOfLife, rendite, steuerlast, teilfreistellungsquote } = useSimulation()
+  const { simulationData, withdrawalResults } = useSimulationResults()
+  const { withdrawalConfig } = useWithdrawalConfig()
+  const { startEnd } = useSavingsPlan()
+  const { endOfLife } = useLifePlanning()
+  const { rendite } = useReturnConfig()
+  const { steuerlast, teilfreistellungsquote } = useTaxConfig()
 
   const summary = useMemo(
     () => getEnhancedOverviewSummary(simulationData, startEnd, withdrawalResults, rendite, steuerlast, teilfreistellungsquote, withdrawalConfig, endOfLife),

@@ -2,11 +2,12 @@ import { Card, CardContent } from '../../components/ui/card'
 import { Collapsible, CollapsibleContent } from '../../components/ui/collapsible'
 import { CollapsibleCardHeader } from '../../components/ui/collapsible-card'
 import { MonteCarloResults } from './MonteCarloResults'
-import { useSimulation } from '../../contexts/useSimulation'
+import { useReturnConfig, useSimulationResults } from '~/state'
 import { unique } from '../../utils/array-utils'
 
 const MonteCarloAnalysis = () => {
-  const { simulationData, averageReturn, standardDeviation, randomSeed } = useSimulation()
+  const { simulationData } = useSimulationResults()
+  const { averageReturn, standardDeviation, randomSeed } = useReturnConfig()
 
   if (!simulationData) return null
 

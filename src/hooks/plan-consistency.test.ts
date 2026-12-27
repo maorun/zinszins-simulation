@@ -20,6 +20,12 @@ vi.mock('../contexts/useSimulation', () => ({
   useSimulation: () => mocks.context,
 }))
 
+vi.mock('~/state', () => ({
+  useSimulationStore: () => ({
+    getState: () => mocks.context,
+  }),
+}))
+
 vi.mock('~/infrastructure/export/data-export', () => ({
   exportSavingsDataToCSV: vi.fn().mockReturnValue(''),
   exportWithdrawalDataToCSV: vi.fn().mockReturnValue(''),

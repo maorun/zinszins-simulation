@@ -2,7 +2,7 @@ import { useCallback, useMemo, type ChangeEvent } from 'react'
 import { Slider } from '../../../components/ui/slider'
 import { Label } from '../../../components/ui/label'
 import { Input } from '../../../components/ui/input'
-import { useSimulation } from '../../../contexts/useSimulation'
+import { useInflationConfig, useReturnConfig, useSavingsPlan, useSimulationUpdate } from '~/state'
 import { convertSparplanToElements } from '@domain/sparplan-utils'
 
 const INFLATION_MIN = 0
@@ -121,17 +121,10 @@ function SparplanSummary({
 }
 
 export function WizardStep2Sparplan() {
-  const {
-    sparplan,
-    setSparplan,
-    setSparplanElemente,
-    startEnd,
-    simulationAnnual,
-    rendite,
-    setRendite,
-    inflationsrateSparphase,
-    setInflationsrateSparphase,
-  } = useSimulation()
+  const { sparplan, startEnd, simulationAnnual } = useSavingsPlan()
+  const { rendite } = useReturnConfig()
+  const { inflationsrateSparphase } = useInflationConfig()
+  const update = useSimulationUpdate()
 
   const monatlicheEinzahlung = Math.round((sparplan[0]?.einzahlung ?? 24000) / 12)
   const renditeFormatted = useMemo(() => rendite.toFixed(1), [rendite])
@@ -140,16 +133,18 @@ export function WizardStep2Sparplan() {
     (e: ChangeEvent<HTMLInputElement>) => {
       const monatlich = Math.max(0, parseInt(e.target.value, 10) || 0)
       const updated = sparplan.map((sp, idx) => (idx === 0 ? { ...sp, einzahlung: monatlich * 12 } : sp))
-      setSparplan(updated)
-      setSparplanElemente(convertSparplanToElements(updated, startEnd, simulationAnnual))
+      update({
+        sparplan: updated,
+        sparplanElemente: convertSparplanToElements(updated, startEnd, simulationAnnual),
+      })
     },
-    [sparplan, setSparplan, setSparplanElemente, startEnd, simulationAnnual],
+    [sparplan, startEnd, simulationAnnual, update],
   )
 
-  const handleRenditeChange = useCallback(([value]: number[]) => setRendite(value), [setRendite])
+  const handleRenditeChange = useCallback(([value]: number[]) => update({ rendite: value }), [update])
   const handleInflationChange = useCallback(
-    ([value]: number[]) => setInflationsrateSparphase(value),
-    [setInflationsrateSparphase],
+    ([value]: number[]) => update({ inflationsrateSparphase: value }),
+    [update],
   )
 
   return (

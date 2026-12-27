@@ -1,7 +1,8 @@
-import { lazy } from 'react'
+import { lazy, useCallback } from 'react'
+import type { BenchmarkConfig } from '@domain/benchmark'
 import { CollapsibleCategory } from './CollapsibleCategory'
 import { ConfigurationSection } from './ConfigurationSection'
-import { useSimulation } from '../../../contexts/useSimulation'
+import { useGoalsAndInsurance, useSimulationUpdate } from '~/state'
 
 // Lazy load configuration components
 const SimulationConfiguration = lazy(() => import('../../planning/SimulationConfiguration'))
@@ -15,7 +16,12 @@ const BenchmarkConfiguration = lazy(() =>
  * Groups together simulation config, time range (Sparphase-Ende), and benchmark comparison
  */
 export function GrundeinstellungenSection() {
-  const { benchmarkConfig, setBenchmarkConfig } = useSimulation()
+  const { benchmarkConfig } = useGoalsAndInsurance()
+  const update = useSimulationUpdate()
+  const setBenchmarkConfig = useCallback(
+    (nextConfig: BenchmarkConfig) => update({ benchmarkConfig: nextConfig }),
+    [update],
+  )
 
   return (
     <CollapsibleCategory title="Grundeinstellungen" icon="📊" defaultOpen={false} nestingLevel={0}>

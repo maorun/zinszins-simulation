@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react'
 import { Target } from 'lucide-react'
-import { useSimulation } from '../../contexts/useSimulation'
+import { useGoalsAndInsurance, useReturnConfig, useSavingsPlan, useSimulationResults, useSimulationUpdate } from '~/state'
 import { createDefaultGoal, updateMilestoneAchievements } from '@domain/financial-goals'
 import { CollapsibleCard, CollapsibleCardContent, CollapsibleCardHeader } from '../../components/ui/collapsible-card'
 import { CardDescription } from '../../components/ui/card'
@@ -25,13 +25,11 @@ function calculateMonthlySavings(sparplan: Array<{ einzahlung?: number }>) {
  * Custom hook for financial goals logic
  */
 function useFinancialGoals() {
-  const { 
-    financialGoals = [], 
-    setFinancialGoals, 
-    simulationData,
-    rendite,
-    sparplan = [],
-  } = useSimulation()
+  const { financialGoals = [] } = useGoalsAndInsurance()
+  const { simulationData } = useSimulationResults()
+  const { rendite } = useReturnConfig()
+  const { sparplan = [] } = useSavingsPlan()
+  const update = useSimulationUpdate()
 
   const currentCapital = useMemo(() => {
     if (!simulationData?.data || simulationData.data.length === 0) return 0
@@ -44,23 +42,23 @@ function useFinancialGoals() {
 
   const handleAddGoal = useCallback(
     (newGoal: ReturnType<typeof createDefaultGoal>) => {
-      setFinancialGoals([...financialGoals, newGoal])
+      update({ financialGoals: [...financialGoals, newGoal] })
     },
-    [financialGoals, setFinancialGoals],
+    [financialGoals, update],
   )
 
   const handleRemoveGoal = useCallback(
     (goalId: string) => {
-      setFinancialGoals(financialGoals.filter(g => g.id !== goalId))
+      update({ financialGoals: financialGoals.filter(g => g.id !== goalId) })
     },
-    [financialGoals, setFinancialGoals],
+    [financialGoals, update],
   )
 
   const handleToggleActive = useCallback(
     (goalId: string) => {
-      setFinancialGoals(financialGoals.map(g => (g.id === goalId ? { ...g, active: !g.active } : g)))
+      update({ financialGoals: financialGoals.map(g => (g.id === goalId ? { ...g, active: !g.active } : g)) })
     },
-    [financialGoals, setFinancialGoals],
+    [financialGoals, update],
   )
 
   const goalsWithUpdatedMilestones = useMemo(

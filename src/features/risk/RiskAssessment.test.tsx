@@ -3,17 +3,31 @@ import { render, screen, waitFor, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import RiskAssessment from './RiskAssessment'
 
-// Mock the useSimulation hook
-vi.mock('../../contexts/useSimulation', () => ({
-  useSimulation: vi.fn(),
+const mockState = vi.hoisted(() => ({
+  simulationData: null as unknown,
+  averageReturn: 7,
+  standardDeviation: 15,
+  randomSeed: 12345,
+}))
+
+vi.mock('~/state', () => ({
+  useSimulationResults: () => ({ simulationData: mockState.simulationData, isLoading: false, withdrawalResults: null }),
+  useReturnConfig: () => ({
+    averageReturn: mockState.averageReturn,
+    standardDeviation: mockState.standardDeviation,
+    randomSeed: mockState.randomSeed,
+    returnMode: 'random',
+  }),
+  useSavingsPlan: () => ({ startEnd: [2020, 2024] }),
+  useScenarioConfig: () => ({ blackSwanReturns: null, blackSwanEventName: '' }),
+  useSimulationStore: () => ({ getState: () => mockState, update: vi.fn() }),
+  useSimulationUpdate: () => vi.fn(),
 }))
 
 // Mock the MonteCarloAnalysisDisplay component
 vi.mock('./MonteCarloAnalysisDisplay', () => ({
   default: ({ title }: { title: string }) => <div data-testid="monte-carlo-display">{title}</div>,
 }))
-
-const { useSimulation } = await import('../../contexts/useSimulation')
 
 const sampleSimulationData = {
   sparplanElements: [
@@ -40,12 +54,10 @@ const sampleSimulationData = {
 
 describe('RiskAssessment', () => {
   beforeEach(() => {
-    vi.mocked(useSimulation).mockReturnValue({
-      simulationData: sampleSimulationData,
-      averageReturn: 7,
-      standardDeviation: 15,
-      randomSeed: 12345,
-    } as any)
+    mockState.simulationData = sampleSimulationData
+    mockState.averageReturn = 7
+    mockState.standardDeviation = 15
+    mockState.randomSeed = 12345
   })
 
   test('renders risk assessment for savings phase', async () => {
@@ -143,12 +155,7 @@ describe('RiskAssessment', () => {
   })
 
   test('returns null when no simulation data', () => {
-    vi.mocked(useSimulation).mockReturnValue({
-      simulationData: null,
-      averageReturn: 7,
-      standardDeviation: 15,
-      randomSeed: 12345,
-    } as any)
+    mockState.simulationData = null
 
     const { container } = render(<RiskAssessment phase="savings" />)
     expect(container.firstChild).toBeNull()
@@ -213,12 +220,7 @@ describe('RiskAssessment', () => {
       ],
     }
 
-    vi.mocked(useSimulation).mockReturnValue({
-      simulationData: minimalData,
-      averageReturn: 7,
-      standardDeviation: 15,
-      randomSeed: 12345,
-    } as any)
+    mockState.simulationData = minimalData
 
     render(<RiskAssessment phase="savings" />)
 

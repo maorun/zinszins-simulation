@@ -2,15 +2,14 @@ import { describe, it, expect, vi } from 'vitest'
 import { renderHook } from '@testing-library/react'
 import { useAlimony } from './useAlimony'
 
-// Mock the useSimulation hook
-vi.mock('../../../contexts/useSimulation', () => ({
-  useSimulation: () => ({
+vi.mock('~/state', () => ({
+  useWithdrawalConfig: () => ({
     alimonyConfig: {
       enabled: false,
       payments: [],
     },
-    setAlimonyConfig: vi.fn(),
   }),
+  useSimulationUpdate: () => vi.fn(),
 }))
 
 describe('useAlimony', () => {

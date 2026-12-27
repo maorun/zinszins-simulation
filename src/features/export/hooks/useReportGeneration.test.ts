@@ -7,9 +7,8 @@ import { renderHook, act, waitFor } from '@testing-library/react'
 import { useReportGeneration } from './useReportGeneration'
 import type { SimulationContextState } from '~/contexts/SimulationContext'
 
-// Mock the simulation context
-vi.mock('~/contexts/useSimulation', () => ({
-  useSimulation: vi.fn(() => ({
+const mockGetState = vi.hoisted(() =>
+  vi.fn(() => ({
     simulationData: {
       results: [
         {
@@ -32,6 +31,12 @@ vi.mock('~/contexts/useSimulation', () => ({
     simulationAnnual: 'yearly',
     sparplan: [],
   } as unknown as SimulationContextState)),
+)
+
+vi.mock('~/state', () => ({
+  useSimulationStore: () => ({
+    getState: mockGetState,
+  }),
 }))
 
 // Mock the report generation service
@@ -173,8 +178,7 @@ describe('useReportGeneration', () => {
   })
 
   it('should include withdrawal data if available', async () => {
-    const { useSimulation } = await import('~/contexts/useSimulation')
-    vi.mocked(useSimulation).mockReturnValueOnce({
+    mockGetState.mockReturnValueOnce({
       simulationData: { sparplanElements: [] },
       withdrawalResults: {
         2024: {
@@ -186,7 +190,7 @@ describe('useReportGeneration', () => {
           zinsen: 5000,
         },
       },
-    } as unknown as ReturnType<typeof useSimulation>)
+    } as unknown as SimulationContextState)
 
     const { result } = renderHook(() => useReportGeneration())
 

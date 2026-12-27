@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react'
 import { Card, CardContent } from '../../components/ui/card'
 import { Collapsible, CollapsibleContent } from '../../components/ui/collapsible'
 import { CollapsibleCardHeader } from '../../components/ui/collapsible-card'
-import { useSimulation } from '../../contexts/useSimulation'
+import { useTaxConfig } from '~/state'
 import { formatCurrency } from '../../utils/currency'
 import {
   calculateRentalPropertyTax,
@@ -259,7 +259,7 @@ function useRentalPropertyCalculation() {
  * Immobilien-Steueroptimierung Card - Calculator for real estate tax optimization
  */
 export function ImmobilienSteueroptimierungCard() {
-  const { guenstigerPruefungAktiv } = useSimulation()
+  const { guenstigerPruefungAktiv } = useTaxConfig()
   const {
     config,
     effectiveConfig,

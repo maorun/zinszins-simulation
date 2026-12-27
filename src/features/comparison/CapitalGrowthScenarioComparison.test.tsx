@@ -8,65 +8,79 @@ import { vi, describe, it, expect, beforeEach } from 'vitest'
 import { CapitalGrowthScenarioComparison } from './CapitalGrowthScenarioComparison'
 import { SimulationProvider } from '../../contexts/SimulationContext'
 
-// Mock the useSimulation hook
-vi.mock('../../contexts/useSimulation', () => ({
-  useSimulation: () => ({
-    rendite: 0.05,
-    steuerlast: 0.26375,
-    teilfreistellungsquote: 0.3,
-    freibetragPerYear: { 2024: 2000 },
-    returnMode: 'fixed' as const,
-    averageReturn: 0.05,
-    standardDeviation: 0.1,
-    variableReturns: {},
-    startEnd: [2024, 2030] as [number, number],
-    sparplan: [
-      {
-        id: 1,
-        start: new Date('2024-01-01'),
-        einzahlung: 24000,
-      },
-    ],
-    simulationAnnual: 'yearly' as const,
-    // All other optional context fields
-    basiszinsConfiguration: undefined,
-    steuerReduzierenEndkapitalSparphase: false,
-    grundfreibetragAktiv: false,
-    grundfreibetragBetrag: 0,
-    personalTaxRate: 0,
-    guenstigerPruefungAktiv: false,
-    kirchensteuerAktiv: false,
-    kirchensteuersatz: 0,
-    assetClass: 'equity_fund',
-    customTeilfreistellungsquote: 0,
-    freistellungsauftragAccounts: [],
-    randomSeed: undefined,
-    historicalIndex: '',
-    multiAssetConfig: undefined,
-    inflationAktivSparphase: false,
-    inflationsrateSparphase: 0,
-    inflationAnwendungSparphase: 'gesamtmenge' as const,
-    endOfLife: 2050,
-    lifeExpectancyTable: 'german_2020_22' as const,
-    customLifeExpectancy: undefined,
-    planningMode: 'individual' as const,
-    gender: undefined,
-    spouse: undefined,
-    birthYear: undefined,
-    expectedLifespan: undefined,
-    useAutomaticCalculation: false,
-    withdrawalConfig: null,
-    statutoryPensionConfig: null,
-    coupleStatutoryPensionConfig: null,
-    careCostConfiguration: {} as never,
-    financialGoals: [],
-    emergencyFundConfig: {} as never,
-    termLifeInsuranceConfig: null,
-    careInsuranceConfig: null,
-    alimonyConfig: {} as never,
-    emRenteConfig: null,
-  }),
-}))
+vi.mock('~/state', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('~/state')>()
+  return {
+    ...actual,
+    useTaxConfig: () => ({
+      steuerlast: 0.26375,
+      teilfreistellungsquote: 0.3,
+      freibetragPerYear: { 2024: 2000 },
+      basiszinsConfiguration: undefined,
+      steuerReduzierenEndkapitalSparphase: false,
+      grundfreibetragAktiv: false,
+      grundfreibetragBetrag: 0,
+      personalTaxRate: 0,
+      guenstigerPruefungAktiv: false,
+      kirchensteuerAktiv: false,
+      kirchensteuersatz: 0,
+      assetClass: 'equity_fund',
+      customTeilfreistellungsquote: 0,
+      freistellungsauftragAccounts: [],
+    }),
+    useReturnConfig: () => ({
+      rendite: 0.05,
+      returnMode: 'fixed' as const,
+      averageReturn: 0.05,
+      standardDeviation: 0.1,
+      variableReturns: {},
+      randomSeed: undefined,
+      historicalIndex: '',
+      multiAssetConfig: undefined,
+    }),
+    useInflationConfig: () => ({
+      inflationAktivSparphase: false,
+      inflationsrateSparphase: 0,
+      inflationAnwendungSparphase: 'gesamtmenge' as const,
+    }),
+    useSavingsPlan: () => ({
+      startEnd: [2024, 2030] as [number, number],
+      sparplan: [
+        {
+          id: 1,
+          start: new Date('2024-01-01'),
+          einzahlung: 24000,
+        },
+      ],
+      simulationAnnual: 'yearly' as const,
+    }),
+    useLifePlanning: () => ({
+      endOfLife: 2050,
+      lifeExpectancyTable: 'german_2020_22' as const,
+      customLifeExpectancy: undefined,
+      planningMode: 'individual' as const,
+      gender: undefined,
+      spouse: undefined,
+      birthYear: undefined,
+      expectedLifespan: undefined,
+      useAutomaticCalculation: false,
+    }),
+    useWithdrawalConfig: () => ({
+      withdrawalConfig: null,
+      statutoryPensionConfig: null,
+      coupleStatutoryPensionConfig: null,
+      careCostConfiguration: {} as never,
+      alimonyConfig: {} as never,
+      emRenteConfig: null,
+    }),
+    useGoalsAndInsurance: () => ({
+      financialGoals: [],
+      emergencyFundConfig: {} as never,
+      termLifeInsuranceConfig: null,
+      careInsuranceConfig: null,
+    }),
+  }
+})
 
 describe('CapitalGrowthScenarioComparison', () => {
   const renderComponent = () => {
