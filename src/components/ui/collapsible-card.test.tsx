@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, beforeEach } from 'vitest'
 import { NestingProvider } from '../../lib/nesting-context'
 import { DashboardPreferencesProvider } from '../../contexts/DashboardPreferencesProvider'
+import { useDashboardPreferences } from '../../contexts/DashboardPreferencesContext'
 import { CollapsibleCard, CollapsibleCardHeader, CollapsibleCardContent } from './collapsible-card'
 
 describe('CollapsibleCard Components - Mobile Touch Targets', () => {
@@ -81,5 +82,32 @@ describe('CollapsibleCard Components - Mobile Touch Targets', () => {
     expect(screen.queryByText('Test Bereich')).not.toBeInTheDocument()
     const stored = JSON.parse(localStorage.getItem('dashboard-preferences') || '{}')
     expect(stored.hiddenCards).toEqual([{ id: 'test-card', title: 'Test Bereich' }])
+  })
+
+  it('should hide card when its sectionId is marked invisible in DashboardPreferences', () => {
+    function SectionToggleHelper() {
+      const { updateSectionVisibility } = useDashboardPreferences()
+      return (
+        <button type="button" onClick={() => updateSectionVisibility('return-configuration', false)}>
+          Hide Return Section
+        </button>
+      )
+    }
+
+    render(
+      <DashboardPreferencesProvider>
+        <SectionToggleHelper />
+        <NestingProvider level={0}>
+          <CollapsibleCard hideId="return-configuration" hideTitle="Rendite" sectionId="return-configuration">
+            <CollapsibleCardHeader>Rendite-Konfiguration</CollapsibleCardHeader>
+            <CollapsibleCardContent>Inhalt</CollapsibleCardContent>
+          </CollapsibleCard>
+        </NestingProvider>
+      </DashboardPreferencesProvider>,
+    )
+
+    expect(screen.getByText('Rendite-Konfiguration')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Hide Return Section' }))
+    expect(screen.queryByText('Rendite-Konfiguration')).not.toBeInTheDocument()
   })
 })

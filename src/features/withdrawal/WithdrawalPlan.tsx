@@ -14,7 +14,11 @@ const WithdrawalPlan = () => {
 
   return (
     <div className="space-y-4">
-      <HideableSection id="withdrawal-simulation-output" title="Entnahme-Verlauf">
+      <HideableSection
+        id="withdrawal-simulation-output"
+        title="Entnahme-Verlauf"
+        sectionId="withdrawal-planning"
+      >
         <EntnahmeSimulationsAusgabe
           startEnd={[startEnd[0], endOfLife]}
           elemente={simulationData.sparplanElements}

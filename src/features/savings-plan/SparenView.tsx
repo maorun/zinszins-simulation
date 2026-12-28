@@ -38,9 +38,7 @@ export function SparenView() {
         <EmergencyFundSection />
       </HideableSection>
 
-      <HideableSection id="sparplan-section" title="Sparplan-Eingabe" sectionId="sparplan-eingabe">
-        <SavingsPlan />
-      </HideableSection>
+      <SavingsPlan />
     </div>
   )
 }

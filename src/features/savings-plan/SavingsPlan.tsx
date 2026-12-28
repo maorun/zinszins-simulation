@@ -16,7 +16,12 @@ const SavingsPlan = () => {
     <div className="space-y-4">
       <ReturnConfiguration />
 
-      <CollapsibleCard navigationId="savings-plans" navigationTitle="Sparpläne erstellen" navigationIcon="💼">
+      <CollapsibleCard
+        navigationId="savings-plans"
+        navigationTitle="Sparpläne erstellen"
+        navigationIcon="💼"
+        sectionId="sparplan-eingabe"
+      >
         <CollapsibleCardHeader>💼 Sparpläne erstellen</CollapsibleCardHeader>
         <CollapsibleCardContent>
           <SparplanEingabe
@@ -33,7 +38,12 @@ const SavingsPlan = () => {
       </CollapsibleCard>
 
       {simulationData && (
-        <CollapsibleCard navigationId="savings-history" navigationTitle="Sparplan-Verlauf" navigationIcon="📊">
+        <CollapsibleCard
+          navigationId="savings-history"
+          navigationTitle="Sparplan-Verlauf"
+          navigationIcon="📊"
+          sectionId="sparplan-eingabe"
+        >
           <CollapsibleCardHeader>📊 Sparplan-Verlauf</CollapsibleCardHeader>
           <CollapsibleCardContent>
             <SparplanSimulationsAusgabe elemente={simulationData.sparplanElements} />
