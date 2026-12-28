@@ -9,6 +9,8 @@ interface DashboardCustomizationProps {
   preferences: SectionPreference[]
   onVisibilityChange: (sectionId: DashboardSectionId, visible: boolean) => void
   onOrderChange: (sectionIds: DashboardSectionId[]) => void
+  onApplyMinimalist?: () => void
+  onShowAll?: () => void
   onReset: () => void
 }
 
@@ -16,25 +18,14 @@ export function DashboardCustomization({
   preferences,
   onVisibilityChange,
   onOrderChange,
+  onApplyMinimalist,
+  onShowAll,
   onReset,
 }: DashboardCustomizationProps) {
-  const {
-    isOpen,
-    setIsOpen,
-    sortedPreferences,
-    visibleCount,
-    draggedIndex,
-    draggedOverIndex,
-    handleDragStart,
-    handleDragOver,
-    handleDragEnd,
-    handleDragLeave,
-    moveUp,
-    moveDown,
-  } = useDashboardCustomization(preferences, onOrderChange)
+  const customization = useDashboardCustomization(preferences, onOrderChange)
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+    <Dialog open={customization.isOpen} onOpenChange={customization.setIsOpen}>
       <DialogTrigger asChild>
         <Button variant="outline" size="sm" className="gap-2">
           <Settings className="h-4 w-4" />
@@ -43,19 +34,21 @@ export function DashboardCustomization({
       </DialogTrigger>
       <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
         <DialogContentInner
-          sortedPreferences={sortedPreferences}
-          visibleCount={visibleCount}
-          draggedIndex={draggedIndex}
-          draggedOverIndex={draggedOverIndex}
-          onDragStart={handleDragStart}
-          onDragOver={handleDragOver}
-          onDragEnd={handleDragEnd}
-          onDragLeave={handleDragLeave}
-          onMoveUp={moveUp}
-          onMoveDown={moveDown}
+          sortedPreferences={customization.sortedPreferences}
+          visibleCount={customization.visibleCount}
+          draggedIndex={customization.draggedIndex}
+          draggedOverIndex={customization.draggedOverIndex}
+          onDragStart={customization.handleDragStart}
+          onDragOver={customization.handleDragOver}
+          onDragEnd={customization.handleDragEnd}
+          onDragLeave={customization.handleDragLeave}
+          onMoveUp={customization.moveUp}
+          onMoveDown={customization.moveDown}
           onVisibilityChange={onVisibilityChange}
+          onApplyMinimalist={onApplyMinimalist}
+          onShowAll={onShowAll}
           onReset={onReset}
-          onClose={() => setIsOpen(false)}
+          onClose={() => customization.setIsOpen(false)}
         />
       </DialogContent>
     </Dialog>

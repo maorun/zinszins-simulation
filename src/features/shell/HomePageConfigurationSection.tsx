@@ -5,6 +5,7 @@ import { useWithdrawalConfig } from '~/features/withdrawal'
 import { ScenarioLibrary, ScenarioManagement } from '~/features/scenarios'
 import { useCurrentConfiguration } from '../../hooks/useCurrentConfiguration'
 import { useLoadSavedScenario } from '../../hooks/useLoadSavedScenario'
+import { useOptionalDashboardPreferences } from '../../contexts/DashboardPreferencesContext'
 import type { FinancialScenario } from '../../data/scenarios'
 import { Card, CardContent } from '../../components/ui/card'
 
@@ -41,13 +42,17 @@ interface HomePageConfigurationSectionProps {
 function HomePageLazyConfigurationSections({
   handleApplyScenario,
   startOfIndependence,
-}: HomePageConfigurationSectionProps) {
+  showGlobalPlanning,
+  showSpecialEvents,
+}: HomePageConfigurationSectionProps & { showGlobalPlanning: boolean; showSpecialEvents: boolean }) {
   return (
     <>
       {/* Global Planning Configuration - Available for all calculations including Vorabpauschale */}
-      <Suspense fallback={<LoadingCard />}>
-        <GlobalPlanningConfiguration startOfIndependence={startOfIndependence} />
-      </Suspense>
+      {showGlobalPlanning && (
+        <Suspense fallback={<LoadingCard />}>
+          <GlobalPlanningConfiguration startOfIndependence={startOfIndependence} />
+        </Suspense>
+      )}
 
       {/* Financial Goals Configuration */}
       <Suspense fallback={<LoadingCard />}>
@@ -60,14 +65,18 @@ function HomePageLazyConfigurationSections({
       </Suspense>
 
       {/* Alimony / Child Support Configuration */}
-      <Suspense fallback={<LoadingCard />}>
-        <AlimonyConfiguration />
-      </Suspense>
+      {showSpecialEvents && (
+        <>
+          <Suspense fallback={<LoadingCard />}>
+            <AlimonyConfiguration />
+          </Suspense>
 
-      {/* Gift Tax Planning Configuration */}
-      <Suspense fallback={<LoadingCard />}>
-        <GiftTaxPlanningConfiguration />
-      </Suspense>
+          {/* Gift Tax Planning Configuration */}
+          <Suspense fallback={<LoadingCard />}>
+            <GiftTaxPlanningConfiguration />
+          </Suspense>
+        </>
+      )}
 
       {/* Eigenheim vs. Miete Comparison */}
       <Suspense fallback={<LoadingCard />}>
@@ -96,14 +105,19 @@ export function HomePageConfigurationSection({
   const getCurrentConfiguration = useCurrentConfiguration()
   const { handleLoadScenario } = useLoadSavedScenario()
   const { currentConfig: withdrawalConfig, updateFormValue } = useWithdrawalConfig()
+  const prefs = useOptionalDashboardPreferences()
   const currentConfig = getCurrentConfiguration()
+
+  const showGlobalPlanning = prefs ? prefs.isSectionVisible('global-planning') : true
+  const showSpecialEvents = prefs ? prefs.isSectionVisible('special-events') : true
+  const showTaxConfiguration = prefs ? prefs.isSectionVisible('tax-configuration') : true
 
   return (
     <>
       <SimulationParameters
         einkommensteuersatz={withdrawalConfig.formValue.einkommensteuersatz}
         onEinkommensteuersatzChange={v => updateFormValue({ einkommensteuersatz: v })}
-        taxTools={<TaxExtendedTools />}
+        taxTools={showTaxConfiguration ? <TaxExtendedTools /> : undefined}
       />
 
       {/* Scenario Management - Save and Load Configurations */}
@@ -115,6 +129,8 @@ export function HomePageConfigurationSection({
       <HomePageLazyConfigurationSections
         handleApplyScenario={handleApplyScenario}
         startOfIndependence={startOfIndependence}
+        showGlobalPlanning={showGlobalPlanning}
+        showSpecialEvents={showSpecialEvents}
       />
     </>
   )

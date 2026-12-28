@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { useAnalysisConfig } from '../../hooks/useAnalysisConfig'
+import { useOptionalDashboardPreferences } from '../../contexts/DashboardPreferencesContext'
 import { Card, CardContent } from '../../components/ui/card'
 
 // Lazy load large components for better initial load performance
@@ -23,8 +24,39 @@ function LoadingCard() {
  * Analysis and export section of the HomePage
  * Includes simulation mode selector, data export, and sensitivity analysis
  */
+function AnalysisResultPanels({
+  hasSimulationResults,
+  showRiskAnalysis,
+}: {
+  hasSimulationResults: boolean
+  showRiskAnalysis: boolean
+}) {
+  const { returnConfig, sensitivityConfig } = useAnalysisConfig()
+  if (!hasSimulationResults) {
+    return null
+  }
+
+  return (
+    <>
+      <Suspense fallback={<LoadingCard />}>
+        <PortfolioPerformanceDashboard />
+      </Suspense>
+
+      {showRiskAnalysis && (
+        <Suspense fallback={<LoadingCard />}>
+          <SensitivityAnalysisDisplay config={sensitivityConfig} returnConfig={returnConfig} />
+        </Suspense>
+      )}
+    </>
+  )
+}
+
 export function HomePageAnalysisSection() {
-  const { simulationData, sparplanElemente, returnConfig, sensitivityConfig } = useAnalysisConfig()
+  const { simulationData, sparplanElemente } = useAnalysisConfig()
+  const prefs = useOptionalDashboardPreferences()
+  const showDataExport = prefs ? prefs.isSectionVisible('data-export') : true
+  const showRiskAnalysis = prefs ? prefs.isSectionVisible('risk-analysis') : true
+  const hasSimulationResults = Boolean(simulationData && sparplanElemente?.length)
 
   return (
     <>
@@ -32,21 +64,11 @@ export function HomePageAnalysisSection() {
         <SimulationModeSelector />
       </Suspense>
 
-      {/* Portfolio Performance Dashboard */}
-      {simulationData && sparplanElemente && sparplanElemente.length > 0 && (
-        <Suspense fallback={<LoadingCard />}>
-          <PortfolioPerformanceDashboard />
-        </Suspense>
-      )}
+      <AnalysisResultPanels hasSimulationResults={hasSimulationResults} showRiskAnalysis={showRiskAnalysis} />
 
-      <Suspense fallback={<LoadingCard />}>
-        <DataExport />
-      </Suspense>
-
-      {/* Sensitivity Analysis */}
-      {simulationData && sparplanElemente && sparplanElemente.length > 0 && (
+      {showDataExport && (
         <Suspense fallback={<LoadingCard />}>
-          <SensitivityAnalysisDisplay config={sensitivityConfig} returnConfig={returnConfig} />
+          <DataExport />
         </Suspense>
       )}
     </>
