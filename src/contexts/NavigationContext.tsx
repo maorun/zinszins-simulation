@@ -1,5 +1,5 @@
 import { useState, useCallback, ReactNode } from 'react'
-import { NavigationContext, type NavigationItem } from './navigationContext'
+import { NavigationContext, type NavigationItem } from './navigation-context'
 
 interface NavigationProviderProps {
   children: ReactNode
