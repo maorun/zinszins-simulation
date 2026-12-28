@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { HideableSection } from '../../components/ui/hideable-section'
 import SavingsPlan from './SavingsPlan'
 import { EmergencyFundSection } from '../planning/emergency-fund/EmergencyFundSection'
 import { ScenarioManagement } from '../scenarios/ScenarioManagement'
@@ -15,26 +16,31 @@ export function SparenView() {
   const getCurrentConfiguration = useCurrentConfiguration()
   const { handleLoadScenario } = useLoadSavedScenario()
   const { simulationData } = useSimulationResults()
-  
+
   // Memoize current configuration to avoid unnecessary recalculations on every render
   const currentConfig = useMemo(() => getCurrentConfiguration(), [getCurrentConfiguration])
 
   return (
     <div className="space-y-4">
-      {/* Scenario Management - Save and Load Configurations */}
-      <ScenarioManagement currentConfiguration={currentConfig} onLoadScenario={handleLoadScenario} />
+      <HideableSection id="scenario-management" title="Szenario-Verwaltung">
+        <ScenarioManagement currentConfiguration={currentConfig} onLoadScenario={handleLoadScenario} />
+      </HideableSection>
 
-      {/* Financial Milestone Tracker */}
-      <MilestoneTrackerCard simulationData={simulationData} />
+      <HideableSection id="milestone-tracker" title="Meilenstein-Tracker">
+        <MilestoneTrackerCard simulationData={simulationData} />
+      </HideableSection>
 
-      {/* Custom Goal Tracker - User-defined savings goals */}
-      <CustomGoalTrackerCard simulationData={simulationData} />
+      <HideableSection id="custom-goal-tracker" title="Individuelle Sparziele">
+        <CustomGoalTrackerCard simulationData={simulationData} />
+      </HideableSection>
 
-      {/* Emergency Fund & Liquidity Planning */}
-      <EmergencyFundSection />
+      <HideableSection id="emergency-fund" title="Notgroschen & Liquiditätsreserve">
+        <EmergencyFundSection />
+      </HideableSection>
 
-      {/* Savings Plan with Returns and Risk Assessment */}
-      <SavingsPlan />
+      <HideableSection id="sparplan-section" title="Sparplan-Eingabe" sectionId="sparplan-eingabe">
+        <SavingsPlan />
+      </HideableSection>
     </div>
   )
 }

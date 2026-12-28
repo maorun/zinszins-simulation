@@ -1,3 +1,4 @@
+import { HideableSection } from '../../components/ui/hideable-section'
 import WithdrawalPlan from './WithdrawalPlan'
 
 /**
@@ -7,8 +8,9 @@ import WithdrawalPlan from './WithdrawalPlan'
 export function EntnahmeView() {
   return (
     <div className="space-y-4">
-      {/* Withdrawal Plan with Strategies and Risk Assessment */}
-      <WithdrawalPlan />
+      <HideableSection id="withdrawal-planning-section" title="Entnahmeplanung" sectionId="withdrawal-planning">
+        <WithdrawalPlan />
+      </HideableSection>
     </div>
   )
 }

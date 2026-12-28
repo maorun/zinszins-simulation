@@ -1,4 +1,5 @@
 import { lazy, useMemo } from 'react'
+import { HideableSection } from '../../components/ui/hideable-section'
 import type { SensitivityAnalysisConfig } from '@domain/sensitivity-analysis'
 import type { FinancialScenario } from '../../data/scenarios'
 import { TutorialManager } from '~/features/education'
@@ -25,21 +26,42 @@ interface SonstigesViewProps {
   startOfIndependence: number
 }
 
-/**
- * Sonstiges View - Extended features and advanced configuration
- * Organized into logical categories:
- * - Interactive Tutorials
- * - Special Events (Sonderereignisse)
- * - What-If Scenarios
- * - Basic Settings (Simulation, Time Range, Benchmark)
- * - Tax Configuration (all tax-related tools)
- * - Financial Planning & Life Situations
- * - Behavioral Finance Insights
- * - Market Psychology Indicators
- * - 3D Visualization (Zeit-Rendite-Kapital)
- * - Real Estate Analyses
- * - Analysis & Tools (Export, Sensitivity Analysis, Profiles)
- */
+function SonstigesAnalyticsSections({
+  sensitivityConfig,
+  returnConfig,
+  hasSimulationData,
+  simulationResult,
+}: {
+  sensitivityConfig: SensitivityAnalysisConfig
+  returnConfig: ReturnConfiguration
+  hasSimulationData: boolean
+  simulationResult: ReturnType<typeof convertSparplanElementsToSimulationResult>
+}) {
+  return (
+    <>
+      <HideableSection id="behavioral-finance-section" title="Behavioral Finance" sectionId="behavioral-finance">
+        <BehavioralFinanceInsights />
+      </HideableSection>
+      <HideableSection id="market-psychology" title="Marktpsychologie-Indikatoren">
+        <MarketPsychologyIndicators />
+      </HideableSection>
+      <HideableSection id="three-d-visualization" title="3D-Visualisierung">
+        <ThreeDVisualizationCard simulationResult={simulationResult} />
+      </HideableSection>
+      <HideableSection id="real-estate-analyses" title="Immobilien-Analysen">
+        <RealEstateConfigurations />
+      </HideableSection>
+      <HideableSection id="analysen-werkzeuge" title="Analysen & Werkzeuge">
+        <AnalysenWerkzeugeSection
+          sensitivityConfig={sensitivityConfig}
+          returnConfig={returnConfig}
+          hasSimulationData={hasSimulationData}
+        />
+      </HideableSection>
+    </>
+  )
+}
+
 export function SonstigesView({
   sensitivityConfig,
   returnConfig,
@@ -50,52 +72,36 @@ export function SonstigesView({
   const { planningMode } = useLifePlanning()
   const { sparplanElemente } = useSavingsPlan()
 
-  // Convert sparplan elements to simulation result for 3D visualization
   const simulationResult = useMemo(
     () => convertSparplanElementsToSimulationResult(sparplanElemente),
-    [sparplanElemente]
+    [sparplanElemente],
   )
 
   return (
     <div className="space-y-4">
-      {/* 📚 Interaktive Tutorials */}
-      <TutorialManager />
-
-      {/* 🎯 Sonderereignisse verwalten */}
-      <HomePageSpecialEvents />
-
-      {/* 💡 Was-wäre-wenn Szenario */}
-      <ConfigurationSection
-        Component={ScenarioSelector}
-        componentProps={{ onApplyScenario: handleApplyScenario }}
-      />
-
-      {/* 📊 Grundeinstellungen (category) */}
-      <GrundeinstellungenSection />
-
-      {/* 💰 Steuer-Konfiguration (category) */}
-      <SteuerKonfigurationSection planningMode={planningMode} />
-
-      {/* 💼 Finanzplanung & Lebenssituationen (category) */}
-      <PlanningConfigurations startOfIndependence={startOfIndependence} />
-
-      {/* 🧠 Behavioral Finance - Häufige Anlegerfehler */}
-      <BehavioralFinanceInsights />
-
-      {/* 📈 Marktpsychologie-Indikatoren */}
-      <MarketPsychologyIndicators />
-
-      {/* 📦 3D-Visualisierung: Zeit-Rendite-Kapital */}
-      <ThreeDVisualizationCard simulationResult={simulationResult} />
-
-      {/* 🏠 Immobilien-Analysen (category) */}
-      <RealEstateConfigurations />
-
-      {/* 📊 Analysen & Werkzeuge (category) */}
-      <AnalysenWerkzeugeSection
+      <HideableSection id="tutorials" title="Interaktive Tutorials">
+        <TutorialManager />
+      </HideableSection>
+      <HideableSection id="special-events-section" title="Besondere Ereignisse" sectionId="special-events">
+        <HomePageSpecialEvents />
+      </HideableSection>
+      <HideableSection id="scenario-selector" title="Was-wäre-wenn Szenario">
+        <ConfigurationSection Component={ScenarioSelector} componentProps={{ onApplyScenario: handleApplyScenario }} />
+      </HideableSection>
+      <HideableSection id="grundeinstellungen" title="Grundeinstellungen">
+        <GrundeinstellungenSection />
+      </HideableSection>
+      <HideableSection id="steuer-konfiguration-section" title="Steuer-Konfiguration" sectionId="tax-configuration">
+        <SteuerKonfigurationSection planningMode={planningMode} />
+      </HideableSection>
+      <HideableSection id="planning-configurations" title="Finanzplanung & Lebenssituationen" sectionId="global-planning">
+        <PlanningConfigurations startOfIndependence={startOfIndependence} />
+      </HideableSection>
+      <SonstigesAnalyticsSections
         sensitivityConfig={sensitivityConfig}
         returnConfig={returnConfig}
         hasSimulationData={hasSimulationData}
+        simulationResult={simulationResult}
       />
     </div>
   )
