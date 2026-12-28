@@ -2,6 +2,7 @@
 import { Card, CardContent } from '../../components/ui/card'
 import { Collapsible, CollapsibleContent } from '../../components/ui/collapsible'
 import { CollapsibleCardHeader } from '../../components/ui/collapsible-card'
+import { HideableSection } from '../../components/ui/hideable-section'
 import { fullSummary, getYearlyPortfolioProgression, type Summary } from '../../utils/summary-utils'
 import CalculationExplanationModal from '../planning/CalculationExplanationModal'
 import {
@@ -355,8 +356,7 @@ function ProgressionCardsSection(props: ProgressionCardsProps) {
   )
 }
 
-// Component for the card content
-function SparplanCardContent(props: SparplanCardContentProps) {
+function SparplanHideableSections(props: ProgressionCardsProps) {
   const {
     elemente,
     tableData,
@@ -365,41 +365,60 @@ function SparplanCardContent(props: SparplanCardContentProps) {
     showVorabpauschaleInfo,
     summary,
     yearlyProgression,
-    showVorabpauschaleModal,
-    hideVorabpauschaleInfo,
-    selectedVorabDetails,
-    showCalculationModal,
-    hideCalculationInfo,
-    calculationDetails,
   } = props
+  return (
+    <>
+      <div className="mb-6">
+        <HideableSection id="savings-goals-kpi" title="Sparziele-Übersicht">
+          <FinancialGoalsKPIDashboard />
+        </HideableSection>
+      </div>
+      <HideableSection id="savings-charts" title="Diagramme & Geldfluss">
+        <ChartSection elemente={elemente} />
+      </HideableSection>
+      <HideableSection id="savings-progression-cards" title="Jahresverlauf (Sparphase)">
+        <ProgressionCardsSection
+          tableData={tableData}
+          hasInflationData={hasInflationData}
+          handleShowCalculationInfo={handleShowCalculationInfo}
+          elemente={elemente}
+          showVorabpauschaleInfo={showVorabpauschaleInfo}
+          summary={summary}
+          yearlyProgression={yearlyProgression}
+        />
+      </HideableSection>
+      <div className="mt-6">
+        <HideableSection id="savings-tax-burden" title="Steuerlast-Analyse">
+          <TaxBurdenAnalysisCard simulationResult={convertSparplanElementsToSimulationResult(elemente)} />
+        </HideableSection>
+      </div>
+    </>
+  )
+}
+
+// Component for the card content
+function SparplanCardContent(props: SparplanCardContentProps) {
   return (
     <CardContent>
       <div className="mb-4 text-[#666] text-sm">
         Jahr-für-Jahr Progression Ihres Portfolios - zeigt die kumulierte Kapitalentwicklung über die Zeit
       </div>
-      <div className="mb-6">
-        <FinancialGoalsKPIDashboard />
-      </div>
-      <ChartSection elemente={elemente} />
-      <ProgressionCardsSection
-        tableData={tableData}
-        hasInflationData={hasInflationData}
-        handleShowCalculationInfo={handleShowCalculationInfo}
-        elemente={elemente}
-        showVorabpauschaleInfo={showVorabpauschaleInfo}
-        summary={summary}
-        yearlyProgression={yearlyProgression}
+      <SparplanHideableSections
+        tableData={props.tableData}
+        hasInflationData={props.hasInflationData}
+        handleShowCalculationInfo={props.handleShowCalculationInfo}
+        elemente={props.elemente}
+        showVorabpauschaleInfo={props.showVorabpauschaleInfo}
+        summary={props.summary}
+        yearlyProgression={props.yearlyProgression}
       />
-      <div className="mt-6">
-        <TaxBurdenAnalysisCard simulationResult={convertSparplanElementsToSimulationResult(elemente)} />
-      </div>
       <ModalsSection
-        showVorabpauschaleModal={showVorabpauschaleModal}
-        hideVorabpauschaleInfo={hideVorabpauschaleInfo}
-        selectedVorabDetails={selectedVorabDetails}
-        showCalculationModal={showCalculationModal}
-        hideCalculationInfo={hideCalculationInfo}
-        calculationDetails={calculationDetails}
+        showVorabpauschaleModal={props.showVorabpauschaleModal}
+        hideVorabpauschaleInfo={props.hideVorabpauschaleInfo}
+        selectedVorabDetails={props.selectedVorabDetails}
+        showCalculationModal={props.showCalculationModal}
+        hideCalculationInfo={props.hideCalculationInfo}
+        calculationDetails={props.calculationDetails}
       />
     </CardContent>
   )

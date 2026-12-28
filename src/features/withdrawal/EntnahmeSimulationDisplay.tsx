@@ -3,6 +3,7 @@ import type { WithdrawalFormValue, ComparisonStrategy, SegmentedComparisonStrate
 import { WithdrawalComparisonDisplay } from './WithdrawalComparisonDisplay'
 import { SegmentedWithdrawalComparisonDisplay } from './SegmentedWithdrawalComparisonDisplay'
 import { lazy, Suspense, useMemo } from 'react'
+import { HideableSection } from '../../components/ui/hideable-section'
 import {
   convertWithdrawalResultToSimulationResult,
   hasWithdrawalInflationAdjustedValues,
@@ -86,13 +87,15 @@ function SimulationHeader({
   if (!withdrawalData) return null
 
   return (
-    <div className="mb-5">
-      <h4>Entnahme-Simulation</h4>
-      <WithdrawalStrategySummary startingCapital={withdrawalData.startingCapital} formValue={formValue} />
-      <p>
-        <strong>Vermögen reicht für:</strong> {formatDuration(withdrawalData.duration)}
-      </p>
-    </div>
+    <HideableSection id="withdrawal-summary" title="Entnahme-Zusammenfassung">
+      <div className="mb-5">
+        <h4>Entnahme-Simulation</h4>
+        <WithdrawalStrategySummary startingCapital={withdrawalData.startingCapital} formValue={formValue} />
+        <p>
+          <strong>Vermögen reicht für:</strong> {formatDuration(withdrawalData.duration)}
+        </p>
+      </div>
+    </HideableSection>
   )
 }
 
@@ -101,24 +104,28 @@ function SimulationChart({ withdrawalResult }: { withdrawalResult: WithdrawalRes
   if (!withdrawalResult || Object.keys(withdrawalResult).length === 0) return null
 
   return (
-    <div className="mb-6">
-      <Suspense
-        fallback={
-          <div className="flex items-center justify-center p-8 text-muted-foreground">
-            <div className="text-center">
-              <div className="mb-2">Lade Chart...</div>
-              <div className="text-sm">Bereite Visualisierung vor</div>
+    <div className="mb-6 space-y-6">
+      <HideableSection id="withdrawal-chart" title="Entnahme-Diagramm">
+        <Suspense
+          fallback={
+            <div className="flex items-center justify-center p-8 text-muted-foreground">
+              <div className="text-center">
+                <div className="mb-2">Lade Chart...</div>
+                <div className="text-sm">Bereite Visualisierung vor</div>
+              </div>
             </div>
-          </div>
-        }
-      >
-        <InteractiveChart
-          simulationData={convertWithdrawalResultToSimulationResult(withdrawalResult)}
-          showRealValues={hasWithdrawalInflationAdjustedValues(withdrawalResult)}
-          className="mb-4"
-        />
-      </Suspense>
-      <CashFlowStatement statement={cashFlow} className="mt-6" />
+          }
+        >
+          <InteractiveChart
+            simulationData={convertWithdrawalResultToSimulationResult(withdrawalResult)}
+            showRealValues={hasWithdrawalInflationAdjustedValues(withdrawalResult)}
+            className="mb-4"
+          />
+        </Suspense>
+      </HideableSection>
+      <HideableSection id="withdrawal-cashflow" title="Cashflow-Übersicht">
+        <CashFlowStatement statement={cashFlow} className="mt-6" />
+      </HideableSection>
     </div>
   )
 }
@@ -135,17 +142,19 @@ function WithdrawalYearCards({
   const allYears = withdrawalData.withdrawalArray.map(row => row.year).filter(year => year != null)
 
   return (
-    <div className="flex flex-col gap-4">
-      {withdrawalData.withdrawalArray.map((rowData, index) => (
-        <WithdrawalYearCard
-          key={index}
-          rowData={rowData}
-          formValue={formValue}
-          allYears={allYears}
-          onCalculationInfoClick={onCalculationInfoClick}
-        />
-      ))}
-    </div>
+    <HideableSection id="withdrawal-yearly-cards" title="Jahresdetails">
+      <div className="flex flex-col gap-4">
+        {withdrawalData.withdrawalArray.map((rowData, index) => (
+          <WithdrawalYearCard
+            key={index}
+            rowData={rowData}
+            formValue={formValue}
+            allYears={allYears}
+            onCalculationInfoClick={onCalculationInfoClick}
+          />
+        ))}
+      </div>
+    </HideableSection>
   )
 }
 
@@ -171,7 +180,9 @@ function MainWithdrawalDisplay({
       {/* Pension Gap Analysis */}
       {pensionGapAnalysis && (
         <div className="mb-6">
-          <PensionGapAnalysis analysisResult={pensionGapAnalysis} showDetailedBreakdown={true} maxYearsToShow={5} />
+          <HideableSection id="withdrawal-pension-gap" title="Rentenlücken-Analyse">
+            <PensionGapAnalysis analysisResult={pensionGapAnalysis} showDetailedBreakdown={true} maxYearsToShow={5} />
+          </HideableSection>
         </div>
       )}
 

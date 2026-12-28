@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { WithdrawalVariablesCard } from './WithdrawalVariablesCard'
+import { DashboardPreferencesProvider } from '../../contexts/DashboardPreferencesProvider'
 
 // Mock the child components
 vi.mock('../sonstiges/OtherIncomeConfiguration', () => ({
@@ -125,5 +126,24 @@ describe('WithdrawalVariablesCard', () => {
 
     // The card is collapsible, so just verify it renders without errors
     expect(screen.getByText('Variablen')).toBeInTheDocument()
+  })
+
+  it('allows hiding Gesetzliche Rente and other sub-sections individually inside Variablen', () => {
+    localStorage.clear()
+    render(
+      <DashboardPreferencesProvider>
+        <WithdrawalVariablesCard {...defaultProps} />
+      </DashboardPreferencesProvider>,
+    )
+
+    fireEvent.click(screen.getByText('Variablen'))
+
+    expect(screen.getByText('Statutory Pension Config')).toBeInTheDocument()
+    expect(screen.getByText('Other Income Config')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Gesetzliche Rente ausblenden' }))
+
+    expect(screen.queryByText('Statutory Pension Config')).not.toBeInTheDocument()
+    expect(screen.getByText('Other Income Config')).toBeInTheDocument()
   })
 })

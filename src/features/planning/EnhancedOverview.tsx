@@ -1,3 +1,4 @@
+import { HideableSection } from '../../components/ui/hideable-section'
 import { SavingsPhaseSection } from './overview/SavingsPhaseSection'
 import { WithdrawalPhaseSection } from './overview/WithdrawalPhaseSection'
 import {
@@ -36,16 +37,20 @@ export function EnhancedOverview() {
       <h3 className="bg-gradient-to-r from-slate-700 to-slate-600 text-white m-0 p-4 sm:p-6 text-lg sm:text-xl font-bold text-center tracking-tight">
         🎯 Finanzübersicht - Schnelle Eckpunkte
       </h3>
-      <SavingsPhaseSection
-        savingsStartYear={savingsStartYear}
-        savingsEndYear={savingsEndYear}
-        enhancedSummary={enhancedSummary}
-      />
-      <WithdrawalPhaseSection
-        withdrawalStartYear={startEnd[0] + 1}
-        withdrawalEndYear={withdrawalEndYear}
-        enhancedSummary={enhancedSummary}
-      />
+      <HideableSection id="overview-savings-phase" title="Ansparphase (Übersicht)">
+        <SavingsPhaseSection
+          savingsStartYear={savingsStartYear}
+          savingsEndYear={savingsEndYear}
+          enhancedSummary={enhancedSummary}
+        />
+      </HideableSection>
+      <HideableSection id="overview-withdrawal-phase" title="Entnahmephase (Übersicht)">
+        <WithdrawalPhaseSection
+          withdrawalStartYear={startEnd[0] + 1}
+          withdrawalEndYear={withdrawalEndYear}
+          enhancedSummary={enhancedSummary}
+        />
+      </HideableSection>
     </div>
   )
 }
