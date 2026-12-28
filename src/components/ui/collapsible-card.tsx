@@ -69,32 +69,29 @@ export const CollapsibleCardHeader = React.forwardRef<HTMLDivElement, Collapsibl
 
     return (
       <CardHeader nestingLevel={nestingLevel} {...props} ref={ref}>
-        <CollapsibleTrigger asChild>
-          <div
-            className={`flex items-center justify-between w-full cursor-pointer hover:bg-gray-50 rounded-md transition-colors group ${paddingClasses}`}
-          >
-            <CardTitle className={titleClassName}>{children}</CardTitle>
-            <div className="flex items-center gap-1 shrink-0">
-              {hideContext?.onHide && (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    hideContext.onHide?.()
-                  }}
-                  aria-label="Bereich ausblenden"
-                  title="Bereich ausblenden"
-                  className="p-1 rounded-md text-gray-400 hover:text-gray-700 hover:bg-gray-200/70 transition-colors"
-                >
-                  <EyeOff className="h-4 w-4" />
-                </button>
-              )}
+        <div className="flex items-center justify-between w-full gap-1">
+          <CollapsibleTrigger asChild>
+            <div
+              className={`flex items-center justify-between flex-1 min-w-0 cursor-pointer hover:bg-gray-50 rounded-md transition-colors group ${paddingClasses}`}
+            >
+              <CardTitle className={titleClassName}>{children}</CardTitle>
               <ChevronDown
-                className={`${iconClassName || defaultIconClasses} text-gray-500 transition-transform duration-200 group-data-[state=open]:rotate-180`}
+                className={`${iconClassName || defaultIconClasses} text-gray-500 transition-transform duration-200 group-data-[state=open]:rotate-180 shrink-0`}
               />
             </div>
-          </div>
-        </CollapsibleTrigger>
+          </CollapsibleTrigger>
+          {hideContext?.onHide && (
+            <button
+              type="button"
+              onClick={hideContext.onHide}
+              aria-label="Bereich ausblenden"
+              title="Bereich ausblenden"
+              className="p-1.5 rounded-md text-gray-400 hover:text-gray-700 hover:bg-gray-200/70 transition-colors shrink-0"
+            >
+              <EyeOff className="h-4 w-4" />
+            </button>
+          )}
+        </div>
       </CardHeader>
     )
   },

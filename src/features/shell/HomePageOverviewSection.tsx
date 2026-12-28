@@ -1,9 +1,8 @@
 import { RefObject } from 'react'
 import { EnhancedOverview } from '../planning/EnhancedOverview'
 import { RetirementReadinessScore } from '../planning/RetirementReadinessScore'
-import { CollapsibleCardHeader, CollapsibleCardContent } from '../../components/ui/collapsible-card'
-import { Card } from '../../components/ui/card'
-import { Collapsible } from '../../components/ui/collapsible'
+import { CollapsibleCard, CollapsibleCardHeader, CollapsibleCardContent } from '../../components/ui/collapsible-card'
+import { HideableSection } from '../../components/ui/hideable-section'
 import {
   useLifePlanning,
   useReturnConfig,
@@ -43,26 +42,24 @@ export function HomePageOverviewSection({ overviewRef }: HomePageOverviewSection
 
   return (
     <div ref={overviewRef} data-section="overview" className="my-3 sm:my-4 space-y-4">
-      <EnhancedOverview />
-      
+      <HideableSection id="overview-summary" title="Übersicht" sectionId="simulation-results">
+        <EnhancedOverview />
+      </HideableSection>
+
       {/* Retirement-Readiness Score - shown when withdrawal phase is active */}
       {enhancedSummary && withdrawalResults && planningYears > 0 && (
-        <Collapsible defaultOpen={false}>
-          <Card>
-            <CollapsibleCardHeader>
-              🎯 Retirement-Readiness Score
-            </CollapsibleCardHeader>
-            <CollapsibleCardContent>
-              <RetirementReadinessScore
-                enhancedSummary={enhancedSummary}
-                withdrawalResult={withdrawalResults}
-                planningYears={planningYears}
-                lifeExpectancy={25}
-                nestingLevel={1}
-              />
-            </CollapsibleCardContent>
-          </Card>
-        </Collapsible>
+        <CollapsibleCard hideId="retirement-readiness-score" hideTitle="Retirement-Readiness Score" defaultOpen={false}>
+          <CollapsibleCardHeader>🎯 Retirement-Readiness Score</CollapsibleCardHeader>
+          <CollapsibleCardContent>
+            <RetirementReadinessScore
+              enhancedSummary={enhancedSummary}
+              withdrawalResult={withdrawalResults}
+              planningYears={planningYears}
+              lifeExpectancy={25}
+              nestingLevel={1}
+            />
+          </CollapsibleCardContent>
+        </CollapsibleCard>
       )}
     </div>
   )
