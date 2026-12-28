@@ -3,10 +3,10 @@
  * Provides access to official German interest rates and economic data
  */
 
-import type { BasiszinsData, BasiszinsConfiguration } from '../domain/types/basiszins'
-import { OFFICIAL_BASISZINSEN, LATEST_OFFICIAL_BASISZINS_YEAR } from '../domain/basiszins-table'
-import { logError, logWarning } from '../utils/logger'
-export type { BasiszinsData, BasiszinsConfiguration } from '../domain/types/basiszins'
+import type { BasiszinsData, BasiszinsConfiguration } from '@domain/types/basiszins'
+import { OFFICIAL_BASISZINSEN, LATEST_OFFICIAL_BASISZINS_YEAR } from '@domain/basiszins-table'
+import { logError, logWarning } from '~/utils/logger'
+export type { BasiszinsData, BasiszinsConfiguration } from '@domain/types/basiszins'
 
 /**
  * Try to fetch data from a given API source with error handling

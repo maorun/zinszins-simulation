@@ -1,5 +1,5 @@
 import { Table, TableBody, TableHead, TableHeader, TableRow } from '~/components/ui/table'
-import type { BasiszinsConfiguration } from '~/services/bundesbank-api'
+import type { BasiszinsConfiguration } from '~/infrastructure/api/bundesbank-api'
 import { RateTableRow } from './RateTableRow'
 
 interface RatesTableProps {

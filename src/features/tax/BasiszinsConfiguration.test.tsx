@@ -2,7 +2,7 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import BasiszinsConfiguration from './BasiszinsConfiguration'
-import type { BasiszinsConfiguration as BasiszinsConfigType } from '~/services/bundesbank-api'
+import type { BasiszinsConfiguration as BasiszinsConfigType } from '~/infrastructure/api/bundesbank-api'
 
 const mockSetBasiszinsConfiguration = vi.fn()
 const mockPerformSimulation = vi.fn()

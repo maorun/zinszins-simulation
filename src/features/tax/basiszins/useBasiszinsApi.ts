@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { toast } from 'sonner'
-import { refreshBasiszinsFromAPI, type BasiszinsConfiguration } from '~/services/bundesbank-api'
+import { refreshBasiszinsFromAPI, type BasiszinsConfiguration } from '~/infrastructure/api/bundesbank-api'
 
 /**
  * Custom hook for API-related operations

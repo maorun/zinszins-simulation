@@ -4,7 +4,7 @@ import { InfoPanel } from './InfoPanel'
 import { ManualEntryForm } from './ManualEntryForm'
 import { RatesTable } from './RatesTable'
 import { SummaryInfo } from './SummaryInfo'
-import type { BasiszinsConfiguration } from '~/services/bundesbank-api'
+import type { BasiszinsConfiguration } from '~/infrastructure/api/bundesbank-api'
 
 interface BasiszinsContentProps {
   basiszinsConfiguration: BasiszinsConfiguration

@@ -1,4 +1,4 @@
-import type { BasiszinsConfiguration } from '../../services/bundesbank-api'
+import type { BasiszinsConfiguration } from '~/infrastructure/api/bundesbank-api'
 import type { DefaultConfiguration } from './config-types'
 import { OFFICIAL_BASISZINSEN } from '@domain/basiszins-table'
 import { initialSparplan } from '@domain/sparplan-utils'
