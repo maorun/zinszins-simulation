@@ -5,9 +5,14 @@
  * All amounts are in euros (€).
  */
 
-import { FREIBETRAG_CONSTANTS, DONATION_CONSTANTS, PRIVATE_SALE_CONSTANTS } from '../domain/tax-constants'
-import { roundCents } from './currency'
-export { FREIBETRAG_CONSTANTS, DONATION_CONSTANTS }
+import { FREIBETRAG_CONSTANTS } from '../domain/tax-constants'
+export {
+  FREIBETRAG_CONSTANTS,
+  DONATION_CONSTANTS,
+  PRIVATE_SALE_CONSTANTS,
+  getPrivateSaleFreigrenze,
+  getMaxDonationDeduction,
+} from '../domain/tax-constants'
 
 /**
  * Helper function to get the appropriate Freibetrag based on planning mode
@@ -33,31 +38,3 @@ export function isStandardFreibetragValue(amount: number): boolean {
   )
 }
 
-export { PRIVATE_SALE_CONSTANTS } from '../domain/tax-constants'
-
-/**
- * Freigrenze for private sales (§ 23 Abs. 3 Satz 5 EStG) by tax year.
- * 600 EUR up to and including 2023, 1000 EUR from 2024.
- * Without a year, the current rule (1000 EUR) applies. The function reads no clock.
- * @param taxYear - Optional tax year
- */
-export function getPrivateSaleFreigrenze(taxYear?: number): number {
-  if (taxYear !== undefined && taxYear <= PRIVATE_SALE_CONSTANTS.LAST_YEAR_OLD_FREIGRENZE) {
-    return PRIVATE_SALE_CONSTANTS.FREIGRENZE_UNTIL_2023
-  }
-  return PRIVATE_SALE_CONSTANTS.FREIGRENZE_FROM_2024
-}
-
-/**
- * Maximum annual donation deduction under § 10b Abs. 1 Satz 1 Nr. 1 EStG
- * (20% of Gesamtbetrag der Einkünfte).
- *
- * @param totalIncome - Gesamtbetrag der Einkünfte in euros
- * @returns Maximum deductible donation amount in euros (rounded to cents)
- */
-export function getMaxDonationDeduction(totalIncome: number): number {
-  if (!Number.isFinite(totalIncome) || totalIncome <= 0) {
-    return 0
-  }
-  return roundCents(totalIncome * DONATION_CONSTANTS.MAX_INCOME_DEDUCTION_RATE)
-}

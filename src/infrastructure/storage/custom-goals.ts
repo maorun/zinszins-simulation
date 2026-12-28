@@ -16,7 +16,7 @@
  */
 
 import type { SimulationData } from '~/contexts/helpers/config-types'
-import { getCurrentCapital } from '~/utils/milestone-tracker'
+import { getCurrentCapital } from '@domain/milestone-tracker'
 import { getStorageItem, setStorageItem, removeStorageItem } from './storage-helpers'
 import { logError } from '~/utils/logger'
 

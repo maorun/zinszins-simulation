@@ -4,7 +4,7 @@ import {
   getOptimizationObjectiveLabel,
   getOptimizationObjectiveDescription,
   type OptimizationObjective,
-} from '../../../utils/portfolio-optimization'
+} from '@domain/portfolio-optimization'
 import { Sparkles, TrendingUp, TrendingDown, Target, Info } from 'lucide-react'
 
 interface ObjectiveSelectorProps {

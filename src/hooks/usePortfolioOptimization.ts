@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback } from 'react'
-import { optimizePortfolio, type OptimizationObjective, type OptimizationConfig, type OptimizationResult } from '../utils/portfolio-optimization'
+import { optimizePortfolio, type OptimizationObjective, type OptimizationConfig, type OptimizationResult } from '@domain/portfolio-optimization'
 import type { MultiAssetPortfolioConfig } from '@domain/multi-asset-portfolio'
 import { logError } from '../utils/logger'
 

@@ -8,8 +8,9 @@
  * The calculation is deterministic and reads no clock.
  */
 
-import { roundCents } from './currency'
 import { getPrivateSaleFreigrenze, PRIVATE_SALE_CONSTANTS } from './tax-constants'
+
+const roundCents = (value: number): number => Math.round(value * 100) / 100
 
 export interface CryptoLot {
   /** Acquisition date (ISO string, YYYY-MM-DD) */

@@ -5,7 +5,7 @@ import {
   getScoreDescription,
   getScoreRecommendations,
   type RetirementReadinessMetrics,
-} from '../../utils/retirement-readiness-score'
+} from '@domain/retirement-readiness-score'
 import type { EnhancedSummary } from '../../utils/summary-utils'
 import type { WithdrawalResult } from '@domain/withdrawal'
 import { formatCurrency } from '../../utils/currency'
