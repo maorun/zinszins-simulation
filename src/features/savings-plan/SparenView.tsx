@@ -26,7 +26,7 @@ export function SparenView() {
         <ScenarioManagement currentConfiguration={currentConfig} onLoadScenario={handleLoadScenario} />
       </HideableSection>
 
-      <HideableSection id="milestone-tracker" title="Meilenstein-Tracker">
+      <HideableSection id="milestone-tracker" title="Finanzielle Meilensteine">
         <MilestoneTrackerCard simulationData={simulationData} />
       </HideableSection>
 
