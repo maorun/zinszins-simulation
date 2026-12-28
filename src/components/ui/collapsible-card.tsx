@@ -6,6 +6,7 @@ import { Card, CardContent, CardContentProps, CardHeader, CardHeaderProps, CardP
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsible'
 import { useNavigationItem } from '../../hooks/useNavigationItem'
 import { useOptionalDashboardPreferences } from '../../contexts/DashboardPreferencesContext'
+import type { DashboardSectionId } from '~/infrastructure/storage/dashboard-preferences'
 
 interface CollapsibleCardHideContextValue {
   onHide?: () => void
@@ -113,14 +114,28 @@ export const CollapsibleCardContent = React.forwardRef<HTMLDivElement, CardConte
   },
 )
 
+function isCardOrSectionHidden(
+  canHide: boolean,
+  dashboardPreferences: ReturnType<typeof useOptionalDashboardPreferences>,
+  cardId: string,
+  sectionId?: DashboardSectionId,
+): boolean {
+  if (!dashboardPreferences) {
+    return false
+  }
+  const sectionHidden = sectionId ? !dashboardPreferences.isSectionVisible(sectionId) : false
+  return sectionHidden || (canHide && dashboardPreferences.isCardHidden(cardId))
+}
+
 function getHideContextValue(
   hideable: boolean,
   dashboardPreferences: ReturnType<typeof useOptionalDashboardPreferences>,
   cardId: string,
   cardTitle: string,
+  sectionId?: DashboardSectionId,
 ): { hidden: boolean; contextValue: CollapsibleCardHideContextValue } {
   const canHide = Boolean(hideable && dashboardPreferences && cardId)
-  const hidden = Boolean(canHide && dashboardPreferences?.isCardHidden(cardId))
+  const hidden = isCardOrSectionHidden(canHide, dashboardPreferences, cardId, sectionId)
   const contextValue: CollapsibleCardHideContextValue = {
     onHide: canHide ? () => dashboardPreferences?.hideCard(cardId, cardTitle || cardId) : undefined,
   }
@@ -136,6 +151,7 @@ export const CollapsibleCard = React.forwardRef<
     navigationParentId?: string
     hideId?: string
     hideTitle?: string
+    sectionId?: DashboardSectionId
     hideable?: boolean
     defaultOpen?: boolean
     onOpenChange?: (open: boolean) => void
@@ -150,6 +166,7 @@ export const CollapsibleCard = React.forwardRef<
       navigationParentId,
       hideId,
       hideTitle,
+      sectionId,
       hideable = true,
       defaultOpen = false,
       onOpenChange,
@@ -169,7 +186,7 @@ export const CollapsibleCard = React.forwardRef<
 
     const titleProp = typeof props.title === 'string' ? props.title : undefined
     const { cardId, cardTitle } = resolveCardMetadata(hideId, navigationId, hideTitle, navigationTitle, titleProp, children)
-    const { hidden, contextValue } = getHideContextValue(hideable, dashboardPreferences, cardId, cardTitle)
+    const { hidden, contextValue } = getHideContextValue(hideable, dashboardPreferences, cardId, cardTitle, sectionId)
 
     if (hidden) {
       return null

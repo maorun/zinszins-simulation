@@ -31,6 +31,7 @@ const ReturnConfiguration = () => {
       navigationId="return-configuration"
       navigationTitle="Rendite-Konfiguration (Sparphase)"
       navigationIcon="📈"
+      sectionId="return-configuration"
     >
       <CollapsibleCardHeader>📈 Rendite-Konfiguration (Sparphase)</CollapsibleCardHeader>
       <CollapsibleCardContent>
