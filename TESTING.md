@@ -4,14 +4,13 @@
 
 Dieses Dokument beschreibt die Test-Struktur, Best Practices und Richtlinien für das Zinszins-Simulation Projekt.
 
-## Test-Statistiken (Stand: Januar 2026)
+## Test-Statistiken (Stand: Dezember 2026)
 
-- **Gesamt-Test-Dateien**: 485
-- **Gesamt-Tests**: 6473
-- **Erfolgsrate**: 100% (6467 bestanden, 6 übersprungen)
-- **Test-Framework**: Vitest 2.1.9
+- **Gesamt-Test-Dateien**: 575+
+- **Gesamt-Tests**: 8.300+
+- **Erfolgsrate**: 100%
+- **Test-Framework**: Vitest 4.0
 - **Test-Umgebung**: jsdom (für React-Komponententests)
-- **Durchschnittliche Testdauer**: ~223-248s (abhängig von Umgebung)
 
 ## Test-Performance-Optimierung
 
@@ -41,10 +40,10 @@ export default defineConfig({
 
 ### Performance-Metriken
 
-| Umgebung | Konfiguration | Test-Dateien | Tests | Dauer |
-|----------|--------------|--------------|-------|-------|
-| Lokal | Thread Pool | 485 | 6473 | ~248s |
-| CI | Thread Pool + Worker Limits | 485 | 6473 | ~160-190s (erwartet) |
+| Umgebung | Konfiguration | Test-Dateien | Tests |
+| ---------- | -------------- | -------------- | ------- |
+| Lokal | Thread Pool | 575+ | 8.300+ |
+| CI | Thread Pool + Worker Limits | 575+ | 8.300+ |
 
 ### Best Practices für schnelle Tests
 

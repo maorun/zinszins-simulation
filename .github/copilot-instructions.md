@@ -2,7 +2,7 @@
 
 Zinseszins-Simulation is a German compound interest calculator built with Vite, React 19, TypeScript, and modern UI components (shadcn/ui with Tailwind CSS). The application simulates investment growth over time, including German tax considerations (Vorabpauschale, Freibetrag), savings plans, withdrawal strategies, Monte Carlo analysis, and advanced return configurations.
 
-**Always reference these instructions first and fallback to search or bash commands only when you encounter unexpected information that does not match the info here.**
+**Hinweis zu aktueller Architektur & State Management:** Siehe [AGENTS.md](../AGENTS.md) und [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md) für aktuelle Schichtregeln (ESLint-Boundaries für `src/domain/`, `src/infrastructure/`, `src/state/`), Pfad-Aliase (`@domain/*`, `~/*`) und State Management (`~/state` Slice-Selector-Hooks wie `useTaxConfig`, `useReturnConfig`, `useSavingsPlan`, `useWithdrawalConfig`, `useSimulationSelector` — `useSimulation()` wurde entfernt).
 
 ## Documentation Requirements
 
@@ -12,7 +12,7 @@ Zinseszins-Simulation is a German compound interest calculator built with Vite, 
 
 ### Setup and Build Process
 
-**⚠️ CRITICAL: Always run `npm install` first!**
+**⚠️ CRITICAL: Always run `npm ci` first (requires Node.js >=22)!**
 
 Before running any other commands (linting, testing, building, or starting the dev server), you **MUST** install dependencies first. Running commands without installing dependencies will result in errors.
 
@@ -20,7 +20,7 @@ Before running any other commands (linting, testing, building, or starting the d
 
 ```bash
 # 1. FIRST: Install dependencies (always required in a fresh clone)
-npm install
+npm ci
 
 # 2. THEN: Run other commands as needed
 npm run lint
@@ -38,37 +38,35 @@ npm run test    # ERROR: Dependencies not installed
 
 #### Installation Details
 
-- **Install dependencies**: `npm install` -- takes 1-2 minutes. NEVER CANCEL. Set timeout to 10+ minutes.
-  - Expect peer dependency warnings about React version mismatches - these are normal due to React 19 upgrade
-  - Will show 7 moderate severity vulnerabilities - this is expected and doesn't block development
-  - Uses standard npm package resolution
+- **Install dependencies**: `npm ci` -- takes 1-2 minutes (Node >=22). NEVER CANCEL. Set timeout to 10+ minutes.
+  - Uses deterministic lockfile installation
   - **This command MUST be run first** before any other npm commands
 
-#### Other Commands (require npm install first)
+#### Other Commands (require npm ci first)
 
 - **Build the application**: `npm run build` -- takes 3-5 seconds. NEVER CANCEL. Set timeout to 2+ minutes.
   - Will show Vite build output - expected behavior
   - Uses Vite for fast bundling and optimization
-  - **Requires**: `npm install` must be run first
+  - **Requires**: `npm ci` must be run first
 - **Type checking**: `npm run typecheck` -- takes 10-15 seconds. NEVER CANCEL. Set timeout to 2+ minutes.
   - Expect no TypeScript errors - application functions correctly
   - Main application code is well-typed
-  - **Requires**: `npm install` must be run first
+  - **Requires**: `npm ci` must be run first
 - **Linting**: `npm run lint` -- lints code and checks markdown files
   - Automatically runs `npm run typecheck` first (prelint hook)
   - Should pass with 0 warnings (max-warnings 0 enforced)
-  - **Requires**: `npm install` must be run first
+  - **Requires**: `npm ci` must be run first
 - **Development server**: `npm run dev` -- starts in 5-6 seconds. NEVER CANCEL. Set timeout to 2+ minutes.
   - Runs on http://localhost:5173 (Vite default port)
   - Hot module reloading works correctly
   - Will show Vite development server output
-  - **Requires**: `npm install` must be run first
-- **Testing**: `npm run test` -- runs 2519 tests across 297 files in ~126 seconds
+  - **Requires**: `npm ci` must be run first
+- **Testing**: `npm run test` -- runs 8,300+ tests across 575+ files
   - Automatically runs `npm run lint` first (pretest hook), which runs `npm run typecheck`
   - All tests should pass
   - Uses Vitest for testing
   - Comprehensive test coverage including integration, component, and utility tests
-  - **Requires**: `npm install` must be run first
+  - **Requires**: `npm ci` must be run first
 
 #### Command Dependencies
 
@@ -77,7 +75,7 @@ Understanding the automatic command chains:
 - `npm run test` → automatically runs `npm run lint` (pretest hook) → automatically runs `npm run typecheck` (prelint hook)
 - `npm run lint` → automatically runs `npm run typecheck` (prelint hook)
 
-This means running `npm run test` will execute typecheck, lint, and then test - all of which require `npm install` to have been run first.
+This means running `npm run test` will execute typecheck, lint, and then test - all of which require `npm ci` to have been run first.
 
 ### Known Issues and Workarounds
 
@@ -124,9 +122,9 @@ After making changes, ALWAYS test the complete user workflow:
 
 ### Essential Commands for Development
 
-**⚠️ PREREQUISITE: Always run `npm install` first in a fresh clone or after pulling changes that modify package.json**
+**⚠️ PREREQUISITE: Always run `npm ci` first in a fresh clone or after pulling changes that modify package.json**
 
-- `npm install` - **MUST BE RUN FIRST** - Install all dependencies (1-2 minutes)
+- `npm ci` - **MUST BE RUN FIRST** - Install all dependencies (1-2 minutes)
 - `npm run dev` - Start development server (never cancel, wait for startup)
 - `npm run build` - Build for production (6-7 seconds, never cancel)
 - `npm run typecheck` - Run TypeScript checks (expect errors, but useful for new code)
@@ -314,7 +312,7 @@ The project has been successfully migrated from RSuite to shadcn/ui components:
 
 ### Adding New Features
 
-1. **Ensure dependencies are installed** with `npm install` (if in a fresh clone)
+1. **Ensure dependencies are installed** with `npm ci` (if in a fresh clone)
 2. **Always run `npm run dev` first** to ensure baseline functionality
 3. **Run tests with `npm run test`** to verify existing functionality
 4. **Update both calculation logic** (src/domain/ or src/utils/) and UI components
@@ -360,7 +358,7 @@ This is a personal finance tool focused on German tax law and investment plannin
 
 - **UI Migration: COMPLETED** - Successfully migrated from RSuite to shadcn/ui
 - **Modern Component Library**: All user-facing components use shadcn/ui
-- **Comprehensive Testing**: 578 tests across 77 files ensure reliability
+- **Comprehensive Testing**: 8,300+ tests across 575+ files ensure reliability
 - **Enhanced User Experience**: Sticky navigation, comprehensive data export, real-time updates
 - **German Tax Compliance**: Full Vorabpauschale calculations with explanations
 - **Interactive Functionality**: All RadioTile, Card, and Button components fully functional
@@ -578,11 +576,11 @@ The development workflow follows a **step-by-step commit approach (Teilschritt c
 
 **⚠️ CRITICAL:** Before starting development work in a fresh clone:
 
-1. **Install dependencies FIRST**: `npm install` (takes 1-2 minutes, NEVER CANCEL)
+1. **Install dependencies FIRST**: `npm ci` (takes 1-2 minutes, NEVER CANCEL)
 2. **Verify installation**: Check that `node_modules/` directory exists
 3. **Only then proceed** with other commands like lint, test, build, or dev
 
-**Without running `npm install` first, all other commands will fail with errors.**
+**Without running `npm ci` first, all other commands will fail with errors.**
 
 #### Step-by-Step Implementation
 
@@ -599,9 +597,9 @@ For each individual step in your plan:
      - Creating a component without integrating it makes it inaccessible to users
 
 2. **Testing and Linting Phase - MANDATORY**
-   - **PREREQUISITE**: Ensure `npm install` has been run (check for `node_modules/` directory)
+   - **PREREQUISITE**: Ensure `npm ci` has been run (check for `node_modules/` directory)
    - **No Exceptions:** For **every single change or addition** of a feature, corresponding tests **must** be added or adapted. This is a mandatory requirement for every step.
-   - **Run all tests:** `npm run test` (should pass all 2519+ tests across 297 files). If you add new features, add new tests. If you change features, adapt existing tests.
+   - **Run all tests:** `npm run test` (should pass all 8,300+ tests across 575+ files). If you add new features, add new tests. If you change features, adapt existing tests.
    - **Run linting:** `npm run lint` (should pass with 0 warnings)
    - **Run type checking:** `npm run typecheck` (expect minimal errors)
    - **Run build:** `npm run build` (should complete successfully)
@@ -696,7 +694,7 @@ When performing code review, examine the following aspects:
 
 Before approving changes, verify:
 
-- [ ] **Dependencies installed (`npm install` completed successfully)**
+- [ ] **Dependencies installed (`npm ci` completed successfully)**
 - [ ] **All tests pass (`npm run test`) - This is the most important check.**
 - [ ] Linting passes (`npm run lint`)
 - [ ] Build succeeds (`npm run build`)

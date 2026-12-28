@@ -26,7 +26,7 @@ All improvements follow the principle of **minimal, surgical changes** focused o
 **Improvements:**
 
 1. **Configuration Mapping Utilities:**
-   - Created `mapSimulationContextToConfig()` to convert SimulationContextState to ExtendedSavedConfiguration
+   - Created `mapSimulationContextToConfig()` to convert SimulationStoreState (originally SimulationContextState) to ExtendedSavedConfiguration
    - Extracted configuration logic into focused helper functions:
      - `extractTaxConfig()` - Tax-related configuration
      - `extractAssetAndReturnConfig()` - Asset and return configuration
@@ -79,7 +79,7 @@ All improvements follow the principle of **minimal, surgical changes** focused o
 **Files Modified:**
 
 - `src/utils/capital-growth-comparison.ts` - Refactored complex aggregation and simulation functions
-- `src/services/report-generation.ts` - Extracted report section builders and format handlers
+- `src/infrastructure/export/report-generation.ts` - Extracted report section builders and format handlers
 - `src/features/comparison/ScenarioComparisonChart.tsx` - Separated chart configuration into helper functions
 - `src/features/export/hooks/useReportGeneration.ts` - Extracted data preparation and error handling logic
 
