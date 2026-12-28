@@ -1,5 +1,7 @@
 import { lazy, Suspense } from 'react'
 import SimulationParameters from '../planning/SimulationParameters'
+import { TaxExtendedTools } from './TaxToolsSection'
+import { useWithdrawalConfig } from '~/features/withdrawal'
 import { ScenarioLibrary, ScenarioManagement } from '~/features/scenarios'
 import { useCurrentConfiguration } from '../../hooks/useCurrentConfiguration'
 import { useLoadSavedScenario } from '../../hooks/useLoadSavedScenario'
@@ -36,28 +38,12 @@ interface HomePageConfigurationSectionProps {
   startOfIndependence: number
 }
 
-/**
- * Configuration section of the HomePage
- * Includes simulation parameters and configuration sections
- */
-export function HomePageConfigurationSection({
+function HomePageLazyConfigurationSections({
   handleApplyScenario,
   startOfIndependence,
 }: HomePageConfigurationSectionProps) {
-  const getCurrentConfiguration = useCurrentConfiguration()
-  const { handleLoadScenario } = useLoadSavedScenario()
-  const currentConfig = getCurrentConfiguration()
-
   return (
     <>
-      <SimulationParameters />
-
-      {/* Scenario Management - Save and Load Configurations */}
-      <ScenarioManagement currentConfiguration={currentConfig} onLoadScenario={handleLoadScenario} />
-
-      {/* Scenario Library - Predefined Life Scenarios */}
-      <ScenarioLibrary onImportScenario={handleLoadScenario} />
-
       {/* Global Planning Configuration - Available for all calculations including Vorabpauschale */}
       <Suspense fallback={<LoadingCard />}>
         <GlobalPlanningConfiguration startOfIndependence={startOfIndependence} />
@@ -95,6 +81,41 @@ export function HomePageConfigurationSection({
       <Suspense fallback={<LoadingCard />}>
         <ScenarioSelector onApplyScenario={handleApplyScenario} />
       </Suspense>
+    </>
+  )
+}
+
+/**
+ * Configuration section of the HomePage
+ * Includes simulation parameters and configuration sections
+ */
+export function HomePageConfigurationSection({
+  handleApplyScenario,
+  startOfIndependence,
+}: HomePageConfigurationSectionProps) {
+  const getCurrentConfiguration = useCurrentConfiguration()
+  const { handleLoadScenario } = useLoadSavedScenario()
+  const { currentConfig: withdrawalConfig, updateFormValue } = useWithdrawalConfig()
+  const currentConfig = getCurrentConfiguration()
+
+  return (
+    <>
+      <SimulationParameters
+        einkommensteuersatz={withdrawalConfig.formValue.einkommensteuersatz}
+        onEinkommensteuersatzChange={v => updateFormValue({ einkommensteuersatz: v })}
+        taxTools={<TaxExtendedTools />}
+      />
+
+      {/* Scenario Management - Save and Load Configurations */}
+      <ScenarioManagement currentConfiguration={currentConfig} onLoadScenario={handleLoadScenario} />
+
+      {/* Scenario Library - Predefined Life Scenarios */}
+      <ScenarioLibrary onImportScenario={handleLoadScenario} />
+
+      <HomePageLazyConfigurationSections
+        handleApplyScenario={handleApplyScenario}
+        startOfIndependence={startOfIndependence}
+      />
     </>
   )
 }

@@ -1,42 +1,37 @@
-import { usePerformSimulation, useSimulationSetters, useTaxConfig } from '~/state'
+import {
+  usePerformSimulation,
+  useSimulationSetters,
+  useSimulationUpdate,
+  useTaxConfig,
+  useWithdrawalConfig,
+} from '~/state'
 import { NestingProvider } from '~/lib/nesting-context'
 import BasiszinsConfiguration from './BasiszinsConfiguration'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, type ReactNode } from 'react'
 import { getGrundfreibetragForPlanningMode, isStandardGrundfreibetragValue } from '@domain/steuer'
 import { TooltipProvider } from '~/components/ui/tooltip'
 import { GrundfreibetragConfiguration } from './tax-config/GrundfreibetragConfiguration'
 import { TaxConfigurationCard } from './tax-config/TaxConfigurationCard'
 import { TaxLossHarvestingCard } from './TaxLossHarvestingCard'
 import { QuarterlyTaxPrepaymentCard } from './QuarterlyTaxPrepaymentCard'
-import { PfaendungsfreibetragCard } from '~/features/sonstiges/PfaendungsfreibetragCard'
-import { SequenceRiskAnalysisCard, TailRiskHedgingCard } from '~/features/risk'
 import { SolidaritaetszuschlagCard } from './SolidaritaetszuschlagCard'
-import { SeveranceCalculatorCard } from '~/features/sonstiges/SeveranceCalculatorCard'
-import { ReverseCalculatorCard } from '~/features/planning/ReverseCalculatorCard'
-import { useWithdrawalConfig } from '~/features/withdrawal/hooks/useWithdrawalConfig'
-import { ProgressionsvorbehaltConfiguration } from '~/features/sonstiges/ProgressionsvorbehaltConfiguration'
-import { DEFAULT_PROGRESSIONSVORBEHALT_CONFIG, type ProgressionsvorbehaltConfig } from '@domain/progressionsvorbehalt'
 import { TaxProgressionVisualization } from './TaxProgressionVisualization'
-import { InsuranceCostOverview } from '~/features/insurance/InsuranceCostOverview'
-import { PensionComparisonTool, PensionTopUpCard, RuerupVsEtfComparisonCard } from '~/features/pension'
 import { QuellensteuerconfigCard } from './QuellensteuerconfigCard'
 import { FreistellungsauftragOptimizer } from './FreistellungsauftragOptimizer'
 import { TaxSuggestionsCard } from './TaxSuggestionsCard'
 import { PortfolioTeilfreistellungCard } from './tax-config/PortfolioTeilfreistellungCard'
-import { SozialversicherungsOptimierungCard } from '~/features/sonstiges/SozialversicherungsOptimierungCard'
 import { KirchensteuerOptimizationCard } from './KirchensteuerOptimizationCard'
-import { AccountTypeComparisonCard, RebalancingComparisonCard } from '~/features/comparison'
 import { TaxDeferralCalculatorCard } from './TaxDeferralCalculatorCard'
 import { MultiYearLossTrackingDashboard } from './MultiYearLossTrackingDashboard'
 import { LossCarryforwardSimulator } from './tax-config/LossCarryforwardSimulator'
-import { ImmobilienSteueroptimierungCard } from '~/features/sonstiges/ImmobilienSteueroptimierungCard'
-import { SellingStrategyCard } from '~/features/return-config'
 import { MultiYearFreibetragOptimizationCard } from './MultiYearFreibetragOptimizationCard'
-import { FinancialEducationQuiz } from '~/features/education'
 import { TaxStatementSimulatorCard } from './TaxStatementSimulatorCard'
 
 interface TaxConfigurationProps {
   planningMode?: 'individual' | 'couple'
+  einkommensteuersatz?: number
+  onEinkommensteuersatzChange?: (value: number) => void
+  children?: ReactNode
 }
 
 type TaxSimulation = ReturnType<typeof useTaxConfig> &
@@ -62,18 +57,19 @@ function useAutoUpdateGrundfreibetrag(
   }, [planningMode, recommendedGrundfreibetrag, simulation])
 }
 
-const TaxConfiguration = ({ planningMode = 'individual' }: TaxConfigurationProps) => {
-  const taxConfig = useTaxConfig()
-  const setters = useSimulationSetters()
-  const performSimulation = usePerformSimulation()
-  const simulation = useMemo<TaxSimulation>(
-    () => ({ ...taxConfig, ...setters, performSimulation }),
-    [taxConfig, setters, performSimulation],
-  )
-  const { currentConfig, updateFormValue } = useWithdrawalConfig()
-  const recommendedGrundfreibetrag = getGrundfreibetragForPlanningMode(planningMode)
-  const [progressionsvorbehaltConfig, setProgressionsvorbehaltConfig] =
-    useState<ProgressionsvorbehaltConfig>(DEFAULT_PROGRESSIONSVORBEHALT_CONFIG)
+const DEFAULT_EINKOMMENSTEUERSATZ = 18
+
+function useTaxConfigurationHandlers(
+  planningMode: 'individual' | 'couple',
+  recommendedGrundfreibetrag: number,
+  simulation: TaxSimulation,
+  einkommensteuersatz?: number,
+  onEinkommensteuersatzChange?: (value: number) => void,
+) {
+  const updateSimulation = useSimulationUpdate()
+  const { withdrawalConfig } = useWithdrawalConfig()
+  const resolvedEinkommensteuersatz =
+    einkommensteuersatz ?? withdrawalConfig?.formValue.einkommensteuersatz ?? DEFAULT_EINKOMMENSTEUERSATZ
 
   useAutoUpdateGrundfreibetrag(planningMode, recommendedGrundfreibetrag, simulation)
 
@@ -89,24 +85,60 @@ const TaxConfiguration = ({ planningMode = 'individual' }: TaxConfigurationProps
   }
 
   const handleEinkommensteuersatzChange = (v: number) => {
-    updateFormValue({ einkommensteuersatz: v })
+    if (onEinkommensteuersatzChange) {
+      onEinkommensteuersatzChange(v)
+    } else if (withdrawalConfig) {
+      updateSimulation({
+        withdrawalConfig: { ...withdrawalConfig, formValue: { ...withdrawalConfig.formValue, einkommensteuersatz: v } },
+      })
+    }
     simulation.performSimulation()
   }
+
+  return {
+    resolvedEinkommensteuersatz,
+    handleGrundfreibetragAktivChange,
+    handleGrundfreibetragBetragChange,
+    handleEinkommensteuersatzChange,
+  }
+}
+
+const TaxConfiguration = ({
+  planningMode = 'individual',
+  einkommensteuersatz,
+  onEinkommensteuersatzChange,
+  children,
+}: TaxConfigurationProps) => {
+  const taxConfig = useTaxConfig()
+  const setters = useSimulationSetters()
+  const performSimulation = usePerformSimulation()
+  const simulation = useMemo<TaxSimulation>(
+    () => ({ ...taxConfig, ...setters, performSimulation }),
+    [taxConfig, setters, performSimulation],
+  )
+  const recommendedGrundfreibetrag = getGrundfreibetragForPlanningMode(planningMode)
+  const handlers = useTaxConfigurationHandlers(
+    planningMode,
+    recommendedGrundfreibetrag,
+    simulation,
+    einkommensteuersatz,
+    onEinkommensteuersatzChange,
+  )
 
   return (
     <TooltipProvider>
       <NestingProvider level={1}>
         <TaxConfigurationCards
           simulation={simulation}
-          currentConfig={currentConfig}
+          einkommensteuersatz={handlers.resolvedEinkommensteuersatz}
           planningMode={planningMode}
           recommendedGrundfreibetrag={recommendedGrundfreibetrag}
-          progressionsvorbehaltConfig={progressionsvorbehaltConfig}
-          setProgressionsvorbehaltConfig={setProgressionsvorbehaltConfig}
-          handleGrundfreibetragAktivChange={handleGrundfreibetragAktivChange}
-          handleGrundfreibetragBetragChange={handleGrundfreibetragBetragChange}
-          handleEinkommensteuersatzChange={handleEinkommensteuersatzChange}
-        />
+          handleGrundfreibetragAktivChange={handlers.handleGrundfreibetragAktivChange}
+          handleGrundfreibetragBetragChange={handlers.handleGrundfreibetragBetragChange}
+          handleEinkommensteuersatzChange={handlers.handleEinkommensteuersatzChange}
+        >
+          {children}
+        </TaxConfigurationCards>
       </NestingProvider>
     </TooltipProvider>
   )
@@ -114,14 +146,13 @@ const TaxConfiguration = ({ planningMode = 'individual' }: TaxConfigurationProps
 
 interface TaxConfigurationCardsProps {
   simulation: TaxSimulation
-  currentConfig: ReturnType<typeof useWithdrawalConfig>['currentConfig']
+  einkommensteuersatz: number
   planningMode: 'individual' | 'couple'
   recommendedGrundfreibetrag: number
-  progressionsvorbehaltConfig: ProgressionsvorbehaltConfig
-  setProgressionsvorbehaltConfig: (config: ProgressionsvorbehaltConfig) => void
   handleGrundfreibetragAktivChange: (c: boolean) => void
   handleGrundfreibetragBetragChange: (v: number) => void
   handleEinkommensteuersatzChange: (v: number) => void
+  children?: ReactNode
 }
 
 const NO_ACCOUNTS: Array<import('@domain/freistellungsauftrag-optimization').BankAccount> = []
@@ -177,10 +208,6 @@ function TaxOptimizationCards({ simulation }: { simulation: TaxSimulation }) {
   return (
     <>
       <TaxStatementSimulatorCard />
-      <AccountTypeComparisonCard
-        kapitalertragsteuer={simulation.steuerlast}
-        teilfreistellungsquote={simulation.teilfreistellungsquote}
-      />
       <KirchensteuerOptimizationCard
         kirchensteuerAktiv={simulation.kirchensteuerAktiv}
         kirchensteuersatz={simulation.kirchensteuersatz}
@@ -188,17 +215,10 @@ function TaxOptimizationCards({ simulation }: { simulation: TaxSimulation }) {
         teilfreistellungsquote={simulation.teilfreistellungsquote}
       />
       <PortfolioTeilfreistellungCard />
-      <RebalancingComparisonCard />
       <TaxDeferralCalculatorCard />
-      <RuerupVsEtfComparisonCard />
       <MultiYearFreibetragOptimizationCard />
-      <ImmobilienSteueroptimierungCard />
-      <SellingStrategyCard />
       <QuellensteuerconfigCard />
-      <ReverseCalculatorCard />
-      <SequenceRiskAnalysisCard />
       <TaxLossHarvestingCard />
-      <SozialversicherungsOptimierungCard />
       {/* Multi-Year Loss Tracking Dashboard */}
       <MultiYearLossTrackingDashboard
         taxRate={simulation.steuerlast}
@@ -210,9 +230,6 @@ function TaxOptimizationCards({ simulation }: { simulation: TaxSimulation }) {
       {/* Extended Loss Carryforward Strategy Simulator */}
       <LossCarryforwardSimulator currentYear={new Date().getFullYear()} taxRate={simulation.steuerlast} />
       <QuarterlyTaxPrepaymentCard />
-      <PfaendungsfreibetragCard />
-      <TailRiskHedgingCard />
-      <SeveranceCalculatorCard />
       <SolidaritaetszuschlagCard />
       <NestingProvider>
         <BasiszinsConfiguration />
@@ -223,14 +240,13 @@ function TaxOptimizationCards({ simulation }: { simulation: TaxSimulation }) {
 
 function TaxConfigurationCards({
   simulation,
-  currentConfig,
+  einkommensteuersatz,
   planningMode,
   recommendedGrundfreibetrag,
-  progressionsvorbehaltConfig,
-  setProgressionsvorbehaltConfig,
   handleGrundfreibetragAktivChange,
   handleGrundfreibetragBetragChange,
   handleEinkommensteuersatzChange,
+  children,
 }: TaxConfigurationCardsProps) {
   return (
     <div className="space-y-4">
@@ -242,25 +258,15 @@ function TaxConfigurationCards({
         recommendedGrundfreibetrag={recommendedGrundfreibetrag}
         planningModeLabel={planningMode === 'couple' ? 'Paare' : 'Einzelpersonen'}
         guenstigerPruefungAktiv={simulation.guenstigerPruefungAktiv}
-        einkommensteuersatz={currentConfig.formValue.einkommensteuersatz}
+        einkommensteuersatz={einkommensteuersatz}
         onGrundfreibetragAktivChange={handleGrundfreibetragAktivChange}
         onGrundfreibetragBetragChange={handleGrundfreibetragBetragChange}
         onEinkommensteuersatzChange={handleEinkommensteuersatzChange}
       />
       <TaxProgressionVisualization grundfreibetrag={recommendedGrundfreibetrag} />
-      <ProgressionsvorbehaltConfiguration
-        config={progressionsvorbehaltConfig}
-        onChange={setProgressionsvorbehaltConfig}
-        planningMode={planningMode}
-        kirchensteuerAktiv={simulation.kirchensteuerAktiv}
-        kirchensteuersatz={simulation.kirchensteuersatz}
-      />
-      <InsuranceCostOverview />
-      <PensionComparisonTool />
-      <PensionTopUpCard />
-      <FinancialEducationQuiz />
       <TaxSuggestionsSection simulation={simulation} planningMode={planningMode} />
       <TaxOptimizationCards simulation={simulation} />
+      {children}
     </div>
   )
 }
