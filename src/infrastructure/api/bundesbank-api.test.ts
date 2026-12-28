@@ -6,7 +6,7 @@ import {
   formatBasiszinsRate,
   estimateFutureBasiszins,
   type BasiszinsConfiguration,
-} from '../services/bundesbank-api'
+} from './bundesbank-api'
 
 // Mock fetch for testing
 const mockFetch = vi.fn()

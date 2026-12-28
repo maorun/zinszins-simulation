@@ -12,7 +12,7 @@ export interface ConfigurationStateSetters {
   setSteuerlast: (value: number) => void
   setTeilfreistellungsquote: (value: number) => void
   setFreibetragPerYear: (value: { [year: number]: number }) => void
-  setBasiszinsConfiguration: (value: import('../../services/bundesbank-api').BasiszinsConfiguration) => void
+  setBasiszinsConfiguration: (value: import('~/infrastructure/api/bundesbank-api').BasiszinsConfiguration) => void
   // Tax config setters
   setSteuerReduzierenEndkapitalSparphase: (value: boolean) => void
   setSteuerReduzierenEndkapitalEntspharphase: (value: boolean) => void
@@ -70,7 +70,7 @@ export interface ConfigurationState {
   steuerlast: number
   teilfreistellungsquote: number
   freibetragPerYear: { [year: number]: number }
-  basiszinsConfiguration: import('../../services/bundesbank-api').BasiszinsConfiguration
+  basiszinsConfiguration: import('~/infrastructure/api/bundesbank-api').BasiszinsConfiguration
   steuerReduzierenEndkapitalSparphase: boolean
   steuerReduzierenEndkapitalEntspharphase: boolean
   grundfreibetragAktiv: boolean

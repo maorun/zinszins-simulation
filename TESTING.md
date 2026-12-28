@@ -307,7 +307,7 @@ Die Bundesbank API wird für Tests gemockt, um:
 - Fallback-Mechanismen zu testen
 
 ```typescript
-// src/services/bundesbank-api.test.ts
+// src/infrastructure/api/bundesbank-api.test.ts
 import { describe, it, expect, vi } from 'vitest'
 import { fetchBasiszinsFromBundesbank } from './bundesbank-api'
 

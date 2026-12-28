@@ -1,4 +1,4 @@
-import type { BasiszinsConfiguration } from '../../services/bundesbank-api'
+import type { BasiszinsConfiguration } from '~/infrastructure/api/bundesbank-api'
 import type { StatutoryPensionConfig, CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
 import type { CareCostConfiguration } from '@domain/care-cost-simulation'
 import type { FinancialGoal } from '@domain/financial-goals'

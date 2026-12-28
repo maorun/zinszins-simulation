@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import type { BasiszinsConfiguration } from '../../services/bundesbank-api'
+import type { BasiszinsConfiguration } from '~/infrastructure/api/bundesbank-api'
 import type { SimulationData } from '../helpers/config-types'
 import { createPlanConfig, runPlan } from '@domain/engine/run-plan'
 import type { SimulationAnnualType } from '@domain/types/simulation'

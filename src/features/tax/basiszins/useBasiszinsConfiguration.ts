@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { estimateFutureBasiszins } from '~/services/bundesbank-api'
+import { estimateFutureBasiszins } from '~/infrastructure/api/bundesbank-api'
 import { useBasiszinsApi } from './useBasiszinsApi'
 import { useBasiszinsManualEntry } from './useBasiszinsManualEntry'
 import { useBasiszinsRateOperations } from './useBasiszinsRateOperations'

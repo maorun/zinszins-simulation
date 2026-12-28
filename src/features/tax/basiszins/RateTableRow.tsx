@@ -2,7 +2,7 @@ import { Trash2 } from 'lucide-react'
 import { Button } from '~/components/ui/button'
 import { Input } from '~/components/ui/input'
 import { TableCell, TableRow } from '~/components/ui/table'
-import type { BasiszinsData } from '~/services/bundesbank-api'
+import type { BasiszinsData } from '~/infrastructure/api/bundesbank-api'
 import { SourceBadge } from './SourceBadge'
 
 interface RateTableRowProps {
