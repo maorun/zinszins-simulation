@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { HideableSection } from '../../components/ui/hideable-section'
 import { DEFAULT_PROGRESSIONSVORBEHALT_CONFIG, type ProgressionsvorbehaltConfig } from '@domain/progressionsvorbehalt'
 import { useLifePlanning, useTaxConfig } from '~/state'
 import { TaxConfiguration } from '~/features/tax'
@@ -25,20 +26,42 @@ function TaxExtendedComparisonTools() {
 
   return (
     <>
-      <AccountTypeComparisonCard
-        kapitalertragsteuer={steuerlast}
-        teilfreistellungsquote={teilfreistellungsquote}
-      />
-      <RebalancingComparisonCard />
-      <RuerupVsEtfComparisonCard />
-      <ImmobilienSteueroptimierungCard />
-      <SellingStrategyCard />
-      <ReverseCalculatorCard />
-      <SequenceRiskAnalysisCard />
-      <SozialversicherungsOptimierungCard />
-      <PfaendungsfreibetragCard />
-      <TailRiskHedgingCard />
-      <SeveranceCalculatorCard />
+      <HideableSection id="tax-account-type-comparison" title="Einzel- vs. Gemeinschaftsdepot">
+        <AccountTypeComparisonCard
+          kapitalertragsteuer={steuerlast}
+          teilfreistellungsquote={teilfreistellungsquote}
+        />
+      </HideableSection>
+      <HideableSection id="tax-rebalancing-comparison" title="Rebalancing-Vergleich">
+        <RebalancingComparisonCard />
+      </HideableSection>
+      <HideableSection id="tax-ruerup-vs-etf" title="Rürup vs. ETF Vergleich">
+        <RuerupVsEtfComparisonCard />
+      </HideableSection>
+      <HideableSection id="tax-immobilien-optimierung" title="Immobilien-Steueroptimierung">
+        <ImmobilienSteueroptimierungCard />
+      </HideableSection>
+      <HideableSection id="tax-selling-strategy" title="Verkaufsstrategie">
+        <SellingStrategyCard />
+      </HideableSection>
+      <HideableSection id="tax-reverse-calculator" title="Rückwärtsrechner">
+        <ReverseCalculatorCard />
+      </HideableSection>
+      <HideableSection id="tax-sequence-risk" title="Sequenzrisiko-Analyse">
+        <SequenceRiskAnalysisCard />
+      </HideableSection>
+      <HideableSection id="tax-sozialversicherung" title="Sozialversicherungs-Optimierung">
+        <SozialversicherungsOptimierungCard />
+      </HideableSection>
+      <HideableSection id="tax-pfaendungsfreibetrag" title="Pfändungsfreibetrag">
+        <PfaendungsfreibetragCard />
+      </HideableSection>
+      <HideableSection id="tax-tail-risk" title="Tail-Risk-Hedging">
+        <TailRiskHedgingCard />
+      </HideableSection>
+      <HideableSection id="tax-severance" title="Abfindungsrechner">
+        <SeveranceCalculatorCard />
+      </HideableSection>
     </>
   )
 }
@@ -52,17 +75,27 @@ export function TaxExtendedTools({ planningMode }: TaxToolsProps) {
 
   return (
     <>
-      <ProgressionsvorbehaltConfiguration
-        config={progressionsvorbehaltConfig}
-        onChange={setProgressionsvorbehaltConfig}
-        planningMode={resolvedPlanningMode}
-        kirchensteuerAktiv={kirchensteuerAktiv}
-        kirchensteuersatz={kirchensteuersatz}
-      />
-      <InsuranceCostOverview />
-      <PensionComparisonTool />
-      <PensionTopUpCard />
-      <FinancialEducationQuiz />
+      <HideableSection id="tax-progressionsvorbehalt" title="Progressionsvorbehalt">
+        <ProgressionsvorbehaltConfiguration
+          config={progressionsvorbehaltConfig}
+          onChange={setProgressionsvorbehaltConfig}
+          planningMode={resolvedPlanningMode}
+          kirchensteuerAktiv={kirchensteuerAktiv}
+          kirchensteuersatz={kirchensteuersatz}
+        />
+      </HideableSection>
+      <HideableSection id="tax-insurance-cost-overview" title="Versicherungskosten-Übersicht">
+        <InsuranceCostOverview />
+      </HideableSection>
+      <HideableSection id="tax-pension-comparison" title="Renten-Vergleich">
+        <PensionComparisonTool />
+      </HideableSection>
+      <HideableSection id="tax-pension-topup" title="Renten-Aufstockung">
+        <PensionTopUpCard />
+      </HideableSection>
+      <HideableSection id="tax-financial-education-quiz" title="Finanzbildungs-Quiz">
+        <FinancialEducationQuiz />
+      </HideableSection>
       <TaxExtendedComparisonTools />
     </>
   )

@@ -25,15 +25,22 @@ export function GrundeinstellungenSection() {
 
   return (
     <CollapsibleCategory title="Grundeinstellungen" icon="📊" defaultOpen={false} nestingLevel={0}>
-      {/* ⚙️ Simulation-Konfiguration */}
-      <ConfigurationSection Component={SimulationConfiguration} />
+      <ConfigurationSection
+        Component={SimulationConfiguration}
+        hideId="simulation-configuration"
+        hideTitle="Simulations-Konfiguration"
+      />
 
-      {/* 📅 Sparphase-Ende (Time Range Configuration) */}
-      <ConfigurationSection Component={TimeRangeConfiguration} />
+      <ConfigurationSection
+        Component={TimeRangeConfiguration}
+        hideId="time-range-configuration"
+        hideTitle="Sparphase-Ende"
+      />
 
-      {/* 📊 Benchmark-Vergleich */}
       <ConfigurationSection
         Component={BenchmarkConfiguration}
+        hideId="benchmark-configuration"
+        hideTitle="Benchmark-Vergleich"
         componentProps={{
           benchmarkConfig,
           onBenchmarkConfigChange: setBenchmarkConfig,

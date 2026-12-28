@@ -23,17 +23,29 @@ const FollowUpFinancingCalculator = lazy(() =>
 export function RealEstateConfigurations() {
   return (
     <CollapsibleCategory title="Immobilien-Analysen" icon="🏠" defaultOpen={false} nestingLevel={0}>
-      {/* Eigenheim vs. Miete Vergleich */}
-      <ConfigurationSection Component={EigenheimVsMieteComparison} />
+      <ConfigurationSection
+        Component={EigenheimVsMieteComparison}
+        hideId="eigenheim-vs-miete"
+        hideTitle="Eigenheim vs. Miete Vergleich"
+      />
 
-      {/* Immobilien-Leverage-Analyse */}
-      <ConfigurationSection Component={ImmobilienLeverageComparison} />
+      <ConfigurationSection
+        Component={ImmobilienLeverageComparison}
+        hideId="immobilien-leverage"
+        hideTitle="Immobilien-Leverage-Analyse"
+      />
 
-      {/* Immobilien-Teilverkauf mit Nießbrauchrecht */}
-      <ConfigurationSection Component={ImmobilienTeilverkauf} />
+      <ConfigurationSection
+        Component={ImmobilienTeilverkauf}
+        hideId="immobilien-teilverkauf"
+        hideTitle="Immobilien-Teilverkauf"
+      />
 
-      {/* Anschlussfinanzierung nach Zinsbindung */}
-      <ConfigurationSection Component={FollowUpFinancingCalculator} />
+      <ConfigurationSection
+        Component={FollowUpFinancingCalculator}
+        hideId="follow-up-financing"
+        hideTitle="Anschlussfinanzierung"
+      />
     </CollapsibleCategory>
   )
 }

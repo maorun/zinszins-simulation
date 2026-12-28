@@ -28,26 +28,42 @@ export function PlanningConfigurations({ startOfIndependence }: PlanningConfigur
       defaultOpen={false}
       nestingLevel={0}
     >
-      {/* 👥 Globale Planung */}
       <ConfigurationSection
         Component={GlobalPlanningConfiguration}
+        hideId="global-planning-card"
+        hideTitle="Globale Planung"
         componentProps={{ startOfIndependence }}
       />
 
-      {/* Finanzziele */}
-      <ConfigurationSection Component={FinancialGoalsConfiguration} />
+      <ConfigurationSection
+        Component={FinancialGoalsConfiguration}
+        hideId="financial-goals-card"
+        hideTitle="Finanzziele"
+      />
 
-      {/* Liquiditätsreserve / Notfallfonds */}
-      <ConfigurationSection Component={EmergencyFundConfiguration} />
+      <ConfigurationSection
+        Component={EmergencyFundConfiguration}
+        hideId="emergency-fund-card"
+        hideTitle="Liquiditätsreserve / Notfallfonds"
+      />
 
-      {/* Unterhaltszahlungen */}
-      <ConfigurationSection Component={AlimonyConfiguration} />
+      <ConfigurationSection
+        Component={AlimonyConfiguration}
+        hideId="alimony-card"
+        hideTitle="Unterhaltszahlungen"
+      />
 
-      {/* Schenkungssteuer-Planung */}
-      <ConfigurationSection Component={GiftTaxPlanningConfiguration} />
+      <ConfigurationSection
+        Component={GiftTaxPlanningConfiguration}
+        hideId="gift-tax-card"
+        hideTitle="Schenkungssteuer-Planung"
+      />
 
-      {/* Generationenübergreifende Vermögensplanung */}
-      <ConfigurationSection Component={GenerationalWealthTransferConfiguration} />
+      <ConfigurationSection
+        Component={GenerationalWealthTransferConfiguration}
+        hideId="generational-wealth-card"
+        hideTitle="Generationenübergreifende Vermögensplanung"
+      />
     </CollapsibleCategory>
   )
 }

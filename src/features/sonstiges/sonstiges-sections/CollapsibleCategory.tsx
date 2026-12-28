@@ -1,8 +1,9 @@
 import { ReactNode, useState } from 'react'
 import { Card, CardHeader, CardTitle, CardContent } from '../../../components/ui/card'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../../../components/ui/collapsible'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, EyeOff } from 'lucide-react'
 import { NestingProvider } from '../../../lib/nesting-context'
+import { useOptionalDashboardPreferences } from '../../../contexts/DashboardPreferencesContext'
 
 interface CollapsibleCategoryProps {
   title: string
@@ -10,36 +11,76 @@ interface CollapsibleCategoryProps {
   children: ReactNode
   defaultOpen?: boolean
   nestingLevel?: number
+  hideId?: string
 }
 
-/**
- * CollapsibleCategory - A collapsible container for grouping related configuration sections
- * Used to organize complex configuration areas into logical categories
- */
+function slugifyTitle(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9äöüß]+/gi, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+function CategoryHeaderContent({
+  title,
+  icon,
+  onHide,
+}: {
+  title: string
+  icon?: string
+  onHide?: () => void
+}) {
+  return (
+    <div className="flex items-center justify-between w-full gap-1">
+      <CollapsibleTrigger asChild>
+        <div className="flex items-center justify-between flex-1 min-w-0 cursor-pointer hover:bg-gray-50 rounded-md p-2 -m-2 transition-colors group">
+          <CardTitle className="text-left">
+            {icon && `${icon} `}
+            {title}
+          </CardTitle>
+          <ChevronDown className="h-5 w-5 text-gray-500 transition-transform duration-200 group-data-[state=open]:rotate-180 shrink-0" />
+        </div>
+      </CollapsibleTrigger>
+      {onHide && (
+        <button
+          type="button"
+          onClick={onHide}
+          aria-label={`${title} ausblenden`}
+          title={`${title} ausblenden`}
+          className="p-1.5 rounded-md text-gray-400 hover:text-gray-700 hover:bg-gray-200/70 transition-colors shrink-0"
+        >
+          <EyeOff className="h-4 w-4" />
+        </button>
+      )}
+    </div>
+  )
+}
+
 export function CollapsibleCategory({
   title,
   icon,
   children,
   defaultOpen = false,
   nestingLevel = 0,
+  hideId,
 }: CollapsibleCategoryProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen)
+  const prefs = useOptionalDashboardPreferences()
+  const cardId = hideId || `category-${slugifyTitle(title)}`
+
+  if (prefs?.isCardHidden(cardId)) {
+    return null
+  }
 
   return (
     <Card nestingLevel={nestingLevel} className="mb-4">
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CardHeader nestingLevel={nestingLevel}>
-          <CollapsibleTrigger asChild>
-            <div className="flex items-center justify-between w-full cursor-pointer hover:bg-gray-50 rounded-md p-2 -m-2 transition-colors group">
-              <CardTitle className="text-left">
-                {icon && `${icon} `}
-                {title}
-              </CardTitle>
-              <div className="flex items-center gap-2">
-                <ChevronDown className="h-5 w-5 text-gray-500 transition-transform duration-200 group-data-[state=open]:rotate-180" />
-              </div>
-            </div>
-          </CollapsibleTrigger>
+          <CategoryHeaderContent
+            title={title}
+            icon={icon}
+            onHide={prefs ? () => prefs.hideCard(cardId, title) : undefined}
+          />
         </CardHeader>
         <CollapsibleContent>
           <CardContent nestingLevel={nestingLevel}>
