@@ -27,21 +27,27 @@ export function AnalysenWerkzeugeSection({
 }: AnalysenWerkzeugeSectionProps) {
   return (
     <CollapsibleCategory title="Analysen & Werkzeuge" icon="📊" defaultOpen={false} nestingLevel={0}>
-      {/* 📤 Export */}
-      <ConfigurationSection Component={DataExport} />
+      <ConfigurationSection Component={DataExport} hideId="data-export-card" hideTitle="Datenexport" />
 
-      {/* 📊 Kapitalwertentwicklungs-Szenario-Vergleich */}
-      <ConfigurationSection Component={CapitalGrowthScenarioComparison} />
+      <ConfigurationSection
+        Component={CapitalGrowthScenarioComparison}
+        hideId="capital-growth-comparison"
+        hideTitle="Szenario-Vergleich"
+      />
 
-      {/* 📊 Sensitivitätsanalyse */}
       <ConfigurationSection
         Component={SensitivityAnalysisDisplay}
+        hideId="sensitivity-analysis-card"
+        hideTitle="Sensitivitätsanalyse"
         componentProps={{ config: sensitivityConfig, returnConfig }}
         condition={hasSimulationData}
       />
 
-      {/* 👤 Profile verwalten */}
-      <ConfigurationSection Component={ProfileManagement} />
+      <ConfigurationSection
+        Component={ProfileManagement}
+        hideId="profile-management-card"
+        hideTitle="Profile verwalten"
+      />
     </CollapsibleCategory>
   )
 }

@@ -1,5 +1,6 @@
 import { Suspense, type ReactNode, type ComponentType } from 'react'
 import { Card, CardContent } from '../../../components/ui/card'
+import { HideableSection } from '../../../components/ui/hideable-section'
 
 /**
  * Loading fallback component for lazy-loaded configurations
@@ -16,6 +17,8 @@ interface ConfigurationSectionProps<T> {
   Component: ComponentType<T>
   componentProps?: T
   condition?: boolean
+  hideId?: string
+  hideTitle?: string
 }
 
 /**
@@ -26,6 +29,8 @@ export function ConfigurationSection<T extends Record<string, unknown> = Record<
   Component,
   componentProps,
   condition = true,
+  hideId,
+  hideTitle,
 }: ConfigurationSectionProps<T>): ReactNode {
   if (!condition) {
     return null
@@ -34,9 +39,19 @@ export function ConfigurationSection<T extends Record<string, unknown> = Record<
   // Use empty object as default props for components without props
   const props = (componentProps ?? {}) as T
 
-  return (
+  const content = (
     <Suspense fallback={<LoadingCard />}>
       <Component {...props} />
     </Suspense>
   )
+
+  if (hideId && hideTitle) {
+    return (
+      <HideableSection id={hideId} title={hideTitle}>
+        {content}
+      </HideableSection>
+    )
+  }
+
+  return content
 }
