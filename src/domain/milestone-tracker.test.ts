@@ -3,7 +3,6 @@
  */
 
 import { describe, it, expect } from 'vitest'
-import type { SimulationData } from '../contexts/helpers/config-types'
 import {
   MILESTONE_TEMPLATES,
   getCurrentCapital,
@@ -13,8 +12,9 @@ import {
   getNextMilestone,
   createCustomMilestone,
   type FinancialMilestone,
+  type SimulationData,
 } from './milestone-tracker'
-import type { SimulationResult } from '@domain/types/simulation'
+import type { SimulationResult } from './types/simulation'
 
 // Helper function to create mock simulation data
 function createMockSimulationData(endCapital: number, year = 2024): SimulationData {

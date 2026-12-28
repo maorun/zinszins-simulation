@@ -9,10 +9,11 @@
  *   and church tax.
  */
 
-import { calculateIncomeTax } from '@domain/income-tax-tariff'
-import { calculateSolidaritaetszuschlag } from '@domain/solidaritaetszuschlag'
-import { roundCents } from './currency'
+import { calculateIncomeTax } from './income-tax-tariff'
+import { calculateSolidaritaetszuschlag } from './solidaritaetszuschlag'
 import { getMaxDonationDeduction } from './tax-constants'
+
+const roundCents = (value: number): number => Math.round(value * 100) / 100
 
 export type DonationPlanningMode = 'individual' | 'couple'
 

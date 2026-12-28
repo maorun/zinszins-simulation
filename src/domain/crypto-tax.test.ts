@@ -1,7 +1,8 @@
 import { describe, test, expect } from 'vitest'
 import { calculateCryptoSaleTax, isInsideHoldingPeriod } from './crypto-tax'
 import { getPrivateSaleFreigrenze } from './tax-constants'
-import { roundCents } from './currency'
+
+const roundCents = (value: number): number => Math.round(value * 100) / 100
 
 const RATE = 0.4
 

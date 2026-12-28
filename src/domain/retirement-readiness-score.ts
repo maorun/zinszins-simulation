@@ -1,9 +1,45 @@
-import type { WithdrawalResult } from '@domain/withdrawal'
-import type { EnhancedSummary } from './summary-utils'
-import {
-  RETIREMENT_INCOME_THRESHOLDS,
-  SAFE_WITHDRAWAL_RULE,
-} from './business-constants'
+import type { WithdrawalResult } from './withdrawal'
+
+/**
+ * Retirement readiness income thresholds
+ * These values are used to assess whether retirement income is adequate
+ */
+export const RETIREMENT_INCOME_THRESHOLDS = {
+  /**
+   * Minimum acceptable monthly income during retirement (in EUR)
+   * Below this threshold, retirement income is considered inadequate
+   */
+  MIN_MONTHLY_INCOME: 2000,
+
+  /**
+   * Good monthly income during retirement (in EUR)
+   * At or above this threshold, retirement income is considered good
+   */
+  GOOD_MONTHLY_INCOME: 3000,
+} as const
+
+/**
+ * Safe withdrawal rule constants
+ * Based on the 4% safe withdrawal rule for retirement planning
+ */
+export const SAFE_WITHDRAWAL_RULE = {
+  /**
+   * Capital multiplier for the 4% safe withdrawal rule
+   * Capital should be at least 25x annual expenses (100% / 4% = 25)
+   */
+  CAPITAL_MULTIPLIER: 25,
+
+  /**
+   * Standard safe withdrawal rate (as a decimal)
+   */
+  SAFE_WITHDRAWAL_RATE: 0.04,
+} as const
+
+export interface RetirementSummaryInput {
+  endkapital: number
+  monatlicheAuszahlung?: number
+  endkapitalEntspharphase?: number
+}
 
 /**
  * Retirement-Readiness Score metrics for German retirement planning
@@ -104,7 +140,7 @@ function getScoreLabel(score: number): string {
  * @returns Comprehensive retirement readiness metrics
  */
 export function calculateRetirementReadinessScore(
-  enhancedSummary: EnhancedSummary | null,
+  enhancedSummary: RetirementSummaryInput | null,
   withdrawalResult: WithdrawalResult | null,
   planningYears: number,
   lifeExpectancy = 25,

@@ -12,7 +12,11 @@
  * - Visual progress indicators
  */
 
-import type { SimulationData } from '../contexts/helpers/config-types'
+import type { SparplanElement } from './types/sparplan'
+
+export interface SimulationData {
+  sparplanElements: SparplanElement[]
+}
 
 /**
  * Milestone type definition

@@ -17,7 +17,7 @@ import {
   MILESTONE_TEMPLATES,
   type FinancialMilestone,
   type MilestoneProgress,
-} from '../../utils/milestone-tracker'
+} from '@domain/milestone-tracker'
 import type { SimulationData } from '../../contexts/helpers/config-types'
 
 interface MilestoneTrackerCardProps {

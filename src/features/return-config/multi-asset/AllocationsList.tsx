@@ -1,4 +1,4 @@
-import type { OptimizationResult } from '../../../utils/portfolio-optimization'
+import type { OptimizationResult } from '@domain/portfolio-optimization'
 import type { MultiAssetPortfolioConfig, AssetClass } from '@domain/multi-asset-portfolio'
 
 interface AllocationsListProps {

@@ -4,9 +4,17 @@ import {
   getScoreDescription,
   getScoreRecommendations,
   type RetirementReadinessMetrics,
+  type RetirementSummaryInput,
 } from './retirement-readiness-score'
-import type { EnhancedSummary } from './summary-utils'
-import type { WithdrawalResult } from '@domain/withdrawal'
+import type { WithdrawalResult } from './withdrawal'
+
+type EnhancedSummary = RetirementSummaryInput & {
+  startkapital?: number
+  zinsen?: number
+  bezahlteSteuer?: number
+  renditeAnsparphase?: number
+  jahreEntspharphase?: number
+}
 
 describe('retirement-readiness-score', () => {
   describe('calculateRetirementReadinessScore', () => {
