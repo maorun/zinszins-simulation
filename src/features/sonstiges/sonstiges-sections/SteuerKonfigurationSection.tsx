@@ -2,8 +2,10 @@ import { lazy } from 'react'
 import { CollapsibleCategory } from './CollapsibleCategory'
 import { ConfigurationSection } from './ConfigurationSection'
 
-// Lazy load tax configuration component
-const TaxConfiguration = lazy(() => import('~/features/tax').then(m => ({ default: m.TaxConfiguration })))
+// Lazy load tax tools section (core tax configuration + cross-feature tools)
+const TaxToolsSection = lazy(() =>
+  import('~/features/shell/TaxToolsSection').then(m => ({ default: m.TaxToolsSection })),
+)
 
 interface SteuerKonfigurationSectionProps {
   planningMode?: 'individual' | 'couple'
@@ -18,8 +20,8 @@ interface SteuerKonfigurationSectionProps {
 export function SteuerKonfigurationSection({ planningMode = 'individual' }: SteuerKonfigurationSectionProps) {
   return (
     <CollapsibleCategory title="Steuer-Konfiguration" icon="💰" defaultOpen={false} nestingLevel={0}>
-      {/* TaxConfiguration component contains all nested tax tools */}
-      <ConfigurationSection Component={TaxConfiguration} componentProps={{ planningMode }} />
+      {/* TaxToolsSection composes TaxConfiguration and cross-feature tax tools */}
+      <ConfigurationSection Component={TaxToolsSection} componentProps={{ planningMode }} />
     </CollapsibleCategory>
   )
 }

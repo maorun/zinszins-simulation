@@ -10,8 +10,7 @@ import {
   validateRentalPropertyConfig,
   type RentalPropertyConfig,
 } from '@domain/immobilien-steueroptimierung'
-// Deep import on purpose: TaxConfiguration imports this card, so the barrel would form a cycle.
-import { ImmobilienSteueroptimierungForm } from '~/features/tax/tax-config/ImmobilienSteueroptimierungForm'
+import { ImmobilienSteueroptimierungForm } from '~/features/tax'
 
 function InfoMessage() {
   return (
