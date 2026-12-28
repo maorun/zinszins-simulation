@@ -32,7 +32,7 @@ export function HideableSection({ id, title, sectionId, children }: HideableSect
           onClick={() => prefs.hideCard(id, title)}
           aria-label={`${title} ausblenden`}
           title={`${title} ausblenden`}
-          className="absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 rounded-md border border-gray-200 bg-white/90 px-2 py-1 text-xs text-gray-500 opacity-80 shadow-2xs transition-opacity hover:bg-gray-100 hover:text-gray-800 hover:opacity-100 sm:opacity-60 sm:group-hover/hideable:opacity-100"
+          className="absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 rounded-md border border-gray-200 bg-white/95 px-2 py-1 text-xs text-gray-600 opacity-90 shadow-2xs transition-opacity hover:bg-gray-100 hover:text-gray-900 hover:opacity-100"
         >
           <EyeOff className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">Ausblenden</span>

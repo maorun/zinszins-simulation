@@ -80,6 +80,22 @@ export const MINIMALIST_VISIBLE_SECTIONS: ReadonlySet<DashboardSectionId> = new 
 ])
 
 /**
+ * Secondary cards hidden when activating the minimalist preset
+ */
+export const MINIMALIST_HIDDEN_CARDS: HiddenCardEntry[] = [
+  { id: 'scenario-management', title: 'Szenario-Verwaltung' },
+  { id: 'milestone-tracker', title: 'Finanzielle Meilensteine' },
+  { id: 'custom-goal-tracker', title: 'Individuelle Sparziele' },
+  { id: 'emergency-fund', title: 'Notgroschen & Liquiditätsreserve' },
+  { id: 'tutorials', title: 'Interaktive Tutorials' },
+  { id: 'grundeinstellungen', title: 'Grundeinstellungen' },
+  { id: 'market-psychology', title: 'Marktpsychologie-Indikatoren' },
+  { id: 'three-d-visualization', title: '3D-Visualisierung' },
+  { id: 'real-estate-analyses', title: 'Immobilien-Analysen' },
+  { id: 'analysen-werkzeuge', title: 'Analysen & Werkzeuge' },
+]
+
+/**
  * Default section preferences with reasonable defaults
  */
 export const DEFAULT_SECTION_PREFERENCES: SectionPreference[] = [
@@ -330,6 +346,6 @@ export function applyMinimalistPreset(preferences: DashboardPreferences): Dashbo
       ...section,
       visible: MINIMALIST_VISIBLE_SECTIONS.has(section.id),
     })),
-    hiddenCards: [],
+    hiddenCards: MINIMALIST_HIDDEN_CARDS.map((card) => ({ ...card })),
   }
 }

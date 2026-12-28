@@ -558,12 +558,14 @@ describe('dashboard-preferences', () => {
       expect(prefs.hiddenCards).toEqual([])
     })
 
-    it('should apply minimalist preset keeping only core sections visible', () => {
+    it('should apply minimalist preset keeping only core sections visible and hiding secondary cards', () => {
       const prefs = applyMinimalistPreset(getDefaultPreferences())
       for (const section of prefs.sections) {
         expect(isSectionVisible(prefs, section.id)).toBe(MINIMALIST_VISIBLE_SECTIONS.has(section.id))
       }
-      expect(prefs.hiddenCards).toEqual([])
+      expect(prefs.hiddenCards?.some((c) => c.id === 'milestone-tracker' && c.title === 'Finanzielle Meilensteine')).toBe(
+        true,
+      )
     })
 
     it('should show all sections and cards via showAllSectionsAndCards', () => {
