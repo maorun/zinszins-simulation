@@ -6,6 +6,12 @@ export interface DashboardPreferencesContextType {
   updateSectionVisibility: (sectionId: DashboardSectionId, visible: boolean) => void
   updateSectionCollapsed: (sectionId: DashboardSectionId, collapsed: boolean) => void
   updateSectionOrder: (sectionIds: DashboardSectionId[]) => void
+  isSectionVisible: (sectionId: DashboardSectionId) => boolean
+  isCardHidden: (cardId: string) => boolean
+  hideCard: (cardId: string, title: string) => void
+  showCard: (cardId: string) => void
+  showAll: () => void
+  applyMinimalistPreset: () => void
   resetPreferences: () => void
   isLoading: boolean
 }
@@ -18,4 +24,8 @@ export function useDashboardPreferences() {
     throw new Error('useDashboardPreferences must be used within a DashboardPreferencesProvider')
   }
   return context
+}
+
+export function useOptionalDashboardPreferences() {
+  return useContext(DashboardPreferencesContext)
 }

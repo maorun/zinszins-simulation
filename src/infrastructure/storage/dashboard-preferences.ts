@@ -44,6 +44,16 @@ export interface SectionPreference {
 }
 
 /**
+ * Entry for an individually hidden collapsible card/area
+ */
+export interface HiddenCardEntry {
+  /** Stable identifier for the card */
+  id: string
+  /** Display title for re-enabling the card */
+  title: string
+}
+
+/**
  * Complete dashboard preferences state
  */
 export interface DashboardPreferences {
@@ -51,9 +61,23 @@ export interface DashboardPreferences {
   version: number
   /** Preferences for all dashboard sections */
   sections: SectionPreference[]
+  /** Individually hidden collapsible cards */
+  hiddenCards?: HiddenCardEntry[]
   /** Timestamp of last update */
   lastUpdated: number
 }
+
+/**
+ * Core sections kept visible in the minimalist preset
+ */
+export const MINIMALIST_VISIBLE_SECTIONS: ReadonlySet<DashboardSectionId> = new Set([
+  'introduction',
+  'zeitspanne',
+  'sparplan-eingabe',
+  'return-configuration',
+  'simulation-results',
+  'withdrawal-planning',
+])
 
 /**
  * Default section preferences with reasonable defaults
@@ -81,6 +105,7 @@ export function getDefaultPreferences(): DashboardPreferences {
   return {
     version: STORAGE_VERSION,
     sections: DEFAULT_SECTION_PREFERENCES.map((section) => ({ ...section })),
+    hiddenCards: [],
     lastUpdated: Date.now(),
   }
 }
@@ -109,10 +134,14 @@ export function loadDashboardPreferences(): DashboardPreferences {
 
   // Merge with defaults to ensure all sections are present
   const mergedSections = mergeSectionsWithDefaults(stored.sections)
+  const hiddenCards = Array.isArray(stored.hiddenCards)
+    ? stored.hiddenCards.filter((card): card is HiddenCardEntry => Boolean(card && card.id && card.title))
+    : []
 
   return {
     ...stored,
     sections: mergedSections,
+    hiddenCards,
   }
 }
 
@@ -236,4 +265,71 @@ export function getVisibleSections(preferences: DashboardPreferences): SectionPr
  */
 export function resetToDefaults(): DashboardPreferences {
   return getDefaultPreferences()
+}
+
+/**
+ * Check whether a dashboard section is visible
+ */
+export function isSectionVisible(preferences: DashboardPreferences, sectionId: DashboardSectionId): boolean {
+  const section = preferences.sections.find((s) => s.id === sectionId)
+  return section ? section.visible : true
+}
+
+/**
+ * Hide an individual collapsible card
+ */
+export function hideCardPreference(
+  preferences: DashboardPreferences,
+  id: string,
+  title: string,
+): DashboardPreferences {
+  const existing = preferences.hiddenCards ?? []
+  if (existing.some((card) => card.id === id)) {
+    return preferences
+  }
+
+  return {
+    ...preferences,
+    hiddenCards: [...existing, { id, title }],
+  }
+}
+
+/**
+ * Show an individually hidden collapsible card again
+ */
+export function showCardPreference(preferences: DashboardPreferences, id: string): DashboardPreferences {
+  const existing = preferences.hiddenCards ?? []
+  if (!existing.some((card) => card.id === id)) {
+    return preferences
+  }
+
+  return {
+    ...preferences,
+    hiddenCards: existing.filter((card) => card.id !== id),
+  }
+}
+
+/**
+ * Make all dashboard sections and hidden cards visible
+ */
+export function showAllSectionsAndCards(preferences: DashboardPreferences): DashboardPreferences {
+  return {
+    ...preferences,
+    sections: preferences.sections.map((section) => ({ ...section, visible: true })),
+    hiddenCards: [],
+  }
+}
+
+/**
+ * Apply minimalist preset: keep only core sections visible
+ */
+export function applyMinimalistPreset(preferences: DashboardPreferences): DashboardPreferences {
+  return {
+    ...preferences,
+    sections: preferences.sections.map((section) => ({
+      ...section,
+      visible: MINIMALIST_VISIBLE_SECTIONS.has(section.id),
+    })),
+    hiddenCards: [],
+  }
 }

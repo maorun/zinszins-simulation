@@ -1,9 +1,13 @@
-import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { describe, expect, it, beforeEach } from 'vitest'
 import { NestingProvider } from '../../lib/nesting-context'
+import { DashboardPreferencesProvider } from '../../contexts/DashboardPreferencesProvider'
 import { CollapsibleCard, CollapsibleCardHeader, CollapsibleCardContent } from './collapsible-card'
 
 describe('CollapsibleCard Components - Mobile Touch Targets', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
   it('should render collapsible card header with enhanced mobile touch targets', () => {
     render(
       <NestingProvider level={0}>
@@ -56,5 +60,26 @@ describe('CollapsibleCard Components - Mobile Touch Targets', () => {
     expect(triggerDiv).toHaveClass('active:bg-gray-100')
     expect(triggerDiv).toHaveClass('hover:bg-gray-50')
     expect(triggerDiv).toHaveClass('transition-colors')
+  })
+
+  it('should hide card when clicking the hide button inside DashboardPreferencesProvider', () => {
+    render(
+      <DashboardPreferencesProvider>
+        <NestingProvider level={0}>
+          <CollapsibleCard hideId="test-card" hideTitle="Test Bereich">
+            <CollapsibleCardHeader>Test Bereich</CollapsibleCardHeader>
+            <CollapsibleCardContent>Test Content</CollapsibleCardContent>
+          </CollapsibleCard>
+        </NestingProvider>
+      </DashboardPreferencesProvider>,
+    )
+
+    expect(screen.getByText('Test Bereich')).toBeInTheDocument()
+    const hideButton = screen.getByRole('button', { name: 'Bereich ausblenden' })
+    fireEvent.click(hideButton)
+
+    expect(screen.queryByText('Test Bereich')).not.toBeInTheDocument()
+    const stored = JSON.parse(localStorage.getItem('dashboard-preferences') || '{}')
+    expect(stored.hiddenCards).toEqual([{ id: 'test-card', title: 'Test Bereich' }])
   })
 })

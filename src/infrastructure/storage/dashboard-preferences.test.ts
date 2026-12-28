@@ -10,6 +10,12 @@ import {
   getVisibleSections,
   resetToDefaults,
   getDefaultPreferences,
+  isSectionVisible,
+  hideCardPreference,
+  showCardPreference,
+  showAllSectionsAndCards,
+  applyMinimalistPreset,
+  MINIMALIST_VISIBLE_SECTIONS,
   type DashboardPreferences,
   type DashboardSectionId,
 } from './dashboard-preferences'
@@ -538,6 +544,35 @@ describe('dashboard-preferences', () => {
 
       const loaded = loadDashboardPreferences()
       expect(loaded.sections[0].visible).toBe(true) // Back to default
+    })
+  })
+
+  describe('hiddenCards and minimalist preset', () => {
+    it('should hide and re-show individual cards without duplicates', () => {
+      let prefs = getDefaultPreferences()
+      prefs = hideCardPreference(prefs, 'card-1', 'Karte 1')
+      prefs = hideCardPreference(prefs, 'card-1', 'Karte 1')
+      expect(prefs.hiddenCards).toEqual([{ id: 'card-1', title: 'Karte 1' }])
+
+      prefs = showCardPreference(prefs, 'card-1')
+      expect(prefs.hiddenCards).toEqual([])
+    })
+
+    it('should apply minimalist preset keeping only core sections visible', () => {
+      const prefs = applyMinimalistPreset(getDefaultPreferences())
+      for (const section of prefs.sections) {
+        expect(isSectionVisible(prefs, section.id)).toBe(MINIMALIST_VISIBLE_SECTIONS.has(section.id))
+      }
+      expect(prefs.hiddenCards).toEqual([])
+    })
+
+    it('should show all sections and cards via showAllSectionsAndCards', () => {
+      let prefs = applyMinimalistPreset(getDefaultPreferences())
+      prefs = hideCardPreference(prefs, 'card-1', 'Karte 1')
+      prefs = showAllSectionsAndCards(prefs)
+
+      expect(prefs.sections.every((s) => s.visible)).toBe(true)
+      expect(prefs.hiddenCards).toEqual([])
     })
   })
 })

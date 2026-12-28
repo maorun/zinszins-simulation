@@ -17,33 +17,19 @@ interface DialogContentInnerProps {
   onMoveUp: (index: number) => void
   onMoveDown: (index: number) => void
   onVisibilityChange: (sectionId: DashboardSectionId, visible: boolean) => void
+  onApplyMinimalist?: () => void
+  onShowAll?: () => void
   onReset: () => void
   onClose: () => void
 }
 
-export function DialogContentInner({
-  sortedPreferences,
-  visibleCount,
-  draggedIndex,
-  draggedOverIndex,
-  onDragStart,
-  onDragOver,
-  onDragEnd,
-  onDragLeave,
-  onMoveUp,
-  onMoveDown,
-  onVisibilityChange,
-  onReset,
-  onClose,
-}: DialogContentInnerProps) {
+export function DialogContentInner(props: DialogContentInnerProps) {
+  const { sortedPreferences, visibleCount, onApplyMinimalist, onShowAll, onReset, onClose } = props
   return (
     <>
-      {/* Header with title and description */}
       <DialogHeaderSection visibleCount={visibleCount} />
 
-      {/* Main content area */}
       <div className="space-y-2">
-        {/* Visibility counter */}
         <div className="flex items-center justify-between text-sm text-muted-foreground">
           <span>
             {visibleCount} von {sortedPreferences.length} Bereichen sichtbar
@@ -52,24 +38,27 @@ export function DialogContentInner({
 
         <Separator />
 
-        {/* List of sections */}
         <SectionList
           sortedPreferences={sortedPreferences}
           visibleCount={visibleCount}
-          draggedIndex={draggedIndex}
-          draggedOverIndex={draggedOverIndex}
-          onDragStart={onDragStart}
-          onDragOver={onDragOver}
-          onDragEnd={onDragEnd}
-          onDragLeave={onDragLeave}
-          onMoveUp={onMoveUp}
-          onMoveDown={onMoveDown}
-          onVisibilityChange={onVisibilityChange}
+          draggedIndex={props.draggedIndex}
+          draggedOverIndex={props.draggedOverIndex}
+          onDragStart={props.onDragStart}
+          onDragOver={props.onDragOver}
+          onDragEnd={props.onDragEnd}
+          onDragLeave={props.onDragLeave}
+          onMoveUp={props.onMoveUp}
+          onMoveDown={props.onMoveDown}
+          onVisibilityChange={props.onVisibilityChange}
         />
       </div>
 
-      {/* Footer with reset and close buttons */}
-      <DialogFooterSection onReset={onReset} onClose={onClose} />
+      <DialogFooterSection
+        onApplyMinimalist={onApplyMinimalist}
+        onShowAll={onShowAll}
+        onReset={onReset}
+        onClose={onClose}
+      />
     </>
   )
 }

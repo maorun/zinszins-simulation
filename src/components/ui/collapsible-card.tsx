@@ -1,10 +1,51 @@
 import * as React from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, EyeOff } from 'lucide-react'
 import { NestingProvider } from '../../lib/nesting-context'
 import { useNestingLevel } from '../../lib/nesting-utils'
 import { Card, CardContent, CardContentProps, CardHeader, CardHeaderProps, CardProps, CardTitle } from './card'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsible'
 import { useNavigationItem } from '../../hooks/useNavigationItem'
+import { useOptionalDashboardPreferences } from '../../contexts/DashboardPreferencesContext'
+
+interface CollapsibleCardHideContextValue {
+  onHide?: () => void
+}
+
+const CollapsibleCardHideContext = React.createContext<CollapsibleCardHideContextValue | undefined>(undefined)
+
+function extractTextFromNode(node: React.ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') {
+    return String(node)
+  }
+  if (Array.isArray(node)) {
+    return node.map(extractTextFromNode).join(' ')
+  }
+  if (React.isValidElement<{ children?: React.ReactNode }>(node)) {
+    return extractTextFromNode(node.props.children)
+  }
+  return ''
+}
+
+function slugifyCardTitle(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9äöüß]+/gi, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+function resolveCardMetadata(
+  hideId: string | undefined,
+  navigationId: string | undefined,
+  hideTitle: string | undefined,
+  navigationTitle: string | undefined,
+  titleProp: string | undefined,
+  children: React.ReactNode,
+): { cardId: string; cardTitle: string } {
+  const rawTitle = hideTitle || navigationTitle || titleProp || extractTextFromNode(children)
+  const cardTitle = rawTitle.replace(/\s+/g, ' ').trim()
+  const cardId = hideId || navigationId || (cardTitle ? slugifyCardTitle(cardTitle) : '')
+  return { cardId, cardTitle }
+}
 
 export interface CollapsibleCardHeaderProps extends CardHeaderProps {
   /** Custom className for the CardTitle */
@@ -18,6 +59,7 @@ export interface CollapsibleCardHeaderProps extends CardHeaderProps {
 export const CollapsibleCardHeader = React.forwardRef<HTMLDivElement, CollapsibleCardHeaderProps>(
   ({ children, titleClassName, iconClassName, simplifiedPadding, ...props }, ref) => {
     const nestingLevel = useNestingLevel()
+    const hideContext = React.useContext(CollapsibleCardHideContext)
 
     const paddingClasses = simplifiedPadding
       ? 'p-2 -m-2'
@@ -32,9 +74,25 @@ export const CollapsibleCardHeader = React.forwardRef<HTMLDivElement, Collapsibl
             className={`flex items-center justify-between w-full cursor-pointer hover:bg-gray-50 rounded-md transition-colors group ${paddingClasses}`}
           >
             <CardTitle className={titleClassName}>{children}</CardTitle>
-            <ChevronDown
-              className={`${iconClassName || defaultIconClasses} text-gray-500 transition-transform duration-200 group-data-[state=open]:rotate-180`}
-            />
+            <div className="flex items-center gap-1 shrink-0">
+              {hideContext?.onHide && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    hideContext.onHide?.()
+                  }}
+                  aria-label="Bereich ausblenden"
+                  title="Bereich ausblenden"
+                  className="p-1 rounded-md text-gray-400 hover:text-gray-700 hover:bg-gray-200/70 transition-colors"
+                >
+                  <EyeOff className="h-4 w-4" />
+                </button>
+              )}
+              <ChevronDown
+                className={`${iconClassName || defaultIconClasses} text-gray-500 transition-transform duration-200 group-data-[state=open]:rotate-180`}
+              />
+            </div>
           </div>
         </CollapsibleTrigger>
       </CardHeader>
@@ -58,6 +116,20 @@ export const CollapsibleCardContent = React.forwardRef<HTMLDivElement, CardConte
   },
 )
 
+function getHideContextValue(
+  hideable: boolean,
+  dashboardPreferences: ReturnType<typeof useOptionalDashboardPreferences>,
+  cardId: string,
+  cardTitle: string,
+): { hidden: boolean; contextValue: CollapsibleCardHideContextValue } {
+  const canHide = Boolean(hideable && dashboardPreferences && cardId)
+  const hidden = Boolean(canHide && dashboardPreferences?.isCardHidden(cardId))
+  const contextValue: CollapsibleCardHideContextValue = {
+    onHide: canHide ? () => dashboardPreferences?.hideCard(cardId, cardTitle || cardId) : undefined,
+  }
+  return { hidden, contextValue }
+}
+
 export const CollapsibleCard = React.forwardRef<
   HTMLDivElement,
   CardProps & {
@@ -65,6 +137,9 @@ export const CollapsibleCard = React.forwardRef<
     navigationTitle?: string
     navigationIcon?: string
     navigationParentId?: string
+    hideId?: string
+    hideTitle?: string
+    hideable?: boolean
     defaultOpen?: boolean
     onOpenChange?: (open: boolean) => void
   }
@@ -76,6 +151,9 @@ export const CollapsibleCard = React.forwardRef<
       navigationTitle,
       navigationIcon,
       navigationParentId,
+      hideId,
+      hideTitle,
+      hideable = true,
       defaultOpen = false,
       onOpenChange,
       ...props
@@ -83,6 +161,7 @@ export const CollapsibleCard = React.forwardRef<
     ref,
   ) => {
     const nestingLevel = useNestingLevel()
+    const dashboardPreferences = useOptionalDashboardPreferences()
     const navigationRef = useNavigationItem({
       id: navigationId || '',
       title: navigationTitle || '',
@@ -91,12 +170,22 @@ export const CollapsibleCard = React.forwardRef<
       level: nestingLevel,
     })
 
+    const titleProp = typeof props.title === 'string' ? props.title : undefined
+    const { cardId, cardTitle } = resolveCardMetadata(hideId, navigationId, hideTitle, navigationTitle, titleProp, children)
+    const { hidden, contextValue } = getHideContextValue(hideable, dashboardPreferences, cardId, cardTitle)
+
+    if (hidden) {
+      return null
+    }
+
     return (
-      <Collapsible defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
-        <Card nestingLevel={nestingLevel} {...props} ref={navigationId ? navigationRef : ref}>
-          {children}
-        </Card>
-      </Collapsible>
+      <CollapsibleCardHideContext.Provider value={contextValue}>
+        <Collapsible defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
+          <Card nestingLevel={nestingLevel} {...props} ref={navigationId ? navigationRef : ref}>
+            {children}
+          </Card>
+        </Collapsible>
+      </CollapsibleCardHideContext.Provider>
     )
   },
 )
