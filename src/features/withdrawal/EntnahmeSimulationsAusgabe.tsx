@@ -1,4 +1,5 @@
 import type { WithdrawalResult } from '@domain/withdrawal'
+import { HideableSection } from '../../components/ui/hideable-section'
 import { useEntnahmeSimulationData } from './hooks/useEntnahmeSimulationData'
 import { WithdrawalVariablesCard } from './WithdrawalVariablesCard'
 import { EntnahmeSimulationSection } from './EntnahmeSimulationSection'
@@ -32,15 +33,17 @@ export function EntnahmeSimulationsAusgabe({
   return (
     <div className="space-y-4">
       <WithdrawalVariablesCard {...data.withdrawalVariablesProps} />
-      <EntnahmeSimulationSection
-        withdrawalData={data.withdrawalData}
-        formValue={data.formValue}
-        useComparisonMode={data.useComparisonMode}
-        comparisonResults={data.comparisonResults}
-        useSegmentedComparisonMode={data.useSegmentedComparisonMode}
-        segmentedComparisonResults={data.segmentedComparisonResults}
-        onCalculationInfoClick={data.handleCalculationInfoClick}
-      />
+      <HideableSection id="withdrawal-simulation" title="Entnahme-Simulation" sectionId="withdrawal-planning">
+        <EntnahmeSimulationSection
+          withdrawalData={data.withdrawalData}
+          formValue={data.formValue}
+          useComparisonMode={data.useComparisonMode}
+          comparisonResults={data.comparisonResults}
+          useSegmentedComparisonMode={data.useSegmentedComparisonMode}
+          segmentedComparisonResults={data.segmentedComparisonResults}
+          onCalculationInfoClick={data.handleCalculationInfoClick}
+        />
+      </HideableSection>
       <EntnahmeSimulationModals
         showCalculationModal={data.showCalculationModal}
         setShowCalculationModal={data.setShowCalculationModal}

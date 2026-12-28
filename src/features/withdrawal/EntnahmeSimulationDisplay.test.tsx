@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
 import { EntnahmeSimulationDisplay } from './EntnahmeSimulationDisplay'
+import { DashboardPreferencesProvider } from '../../contexts/DashboardPreferencesProvider'
 import type { WithdrawalFormValue } from '~/infrastructure/storage/config-storage'
 
 const mockWithdrawalData = {
@@ -580,5 +581,32 @@ describe('EntnahmeSimulationDisplay', () => {
     )
 
     expect(screen.getByTestId('cash-flow')).toHaveTextContent('Cash Flow 2 Jahre')
+  })
+
+  it('allows hiding individual sections below Variablen without hiding sibling sections', () => {
+    localStorage.clear()
+    const withdrawalResult = {
+      2024: { startkapital: 500000, entnahme: 20000, endkapital: 480000, bezahlteSteuer: 3000, genutzterFreibetrag: 0, zinsen: 3000 },
+    }
+    render(
+      <DashboardPreferencesProvider>
+        <EntnahmeSimulationDisplay
+          withdrawalData={{ ...mockWithdrawalData, withdrawalResult }}
+          formValue={mockFormValue}
+          useComparisonMode={false}
+          comparisonResults={[]}
+          onCalculationInfoClick={() => {}}
+        />
+      </DashboardPreferencesProvider>,
+    )
+
+    expect(screen.getByText('Entnahme-Simulation')).toBeInTheDocument()
+    expect(screen.getByTestId('cash-flow')).toBeInTheDocument()
+
+    const hideSummaryBtn = screen.getByRole('button', { name: 'Entnahme-Zusammenfassung ausblenden' })
+    fireEvent.click(hideSummaryBtn)
+
+    expect(screen.queryByText('Entnahme-Simulation')).not.toBeInTheDocument()
+    expect(screen.getByTestId('cash-flow')).toBeInTheDocument()
   })
 })

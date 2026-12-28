@@ -14,20 +14,14 @@ const WithdrawalPlan = () => {
 
   return (
     <div className="space-y-4">
-      <HideableSection
-        id="withdrawal-simulation-output"
-        title="Entnahme-Verlauf"
-        sectionId="withdrawal-planning"
-      >
-        <EntnahmeSimulationsAusgabe
-          startEnd={[startEnd[0], endOfLife]}
-          elemente={simulationData.sparplanElements}
-          dispatchEnd={val => update({ startEnd: [val[0], endOfLife] })}
-          onWithdrawalResultsChange={results => update({ withdrawalResults: results })}
-          steuerlast={steuerlast / 100}
-          teilfreistellungsquote={teilfreistellungsquote / 100}
-        />
-      </HideableSection>
+      <EntnahmeSimulationsAusgabe
+        startEnd={[startEnd[0], endOfLife]}
+        elemente={simulationData.sparplanElements}
+        dispatchEnd={val => update({ startEnd: [val[0], endOfLife] })}
+        onWithdrawalResultsChange={results => update({ withdrawalResults: results })}
+        steuerlast={steuerlast / 100}
+        teilfreistellungsquote={teilfreistellungsquote / 100}
+      />
 
       <HideableSection id="withdrawal-risk-assessment" title="Risikoanalyse (Entnahme)" sectionId="risk-analysis">
         <RiskAssessment phase="withdrawal" />
