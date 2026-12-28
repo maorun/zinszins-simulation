@@ -112,3 +112,60 @@ describe('ESLint no-console rule', { timeout: FIRST_LINT_TIMEOUT_MS }, () => {
   })
 })
 
+describe('ESLint boundaries of src/infrastructure', { timeout: FIRST_LINT_TIMEOUT_MS }, () => {
+  const INFRA_FILE = 'src/infrastructure/boundary-probe.ts'
+
+  test.each([
+    ['react', `import { useState } from 'react'\nexport const a = useState\n`],
+    ['react-dom', `import { render } from 'react-dom'\nexport const a = render\n`],
+    ['react subpath', `import { jsx } from 'react/jsx-runtime'\nexport const a = jsx\n`],
+    ['~/features', `import { TaxConfiguration } from '~/features/tax'\nexport const a = TaxConfiguration\n`],
+    ['~/pages', `import { HomePage } from '~/pages/HomePage'\nexport const a = HomePage\n`],
+    ['~/components', `import { Button } from '~/components/ui/button'\nexport const a = Button\n`],
+  ])('forbids the import of %s', async (_name, code) => {
+    const errors = await lintErrors(code, INFRA_FILE)
+    const restricted = errors.filter(error => error.ruleId === 'no-restricted-imports')
+    expect(restricted).toHaveLength(1)
+    expect(restricted[0].message).toContain('src/infrastructure/ must not import')
+    expect(restricted[0].line).toBe(1)
+  })
+
+  test('allows domain imports in src/infrastructure', async () => {
+    const code = `import { runPlan } from '@domain/engine/run-plan'\nexport const a = runPlan\n`
+    expect(await lintRuleIds(code, INFRA_FILE)).not.toContain('no-restricted-imports')
+  })
+
+  test('allows UI imports in test files of src/infrastructure', async () => {
+    const code = `import { TaxConfiguration } from '~/features/tax'\nexport const a = TaxConfiguration\n`
+    expect(await lintRuleIds(code, 'src/infrastructure/boundary-probe.test.ts')).not.toContain(
+      'no-restricted-imports',
+    )
+  })
+})
+
+describe('ESLint boundaries of src/state', { timeout: FIRST_LINT_TIMEOUT_MS }, () => {
+  const STATE_FILE = 'src/state/boundary-probe.ts'
+
+  test.each([
+    ['~/features', `import { TaxConfiguration } from '~/features/tax'\nexport const a = TaxConfiguration\n`],
+    ['~/pages', `import { HomePage } from '~/pages/HomePage'\nexport const a = HomePage\n`],
+    ['~/components', `import { Button } from '~/components/ui/button'\nexport const a = Button\n`],
+  ])('forbids the import of %s', async (_name, code) => {
+    const errors = await lintErrors(code, STATE_FILE)
+    const restricted = errors.filter(error => error.ruleId === 'no-restricted-imports')
+    expect(restricted).toHaveLength(1)
+    expect(restricted[0].message).toContain('src/state/ must not import')
+    expect(restricted[0].line).toBe(1)
+  })
+
+  test('allows react and storage imports in src/state', async () => {
+    const code = `import { createContext } from 'react'\nimport { loadConfiguration } from '~/infrastructure/storage/storage-helpers'\nexport const a = { createContext, loadConfiguration }\n`
+    expect(await lintRuleIds(code, STATE_FILE)).not.toContain('no-restricted-imports')
+  })
+
+  test('allows UI imports in test files of src/state', async () => {
+    const code = `import { TaxConfiguration } from '~/features/tax'\nexport const a = TaxConfiguration\n`
+    expect(await lintRuleIds(code, 'src/state/boundary-probe.test.ts')).not.toContain('no-restricted-imports')
+  })
+})
+

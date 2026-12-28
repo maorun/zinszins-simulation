@@ -197,6 +197,69 @@ export default [
       ],
     },
   },
+  // Architecture boundary: src/infrastructure/ must not import React or UI layers (see docs/ARCHITECTURE.md)
+  {
+    files: ['src/infrastructure/**/*.{ts,tsx}'],
+    ignores: ['src/infrastructure/**/*.test.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            { name: 'react', message: 'src/infrastructure/ must not import React.' },
+            { name: 'react-dom', message: 'src/infrastructure/ must not import React DOM.' },
+            {
+              name: 'jspdf',
+              allowTypeImports: true,
+              message: 'Load jspdf with await import("jspdf") in src/infrastructure/export/. A static import adds it to the main bundle.',
+            },
+            {
+              name: '@e965/xlsx',
+              allowTypeImports: true,
+              message: 'Load @e965/xlsx with await import("@e965/xlsx") in src/infrastructure/export/. A static import adds it to the main bundle.',
+            },
+          ],
+          patterns: [
+            { group: ['react/*', 'react-dom/*'], message: 'src/infrastructure/ must not import React.' },
+            {
+              group: ['~/features', '~/features/*', '~/pages', '~/pages/*', '~/components', '~/components/*'],
+              message: 'src/infrastructure/ must not import from features, pages, or components.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  // Architecture boundary: src/state/ must not import UI layers (see docs/ARCHITECTURE.md)
+  {
+    files: ['src/state/**/*.{ts,tsx}'],
+    ignores: ['src/state/**/*.test.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'jspdf',
+              allowTypeImports: true,
+              message: 'Load jspdf with await import("jspdf") in src/infrastructure/export/. A static import adds it to the main bundle.',
+            },
+            {
+              name: '@e965/xlsx',
+              allowTypeImports: true,
+              message: 'Load @e965/xlsx with await import("@e965/xlsx") in src/infrastructure/export/. A static import adds it to the main bundle.',
+            },
+          ],
+          patterns: [
+            {
+              group: ['~/features', '~/features/*', '~/pages', '~/pages/*', '~/components', '~/components/*'],
+              message: 'src/state/ must not import from features, pages, or components.',
+            },
+          ],
+        },
+      ],
+    },
+  },
   // Prettier config should be last to disable all conflicting formatting rules
   prettierConfig,
 ]
