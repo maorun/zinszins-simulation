@@ -90,7 +90,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Grenzfälle** - Sozialversicherungsoptimierung
 - **Einzel- vs. Gemeinschaftsdepot** - Steuervergleich für Ehepaare zwischen getrennten Depots (2 × 2.000€) und Gemeinschaftsdepot (1 × 4.000€)
 - **Steuerbescheinigung-Simulator** - Vorschau der jährlichen Steuerbescheinigung für Kapitalerträge mit detaillierter Aufschlüsselung von Erträgen, Freibeträgen, Vorabpauschale und gezahlten Steuern. Export-Funktion für Steuererklärung (Anlage KAP)
-- **Spenden-Optimierung (§ 10b EStG)** - Berechnung des maximalen Spendenabzugs (20 % des Gesamtbetrags der Einkünfte), zeitlich unbegrenzter Spendenvortrag in Folgejahre sowie Steuerersparnis-Vergleich zwischen Einmalspende und mehrjähriger Verteilung (`src/utils/donation-optimization.ts`, `src/utils/tax-constants.ts`)
+- **Spenden-Optimierung (§ 10b EStG)** - Berechnung des maximalen Spendenabzugs (20 % des Gesamtbetrags der Einkünfte), zeitlich unbegrenzter Spendenvortrag in Folgejahre sowie Steuerersparnis-Vergleich zwischen Einmalspende und mehrjähriger Verteilung (`src/domain/donation-optimization.ts`, `src/domain/tax-constants.ts`)
 
 ### 📊 Planung & Analyse
 
@@ -123,7 +123,7 @@ Vollständige Integration deutscher Steuervorschriften:
 
 #### Kryptowährungen: private Veräußerungsgeschäfte (§ 23 EStG)
 
-- Rechenmodul `src/utils/crypto-tax.ts` (`calculateCryptoSaleTax`), deterministisch und nur nach deutschem Steuerrecht
+- Rechenmodul `src/domain/crypto-tax.ts` (`calculateCryptoSaleTax`), deterministisch und nur nach deutschem Steuerrecht
 - FIFO-Verrechnung: Die ältesten Käufe werden zuerst verkauft
 - Haltefrist von einem Jahr: Verkäufe nach mehr als einem Jahr sind steuerfrei, Verkäufe bis zum Jahrestag sind steuerpflichtig
 - Warnung bei Verkauf innerhalb der Haltefrist
@@ -265,12 +265,6 @@ Umfassende Planung der Entnahmephase mit deutschen Steuerbesonderheiten:
 - **CSV-Export** - Jahreswerte für Excel-Analysen
 - **Markdown-Export** - Dokumentation für Reports
 
-#### Progressive Web App & Offline-Nutzung
-
-- **Installierbare App** - Unterstützt die Installation auf Desktop und Mobilgeräten
-- **Offline-fähig** - Bereits geladene Anwendung und statische Assets funktionieren auch ohne Internetverbindung
-- **Automatische Updates** - Service Worker aktualisiert die Anwendung im Hintergrund
-
 ---
 
 ## Detaillierte Feature-Beschreibungen
@@ -281,6 +275,8 @@ Ausführliche technische Details zu allen Features finden Sie in der separaten D
 
 Zusätzliche Dokumentationen:
 
+- **[AGENTS.md](AGENTS.md)** - Kompakter Leitfaden für AI-Coding-Agenten (Architektur, Commands, Regeln)
+- **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** - Schichtarchitektur, Abhängigkeitsregeln und Feature-Struktur
 - **[FEATURES.md](FEATURES.md)** - Potenzielle zukünftige Features und Entwicklungsrichtlinien
 - **[CODE_QUALITY_IMPROVEMENTS.md](CODE_QUALITY_IMPROVEMENTS.md)** - Code-Qualitätsverbesserungen
 - **[TESTING.md](TESTING.md)** - Test-Dokumentation und -Strategie
@@ -291,78 +287,75 @@ Zusätzliche Dokumentationen:
 
 ### State Management
 
-Das Projekt verwendet ein zentralisiertes State Management mit React Context API:
+Das Projekt verwendet einen schlanken, eigenen Store auf Basis von `useSyncExternalStore` in `src/state/` (`SimulationStoreContext`, `SimulationStoreState`):
 
-#### SimulationContext
+#### Simulation Store & Slice-Selector-Hooks
 
-- **Zentrale Zustandsverwaltung**: Alle Simulationsparameter, Steuereinstellungen, und Berechnungsergebnisse werden im `SimulationContext` verwaltet
-- **Custom Hook `useSimulation()`**: Zugriff auf den globalen State ohne Prop Drilling
-- **52+ Komponenten**: Über 52 Komponenten nutzen bereits den Context direkt
-- **Reduziertes Prop Drilling**: HomePage-Hierarchie wurde optimiert - von 20+ Props auf 1-2 Props pro Ebene reduziert
+- **Zentrale Zustandsverwaltung**: Alle Simulationsparameter, Steuereinstellungen und Berechnungsergebnisse liegen in `SimulationStoreState` (`src/state/`)
+- **Slice-Selector-Hooks**: Komponenten abonnieren gezielt nur den benötigten State-Ausschnitt über `useTaxConfig`, `useReturnConfig`, `useScenarioConfig`, `useInflationConfig`, `useSavingsPlan`, `useLifePlanning`, `useWithdrawalConfig`, `useGoalsAndInsurance` und `useSimulationResults`
+- **Benutzerdefinierte Selektionen**: `useSimulationSelector(selector, isEqual?)`, `useSimulationUpdate()`, `useSimulationSetters()` und `useSimulationStore()` (`useSimulation()` wurde entfernt)
 
 #### Spezialisierte Hooks
 
 - **`useHomePageLogic`**: Aggregiert Logik und Handler für die HomePage
 - **`useAnalysisConfig`**: Stellt Konfigurationen für Sensitivitätsanalyse bereit
 - **`useReturnConfiguration`**: Verwaltet Rendite-Konfigurationen
-- **Weitere Custom Hooks**: Über 80 spezialisierte Hooks für verschiedene Features (Entnahme, Gesundheitsversicherung, Renten, etc.)
+- **Weitere Custom Hooks**: Spezialisierte Hooks für verschiedene Features (Entnahme, Gesundheitsversicherung, Renten, etc.)
 
 #### Vorteile
 
-- **Wartbarkeit**: Geringere Kopplung zwischen Komponenten
-- **Wiederverwendbarkeit**: Logik in Custom Hooks gekapselt
-- **Testbarkeit**: Hooks und Komponenten können isoliert getestet werden
+- **Wartbarkeit**: Geringere Kopplung zwischen Komponenten und gezielte Re-Renders durch flache Selektor-Vergleiche
+- **Wiederverwendbarkeit**: Logik in Custom Hooks und puren `@domain/*`-Modulen gekapselt
+- **Testbarkeit**: Store, Hooks und Komponenten können isoliert getestet werden
 - **Performance**: Optimiert für schnelles Laden und effiziente Updates
-  - **Lazy Loading**: Große Komponenten werden erst bei Bedarf geladen (DataExport, SimulationModeSelector, ProfileManagement, etc.)
-  - **Code-Splitting**: Automatische Aufteilung in separate Chunks (React-Vendor, UI-Komponenten, Charts, Forms)
-  - **Bundle-Optimierung**: Hauptbundle von 1,4 MB auf 220 KB reduziert (84% Reduktion)
-  - **React.memo**: Häufig re-rendernde Komponenten werden nur bei Prop-Änderungen neu gerendert
-  - **useMemo/useCallback**: Teure Berechnungen werden gecached und nur bei Bedarf neu ausgeführt
+  - **Lazy Loading**: Große Komponenten und Export-Bibliotheken (`jspdf`, `@e965/xlsx` via dynamischem `import()`) werden erst bei Bedarf geladen
+  - **Code-Splitting**: Automatische Aufteilung in separate Chunks (React-Vendor, UI-Komponenten, Charts, Forms, Export)
+  - **React.memo / useMemo / useCallback**: Verhindern unnötige Re-Renders und Neuberechnungen
   - **Suspense Fallbacks**: Nutzerfreundliche Ladezustände während des Komponentenladens
 
 ### Code-Qualitätsstandards
 
-Das Projekt verwendet umfassende Code-Qualitätsprüfungen, die mit Codacy-Standards kompatibel sind:
+Das Projekt verwendet strenge ESLint- und Architektur-Prüfungen:
 
-#### ESLint-Regeln
+#### ESLint-Regeln & Architekturgrenzen
 
-- **Code-Komplexität**: Warnungen bei zyklomatischer Komplexität über 15 (Phase 4.2 - Ziel: 8 für neuen Code)
-- **Verschachtelungstiefe**: Maximale Verschachtelungstiefe von 5 Ebenen
-- **Funktionsgröße**: Warnungen bei Funktionen über 200 Zeilen (Phase 4.2 - Ziel: 50 für neuen Code)
+- **Code-Komplexität**: Warnungen bei zyklomatischer Komplexität über 8 (`complexity: 8`)
+- **Verschachtelungstiefe**: Maximale Verschachtelungstiefe von 5 Ebenen (`max-depth: 5`)
+- **Funktionsgröße**: Warnungen bei Funktionen über 50 Zeilen (`max-lines-per-function: 50`)
+- **Logging**: `no-console: 'error'` in allen Nicht-Test-Dateien
 - **Sicherheit**: Strenge Regeln gegen `eval`, `new Function`, etc.
-- **Best Practices**: Durchsetzung von `prefer-const`, `eqeqeq`, etc.
-- **Kontinuierliche Verbesserung**: Siehe `REFACTORING.md` für den schrittweisen Refactoring-Plan
+- **Best Practices**: Durchsetzung von `prefer-const`, `eqeqeq`, keine `eslint-disable`-Kommentare
+- **Architekturgrenzen**: Durchgesetzt per `eslint.config.js` und `src/architecture/eslint-boundaries.test.ts` für `src/domain/`, `src/infrastructure/`, `src/state/`, `localStorage` (nur `src/infrastructure/storage/storage-helpers.ts`) sowie dynamische Imports für `jspdf` und `@e965/xlsx`
 
 #### CI/CD Pipeline
 
-Die GitHub Actions Workflows prüfen bei jedem Push und Pull Request:
+Die GitHub Actions Workflows prüfen bei jedem Push und Pull Request (Node `>=22`):
 
-1. **Build** - Vite Build-Prozess
-2. **Lint** - ESLint mit erweiterten Codacy-kompatiblen Regeln (inkl. automatisches Markdown-Linting)
-3. **Type Check** - TypeScript-Typenprüfung
-4. **Test** - Vitest mit Coverage (1358+ Tests)
+1. **Type Check** - TypeScript-Typenprüfung (`npm run typecheck`)
+2. **Lint** - ESLint (`--max-warnings 0`) + automatisches Markdown-Linting (`markdownlint-cli2`)
+3. **Test** - Vitest mit 8.300+ Tests across 575+ Testdateien
+4. **Build** - Vite Produktions-Build (`npm run build`)
 
 #### Verfügbare Scripts
 
 ```bash
-npm install       # Abhängigkeiten installieren
-npm run dev       # Entwicklungsserver starten
-npm run build     # Produktions-Build erstellen
-npm run lint      # ESLint + Markdown-Linting ausführen (0 Warnungen erlaubt)
-npm run typecheck # TypeScript-Typen prüfen
-npm run test      # Tests ausführen
+npm ci                # Abhängigkeiten deterministisch installieren (Node >=22)
+npm run dev           # Entwicklungsserver starten
+npm run build         # Produktions-Build erstellen
+npm run typecheck     # TypeScript-Typen prüfen
+npm run lint          # Typecheck + ESLint (0 Warnungen) + Markdown-Linting ausführen
+npm test              # Lint + alle Tests ausführen
 npm run test:coverage # Tests mit Coverage
 ```
 
-**Hinweis:** `npm run lint` führt automatisch auch Markdown-Linting durch (`postlint` Hook).
+**Hinweis:** `npm run lint` führt über `prelint` automatisch `typecheck` und über `postlint` automatisch `markdownlint-cli2` für alle `.md`-Dateien aus.
 
 #### Code-Qualitätsziele
 
-- **0 Fehler**: Keine ESLint-Fehler erlaubt
-- **Warnungen**: Aktuell 54 Warnungen während Phase 4.2 (Progressive Verschärfung - Ziel: 0)
-- **Test-Coverage**: Umfassende Test-Abdeckung mit 1523+ Tests
+- **0 Fehler & 0 Warnungen**: `--max-warnings 0` in ESLint erzwungen
+- **Test-Coverage**: Umfassende Test-Abdeckung mit 8.300+ Tests in 575+ Testdateien
 - **TypeScript-Strict**: Strikte TypeScript-Konfiguration aktiviert
-- **Code-Refactoring**: Aktives Refactoring zur Verbesserung der Codequalität (siehe `REFACTORING.md`)
+- **Schichtentrennung**: Strikte Trennung zwischen `src/domain/`, `src/state/`, `src/infrastructure/` und `src/features/` (siehe [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md))
 
 ---
 
