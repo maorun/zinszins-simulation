@@ -22,6 +22,9 @@ function extractTextFromNode(node: React.ReactNode): string {
     return node.map(extractTextFromNode).join(' ')
   }
   if (React.isValidElement<{ children?: React.ReactNode }>(node)) {
+    if (node.type === CollapsibleCardContent || node.type === CollapsibleContent) {
+      return ''
+    }
     return extractTextFromNode(node.props.children)
   }
   return ''
@@ -103,13 +106,15 @@ export const CollapsibleCardContent = React.forwardRef<HTMLDivElement, CardConte
     const nestingLevel = useNestingLevel()
 
     return (
-      <CollapsibleContent>
-        <CardContent nestingLevel={nestingLevel} {...props} ref={ref}>
-          <NestingProvider level={nestingLevel}>
-            <div className="form-grid space-y-4">{children}</div>
-          </NestingProvider>
-        </CardContent>
-      </CollapsibleContent>
+      <CollapsibleCardHideContext.Provider value={undefined}>
+        <CollapsibleContent>
+          <CardContent nestingLevel={nestingLevel} {...props} ref={ref}>
+            <NestingProvider level={nestingLevel}>
+              <div className="form-grid space-y-4">{children}</div>
+            </NestingProvider>
+          </CardContent>
+        </CollapsibleContent>
+      </CollapsibleCardHideContext.Provider>
     )
   },
 )
@@ -153,6 +158,7 @@ export const CollapsibleCard = React.forwardRef<
     hideTitle?: string
     sectionId?: DashboardSectionId
     hideable?: boolean
+    open?: boolean
     defaultOpen?: boolean
     onOpenChange?: (open: boolean) => void
   }
@@ -168,6 +174,7 @@ export const CollapsibleCard = React.forwardRef<
       hideTitle,
       sectionId,
       hideable = true,
+      open,
       defaultOpen = false,
       onOpenChange,
       ...props
@@ -194,7 +201,7 @@ export const CollapsibleCard = React.forwardRef<
 
     return (
       <CollapsibleCardHideContext.Provider value={contextValue}>
-        <Collapsible defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
+        <Collapsible open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
           <Card nestingLevel={nestingLevel} {...props} ref={navigationId ? navigationRef : ref}>
             {children}
           </Card>

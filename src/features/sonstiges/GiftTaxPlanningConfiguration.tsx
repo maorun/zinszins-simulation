@@ -40,7 +40,7 @@ export default function GiftTaxPlanningConfiguration() {
   }, [enabled, targetAmount, relationshipType, currentYear, yearsAvailable])
 
   return (
-    <CollapsibleCard>
+    <CollapsibleCard hideId="schenkungssteuer-planung" hideTitle="Schenkungssteuer-Planung">
       <GiftTaxPlanningHeader />
       <CollapsibleCardContent>
         <div className="space-y-6">

@@ -110,4 +110,36 @@ describe('CollapsibleCard Components - Mobile Touch Targets', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Hide Return Section' }))
     expect(screen.queryByText('Rendite-Konfiguration')).not.toBeInTheDocument()
   })
+
+  it('should hide only a nested CollapsibleCard without hiding its parent CollapsibleCard', () => {
+    render(
+      <DashboardPreferencesProvider>
+        <NestingProvider level={0}>
+          <CollapsibleCard hideId="parent-card" hideTitle="Oberkategorie" defaultOpen>
+            <CollapsibleCardHeader>Oberkategorie</CollapsibleCardHeader>
+            <CollapsibleCardContent>
+              <CollapsibleCard hideId="child-card" hideTitle="Unterkategorie" defaultOpen>
+                <CollapsibleCardHeader>Unterkategorie</CollapsibleCardHeader>
+                <CollapsibleCardContent>Unterinhalt</CollapsibleCardContent>
+              </CollapsibleCard>
+            </CollapsibleCardContent>
+          </CollapsibleCard>
+        </NestingProvider>
+      </DashboardPreferencesProvider>,
+    )
+
+    expect(screen.getByText('Oberkategorie')).toBeInTheDocument()
+    expect(screen.getByText('Unterkategorie')).toBeInTheDocument()
+
+    const hideButtons = screen.getAllByRole('button', { name: 'Bereich ausblenden' })
+    expect(hideButtons).toHaveLength(2)
+
+    // Click the child card's hide button (second one)
+    fireEvent.click(hideButtons[1])
+
+    expect(screen.getByText('Oberkategorie')).toBeInTheDocument()
+    expect(screen.queryByText('Unterkategorie')).not.toBeInTheDocument()
+    const stored = JSON.parse(localStorage.getItem('dashboard-preferences') || '{}')
+    expect(stored.hiddenCards).toEqual([{ id: 'child-card', title: 'Unterkategorie' }])
+  })
 })

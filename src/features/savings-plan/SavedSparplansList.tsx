@@ -3,8 +3,9 @@ import type { SingleFormValue, SparplanFormValue } from './SparplanEingabe.helpe
 import { SavedSparplansListHeader } from './SavedSparplansListHeader'
 import { SavedSparplansListDescription } from './SavedSparplansListDescription'
 import { SavedSparplansListContent } from './SavedSparplansListContent'
-import { Card, CardContent } from '../../components/ui/card'
-import { Collapsible, CollapsibleContent } from '../../components/ui/collapsible'
+import { CardContent } from '../../components/ui/card'
+import { CollapsibleContent } from '../../components/ui/collapsible'
+import { CollapsibleCard } from '../../components/ui/collapsible-card'
 import type { Sparplan } from '@domain/types/sparplan'
 import type { SimulationAnnualType } from '@domain/types/simulation'
 
@@ -42,31 +43,34 @@ export function SavedSparplansList({
   onSingleFormChange,
 }: SavedSparplansListProps) {
   return (
-    <Card className="mb-6">
-      <Collapsible defaultOpen={true}>
-        <SavedSparplansListHeader />
-        <CollapsibleContent>
-          <CardContent className="pt-0">
-            <SavedSparplansListDescription />
-            <SavedSparplansListContent
-              sparplans={sparplans}
-              simulationAnnual={simulationAnnual}
-              isEditMode={isEditMode}
-              editingSparplan={editingSparplan}
-              sparplanFormValues={sparplanFormValues}
-              singleFormValue={singleFormValue}
-              formatDateForInput={formatDateForInput}
-              handleDateChange={handleDateChange}
-              onEdit={onEdit}
-              onDelete={onDelete}
-              onSaveEdit={onSaveEdit}
-              onCancelEdit={onCancelEdit}
-              onSparplanFormChange={onSparplanFormChange}
-              onSingleFormChange={onSingleFormChange}
-            />
-          </CardContent>
-        </CollapsibleContent>
-      </Collapsible>
-    </Card>
+    <CollapsibleCard
+      hideId="gespeicherte-sparplaene"
+      hideTitle="Gespeicherte Sparpläne & Einmalzahlungen"
+      defaultOpen={true}
+      className="mb-6"
+    >
+      <SavedSparplansListHeader />
+      <CollapsibleContent>
+        <CardContent className="pt-0">
+          <SavedSparplansListDescription />
+          <SavedSparplansListContent
+            sparplans={sparplans}
+            simulationAnnual={simulationAnnual}
+            isEditMode={isEditMode}
+            editingSparplan={editingSparplan}
+            sparplanFormValues={sparplanFormValues}
+            singleFormValue={singleFormValue}
+            formatDateForInput={formatDateForInput}
+            handleDateChange={handleDateChange}
+            onEdit={onEdit}
+            onDelete={onDelete}
+            onSaveEdit={onSaveEdit}
+            onCancelEdit={onCancelEdit}
+            onSparplanFormChange={onSparplanFormChange}
+            onSingleFormChange={onSingleFormChange}
+          />
+        </CardContent>
+      </CollapsibleContent>
+    </CollapsibleCard>
   )
 }

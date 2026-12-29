@@ -5,9 +5,9 @@ import { CostFactorFields } from './sparplan-forms/CostFactorFields'
 import { ArbeitnehmersparzulageFields } from './sparplan-forms/ArbeitnehmersparzulageFields'
 import { IncomePatternConfiguration } from './sparplan-forms/IncomePatternConfiguration'
 import { Button } from '../../components/ui/button'
-import { Card, CardContent } from '../../components/ui/card'
-import { Collapsible, CollapsibleContent } from '../../components/ui/collapsible'
-import { CollapsibleCardHeader } from '../../components/ui/collapsible-card'
+import { CardContent } from '../../components/ui/card'
+import { CollapsibleContent } from '../../components/ui/collapsible'
+import { CollapsibleCard, CollapsibleCardHeader } from '../../components/ui/collapsible-card'
 import { type SimulationAnnualType, SimulationAnnual } from '@domain/types/simulation'
 
 interface SparplanFormCardProps {
@@ -148,16 +148,20 @@ function SparplanForm({
 
 export function SparplanFormCard({ isOpen, onOpenChange, ...formProps }: SparplanFormCardProps) {
   return (
-    <Card className="mb-6">
-      <Collapsible open={isOpen} onOpenChange={onOpenChange}>
-        <SparplanFormHeader />
-        <CollapsibleContent>
-          <CardContent className="pt-0">
-            <div className="mb-4 text-[#666] text-sm">Erstellen Sie regelmäßige Sparpläne mit Start- und Enddatum</div>
-            <SparplanForm {...formProps} />
-          </CardContent>
-        </CollapsibleContent>
-      </Collapsible>
-    </Card>
+    <CollapsibleCard
+      hideId="sparplaene-erstellen-form"
+      hideTitle="Sparpläne erstellen (Formular)"
+      open={isOpen}
+      onOpenChange={onOpenChange}
+      className="mb-6"
+    >
+      <SparplanFormHeader />
+      <CollapsibleContent>
+        <CardContent className="pt-0">
+          <div className="mb-4 text-[#666] text-sm">Erstellen Sie regelmäßige Sparpläne mit Start- und Enddatum</div>
+          <SparplanForm {...formProps} />
+        </CardContent>
+      </CollapsibleContent>
+    </CollapsibleCard>
   )
 }

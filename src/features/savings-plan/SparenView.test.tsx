@@ -46,4 +46,22 @@ describe('SparenView', () => {
     expect(screen.queryByText(/Sparpläne erstellen/i)).not.toBeInTheDocument()
     expect(screen.getByText(/Rendite-Konfiguration \(Sparphase\)/i)).toBeInTheDocument()
   })
+
+  it('hides only Einmalzahlungen erstellen without hiding parent Sparpläne erstellen', () => {
+    renderWithProviders(<SparenView />)
+
+    // Expand parent "💼 Sparpläne erstellen"
+    fireEvent.click(screen.getByText(/💼 Sparpläne erstellen/i))
+
+    const singlePaymentHeading = screen.getByText(/💵 Einmalzahlungen erstellen/i)
+    const headerRow = singlePaymentHeading.closest('div[class*="justify-between w-full"]')
+    const hideButton = headerRow?.querySelector('button[aria-label="Bereich ausblenden"]')
+
+    expect(hideButton).toBeTruthy()
+    fireEvent.click(hideButton!)
+
+    expect(screen.queryByText(/💵 Einmalzahlungen erstellen/i)).not.toBeInTheDocument()
+    expect(screen.getByText(/💼 Sparpläne erstellen/i)).toBeInTheDocument()
+    expect(screen.getByText(/💰 Sparpläne erstellen/i)).toBeInTheDocument()
+  })
 })

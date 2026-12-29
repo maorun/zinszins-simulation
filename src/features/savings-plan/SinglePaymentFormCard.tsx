@@ -3,9 +3,9 @@ import { type SingleFormValue } from './SparplanEingabe.helpers'
 import { SinglePaymentFormFields } from './sparplan-forms/SinglePaymentFormFields'
 import { CostFactorFields } from './sparplan-forms/CostFactorFields'
 import { Button } from '../../components/ui/button'
-import { Card, CardContent } from '../../components/ui/card'
-import { Collapsible, CollapsibleContent } from '../../components/ui/collapsible'
-import { CollapsibleCardHeader } from '../../components/ui/collapsible-card'
+import { CardContent } from '../../components/ui/card'
+import { CollapsibleContent } from '../../components/ui/collapsible'
+import { CollapsibleCard, CollapsibleCardHeader } from '../../components/ui/collapsible-card'
 
 interface SinglePaymentFormCardProps {
   isOpen: boolean
@@ -110,18 +110,22 @@ function SinglePaymentForm({
 
 export function SinglePaymentFormCard({ isOpen, onOpenChange, ...formProps }: SinglePaymentFormCardProps) {
   return (
-    <Card className="mb-6">
-      <Collapsible open={isOpen} onOpenChange={onOpenChange}>
-        <FormHeader />
-        <CollapsibleContent>
-          <CardContent className="pt-0">
-            <div className="mb-4 text-[#666] text-sm">
-              Fügen Sie einmalige Zahlungen zu einem bestimmten Zeitpunkt hinzu
-            </div>
-            <SinglePaymentForm {...formProps} />
-          </CardContent>
-        </CollapsibleContent>
-      </Collapsible>
-    </Card>
+    <CollapsibleCard
+      hideId="einmalzahlungen-erstellen"
+      hideTitle="Einmalzahlungen erstellen"
+      open={isOpen}
+      onOpenChange={onOpenChange}
+      className="mb-6"
+    >
+      <FormHeader />
+      <CollapsibleContent>
+        <CardContent className="pt-0">
+          <div className="mb-4 text-[#666] text-sm">
+            Fügen Sie einmalige Zahlungen zu einem bestimmten Zeitpunkt hinzu
+          </div>
+          <SinglePaymentForm {...formProps} />
+        </CardContent>
+      </CollapsibleContent>
+    </CollapsibleCard>
   )
 }
