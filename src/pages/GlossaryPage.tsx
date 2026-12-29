@@ -43,7 +43,7 @@ export default function GlossaryPage() {
   }, [searchQuery, selectedCategory])
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-background">
       <GlossaryHeader />
 
       <div className="max-w-6xl mx-auto px-4 pb-12">
@@ -60,7 +60,7 @@ export default function GlossaryPage() {
         {filteredTerms.length === 0 ? (
           <Card>
             <CardContent className="py-12 text-center">
-              <p className="text-gray-600">
+              <p className="text-gray-600 dark:text-gray-300">
                 Keine Begriffe gefunden. Versuchen Sie eine andere Suche oder Kategorie.
               </p>
             </CardContent>

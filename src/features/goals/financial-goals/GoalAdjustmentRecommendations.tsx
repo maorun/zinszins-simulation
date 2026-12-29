@@ -108,7 +108,7 @@ function RecommendationCard({ recommendation }: { recommendation: AdjustmentReco
           <div className="flex items-start justify-between gap-2 mb-1">
             <h4 className="font-semibold text-base">{recommendation.title}</h4>
             {!isOnTrack && (
-              <span className="text-xs font-medium px-2 py-1 rounded-full bg-white/50 flex-shrink-0">
+              <span className="text-xs font-medium px-2 py-1 rounded-full bg-white/50 dark:bg-slate-900/50 flex-shrink-0">
                 {getSeverityLabel(recommendation.severity)}
               </span>
             )}

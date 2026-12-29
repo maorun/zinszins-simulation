@@ -28,7 +28,7 @@ export function MainNavigation({
   return (
     <div className="relative">
       {/* Sticky Navigation */}
-      <div className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200 mb-4">
+      <div className="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm shadow-sm border-b border-gray-200 dark:border-slate-800 mb-4">
         <div className="px-2 sm:px-3 mx-auto max-w-full md:px-4 md:max-w-3xl lg:px-6 lg:max-w-5xl xl:max-w-7xl">
           <Tabs defaultValue="sparen" className="w-full">
             <TabsList className="grid w-full grid-cols-3 h-12 sm:h-14">
