@@ -12,6 +12,7 @@ interface CollapsibleCategoryProps {
   defaultOpen?: boolean
   nestingLevel?: number
   hideId?: string
+  hideable?: boolean
 }
 
 function slugifyTitle(title: string): string {
@@ -56,6 +57,18 @@ function CategoryHeaderContent({
   )
 }
 
+function resolveCategoryHideHandler(
+  hideable: boolean,
+  prefs: ReturnType<typeof useOptionalDashboardPreferences>,
+  cardId: string,
+  title: string,
+): (() => void) | undefined {
+  if (!hideable || !prefs) {
+    return undefined
+  }
+  return () => prefs.hideCard(cardId, title)
+}
+
 export function CollapsibleCategory({
   title,
   icon,
@@ -63,12 +76,14 @@ export function CollapsibleCategory({
   defaultOpen = false,
   nestingLevel = 0,
   hideId,
+  hideable = true,
 }: CollapsibleCategoryProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen)
   const prefs = useOptionalDashboardPreferences()
   const cardId = hideId || `category-${slugifyTitle(title)}`
+  const onHide = resolveCategoryHideHandler(hideable, prefs, cardId, title)
 
-  if (prefs?.isCardHidden(cardId)) {
+  if (hideable && prefs?.isCardHidden(cardId)) {
     return null
   }
 
@@ -76,11 +91,7 @@ export function CollapsibleCategory({
     <Card nestingLevel={nestingLevel} className="mb-4">
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CardHeader nestingLevel={nestingLevel}>
-          <CategoryHeaderContent
-            title={title}
-            icon={icon}
-            onHide={prefs ? () => prefs.hideCard(cardId, title) : undefined}
-          />
+          <CategoryHeaderContent title={title} icon={icon} onHide={onHide} />
         </CardHeader>
         <CollapsibleContent>
           <CardContent nestingLevel={nestingLevel}>

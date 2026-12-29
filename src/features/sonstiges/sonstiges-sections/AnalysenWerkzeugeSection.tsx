@@ -26,7 +26,7 @@ export function AnalysenWerkzeugeSection({
   hasSimulationData,
 }: AnalysenWerkzeugeSectionProps) {
   return (
-    <CollapsibleCategory title="Analysen & Werkzeuge" icon="📊" defaultOpen={false} nestingLevel={0}>
+    <CollapsibleCategory title="Analysen & Werkzeuge" icon="📊" defaultOpen={false} nestingLevel={0} hideable={false}>
       <ConfigurationSection Component={DataExport} hideId="data-export-card" hideTitle="Datenexport" />
 
       <ConfigurationSection

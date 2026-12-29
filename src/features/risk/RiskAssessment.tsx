@@ -96,7 +96,7 @@ function RiskAssessment({ phase, config }: RiskAssessmentProps) {
     portfolioData.values.length > 0 ? portfolioData.values[portfolioData.values.length - 1] : 0
 
   return (
-    <CollapsibleCard>
+    <CollapsibleCard hideable={false}>
       <CollapsibleCardHeader>🎯 Risikobewertung - {phaseTitle}</CollapsibleCardHeader>
       <CollapsibleCardContent>
         <RiskAssessmentSections

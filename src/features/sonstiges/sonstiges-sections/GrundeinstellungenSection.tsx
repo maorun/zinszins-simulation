@@ -24,7 +24,7 @@ export function GrundeinstellungenSection() {
   )
 
   return (
-    <CollapsibleCategory title="Grundeinstellungen" icon="📊" defaultOpen={false} nestingLevel={0}>
+    <CollapsibleCategory title="Grundeinstellungen" icon="📊" defaultOpen={false} nestingLevel={0} hideable={false}>
       <ConfigurationSection
         Component={SimulationConfiguration}
         hideId="simulation-configuration"
