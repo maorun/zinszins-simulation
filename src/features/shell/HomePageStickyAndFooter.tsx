@@ -14,7 +14,7 @@ export function HomePageStickyAndFooter({ overviewRef, isLoading }: HomePageStic
       <StickyOverview overviewElementRef={overviewRef} />
       <StickyBottomOverview overviewElementRef={overviewRef} />
 
-      {isLoading && <div className="text-center py-8 text-lg text-gray-600">⏳ Berechnung läuft...</div>}
+      {isLoading && <div className="text-center py-8 text-lg text-gray-600 dark:text-gray-300">⏳ Berechnung läuft...</div>}
 
       <HomePageFooter />
     </>

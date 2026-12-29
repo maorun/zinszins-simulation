@@ -101,18 +101,20 @@ function renderMobileWithdrawalView(
     <div className="flex justify-around items-center gap-4">
       <div className="flex flex-col items-center text-center">
         <span className="text-xl mb-1">⏱️</span>
-        <span className="text-xs font-semibold text-slate-800">
+        <span className="text-xs font-semibold text-slate-800 dark:text-slate-100">
           {withdrawalYearsRange}
           {hasSegments && ` (${segmentCount})`}
         </span>
       </div>
       <div className="flex flex-col items-center text-center">
         <span className="text-xl mb-1">🏁</span>
-        <span className="text-sm font-semibold text-slate-800">{formatCompactCurrency(summary.endkapital)}</span>
+        <span className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+          {formatCompactCurrency(summary.endkapital)}
+        </span>
       </div>
       <div className="flex flex-col items-center text-center">
         <span className="text-xl mb-1">💰</span>
-        <span className="text-sm font-semibold text-green-600">
+        <span className="text-sm font-semibold text-green-600 dark:text-green-400">
           {formatCompactCurrency(summary.endkapitalEntspharphase ?? 0)}
         </span>
       </div>
@@ -130,27 +132,27 @@ function renderDesktopWithdrawalView(
   return (
     <div className="w-full">
       <div className="w-full">
-        <h4 className="m-0 mb-3 text-slate-800 text-sm font-semibold">
+        <h4 className="m-0 mb-3 text-slate-800 dark:text-slate-100 text-sm font-semibold">
           💸 Entsparphase ({withdrawalYearsRange})
-          {hasSegments && <span className="text-sm text-teal-600 font-normal"> -{segmentCount} Phasen</span>}
+          {hasSegments && <span className="text-sm text-teal-600 dark:text-teal-400 font-normal"> -{segmentCount} Phasen</span>}
         </h4>
         <div className="grid grid-cols-3 gap-3">
-          <div className="flex flex-col p-2 bg-gray-50 rounded-md border border-gray-200">
-            <span className="text-xs text-gray-600 mb-1">🏁 Startkapital</span>
-            <span className="font-semibold text-sm text-slate-800">
+          <div className="flex flex-col p-2 bg-gray-50 dark:bg-slate-800/80 rounded-md border border-gray-200 dark:border-slate-700">
+            <span className="text-xs text-gray-600 dark:text-slate-400 mb-1">🏁 Startkapital</span>
+            <span className="font-semibold text-sm text-slate-800 dark:text-slate-100">
               {summary.endkapital.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })}
             </span>
           </div>
-          <div className="flex flex-col p-2 bg-gradient-to-br from-green-50 to-green-100 rounded-md border border-green-300">
-            <span className="text-xs text-gray-600 mb-1">💰 Endkapital</span>
-            <span className="font-semibold text-sm text-green-600">
+          <div className="flex flex-col p-2 bg-gradient-to-br from-green-50 to-green-100 dark:from-green-950/60 dark:to-green-900/40 rounded-md border border-green-300 dark:border-green-800">
+            <span className="text-xs text-gray-600 dark:text-slate-400 mb-1">💰 Endkapital</span>
+            <span className="font-semibold text-sm text-green-600 dark:text-green-400">
               {(summary.endkapitalEntspharphase ?? 0).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })}
             </span>
           </div>
           {summary.monatlicheAuszahlung && (
-            <div className="flex flex-col p-2 bg-gray-50 rounded-md border border-gray-200">
-              <span className="text-xs text-gray-600 mb-1">💶 Monatliche Auszahlung</span>
-              <span className="font-semibold text-sm text-slate-800">
+            <div className="flex flex-col p-2 bg-gray-50 dark:bg-slate-800/80 rounded-md border border-gray-200 dark:border-slate-700">
+              <span className="text-xs text-gray-600 dark:text-slate-400 mb-1">💶 Monatliche Auszahlung</span>
+              <span className="font-semibold text-sm text-slate-800 dark:text-slate-100">
                 {summary.monatlicheAuszahlung.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })}
               </span>
             </div>
@@ -211,7 +213,7 @@ export function StickyBottomOverview({ overviewElementRef }: StickyBottomOvervie
   }
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-[999] bg-white/95 backdrop-blur-sm border-t border-gray-200 shadow-lg animate-slide-up">
+    <div className="fixed bottom-0 left-0 right-0 z-[999] bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-t border-gray-200 dark:border-slate-800 shadow-lg animate-slide-up">
       <div className="max-w-6xl mx-auto px-4 py-2 md:px-6">
         {renderEntnahmenContent(enhancedSummary, isMobile, startEnd, endOfLife)}
       </div>

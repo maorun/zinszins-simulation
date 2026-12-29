@@ -60,7 +60,7 @@ function StepIndicator({ currentStep }: { currentStep: number }) {
 
 function WizardStickyHeader({ currentStep, onSwitchToAdvanced }: { currentStep: number; onSwitchToAdvanced: () => void }) {
   return (
-    <div className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200">
+    <div className="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm shadow-sm border-b border-gray-200 dark:border-slate-800">
       <div className="px-2 sm:px-3 mx-auto max-w-full md:px-4 md:max-w-3xl lg:px-6 lg:max-w-5xl xl:max-w-7xl py-3 sm:py-4">
         <div className="flex items-center justify-between">
           <div className="flex-1">

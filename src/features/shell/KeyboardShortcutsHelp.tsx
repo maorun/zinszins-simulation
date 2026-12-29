@@ -69,7 +69,7 @@ function ShortcutsSection({
 
   return (
     <div>
-      <h3 className="text-sm font-semibold text-gray-900 mb-3">{title}</h3>
+      <h3 className="text-sm font-semibold text-gray-900 dark:text-slate-100 mb-3">{title}</h3>
       <div className="space-y-2">
         {filteredShortcuts.map((shortcut, index) => (
           <ShortcutRow key={index} shortcut={shortcut} />
@@ -84,9 +84,9 @@ function ShortcutsSection({
  */
 function ShortcutRow({ shortcut }: { shortcut: KeyboardShortcut }) {
   return (
-    <div className="flex items-center justify-between py-2 px-3 rounded-md hover:bg-gray-50">
-      <span className="text-sm text-gray-700">{shortcut.description}</span>
-      <kbd className="px-2 py-1 text-xs font-semibold text-gray-800 bg-gray-100 border border-gray-300 rounded-md shadow-sm">
+    <div className="flex items-center justify-between py-2 px-3 rounded-md hover:bg-gray-50 dark:hover:bg-slate-800/70">
+      <span className="text-sm text-gray-700 dark:text-slate-300">{shortcut.description}</span>
+      <kbd className="px-2 py-1 text-xs font-semibold text-gray-800 dark:text-slate-100 bg-gray-100 dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-md shadow-sm">
         {formatShortcut(shortcut)}
       </kbd>
     </div>
