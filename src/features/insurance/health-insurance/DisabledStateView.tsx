@@ -10,7 +10,7 @@ interface DisabledStateViewProps {
  */
 export function DisabledStateView({ onEnabledChange }: DisabledStateViewProps) {
   return (
-    <CollapsibleCard>
+    <CollapsibleCard hideable={false}>
       <CollapsibleCardHeader>🏥 Kranken- und Pflegeversicherung</CollapsibleCardHeader>
       <CollapsibleCardContent>
         <div className="space-y-4">

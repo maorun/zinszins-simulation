@@ -27,6 +27,7 @@ export function PlanningConfigurations({ startOfIndependence }: PlanningConfigur
       icon="💼"
       defaultOpen={false}
       nestingLevel={0}
+      hideable={false}
     >
       <ConfigurationSection
         Component={GlobalPlanningConfiguration}

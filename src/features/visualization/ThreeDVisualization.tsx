@@ -185,7 +185,7 @@ function AxisLabels() {
 function EmptyState({ width, height }: { width: number; height: number }) {
   return (
     <div
-      style={{ width, height }}
+      style={{ maxWidth: width, width: '100%', height }}
       className="flex items-center justify-center border border-gray-300 rounded-lg bg-gray-50"
     >
       <p className="text-gray-500">Keine Daten zur Visualisierung verfügbar</p>
@@ -270,7 +270,7 @@ export function ThreeDVisualization({
 
   return (
     <div
-      style={{ width, height, cursor: hovered ? 'grab' : 'auto' }}
+      style={{ maxWidth: width, width: '100%', height, cursor: hovered ? 'grab' : 'auto' }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className="rounded-lg overflow-hidden border border-gray-200 shadow-sm"

@@ -19,7 +19,7 @@ interface SteuerKonfigurationSectionProps {
  */
 export function SteuerKonfigurationSection({ planningMode = 'individual' }: SteuerKonfigurationSectionProps) {
   return (
-    <CollapsibleCategory title="Steuer-Konfiguration" icon="💰" defaultOpen={false} nestingLevel={0}>
+    <CollapsibleCategory title="Steuer-Konfiguration" icon="💰" defaultOpen={false} nestingLevel={0} hideable={false}>
       {/* TaxToolsSection composes TaxConfiguration and cross-feature tax tools */}
       <ConfigurationSection Component={TaxToolsSection} componentProps={{ planningMode }} />
     </CollapsibleCategory>

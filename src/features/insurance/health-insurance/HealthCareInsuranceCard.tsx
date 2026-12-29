@@ -58,9 +58,9 @@ export function HealthCareInsuranceCard({
   costPreviewElement,
 }: HealthCareInsuranceCardProps) {
   return (
-    <CollapsibleCard>
+    <CollapsibleCard hideable={false}>
       <CollapsibleCardHeader>
-        🏥 Kranken- und Pflegeversicherung
+        🏥 Kranken- und Pflegeversicherung{' '}
         <span className="text-sm font-normal text-muted-foreground">
           ({values.insuranceType === 'statutory' ? 'Gesetzlich' : 'Privat'})
         </span>

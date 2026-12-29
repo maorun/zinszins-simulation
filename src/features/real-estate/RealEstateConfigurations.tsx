@@ -22,7 +22,7 @@ const FollowUpFinancingCalculator = lazy(() =>
  */
 export function RealEstateConfigurations() {
   return (
-    <CollapsibleCategory title="Immobilien-Analysen" icon="🏠" defaultOpen={false} nestingLevel={0}>
+    <CollapsibleCategory title="Immobilien-Analysen" icon="🏠" defaultOpen={false} nestingLevel={0} hideable={false}>
       <ConfigurationSection
         Component={EigenheimVsMieteComparison}
         hideId="eigenheim-vs-miete"

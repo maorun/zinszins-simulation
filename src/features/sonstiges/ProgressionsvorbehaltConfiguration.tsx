@@ -28,7 +28,7 @@ export function ProgressionsvorbehaltConfiguration({
   return (
     <Card nestingLevel={1}>
       <CardHeader>
-        <CardTitle className="flex items-center justify-between">
+        <CardTitle className="flex flex-wrap items-center justify-between gap-2">
           <span className="flex items-center gap-2">
             📊 Progressionsvorbehalt
             <GlossaryTerm term="progressionsvorbehalt" showIcon />
