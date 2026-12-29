@@ -62,7 +62,7 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 210 17% 98%;
     --foreground: 222.2 84% 4.9%;
     --card: 0 0% 100%;
     --card-foreground: 222.2 84% 4.9%;
@@ -129,8 +129,6 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     margin: 0;
-    background-color: #f8f9fa;
-    color: #333;
   }
   html {
     line-height: 1.15;
@@ -260,4 +258,74 @@
   ::-webkit-scrollbar-thumb:hover {
     background: rgba(156, 163, 175, 0.8);
   }
+}
+
+/* Dark mode theme support across components and Recharts */
+.dark .bg-white {
+  background-color: hsl(var(--card));
+}
+
+.dark .bg-gray-50,
+.dark .bg-slate-50 {
+  background-color: hsl(222.2 47.4% 11.2%);
+}
+
+.dark .bg-gray-100,
+.dark .bg-slate-100 {
+  background-color: hsl(217.2 32.6% 17.5%);
+}
+
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-slate-900,
+.dark .text-slate-800 {
+  color: hsl(var(--foreground));
+}
+
+.dark .text-gray-700,
+.dark .text-slate-700 {
+  color: hsl(214.3 31.8% 84%);
+}
+
+.dark .text-gray-600,
+.dark .text-gray-500,
+.dark .text-slate-600,
+.dark .text-slate-500 {
+  color: hsl(var(--muted-foreground));
+}
+
+.dark .border-gray-200,
+.dark .border-gray-300,
+.dark .border-slate-200,
+.dark .border-slate-300 {
+  border-color: hsl(var(--border));
+}
+
+.dark .hover\:bg-gray-50:hover,
+.dark .hover\:bg-gray-100:hover {
+  background-color: hsl(var(--accent));
+}
+
+.dark .mobile-section-separator {
+  border-bottom-color: hsl(var(--border));
+}
+
+.dark .recharts-cartesian-grid line {
+  stroke: hsl(var(--border));
+}
+
+.dark .recharts-text,
+.dark .recharts-legend-item-text {
+  fill: hsl(var(--muted-foreground));
+  color: hsl(var(--muted-foreground));
+}
+
+.dark .recharts-default-tooltip {
+  background-color: hsl(var(--popover)) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--popover-foreground)) !important;
+}
+
+.dark .recharts-tooltip-label {
+  color: hsl(var(--popover-foreground)) !important;
 }
