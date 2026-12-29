@@ -23,9 +23,45 @@ Rules for this file:
 
 ## Priority 2
 
+### Broker and ETF fee impact calculator
+
+- **Rank:** Feature model. Total 27/40 (use 8, tax 4, harmony 6, safety 9). Effort M. Estimate.
+- **Area:** feature, calculation, ui.
+- **Code:** `src/domain/fee-comparison.ts`, `src/features/comparison/`.
+- **Problem:** The application models portfolio returns without comparing ongoing TER, custody fees, and order fees across brokers. Users cannot see how small annual fee differences compound over long savings periods.
+- **Goal:** Add a deterministic fee comparison calculator that models TER, order execution fees, and annual custody fees over the savings horizon and compares net terminal wealth against a low-cost ETF baseline.
+- **Acceptance test:** Unit tests verify fee deduction math over multi-year savings plans, and a component test checks that the comparison card renders net wealth differences.
+
 ## Priority 3
 
+### Bausparvertrag vs. ETF savings comparison
+
+- **Rank:** Feature model. Total 24/40 (use 7, tax 5, harmony 4, safety 8). Effort M. Estimate.
+- **Area:** feature, calculation, tax, ui.
+- **Code:** `src/domain/bauspar.ts`, `src/features/real-estate/`.
+- **Problem:** Users who compare home financing options cannot model a German Bausparvertrag with savings interest, closing fee, Wohnungsbauprämie under WoPG, and loan phase.
+- **Goal:** Add a deterministic Bausparvertrag calculator that simulates the savings phase (including Wohnungsbauprämie eligibility limits), allocation point, and loan repayment phase, and compares total cost against an ETF savings plan.
+- **Acceptance test:** Unit tests verify Wohnungsbauprämie limits and loan amortization schedules, and a component test checks the comparison summary output.
+
+### Shareable URL configuration state
+
+- **Rank:** Feature model. Total 22/40 (use 7, tax 0, harmony 7, safety 8). Effort S. Estimate.
+- **Area:** feature, infrastructure, ui.
+- **Code:** `src/infrastructure/storage/url-config.ts`, `src/features/scenarios/`.
+- **Problem:** Users must export and import JSON files to transfer or bookmark a specific calculation setup.
+- **Goal:** Add deterministic client-side encoding and decoding of simulation parameters into a shareable URL query parameter without any server or cloud storage.
+- **Acceptance test:** Unit tests verify round-trip serialization and schema validation of URL parameters, and a component test checks the copy-link button.
+
 ## Priority 4
+
+### Print-friendly report stylesheet
+
+- **Rank:** Feature model. Total 18/40 (use 6, tax 0, harmony 3, safety 9). Effort S. Estimate.
+- **Area:** feature, ui.
+- **Code:** `src/index.css`, `src/features/export/`.
+- **Problem:** Printing the dashboard or saving it as a browser PDF includes navigation controls, hide buttons, and broken card layouts.
+- **Goal:** Add `@media print` CSS rules that hide interactive shell controls, expand readable tables and summaries, and prevent page breaks inside result cards.
+- **Acceptance test:** A CSS/component test checks that interactive shell controls have print-hidden classes and `npm run build` succeeds without CSS warnings.
 
 ## Priority 5
 
