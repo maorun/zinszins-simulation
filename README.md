@@ -186,6 +186,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - Personalisierbare Layouts
 - Auswahl relevanter Widgets
 - Anpassbare Ansichten
+- **Dark Mode** - Umschaltbares helles und dunkles Farbschema im Header mit automatischer System-Erkennung (`prefers-color-scheme`) und `localStorage`-Speicherung
 
 #### Finanz-KPIs & Widgets
 

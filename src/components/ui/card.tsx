@@ -13,15 +13,15 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(({ className, nestingLe
       case 0: // Top level cards
         return 'rounded-xl border bg-card text-card-foreground shadow-sm mobile-card-hierarchy'
       case 1: // First level nested cards - reduced padding on mobile
-        return 'rounded-lg border bg-card text-card-foreground shadow-sm sm:shadow-md mx-1 sm:mx-0 bg-gray-50/30 mobile-card-hierarchy'
+        return 'rounded-lg border bg-card text-card-foreground shadow-sm sm:shadow-md mx-1 sm:mx-0 bg-gray-50/30 dark:bg-slate-900/50 mobile-card-hierarchy'
       case 2: // Second level nested cards - minimal padding, lighter borders
-        return 'rounded-md border border-gray-200 bg-gray-50/60 text-card-foreground shadow-none mx-2 sm:mx-1 sm:shadow-sm'
+        return 'rounded-md border border-gray-200 dark:border-slate-700 bg-gray-50/60 dark:bg-slate-900/70 text-card-foreground shadow-none mx-2 sm:mx-1 sm:shadow-sm'
       case 3: // Third level nested cards - very minimal styling
-        return 'rounded border border-gray-100 bg-gray-100/80 text-card-foreground shadow-none mx-3 sm:mx-2 border-l-4 border-l-gray-300'
+        return 'rounded border border-gray-100 dark:border-slate-800 bg-gray-100/80 dark:bg-slate-800/70 text-card-foreground shadow-none mx-3 sm:mx-2 border-l-4 border-l-gray-300 dark:border-l-slate-600'
       case 4: // Fourth level nested cards - border only with more indentation
-        return 'rounded border-l-4 border-l-blue-200 bg-blue-50/30 text-card-foreground shadow-none mx-4 sm:mx-3 pl-4 sm:pl-6'
+        return 'rounded border-l-4 border-l-blue-200 dark:border-l-blue-800 bg-blue-50/30 dark:bg-blue-950/30 text-card-foreground shadow-none mx-4 sm:mx-3 pl-4 sm:pl-6'
       default: // Fifth level and beyond - distinct visual separation
-        return 'border-l-4 border-l-orange-200 bg-orange-50/20 text-card-foreground shadow-none mx-5 sm:mx-4 pl-4 sm:pl-6 rounded-md'
+        return 'border-l-4 border-l-orange-200 dark:border-l-orange-800 bg-orange-50/20 dark:bg-orange-950/20 text-card-foreground shadow-none mx-5 sm:mx-4 pl-4 sm:pl-6 rounded-md'
     }
   }, [nestingLevel])
 

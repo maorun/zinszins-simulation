@@ -230,6 +230,7 @@ Anstatt viele oberflächliche Features hinzuzufügen, sollten neue Funktionalit�
 ### Benutzerfreundlichkeit
 
 Neue Features sollten die hohen UX-Standards mit shadcn/ui und responsivem Design beibehalten.
+Die Anwendung unterstützt zudem **Dark Mode** mit Theme-Umschalter im Header, automatischer System-Erkennung (`prefers-color-scheme`) und lokaler Speicherung in `localStorage`.
 
 ### Offline-First Ansatz
 

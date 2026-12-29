@@ -27,15 +27,6 @@ Rules for this file:
 
 ## Priority 4
 
-### Dark mode
-
-- **Rank:** Feature model. Total 17/40 (use 5, tax 0, harmony 4, safety 8). Effort M. Estimate.
-- **Area:** feature, ui.
-- **Code:** `src/App.tsx`, `src/index.css`, `src/features/shell/`.
-- **Problem:** The application shows only a light color theme. Users who prefer dark mode or work in a dark environment have high screen brightness.
-- **Goal:** Add a dark mode toggle in the application shell and store the user selection in `localStorage`. Support the system preference as default and apply dark theme classes across all components and charts.
-- **Acceptance test:** A component test checks that the toggle adds the `dark` class to the document root and saves the choice.
-
 ## Priority 5
 
 ## Rules for ranking
