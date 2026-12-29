@@ -102,7 +102,7 @@ export default function GenerationalWealthTransferConfiguration() {
     'Planen Sie die Vermögensübertragung über mehrere Generationen hinweg und optimieren Sie Schenkungssteuer und Erbschaftssteuer für Ihre gesamte Familie'
 
   return (
-    <CollapsibleCard>
+    <CollapsibleCard hideId="generationenuebergreifende-vermoegensplanung" hideTitle="Generationenübergreifende Vermögensplanung">
       <GenerationalWealthTransferHeader />
       <CollapsibleCardContent>
         <div className="space-y-6">

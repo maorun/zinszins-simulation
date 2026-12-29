@@ -1,7 +1,7 @@
 // Modern shadcn/ui component implementation
-import { Card, CardContent } from '../../components/ui/card'
-import { Collapsible, CollapsibleContent } from '../../components/ui/collapsible'
-import { CollapsibleCardHeader } from '../../components/ui/collapsible-card'
+import { CardContent } from '../../components/ui/card'
+import { CollapsibleContent } from '../../components/ui/collapsible'
+import { CollapsibleCard, CollapsibleCardHeader } from '../../components/ui/collapsible-card'
 import { HideableSection } from '../../components/ui/hideable-section'
 import { fullSummary, getYearlyPortfolioProgression, type Summary } from '../../utils/summary-utils'
 import CalculationExplanationModal from '../planning/CalculationExplanationModal'
@@ -117,18 +117,16 @@ export function SparplanEnd({
 }) {
   const summary: Summary = fullSummary(elemente)
   return (
-    <Card className="mb-4">
-      <Collapsible defaultOpen={false}>
-        <CollapsibleCardHeader titleClassName="text-left" simplifiedPadding>
-          🎯 Endkapital
-        </CollapsibleCardHeader>
-        <CollapsibleContent>
-          <CardContent>
-            <CapitalDisplay amount={summary.endkapital} onInfoClick={onCalculationInfoClick} />
-          </CardContent>
-        </CollapsibleContent>
-      </Collapsible>
-    </Card>
+    <CollapsibleCard hideId="sparplan-endkapital" hideTitle="Endkapital" defaultOpen={false} className="mb-4">
+      <CollapsibleCardHeader titleClassName="text-left" simplifiedPadding>
+        🎯 Endkapital
+      </CollapsibleCardHeader>
+      <CollapsibleContent>
+        <CardContent>
+          <CapitalDisplay amount={summary.endkapital} onInfoClick={onCalculationInfoClick} />
+        </CardContent>
+      </CollapsibleContent>
+    </CollapsibleCard>
   )
 }
 
@@ -450,28 +448,31 @@ export function SparplanSimulationsAusgabe({ elemente }: { elemente?: SparplanEl
 
   return (
     <TooltipProvider>
-      <Card className="mb-4">
-        <Collapsible defaultOpen={false}>
-          <SparplanCardHeader />
-          <CollapsibleContent>
-            <SparplanCardContent
-              elemente={elemente}
-              tableData={tableData}
-              hasInflationData={hasInflationData}
-              handleShowCalculationInfo={handleShowCalculationInfo}
-              showVorabpauschaleInfo={showVorabpauschaleInfo}
-              summary={summary}
-              yearlyProgression={yearlyProgression}
-              showVorabpauschaleModal={showVorabpauschaleModal}
-              hideVorabpauschaleInfo={hideVorabpauschaleInfo}
-              selectedVorabDetails={selectedVorabDetails}
-              showCalculationModal={showCalculationModal}
-              hideCalculationInfo={hideCalculationInfo}
-              calculationDetails={calculationDetails}
-            />
-          </CollapsibleContent>
-        </Collapsible>
-      </Card>
+      <CollapsibleCard
+        hideId="sparplan-verlauf-details"
+        hideTitle="Sparplan-Verlauf (Details)"
+        defaultOpen={false}
+        className="mb-4"
+      >
+        <SparplanCardHeader />
+        <CollapsibleContent>
+          <SparplanCardContent
+            elemente={elemente}
+            tableData={tableData}
+            hasInflationData={hasInflationData}
+            handleShowCalculationInfo={handleShowCalculationInfo}
+            showVorabpauschaleInfo={showVorabpauschaleInfo}
+            summary={summary}
+            yearlyProgression={yearlyProgression}
+            showVorabpauschaleModal={showVorabpauschaleModal}
+            hideVorabpauschaleInfo={hideVorabpauschaleInfo}
+            selectedVorabDetails={selectedVorabDetails}
+            showCalculationModal={showCalculationModal}
+            hideCalculationInfo={hideCalculationInfo}
+            calculationDetails={calculationDetails}
+          />
+        </CollapsibleContent>
+      </CollapsibleCard>
     </TooltipProvider>
   )
 }

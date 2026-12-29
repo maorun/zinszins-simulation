@@ -28,7 +28,7 @@ export default function AlimonyConfiguration() {
   const enabledSwitchId = useMemo(() => generateFormId('alimony', 'enabled'), [])
 
   return (
-    <CollapsibleCard>
+    <CollapsibleCard hideId="unterhaltszahlungen" hideTitle="Unterhaltszahlungen">
       <AlimonyHeader />
       <CollapsibleCardContent>
         <div className="space-y-6">

@@ -35,7 +35,7 @@ export default function EmergencyFundConfiguration() {
   } = useEmergencyFund()
 
   return (
-    <CollapsibleCard>
+    <CollapsibleCard hideId="liquiditaetsreserve-notfallfonds" hideTitle="Liquiditätsreserve / Notfallfonds">
       <EmergencyFundHeader />
       <CollapsibleCardContent>
         <div className="space-y-6">
