@@ -2,13 +2,13 @@ import { useState } from 'react'
 import { HideableSection } from '../../components/ui/hideable-section'
 import { DEFAULT_PROGRESSIONSVORBEHALT_CONFIG, type ProgressionsvorbehaltConfig } from '@domain/progressionsvorbehalt'
 import { useLifePlanning, useTaxConfig } from '~/state'
-import { GoldEtcTaxCard, KinderfreibetragCard, TaxConfiguration, VorabpauschaleLiquidityCard } from '~/features/tax'
+import { GoldEtcTaxCard, KinderfreibetragCard, TaxConfiguration, TaxRateBreakdownCard, VorabpauschaleLiquidityCard } from '~/features/tax'
 import { useWithdrawalConfig } from '~/features/withdrawal'
 import { InsuranceCostOverview } from '~/features/insurance'
 import { PensionComparisonTool, PensionTopUpCard, RuerupVsEtfComparisonCard } from '~/features/pension'
 import { FinancialEducationQuiz } from '~/features/education'
 import { AccountTypeComparisonCard, FeeComparisonCard, LumpSumVsDcaCard, RebalancingComparisonCard } from '~/features/comparison'
-import { SellingStrategyCard } from '~/features/return-config'
+import { CashflowRebalancingCard, SellingStrategyCard } from '~/features/return-config'
 import { SequenceRiskAnalysisCard, TailRiskHedgingCard } from '~/features/risk'
 import { ReverseCalculatorCard } from '~/features/planning/ReverseCalculatorCard'
 import { ProgressionsvorbehaltConfiguration } from '~/features/sonstiges/ProgressionsvorbehaltConfiguration'
@@ -32,6 +32,12 @@ function TaxAdditionalComparisonTools() {
       </HideableSection>
       <HideableSection id="tax-vorabpauschale-liquidity" title="Vorabpauschale Januar-Liquidität">
         <VorabpauschaleLiquidityCard />
+      </HideableSection>
+      <HideableSection id="tax-rate-breakdown" title="Abgeltungsteuer, SolZ & Kirchensteuer">
+        <TaxRateBreakdownCard />
+      </HideableSection>
+      <HideableSection id="return-cashflow-rebalancing" title="Cashflow-Rebalancing">
+        <CashflowRebalancingCard />
       </HideableSection>
       <HideableSection id="comparison-lump-sum-vs-dca" title="Einmalanlage vs. Sparplan-Staffelung">
         <LumpSumVsDcaCard />

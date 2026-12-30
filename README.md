@@ -202,6 +202,10 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Bausparvertrag vs. ETF** - Simulation von Ansparphase (inkl. Wohnungsbauprämie), Zuteilung und Darlehensphase (`src/domain/bauspar.ts`)
 - **Kaufkraft-Zeitverlauf** - Übersicht von Nominalkapital, realer Kaufkraft und Kaufkraftverlust je Jahrzehnt (`src/domain/purchasing-power.ts`)
 - **Vorabpauschale Januar-Liquidität** - Monatsreserve-Planer für Januar-Steuerabbuchungen (`src/domain/vorabpauschale-liquidity.ts`)
+- **Teilbare URL-Konfiguration** - Client-seitige Kodierung der Simulationsparameter in einem URL-Link (`src/infrastructure/storage/url-config.ts`)
+- **Szenario-Diff-Vergleich** - Nebeneinander-Vergleich zweier Szenarien inkl. Parameter- und Ergebnis-Deltas (`src/domain/scenario-diff.ts`)
+- **Cashflow-Rebalancing** - Rebalancing über monatliche Sparraten ohne steuerpflichtige Verkäufe (`src/domain/cashflow-rebalancing.ts`)
+- **Abgeltungsteuer, SolZ & Kirchensteuer** - Aufschlüsselung der effektiven Steuersätze für 0 %, 8 % und 9 % Kirchensteuer (`src/domain/tax-rate-breakdown.ts`)
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)
 

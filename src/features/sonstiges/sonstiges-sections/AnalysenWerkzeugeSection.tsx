@@ -12,6 +12,12 @@ const CapitalGrowthScenarioComparison = lazy(() => import('../../comparison/Capi
 const PurchasingPowerCard = lazy(() =>
   import('~/features/visualization/PurchasingPowerCard').then(m => ({ default: m.PurchasingPowerCard })),
 )
+const ShareUrlCard = lazy(() =>
+  import('../../scenarios/ShareUrlCard').then(m => ({ default: m.ShareUrlCard })),
+)
+const ScenarioDiffCard = lazy(() =>
+  import('../../comparison/ScenarioDiffCard').then(m => ({ default: m.ScenarioDiffCard })),
+)
 
 interface AnalysenWerkzeugeSectionProps {
   sensitivityConfig: SensitivityAnalysisConfig
@@ -56,6 +62,18 @@ export function AnalysenWerkzeugeSection({
         Component={PurchasingPowerCard}
         hideId="purchasing-power-card"
         hideTitle="Kaufkraft-Zeitverlauf"
+      />
+
+      <ConfigurationSection
+        Component={ShareUrlCard}
+        hideId="share-url-card"
+        hideTitle="Konfiguration als Link teilen"
+      />
+
+      <ConfigurationSection
+        Component={ScenarioDiffCard}
+        hideId="scenario-diff-card"
+        hideTitle="Szenario-Diff-Vergleich"
       />
     </CollapsibleCategory>
   )

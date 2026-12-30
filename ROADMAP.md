@@ -25,42 +25,6 @@ Rules for this file:
 
 ## Priority 3
 
-### Shareable URL configuration state
-
-- **Rank:** Feature model. Total 22/40 (use 7, tax 0, harmony 7, safety 8). Effort S. Estimate.
-- **Area:** feature, infrastructure, ui.
-- **Code:** `src/infrastructure/storage/url-config.ts`, `src/features/scenarios/`.
-- **Problem:** Users must export and import JSON files to transfer or bookmark a specific calculation setup.
-- **Goal:** Add deterministic client-side encoding and decoding of simulation parameters into a shareable URL query parameter without any server or cloud storage.
-- **Acceptance test:** Unit tests verify round-trip serialization and schema validation of URL parameters, and a component test checks the copy-link button.
-
-### Side-by-side scenario diff view
-
-- **Rank:** Feature model. Total 22/40 (use 7, tax 0, harmony 7, safety 8). Effort M. Estimate.
-- **Area:** feature, ui, comparison.
-- **Code:** `src/features/comparison/`, `src/features/scenarios/`.
-- **Problem:** Users with multiple saved scenarios cannot view a direct parameter and outcome diff between two selected scenarios side by side.
-- **Goal:** Add a two-scenario diff view that highlights changed input parameters and displays deltas for terminal wealth, total taxes, net monthly withdrawal, and portfolio duration.
-- **Acceptance test:** A component test selects two scenarios and verifies that parameter diffs and outcome deltas render correctly.
-
-### Cash-flow rebalancing for monthly savings plans
-
-- **Rank:** Feature model. Total 21/40 (use 6, tax 2, harmony 6, safety 7). Effort S. Estimate.
-- **Area:** feature, calculation, ui.
-- **Code:** `src/domain/cashflow-rebalancing.ts`, `src/features/return-config/`.
-- **Problem:** Multi-asset portfolio rebalancing currently assumes selling overweight assets, which triggers German capital gains tax during the savings phase.
-- **Goal:** Add a cash-flow rebalancing option that redirects monthly savings contributions toward underweight asset classes to restore target weights without tax-triggering sales.
-- **Acceptance test:** Unit tests verify target weight convergence without sell tax events, and a component test checks the rebalancing mode toggle.
-
-### Solidarity surcharge and church tax breakdown
-
-- **Rank:** Feature model. Total 21/40 (use 5, tax 6, harmony 5, safety 5). Effort S. Estimate.
-- **Area:** feature, calculation, tax, ui.
-- **Code:** `src/domain/tax-rate-breakdown.ts`, `src/features/tax/`.
-- **Problem:** Users see total capital gains tax deducted, but cannot inspect the exact split between Abgeltungsteuer (25%), solidarity surcharge (5.5%), and church tax (8% or 9%).
-- **Goal:** Add a transparent tax-rate breakdown panel showing effective combined tax rates and annual savings from church tax exit or full Sparer-Pauschbetrag utilization.
-- **Acceptance test:** Unit tests verify exact combined rate formulas for 0%, 8%, and 9% church tax, and a component test checks the breakdown table.
-
 ## Priority 4
 
 ### Early retirement bridge-phase calculator
