@@ -9,6 +9,9 @@ const DataExport = lazy(() => import('~/features/export/DataExport'))
 const SensitivityAnalysisDisplay = lazy(() => import('~/features/visualization/SensitivityAnalysisDisplay'))
 const ProfileManagement = lazy(() => import('../../scenarios/ProfileManagement'))
 const CapitalGrowthScenarioComparison = lazy(() => import('../../comparison/CapitalGrowthScenarioComparison').then(m => ({ default: m.CapitalGrowthScenarioComparison })))
+const PurchasingPowerCard = lazy(() =>
+  import('~/features/visualization/PurchasingPowerCard').then(m => ({ default: m.PurchasingPowerCard })),
+)
 
 interface AnalysenWerkzeugeSectionProps {
   sensitivityConfig: SensitivityAnalysisConfig
@@ -47,6 +50,12 @@ export function AnalysenWerkzeugeSection({
         Component={ProfileManagement}
         hideId="profile-management-card"
         hideTitle="Profile verwalten"
+      />
+
+      <ConfigurationSection
+        Component={PurchasingPowerCard}
+        hideId="purchasing-power-card"
+        hideTitle="Kaufkraft-Zeitverlauf"
       />
     </CollapsibleCategory>
   )
