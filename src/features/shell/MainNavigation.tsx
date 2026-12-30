@@ -1,10 +1,12 @@
+import { Suspense, lazy } from 'react'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '../../components/ui/tabs'
 import { SparenView } from '~/features/savings-plan'
-import { EntnahmeView } from '~/features/withdrawal'
-import { SonstigesView } from '~/features/sonstiges'
 import type { FinancialScenario } from '../../data/scenarios'
 import type { SensitivityAnalysisConfig } from '@domain/sensitivity-analysis'
 import type { ReturnConfiguration } from '@domain/types/returns'
+
+const EntnahmeView = lazy(() => import('~/features/withdrawal').then(m => ({ default: m.EntnahmeView })))
+const SonstigesView = lazy(() => import('~/features/sonstiges').then(m => ({ default: m.SonstigesView })))
 
 interface MainNavigationProps {
   handleApplyScenario: (scenario: FinancialScenario) => void
@@ -49,17 +51,21 @@ export function MainNavigation({
             </TabsContent>
 
             <TabsContent value="entnahme" forceMount className="data-[state=inactive]:hidden mt-4">
-              <EntnahmeView />
+              <Suspense fallback={<div className="py-8 text-center text-muted-foreground">Lädt Entnahme...</div>}>
+                <EntnahmeView />
+              </Suspense>
             </TabsContent>
 
             <TabsContent value="sonstiges" forceMount className="data-[state=inactive]:hidden mt-4">
-              <SonstigesView
-                sensitivityConfig={sensitivityConfig}
-                returnConfig={returnConfig}
-                hasSimulationData={hasSimulationData}
-                handleApplyScenario={handleApplyScenario}
-                startOfIndependence={startOfIndependence}
-              />
+              <Suspense fallback={<div className="py-8 text-center text-muted-foreground">Lädt Sonstiges...</div>}>
+                <SonstigesView
+                  sensitivityConfig={sensitivityConfig}
+                  returnConfig={returnConfig}
+                  hasSimulationData={hasSimulationData}
+                  handleApplyScenario={handleApplyScenario}
+                  startOfIndependence={startOfIndependence}
+                />
+              </Suspense>
             </TabsContent>
           </Tabs>
         </div>

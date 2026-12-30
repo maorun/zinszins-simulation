@@ -18,6 +18,9 @@ const ShareUrlCard = lazy(() =>
 const ScenarioDiffCard = lazy(() =>
   import('../../comparison/ScenarioDiffCard').then(m => ({ default: m.ScenarioDiffCard })),
 )
+const BatchScenarioExportCard = lazy(() =>
+  import('~/features/export/BatchScenarioExportCard').then(m => ({ default: m.BatchScenarioExportCard })),
+)
 
 interface AnalysenWerkzeugeSectionProps {
   sensitivityConfig: SensitivityAnalysisConfig
@@ -74,6 +77,12 @@ export function AnalysenWerkzeugeSection({
         Component={ScenarioDiffCard}
         hideId="scenario-diff-card"
         hideTitle="Szenario-Diff-Vergleich"
+      />
+
+      <ConfigurationSection
+        Component={BatchScenarioExportCard}
+        hideId="batch-scenario-export-card"
+        hideTitle="Batch-Szenario-Export"
       />
     </CollapsibleCategory>
   )

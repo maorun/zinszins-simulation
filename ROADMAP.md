@@ -27,42 +27,6 @@ Rules for this file:
 
 ## Priority 4
 
-### Batch multi-scenario Excel and CSV export
-
-- **Rank:** Feature model. Total 18/40 (use 5, tax 0, harmony 6, safety 7). Effort S. Estimate.
-- **Area:** feature, infrastructure, ui.
-- **Code:** `src/infrastructure/export/`, `src/features/export/`.
-- **Problem:** Users can export only the currently active simulation run, requiring manual exports for each saved scenario.
-- **Goal:** Add a batch export action that writes all selected saved scenarios into separate sheets of a single Excel workbook or combined CSV summary using dynamic imports.
-- **Acceptance test:** Unit tests verify multi-scenario workbook sheet generation, and architecture tests confirm `@e965/xlsx` remains dynamically imported.
-
-### German tax year-preset updater (2024-2027)
-
-- **Rank:** Maintenance model. Total 17/40 (reach 5, safety 6, speed 4, unblocks 2). Effort S. Estimate.
-- **Area:** tech-debt, tax, calculation.
-- **Code:** `src/domain/tax-constants.ts`, `src/domain/basiszins-table.ts`.
-- **Problem:** Annual German tax parameters (Grundfreibetrag, Basiszins, BBG) are spread across constants and require manual updates each January.
-- **Goal:** Centralize annual German tax parameter tables by year with strict TypeScript validation and fallback rules for future projection years.
-- **Acceptance test:** Unit tests verify exact statutory values for 2024 to 2026 and deterministic fallback behavior for 2027 and later.
-
-### Krankenversicherung family co-insurance limit checker
-
-- **Rank:** Feature model. Total 16/40 (use 5, tax 4, harmony 3, safety 4). Effort S. Estimate.
-- **Area:** feature, calculation, ui.
-- **Code:** `src/domain/health-care-insurance/`, `src/features/insurance/`.
-- **Problem:** Married or retired users in GKV Familienversicherung cannot check whether projected capital gains and rental income exceed the monthly statutory income threshold.
-- **Goal:** Add a deterministic check against the annual GKV Familienversicherung income limit (section 10 SGB V) and warn when projected investment income triggers own-contribution liability.
-- **Acceptance test:** Unit tests verify threshold breaches after Sparer-Pauschbetrag deduction, and a component test checks the warning indicator.
-
-### Main bundle chunk size optimization
-
-- **Rank:** Maintenance model. Total 16/40 (reach 5, safety 4, speed 4, unblocks 3). Effort S. Estimate.
-- **Area:** tech-debt, infrastructure.
-- **Code:** `vite.config.ts`, `src/pages/HomePage.tsx`.
-- **Problem:** Vite production builds emit chunk size warnings for `HomePage` (>600 kB) and `index` (>1,600 kB).
-- **Goal:** Split heavy feature sections and non-critical dialogs into lazy-loaded chunks and tune `manualChunks` in `vite.config.ts` to eliminate chunk warnings.
-- **Acceptance test:** `npm run build` completes with zero chunk size warnings above 600 kB and all routes load in tests.
-
 ## Priority 5
 
 ## Rules for ranking
