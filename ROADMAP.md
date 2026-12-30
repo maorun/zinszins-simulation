@@ -23,42 +23,6 @@ Rules for this file:
 
 ## Priority 2
 
-### Lump-sum vs. cost-averaging comparison
-
-- **Rank:** Feature model. Total 28/40 (use 8, tax 4, harmony 7, safety 9). Effort M. Estimate.
-- **Area:** feature, calculation, ui.
-- **Code:** `src/domain/lump-sum-vs-dca.ts`, `src/features/comparison/`.
-- **Problem:** Users who receive a one-time windfall cannot compare immediate lump-sum investment against phased monthly installments over 6 to 36 months.
-- **Goal:** Add a deterministic comparison calculator that simulates lump-sum investment versus monthly cost-averaging with Vorabpauschale, historical return sequences, and net terminal wealth difference.
-- **Acceptance test:** Unit tests verify lump-sum and phased installment cash flows, and a component test checks that the comparison card renders both outcomes.
-
-### Broker and ETF fee impact calculator
-
-- **Rank:** Feature model. Total 27/40 (use 8, tax 4, harmony 6, safety 9). Effort M. Estimate.
-- **Area:** feature, calculation, ui.
-- **Code:** `src/domain/fee-comparison.ts`, `src/features/comparison/`.
-- **Problem:** The application models portfolio returns without comparing ongoing TER, custody fees, and order fees across brokers. Users cannot see how small annual fee differences compound over long savings periods.
-- **Goal:** Add a deterministic fee comparison calculator that models TER, order execution fees, and annual custody fees over the savings horizon and compares net terminal wealth against a low-cost ETF baseline.
-- **Acceptance test:** Unit tests verify fee deduction math over multi-year savings plans, and a component test checks that the comparison card renders net wealth differences.
-
-### Gold and ETC holding period tax calculator
-
-- **Rank:** Feature model. Total 26/40 (use 7, tax 7, harmony 4, safety 8). Effort M. Estimate.
-- **Area:** feature, calculation, tax, ui.
-- **Code:** `src/domain/gold-etc-tax.ts`, `src/features/tax/`.
-- **Problem:** German investors cannot compare physical-delivery gold ETCs (tax-free after one year under section 23 EStG) against swap-based ETCs subject to Abgeltungsteuer.
-- **Goal:** Add a deterministic calculator that models holding periods, private sale exemption limits, and Abgeltungsteuer differences between physical-delivery and non-physical ETCs.
-- **Acceptance test:** Unit tests verify the 1-year holding period rule and tax exemption threshold, and a component test checks the comparison output.
-
-### Sabbatical and career-break savings planner
-
-- **Rank:** Feature model. Total 26/40 (use 7, tax 4, harmony 7, safety 8). Effort M. Estimate.
-- **Area:** feature, calculation, ui.
-- **Code:** `src/domain/sabbatical-planner.ts`, `src/features/planning/`.
-- **Problem:** Users planning an unpaid career break or sabbatical cannot model contribution pauses, interim withdrawals, and voluntary GKV minimum contributions in one workflow.
-- **Goal:** Add a sabbatical phase planner that pauses savings contributions, deducts living expenses and GKV minimum premiums, and updates final retirement capital and pension points.
-- **Acceptance test:** Unit tests verify contribution pause and interim withdrawal math, and a component test checks the sabbatical form and summary.
-
 ## Priority 3
 
 ### Mortgage special repayment vs. ETF comparison

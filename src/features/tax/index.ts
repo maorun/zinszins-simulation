@@ -4,3 +4,4 @@ export { default as VorabpauschaleExplanationModal } from './VorabpauschaleExpla
 export { TaxBurdenAnalysisCard } from './TaxBurdenAnalysisCard'
 export { ImmobilienSteueroptimierungForm } from './tax-config/ImmobilienSteueroptimierungForm'
 export { TaxSuggestionsCard } from './TaxSuggestionsCard'
+export { GoldEtcTaxCard } from './GoldEtcTaxCard'

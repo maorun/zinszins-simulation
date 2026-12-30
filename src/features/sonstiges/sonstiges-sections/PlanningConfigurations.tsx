@@ -11,6 +11,9 @@ const EmergencyFundConfiguration = lazy(() => import('../../planning/EmergencyFu
 const AlimonyConfiguration = lazy(() => import('../AlimonyConfiguration'))
 const GiftTaxPlanningConfiguration = lazy(() => import('../GiftTaxPlanningConfiguration'))
 const GenerationalWealthTransferConfiguration = lazy(() => import('../GenerationalWealthTransferConfiguration'))
+const SabbaticalPlannerCard = lazy(() =>
+  import('../../planning/SabbaticalPlannerCard').then(m => ({ default: m.SabbaticalPlannerCard })),
+)
 
 interface PlanningConfigurationsProps {
   startOfIndependence: number
@@ -64,6 +67,12 @@ export function PlanningConfigurations({ startOfIndependence }: PlanningConfigur
         Component={GenerationalWealthTransferConfiguration}
         hideId="generational-wealth-card"
         hideTitle="Generationenübergreifende Vermögensplanung"
+      />
+
+      <ConfigurationSection
+        Component={SabbaticalPlannerCard}
+        hideId="sabbatical-planner-card"
+        hideTitle="Sabbatical- & Auszeit-Planer"
       />
     </CollapsibleCategory>
   )
