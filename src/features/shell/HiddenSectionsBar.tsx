@@ -78,7 +78,7 @@ export function HiddenSectionsBar() {
   return (
     <div
       data-testid="hidden-sections-bar"
-      className="mb-3 sm:mb-4 rounded-lg border border-dashed border-gray-300 dark:border-slate-700 bg-gray-50/80 dark:bg-slate-900/80 p-2.5 text-xs sm:text-sm"
+      className="mb-3 sm:mb-4 rounded-lg border border-dashed border-gray-300 dark:border-slate-700 bg-gray-50/80 dark:bg-slate-900/80 p-2.5 text-xs sm:text-sm print:hidden"
     >
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium text-gray-700 dark:text-slate-200 flex items-center gap-1.5">

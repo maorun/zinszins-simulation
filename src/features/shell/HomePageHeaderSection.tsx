@@ -26,7 +26,7 @@ export function HomePageHeaderSection({ handleRecalculate }: HomePageHeaderSecti
     <>
       <Header />
 
-      <div className="flex gap-2 mb-3 sm:mb-4 flex-col sm:flex-row">
+      <div className="flex gap-2 mb-3 sm:mb-4 flex-col sm:flex-row print:hidden">
         <Button onClick={handleRecalculate} className="flex-1" variant="default">
           🔄 Neu berechnen
         </Button>

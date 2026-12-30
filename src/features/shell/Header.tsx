@@ -15,7 +15,7 @@ const Header = () => {
             Berechne deine Kapitalentwicklung mit deutschen Steuerregeln
           </p>
         </div>
-        <div className="ml-4 flex items-center gap-2">
+        <div className="ml-4 flex items-center gap-2 print:hidden">
           <ThemeToggle />
           <Link to="/glossar">
             <Button variant="outline" size="sm" className="flex items-center gap-2" aria-label="Zum Finanzglossar">

@@ -27,42 +27,6 @@ Rules for this file:
 
 ## Priority 4
 
-### Early retirement bridge-phase calculator
-
-- **Rank:** Feature model. Total 20/40 (use 6, tax 4, harmony 4, safety 6). Effort M. Estimate.
-- **Area:** feature, calculation, ui.
-- **Code:** `src/domain/bridge-phase.ts`, `src/features/withdrawal/`.
-- **Problem:** Users retiring before statutory pension age cannot model the higher portfolio withdrawal and voluntary GKV premiums required during the bridge years until pension onset.
-- **Goal:** Add a bridge-phase calculator that models two distinct withdrawal levels (before and after statutory pension start) and verifies portfolio survival through the transition.
-- **Acceptance test:** Unit tests verify pre-pension and post-pension withdrawal cash flows, and a component test checks the bridge-phase summary.
-
-### Accessible keyboard navigation and ARIA audit
-
-- **Rank:** Maintenance model. Total 19/40 (reach 6, safety 7, speed 3, unblocks 3). Effort S. Estimate.
-- **Area:** tech-debt, ui, testing.
-- **Code:** `src/components/ui/`, `src/features/shell/`.
-- **Problem:** Custom collapsible headers and hide buttons need consistent keyboard focus order, `aria-expanded` attributes, and ARIA landmark roles across all views.
-- **Goal:** Audit and fix keyboard focus management and ARIA roles across shell navigation, collapsible cards, and hideable sections.
-- **Acceptance test:** Component tests verify `Tab`, `Enter`, and `Escape` keyboard interactions and ARIA attributes on collapsible cards and navigation tabs.
-
-### Riester vs. Rürup vs. bAV three-way comparison
-
-- **Rank:** Feature model. Total 19/40 (use 6, tax 5, harmony 4, safety 4). Effort M. Estimate.
-- **Area:** feature, calculation, tax, ui.
-- **Code:** `src/domain/pension-three-way-comparison.ts`, `src/features/pension/`.
-- **Problem:** Users must inspect Riester, Rürup, and betriebliche Altersvorsorge (bAV) in separate panels without a unified after-tax comparison.
-- **Goal:** Add a unified comparison view that places Riester, Rürup, bAV, and private ETF savings side by side with net after-tax retirement payout and break-even age.
-- **Acceptance test:** Unit tests verify net payout rankings across tax brackets, and a component test checks the four-column comparison table.
-
-### Print-friendly report stylesheet
-
-- **Rank:** Feature model. Total 18/40 (use 6, tax 0, harmony 3, safety 9). Effort S. Estimate.
-- **Area:** feature, ui.
-- **Code:** `src/index.css`, `src/features/export/`.
-- **Problem:** Printing the dashboard or saving it as a browser PDF includes navigation controls, hide buttons, and broken card layouts.
-- **Goal:** Add `@media print` CSS rules that hide interactive shell controls, expand readable tables and summaries, and prevent page breaks inside result cards.
-- **Acceptance test:** A CSS/component test checks that interactive shell controls have print-hidden classes and `npm run build` succeeds without CSS warnings.
-
 ### Batch multi-scenario Excel and CSV export
 
 - **Rank:** Feature model. Total 18/40 (use 5, tax 0, harmony 6, safety 7). Effort S. Estimate.

@@ -206,6 +206,9 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Szenario-Diff-Vergleich** - Nebeneinander-Vergleich zweier Szenarien inkl. Parameter- und Ergebnis-Deltas (`src/domain/scenario-diff.ts`)
 - **Cashflow-Rebalancing** - Rebalancing über monatliche Sparraten ohne steuerpflichtige Verkäufe (`src/domain/cashflow-rebalancing.ts`)
 - **Abgeltungsteuer, SolZ & Kirchensteuer** - Aufschlüsselung der effektiven Steuersätze für 0 %, 8 % und 9 % Kirchensteuer (`src/domain/tax-rate-breakdown.ts`)
+- **Vorruhestand-Überbrückungsphase** - Zwei-Phasen-Entnahmerechner bis zum gesetzlichen Rentenbeginn (`src/domain/bridge-phase.ts`)
+- **Riester vs. Rürup vs. bAV vs. ETF** - Einheitlicher Netto-Vergleich aller vier Vorsorgewege (`src/domain/pension-three-way-comparison.ts`)
+- **Druckfreundliches Stylesheet & Barrierefreiheit** - `@media print`-Layout und Tastaturbedienung (`Enter`/`Space`) für einklappbare Bereiche
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)
 
