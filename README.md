@@ -209,6 +209,10 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Vorruhestand-Überbrückungsphase** - Zwei-Phasen-Entnahmerechner bis zum gesetzlichen Rentenbeginn (`src/domain/bridge-phase.ts`)
 - **Riester vs. Rürup vs. bAV vs. ETF** - Einheitlicher Netto-Vergleich aller vier Vorsorgewege (`src/domain/pension-three-way-comparison.ts`)
 - **Druckfreundliches Stylesheet & Barrierefreiheit** - `@media print`-Layout und Tastaturbedienung (`Enter`/`Space`) für einklappbare Bereiche
+- **Batch-Szenario-Export (Excel & CSV)** - Export mehrerer Szenarien in eine Arbeitsmappe oder CSV-Übersicht (`src/infrastructure/export/batch-export.ts`)
+- **Steuer-Jahrestabellen (2024–2027)** - Zentralisierte Jahres-Presets für Grundfreibetrag, Basiszins und BBG (`src/domain/tax-year-presets.ts`)
+- **GKV-Familienversicherung-Prüfer** - Einkommensgrenzen-Check nach § 10 SGB V (`src/domain/health-care-insurance/family-coinsurance.ts`)
+- **Bundle-Optimierung** - Lazy-Splitting & `manualChunks` ohne Chunks über 600 kB (`vite.config.ts`)
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)
 
