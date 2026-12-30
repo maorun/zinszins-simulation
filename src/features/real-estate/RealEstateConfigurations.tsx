@@ -15,6 +15,12 @@ const ImmobilienTeilverkauf = lazy(() =>
 const FollowUpFinancingCalculator = lazy(() =>
   import('./FollowUpFinancingCalculator').then(m => ({ default: m.FollowUpFinancingCalculator })),
 )
+const SondertilgungVsEtfCard = lazy(() =>
+  import('./SondertilgungVsEtfCard').then(m => ({ default: m.SondertilgungVsEtfCard })),
+)
+const BausparComparisonCard = lazy(() =>
+  import('./BausparComparisonCard').then(m => ({ default: m.BausparComparisonCard })),
+)
 
 /**
  * Real Estate Configuration Sections
@@ -45,6 +51,18 @@ export function RealEstateConfigurations() {
         Component={FollowUpFinancingCalculator}
         hideId="follow-up-financing"
         hideTitle="Anschlussfinanzierung"
+      />
+
+      <ConfigurationSection
+        Component={SondertilgungVsEtfCard}
+        hideId="sondertilgung-vs-etf"
+        hideTitle="Sondertilgung vs. ETF"
+      />
+
+      <ConfigurationSection
+        Component={BausparComparisonCard}
+        hideId="bauspar-comparison"
+        hideTitle="Bausparvertrag vs. ETF"
       />
     </CollapsibleCategory>
   )

@@ -25,51 +25,6 @@ Rules for this file:
 
 ## Priority 3
 
-### Mortgage special repayment vs. ETF comparison
-
-- **Rank:** Feature model. Total 25/40 (use 8, tax 4, harmony 5, safety 8). Effort M. Estimate.
-- **Area:** feature, calculation, ui.
-- **Code:** `src/domain/sondertilgung-vs-etf.ts`, `src/features/real-estate/`.
-- **Problem:** Homeowners with surplus cash cannot compare guaranteed loan interest savings from mortgage special repayments (Sondertilgung) against expected ETF returns after German capital gains tax.
-- **Goal:** Add a deterministic Sondertilgung vs. ETF calculator that models remaining loan principal, annual special repayment limits, saved interest, and after-tax ETF terminal value.
-- **Acceptance test:** Unit tests verify loan amortization with Sondertilgung against after-tax ETF growth, and a component test checks the break-even return display.
-
-### Child-benefit and Kinderfreibetrag optimizer
-
-- **Rank:** Feature model. Total 24/40 (use 6, tax 6, harmony 4, safety 8). Effort S. Estimate.
-- **Area:** feature, calculation, tax, ui.
-- **Code:** `src/domain/kinderfreibetrag.ts`, `src/features/tax/`.
-- **Problem:** Parents cannot check whether Kindergeld or Kinderfreibetrag plus BEA allowance yields a higher tax benefit under German Günstigerprüfung rules, nor model investing Kindergeld into a child savings plan.
-- **Goal:** Add a deterministic Kindergeld vs. Kinderfreibetrag calculator under section 32 Abs. 6 EStG and show projected capital if Kindergeld is invested monthly until age 18.
-- **Acceptance test:** Unit tests verify Günstigerprüfung thresholds for single and married parents, and a component test checks the result card.
-
-### Bausparvertrag vs. ETF savings comparison
-
-- **Rank:** Feature model. Total 24/40 (use 7, tax 5, harmony 4, safety 8). Effort M. Estimate.
-- **Area:** feature, calculation, tax, ui.
-- **Code:** `src/domain/bauspar.ts`, `src/features/real-estate/`.
-- **Problem:** Users who compare home financing options cannot model a German Bausparvertrag with savings interest, closing fee, Wohnungsbauprämie under WoPG, and loan phase.
-- **Goal:** Add a deterministic Bausparvertrag calculator that simulates the savings phase (including Wohnungsbauprämie eligibility limits), allocation point, and loan repayment phase, and compares total cost against an ETF savings plan.
-- **Acceptance test:** Unit tests verify Wohnungsbauprämie limits and loan amortization schedules, and a component test checks the comparison summary output.
-
-### Inflation-adjusted purchasing power timeline
-
-- **Rank:** Feature model. Total 23/40 (use 7, tax 0, harmony 8, safety 8). Effort S. Estimate.
-- **Area:** feature, ui, visualization.
-- **Code:** `src/features/visualization/`, `src/utils/chart-data-converter.ts`.
-- **Problem:** Users can toggle real values in charts, but have no dedicated summary showing cumulative purchasing power loss between nominal and real wealth across both phases.
-- **Goal:** Add a purchasing-power summary card and chart overlay that displays nominal capital, real purchasing power, and cumulative inflation erosion per decade.
-- **Acceptance test:** Unit tests verify nominal-to-real delta calculations, and a component test checks that the purchasing power summary renders.
-
-### Vorabpauschale January liquidity planner
-
-- **Rank:** Feature model. Total 23/40 (use 6, tax 6, harmony 5, safety 6). Effort S. Estimate.
-- **Area:** feature, calculation, tax, ui.
-- **Code:** `src/domain/vorabpauschale-liquidity.ts`, `src/features/tax/`.
-- **Problem:** Investors are often surprised by January Vorabpauschale tax debits on their settlement account when the Sparer-Pauschbetrag is exhausted.
-- **Goal:** Add a deterministic liquidity planner that estimates next-year January Vorabpauschale tax cash requirements per month and highlights shortfalls against the remaining Sparer-Pauschbetrag.
-- **Acceptance test:** Unit tests verify January tax reserve estimates across return scenarios, and a component test checks the liquidity warning card.
-
 ### Shareable URL configuration state
 
 - **Rank:** Feature model. Total 22/40 (use 7, tax 0, harmony 7, safety 8). Effort S. Estimate.

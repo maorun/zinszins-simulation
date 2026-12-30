@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { HideableSection } from '../../components/ui/hideable-section'
 import { DEFAULT_PROGRESSIONSVORBEHALT_CONFIG, type ProgressionsvorbehaltConfig } from '@domain/progressionsvorbehalt'
 import { useLifePlanning, useTaxConfig } from '~/state'
-import { GoldEtcTaxCard, TaxConfiguration } from '~/features/tax'
+import { GoldEtcTaxCard, KinderfreibetragCard, TaxConfiguration, VorabpauschaleLiquidityCard } from '~/features/tax'
 import { useWithdrawalConfig } from '~/features/withdrawal'
 import { InsuranceCostOverview } from '~/features/insurance'
 import { PensionComparisonTool, PensionTopUpCard, RuerupVsEtfComparisonCard } from '~/features/pension'
@@ -26,6 +26,12 @@ function TaxAdditionalComparisonTools() {
     <>
       <HideableSection id="tax-gold-etc" title="Gold- & ETC-Haltefrist">
         <GoldEtcTaxCard />
+      </HideableSection>
+      <HideableSection id="tax-kinderfreibetrag" title="Kindergeld vs. Kinderfreibetrag">
+        <KinderfreibetragCard />
+      </HideableSection>
+      <HideableSection id="tax-vorabpauschale-liquidity" title="Vorabpauschale Januar-Liquidität">
+        <VorabpauschaleLiquidityCard />
       </HideableSection>
       <HideableSection id="comparison-lump-sum-vs-dca" title="Einmalanlage vs. Sparplan-Staffelung">
         <LumpSumVsDcaCard />

@@ -12,7 +12,7 @@ Diese Dokumentation listet potenzielle zukünftige Erweiterungen und explizit ni
 
 ##### Neue implementierbare Features
 
-(Einmalanlage vs. Sparplan-Staffelung in `src/domain/lump-sum-vs-dca.ts`, Depot- & Ordergebühren-Vergleich in `src/domain/fee-comparison.ts`, Gold- & ETC-Haltefrist-Steuerrechner in `src/domain/gold-etc-tax.ts` sowie Sabbatical- & Auszeit-Planer in `src/domain/sabbatical-planner.ts` bereits implementiert)
+(Einmalanlage vs. Sparplan-Staffelung in `src/domain/lump-sum-vs-dca.ts`, Depot- & Ordergebühren-Vergleich in `src/domain/fee-comparison.ts`, Gold- & ETC-Haltefrist-Steuerrechner in `src/domain/gold-etc-tax.ts`, Sabbatical- & Auszeit-Planer in `src/domain/sabbatical-planner.ts`, Sondertilgung vs. ETF in `src/domain/sondertilgung-vs-etf.ts`, Kindergeld vs. Kinderfreibetrag in `src/domain/kinderfreibetrag.ts`, Bausparvertrag vs. ETF in `src/domain/bauspar.ts`, Kaufkraft-Zeitverlauf in `src/domain/purchasing-power.ts` sowie Vorabpauschale Januar-Liquiditätsplaner in `src/domain/vorabpauschale-liquidity.ts` bereits implementiert)
 
 ### Erweiterte Finanzplanung
 

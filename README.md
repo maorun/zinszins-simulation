@@ -197,6 +197,11 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Depot- & Ordergebühren-Vergleich** - Vergleich von TER, Depot- und Ordergebühren über den Anlagehorizont (`src/domain/fee-comparison.ts`)
 - **Gold- & ETC-Haltefrist-Rechner** - Steuervergleich physisch besicherter Gold-ETCs (§ 23 EStG) vs. Swap-ETCs (`src/domain/gold-etc-tax.ts`)
 - **Sabbatical- & Auszeit-Planer** - Modellierung von Sparpausen, Entnahmen und freiwilligen GKV-Mindestbeiträgen (`src/domain/sabbatical-planner.ts`)
+- **Sondertilgung vs. ETF** - Vergleich von Immobilien-Sondertilgung gegen ETF-Rendite nach Steuern (`src/domain/sondertilgung-vs-etf.ts`)
+- **Kindergeld vs. Kinderfreibetrag** - Günstigerprüfung nach § 32 Abs. 6 EStG inkl. Kindergeld-Sparplan (`src/domain/kinderfreibetrag.ts`)
+- **Bausparvertrag vs. ETF** - Simulation von Ansparphase (inkl. Wohnungsbauprämie), Zuteilung und Darlehensphase (`src/domain/bauspar.ts`)
+- **Kaufkraft-Zeitverlauf** - Übersicht von Nominalkapital, realer Kaufkraft und Kaufkraftverlust je Jahrzehnt (`src/domain/purchasing-power.ts`)
+- **Vorabpauschale Januar-Liquidität** - Monatsreserve-Planer für Januar-Steuerabbuchungen (`src/domain/vorabpauschale-liquidity.ts`)
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)
 
