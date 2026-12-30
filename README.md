@@ -193,6 +193,10 @@ Vollständige Integration deutscher Steuervorschriften:
 - Key Performance Indicators
 - Echtzeit-Berechnungen
 - Übersichtliche Darstellung
+- **Einmalanlage vs. Sparplan-Staffelung** - Vergleich von Sofortinvestment und monatlicher Staffelung inkl. Vorabpauschale (`src/domain/lump-sum-vs-dca.ts`)
+- **Depot- & Ordergebühren-Vergleich** - Vergleich von TER, Depot- und Ordergebühren über den Anlagehorizont (`src/domain/fee-comparison.ts`)
+- **Gold- & ETC-Haltefrist-Rechner** - Steuervergleich physisch besicherter Gold-ETCs (§ 23 EStG) vs. Swap-ETCs (`src/domain/gold-etc-tax.ts`)
+- **Sabbatical- & Auszeit-Planer** - Modellierung von Sparpausen, Entnahmen und freiwilligen GKV-Mindestbeiträgen (`src/domain/sabbatical-planner.ts`)
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)
 

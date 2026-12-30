@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { HideableSection } from '../../components/ui/hideable-section'
 import { DEFAULT_PROGRESSIONSVORBEHALT_CONFIG, type ProgressionsvorbehaltConfig } from '@domain/progressionsvorbehalt'
 import { useLifePlanning, useTaxConfig } from '~/state'
-import { TaxConfiguration } from '~/features/tax'
+import { GoldEtcTaxCard, TaxConfiguration } from '~/features/tax'
 import { useWithdrawalConfig } from '~/features/withdrawal'
 import { InsuranceCostOverview } from '~/features/insurance'
 import { PensionComparisonTool, PensionTopUpCard, RuerupVsEtfComparisonCard } from '~/features/pension'
 import { FinancialEducationQuiz } from '~/features/education'
-import { AccountTypeComparisonCard, RebalancingComparisonCard } from '~/features/comparison'
+import { AccountTypeComparisonCard, FeeComparisonCard, LumpSumVsDcaCard, RebalancingComparisonCard } from '~/features/comparison'
 import { SellingStrategyCard } from '~/features/return-config'
 import { SequenceRiskAnalysisCard, TailRiskHedgingCard } from '~/features/risk'
 import { ReverseCalculatorCard } from '~/features/planning/ReverseCalculatorCard'
@@ -19,6 +19,22 @@ import { SeveranceCalculatorCard } from '~/features/sonstiges/SeveranceCalculato
 
 interface TaxToolsProps {
   planningMode?: 'individual' | 'couple'
+}
+
+function TaxAdditionalComparisonTools() {
+  return (
+    <>
+      <HideableSection id="tax-gold-etc" title="Gold- & ETC-Haltefrist">
+        <GoldEtcTaxCard />
+      </HideableSection>
+      <HideableSection id="comparison-lump-sum-vs-dca" title="Einmalanlage vs. Sparplan-Staffelung">
+        <LumpSumVsDcaCard />
+      </HideableSection>
+      <HideableSection id="comparison-broker-fees" title="Depot- & Ordergebühren-Vergleich">
+        <FeeComparisonCard />
+      </HideableSection>
+    </>
+  )
 }
 
 function TaxExtendedComparisonTools() {
@@ -62,6 +78,7 @@ function TaxExtendedComparisonTools() {
       <HideableSection id="tax-severance" title="Abfindungsrechner">
         <SeveranceCalculatorCard />
       </HideableSection>
+      <TaxAdditionalComparisonTools />
     </>
   )
 }

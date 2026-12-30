@@ -12,7 +12,7 @@ Diese Dokumentation listet potenzielle zukünftige Erweiterungen und explizit ni
 
 ##### Neue implementierbare Features
 
-(Keine offenen High-Priority Features in dieser Kategorie)
+(Einmalanlage vs. Sparplan-Staffelung in `src/domain/lump-sum-vs-dca.ts`, Depot- & Ordergebühren-Vergleich in `src/domain/fee-comparison.ts`, Gold- & ETC-Haltefrist-Steuerrechner in `src/domain/gold-etc-tax.ts` sowie Sabbatical- & Auszeit-Planer in `src/domain/sabbatical-planner.ts` bereits implementiert)
 
 ### Erweiterte Finanzplanung
 
