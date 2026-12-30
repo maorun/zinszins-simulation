@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it, beforeEach } from 'vitest'
 import { NestingProvider } from '../../lib/nesting-context'
 import { DashboardPreferencesProvider } from '../../contexts/DashboardPreferencesProvider'
@@ -141,5 +142,57 @@ describe('CollapsibleCard Components - Mobile Touch Targets', () => {
     expect(screen.queryByText('Unterkategorie')).not.toBeInTheDocument()
     const stored = JSON.parse(localStorage.getItem('dashboard-preferences') || '{}')
     expect(stored.hiddenCards).toEqual([{ id: 'child-card', title: 'Unterkategorie' }])
+  })
+
+  it('should toggle collapsible card with Enter and Space keys and update aria-expanded', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <NestingProvider level={0}>
+        <CollapsibleCard>
+          <CollapsibleCardHeader>Tastatur-Test</CollapsibleCardHeader>
+          <CollapsibleCardContent>Versteckter Inhalt</CollapsibleCardContent>
+        </CollapsibleCard>
+      </NestingProvider>,
+    )
+
+    const trigger = screen.getByRole('button', { name: 'Tastatur-Test' })
+    expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByText('Versteckter Inhalt')).not.toBeInTheDocument()
+
+    await user.tab()
+    expect(trigger).toHaveFocus()
+
+    await user.keyboard('{Enter}')
+    expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByText('Versteckter Inhalt')).toBeVisible()
+
+    await user.keyboard(' ')
+    expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByText('Versteckter Inhalt')).not.toBeInTheDocument()
+  })
+
+  it('should reach both the collapsible trigger and the Bereich ausblenden button via Tab', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <DashboardPreferencesProvider>
+        <NestingProvider level={0}>
+          <CollapsibleCard hideId="tab-test-card" hideTitle="Tab-Test">
+            <CollapsibleCardHeader>Tab-Test</CollapsibleCardHeader>
+            <CollapsibleCardContent>Inhalt</CollapsibleCardContent>
+          </CollapsibleCard>
+        </NestingProvider>
+      </DashboardPreferencesProvider>,
+    )
+
+    const trigger = screen.getByRole('button', { name: 'Tab-Test' })
+    const hideButton = screen.getByRole('button', { name: 'Bereich ausblenden' })
+
+    await user.tab()
+    expect(trigger).toHaveFocus()
+
+    await user.tab()
+    expect(hideButton).toHaveFocus()
   })
 })

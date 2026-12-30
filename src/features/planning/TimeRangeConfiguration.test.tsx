@@ -50,7 +50,7 @@ describe('TimeRangeConfiguration', () => {
       button =>
         button.querySelector('svg') &&
         !(button as HTMLButtonElement).disabled &&
-        button.getAttribute('aria-expanded') !== 'false',
+        !button.hasAttribute('aria-expanded'),
     )
 
     expect(plusButton).toBeTruthy()

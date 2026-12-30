@@ -3,9 +3,9 @@ import { HideableSection } from '../../components/ui/hideable-section'
 import { DEFAULT_PROGRESSIONSVORBEHALT_CONFIG, type ProgressionsvorbehaltConfig } from '@domain/progressionsvorbehalt'
 import { useLifePlanning, useTaxConfig } from '~/state'
 import { GoldEtcTaxCard, KinderfreibetragCard, TaxConfiguration, TaxRateBreakdownCard, VorabpauschaleLiquidityCard } from '~/features/tax'
-import { useWithdrawalConfig } from '~/features/withdrawal'
+import { BridgePhaseCard, useWithdrawalConfig } from '~/features/withdrawal'
 import { InsuranceCostOverview } from '~/features/insurance'
-import { PensionComparisonTool, PensionTopUpCard, RuerupVsEtfComparisonCard } from '~/features/pension'
+import { PensionComparisonTool, PensionThreeWayComparisonCard, PensionTopUpCard, RuerupVsEtfComparisonCard } from '~/features/pension'
 import { FinancialEducationQuiz } from '~/features/education'
 import { AccountTypeComparisonCard, FeeComparisonCard, LumpSumVsDcaCard, RebalancingComparisonCard } from '~/features/comparison'
 import { CashflowRebalancingCard, SellingStrategyCard } from '~/features/return-config'
@@ -44,6 +44,12 @@ function TaxAdditionalComparisonTools() {
       </HideableSection>
       <HideableSection id="comparison-broker-fees" title="Depot- & Ordergebühren-Vergleich">
         <FeeComparisonCard />
+      </HideableSection>
+      <HideableSection id="withdrawal-bridge-phase" title="Vorruhestand-Überbrückungsphase">
+        <BridgePhaseCard />
+      </HideableSection>
+      <HideableSection id="pension-three-way-comparison" title="Riester vs. Rürup vs. bAV vs. ETF">
+        <PensionThreeWayComparisonCard />
       </HideableSection>
     </>
   )
