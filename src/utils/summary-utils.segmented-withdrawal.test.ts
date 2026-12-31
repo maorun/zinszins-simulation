@@ -258,103 +258,9 @@ describe('extractWithdrawalMetrics - Segmented Withdrawal', () => {
   })
 
   it('should include net refilled cash cushion in segment endkapital and final endkapitalEntspharphase', () => {
-    const savingsElements: SparplanElement[] = [
-      {
-        start: '2026-01-01',
-        type: 'einmalzahlung',
-        gewinn: 0,
-        einzahlung: 500000,
-        simulation: {
-          2040: {
-            startkapital: 500000,
-            zinsen: 475000,
-            endkapital: 975000,
-            bezahlteSteuer: 0,
-            genutzterFreibetrag: 0,
-            vorabpauschale: 0,
-            vorabpauschaleAccumulated: 0,
-          },
-        },
-      },
-    ]
-
-    const segments: WithdrawalSegment[] = [
-      {
-        id: 'seg-1',
-        name: 'Hauptphase',
-        startYear: 2041,
-        endYear: 2045,
-        strategy: 'bucket_strategie',
-        withdrawalFrequency: 'yearly',
-        returnConfig: { mode: 'fixed', fixedRate: 0.07 },
-        bucketConfig: {
-          initialCashCushion: 100000,
-          refillThreshold: 25000,
-          refillPercentage: 0.5,
-          baseWithdrawalRate: 0.04,
-        },
-      },
-      {
-        id: 'seg-2',
-        name: 'In Gesetzliche rente',
-        startYear: 2046,
-        endYear: 2050,
-        strategy: 'bucket_strategie',
-        withdrawalFrequency: 'monthly',
-        returnConfig: { mode: 'fixed', fixedRate: 0.07 },
-        bucketConfig: {
-          initialCashCushion: 100000,
-          refillThreshold: 25000,
-          refillPercentage: 0.5,
-          baseWithdrawalRate: 0.04,
-        },
-      },
-    ]
-
-    const withdrawalResult: WithdrawalResult = {
-      2041: {
-        startkapital: 975000,
-        entnahme: 39000,
-        endkapital: 960000,
-        bezahlteSteuer: 2000,
-        genutzterFreibetrag: 1000,
-        zinsen: 65000,
-        cashCushionStart: 100000,
-        cashCushionEnd: 120000,
-      },
-      2045: {
-        startkapital: 900000,
-        entnahme: 42000,
-        endkapital: 850000,
-        bezahlteSteuer: 2000,
-        genutzterFreibetrag: 1000,
-        zinsen: 60000,
-        cashCushionStart: 180000,
-        cashCushionEnd: 200000,
-      },
-      2046: {
-        startkapital: 950000,
-        entnahme: 24000,
-        endkapital: 965000,
-        bezahlteSteuer: 1500,
-        genutzterFreibetrag: 1000,
-        zinsen: 65000,
-        monatlicheEntnahme: 2000,
-        cashCushionStart: 100000,
-        cashCushionEnd: 120000,
-      },
-      2050: {
-        startkapital: 1050000,
-        entnahme: 26000,
-        endkapital: 980000,
-        bezahlteSteuer: 1500,
-        genutzterFreibetrag: 1000,
-        zinsen: 70000,
-        monatlicheEntnahme: 2166,
-        cashCushionStart: 180000,
-        cashCushionEnd: 250000,
-      },
-    }
+    const savingsElements = createBucketTestSavingsElements()
+    const segments = createBucketTestSegments()
+    const withdrawalResult = createBucketTestWithdrawalResult()
 
     const summary = getEnhancedSummary(savingsElements, 2026, 2040, withdrawalResult, true, segments)
 
@@ -367,3 +273,103 @@ describe('extractWithdrawalMetrics - Segmented Withdrawal', () => {
     expect(summary.endkapitalEntspharphase).toBe(1130000)
   })
 })
+
+function createBucketTestSavingsElements(): SparplanElement[] {
+  return [
+    {
+      start: '2026-01-01',
+      type: 'einmalzahlung',
+      gewinn: 0,
+      einzahlung: 500000,
+      simulation: {
+        2040: {
+          startkapital: 500000,
+          zinsen: 475000,
+          endkapital: 975000,
+          bezahlteSteuer: 0,
+          genutzterFreibetrag: 0,
+          vorabpauschale: 0,
+          vorabpauschaleAccumulated: 0,
+        },
+      },
+    },
+  ]
+}
+
+function createBucketTestSegments(): WithdrawalSegment[] {
+  const bucketConfig = {
+    initialCashCushion: 100000,
+    refillThreshold: 25000,
+    refillPercentage: 0.5,
+    baseWithdrawalRate: 0.04,
+  }
+  return [
+    {
+      id: 'seg-1',
+      name: 'Hauptphase',
+      startYear: 2041,
+      endYear: 2045,
+      strategy: 'bucket_strategie',
+      withdrawalFrequency: 'yearly',
+      returnConfig: { mode: 'fixed', fixedRate: 0.07 },
+      bucketConfig,
+    },
+    {
+      id: 'seg-2',
+      name: 'In Gesetzliche rente',
+      startYear: 2046,
+      endYear: 2050,
+      strategy: 'bucket_strategie',
+      withdrawalFrequency: 'monthly',
+      returnConfig: { mode: 'fixed', fixedRate: 0.07 },
+      bucketConfig,
+    },
+  ]
+}
+
+function createBucketTestWithdrawalResult(): WithdrawalResult {
+  return {
+    2041: {
+      startkapital: 975000,
+      entnahme: 39000,
+      endkapital: 960000,
+      bezahlteSteuer: 2000,
+      genutzterFreibetrag: 1000,
+      zinsen: 65000,
+      cashCushionStart: 100000,
+      cashCushionEnd: 120000,
+    },
+    2045: {
+      startkapital: 900000,
+      entnahme: 42000,
+      endkapital: 850000,
+      bezahlteSteuer: 2000,
+      genutzterFreibetrag: 1000,
+      zinsen: 60000,
+      cashCushionStart: 180000,
+      cashCushionEnd: 200000,
+    },
+    2046: {
+      startkapital: 950000,
+      entnahme: 24000,
+      endkapital: 965000,
+      bezahlteSteuer: 1500,
+      genutzterFreibetrag: 1000,
+      zinsen: 65000,
+      monatlicheEntnahme: 2000,
+      cashCushionStart: 100000,
+      cashCushionEnd: 120000,
+    },
+    2050: {
+      startkapital: 1050000,
+      entnahme: 26000,
+      endkapital: 980000,
+      bezahlteSteuer: 1500,
+      genutzterFreibetrag: 1000,
+      zinsen: 70000,
+      monatlicheEntnahme: 2166,
+      cashCushionStart: 180000,
+      cashCushionEnd: 250000,
+    },
+  }
+}
