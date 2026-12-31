@@ -226,6 +226,8 @@ export function simulateScenario(scenario: ComparisonScenario): ScenarioSimulati
     inflationAnwendungSparphase: configuration.inflationAnwendungSparphase,
     guenstigerPruefungAktiv: configuration.guenstigerPruefungAktiv,
     personalTaxRate: configuration.personalTaxRate,
+    kirchensteuerAktiv: configuration.kirchensteuerAktiv,
+    kirchensteuersatz: configuration.kirchensteuersatz,
   })
 
   const aggregatedSimulation = aggregateSimulationData(elements)

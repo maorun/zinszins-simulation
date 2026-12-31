@@ -91,6 +91,8 @@ export interface SimulateOptions {
   // Günstigerprüfung settings
   guenstigerPruefungAktiv?: boolean
   personalTaxRate?: number
+  kirchensteuerAktiv?: boolean // Church tax in the Günstigerprüfung (default: off)
+  kirchensteuersatz?: number // Church tax rate in percent (8 or 9, default 9)
   // Loss offset account settings (Verlustverrechnungstöpfe)
   lossOffsetEnabled?: boolean
   initialLossAccountState?: LossAccountState // Losses carried forward from before simulation start
@@ -690,9 +692,7 @@ function calculateGuenstigerPruefung(
   if (options.guenstigerPruefungAktiv) {
     // When Günstigerprüfung is active, always use progressive tax
     const USE_PROGRESSIVE_TAX = true
-    const KIRCHENSTEUER_AKTIV = false
-    const DEFAULT_KIRCHENSTEUERSATZ = 9
-    
+
     guenstigerPruefungResult = performGuenstigerPruefung(
       vorabpauschaleBetrag,
       steuerlast,
@@ -700,8 +700,8 @@ function calculateGuenstigerPruefung(
       teilfreistellungsquote,
       0, // grundfreibetrag
       0, // alreadyUsedGrundfreibetrag
-      KIRCHENSTEUER_AKTIV,
-      DEFAULT_KIRCHENSTEUERSATZ,
+      options.kirchensteuerAktiv ?? false,
+      options.kirchensteuersatz ?? 9,
       USE_PROGRESSIVE_TAX,
       year,
     )

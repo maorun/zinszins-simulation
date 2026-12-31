@@ -511,5 +511,41 @@ describe('slice and action hooks', () => {
     expect(store.getState().simulationData).not.toBeNull()
     expect(store.getState().simulationData?.sparplanElements.length).toBeGreaterThan(0)
   })
+
+  it('usePerformSimulation applies the church tax setting in the Günstigerprüfung', async () => {
+    const totalTax = async (kirchensteuerAktiv: boolean): Promise<number> => {
+      const store = createStore()
+      store.update({
+        startEnd: [2032, 2040],
+        returnMode: 'fixed',
+        rendite: 7,
+        steuerlast: 26.375,
+        teilfreistellungsquote: 30,
+        freibetragPerYear: {},
+        guenstigerPruefungAktiv: true,
+        kirchensteuerAktiv,
+        kirchensteuersatz: 9,
+        sparplanElemente: [
+          { start: new Date('2020-01-01'), type: 'einmalzahlung', einzahlung: 2000000, gewinn: 0, simulation: {} },
+        ],
+      })
+      const { result } = renderHook(() => usePerformSimulation(), { wrapper: wrapperFor(store) })
+      await act(async () => {
+        await result.current()
+      })
+      const elements = store.getState().simulationData?.sparplanElements ?? []
+      return elements.reduce(
+        (sum, element) =>
+          sum + Object.values(element.simulation ?? {}).reduce((yearSum, year) => yearSum + (year.bezahlteSteuer ?? 0), 0),
+        0,
+      )
+    }
+
+    const taxWithoutChurchTax = await totalTax(false)
+    const taxWithChurchTax = await totalTax(true)
+
+    expect(taxWithoutChurchTax).toBeGreaterThan(0)
+    expect(taxWithChurchTax).toBeGreaterThan(taxWithoutChurchTax)
+  })
 })
 

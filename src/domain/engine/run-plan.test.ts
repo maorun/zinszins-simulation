@@ -260,6 +260,31 @@ describe('runPlan', () => {
     })
   })
 
+  describe('church tax in the Günstigerprüfung of the savings phase', () => {
+    const savingsTax = (kirchensteuerAktiv: boolean, kirchensteuersatz = 9): number => {
+      const config = createConfig({
+        startEnd: [2026, 2040],
+        rendite: 7,
+        freibetragPerYear: { 2024: 0 },
+        guenstigerPruefungAktiv: true,
+        kirchensteuerAktiv,
+        kirchensteuersatz,
+        sparplan: [{ id: 1, start: new Date('2024-01-01'), end: new Date('2024-12-31'), einzahlung: 2000000 }],
+      })
+      const { savings } = runPlan(config, { yearToday: 2024 })
+      return savings.reduce((sum, element) => sum + (element.simulation?.[2026]?.bezahlteSteuer ?? 0), 0)
+    }
+
+    it('passes the church tax setting to the savings phase', () => {
+      expect(savingsTax(true)).toBeGreaterThan(savingsTax(false))
+    })
+
+    it('passes the church tax rate to the savings phase', () => {
+      expect(savingsTax(true, 8)).toBeGreaterThan(savingsTax(false))
+      expect(savingsTax(true, 9)).toBeGreaterThan(savingsTax(true, 8))
+    })
+  })
+
   describe('createPlanConfig', () => {
     it('keeps the given settings and sets the rest neutral', () => {
       const config = createPlanConfig({ startEnd: [2030, 2040], steuerlast: 10 })

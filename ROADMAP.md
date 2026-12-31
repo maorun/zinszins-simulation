@@ -30,15 +30,6 @@ Rules for this file:
 - **Goal:** Calculate the rates with `calculateEffectiveCapitalGainsRates`. Deduct the Sparer-Pauschbetrag before the tax. Add the field `sparerPauschbetrag` to `KirchensteuerConfig` with the default 1,000 €.
 - **Acceptance test:** `src/domain/kirchensteuer-optimization.test.ts` checks a taxable gain of 10,000 € at 9 % church tax. The expected total tax is 2,799.51 € (combined rate 27.995 %). A second test checks that a gain below the Sparer-Pauschbetrag gives 0 € tax.
 
-### Church tax setting in the Günstigerprüfung of the savings phase
-
-- **Rank:** Feature model. Total 28/40 (use 6, tax 8, harmony 6, safety 8). Effort S. Estimate.
-- **Area:** fault, tax, calculation.
-- **Code:** `src/domain/simulate.ts` (Günstigerprüfung block near `KIRCHENSTEUER_AKTIV`, `SimulateOptions`), `src/domain/engine/run-plan.ts` (savings options). Independent of the other Priority 1 entries.
-- **Problem:** The savings phase calls `performGuenstigerPruefung` with church tax always off. The withdrawal phase uses the church tax setting of the user. With church tax active, the savings phase shows a tax that is too low.
-- **Goal:** Add `kirchensteuerAktiv` and `kirchensteuersatz` to `SimulateOptions`. Pass both values from the configuration in `runPlan`. Remove the two local constants in `simulate.ts`.
-- **Acceptance test:** `src/domain/simulate.test.ts` runs one savings year with Günstigerprüfung and church tax 9 %. It expects a higher tax than the same run without church tax. Update the snapshots in `src/domain/engine/run-plan.snapshot.test.ts` only for scenarios with church tax.
-
 ### Grundfreibetrag of each tax year in the withdrawal default
 
 - **Rank:** Feature model. Total 33/40 (use 9, tax 9, harmony 8, safety 7). Effort M. Estimate.
