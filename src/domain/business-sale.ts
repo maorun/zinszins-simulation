@@ -6,7 +6,7 @@
  * extraordinary income.
  */
 
-import { GRUNDFREIBETRAG_2024_INITIAL } from '@domain/tax-years'
+import { calculateIncomeTax, LATEST_TARIFF_YEAR } from '@domain/income-tax-tariff'
 
 /**
  * §16 EStG Exemption amounts based on age
@@ -21,18 +21,6 @@ export const BUSINESS_SALE_EXEMPTION = {
   /** Threshold at which exemption is fully phased out */
   FULL_PHASEOUT: 181000,
 } as const
-
-/**
- * German income tax brackets for 2024 (Einkommensteuertarif)
- * Progressive tax rates from 0% to 45%
- */
-export const INCOME_TAX_BRACKETS = [
-  { upTo: GRUNDFREIBETRAG_2024_INITIAL, rate: 0 }, // Grundfreibetrag (basic allowance) - no tax
-  { upTo: 17005, rate: 0.14 }, // Entry zone starts at 14%
-  { upTo: 66760, rate: 0.24 }, // Progressive zone up to 24%
-  { upTo: 277825, rate: 0.42 }, // Top rate zone
-  { upTo: Infinity, rate: 0.45 }, // Reichensteuer (wealth tax)
-] as const
 
 /**
  * Solidaritätszuschlag (solidarity surcharge) rate
@@ -56,6 +44,8 @@ export type BusinessSaleConfig = {
   otherIncome?: number
   /** Whether to apply the Fünftelregelung (fifth rule) */
   applyFifthRule?: boolean
+  /** Tax year of the sale for the § 32a EStG tariff (default: `LATEST_TARIFF_YEAR`) */
+  taxYear?: number
 }
 
 /**
@@ -121,38 +111,6 @@ export function calculateBusinessSaleExemption(
 }
 
 /**
- * Calculate income tax using German progressive tax brackets
- * 
- * @param taxableIncome - Taxable income amount
- * @returns Income tax amount
- */
-export function calculateIncomeTax(taxableIncome: number): number {
-  if (taxableIncome <= 0) return 0
-
-  let tax = 0
-  let remainingIncome = taxableIncome
-  let previousThreshold = 0
-
-  for (const bracket of INCOME_TAX_BRACKETS) {
-    const bracketSize = bracket.upTo - previousThreshold
-    const taxableInBracket = Math.min(remainingIncome, bracketSize)
-    
-    // Progressive calculation within bracket (simplified linear progression)
-    if (bracket.rate > 0) {
-      // For the entry and progressive zones, use the rate as maximum for that bracket
-      tax += taxableInBracket * bracket.rate
-    }
-    
-    remainingIncome -= taxableInBracket
-    previousThreshold = bracket.upTo
-
-    if (remainingIncome <= 0) break
-  }
-
-  return tax
-}
-
-/**
  * Calculate business sale taxes with Fünftelregelung (fifth rule)
  * 
  * The Fünftelregelung spreads the extraordinary income over 5 years for tax purposes,
@@ -162,14 +120,19 @@ export function calculateIncomeTax(taxableIncome: number): number {
  * 
  * @param taxableGain - Taxable gain after exemptions
  * @param otherIncome - Other taxable income in the year
+ * @param taxYear - Tax year of the § 32a EStG tariff (default: `LATEST_TARIFF_YEAR`)
  * @returns Tax amount with fifth rule applied
  */
-export function calculateTaxWithFifthRule(taxableGain: number, otherIncome: number): number {
+export function calculateTaxWithFifthRule(
+  taxableGain: number,
+  otherIncome: number,
+  taxYear: number = LATEST_TARIFF_YEAR,
+): number {
   const onesFifthGain = taxableGain / 5
   
   // Calculate tax with and without the one-fifth gain
-  const taxWithFifth = calculateIncomeTax(otherIncome + onesFifthGain)
-  const taxWithoutGain = calculateIncomeTax(otherIncome)
+  const taxWithFifth = calculateIncomeTax(otherIncome + onesFifthGain, taxYear)
+  const taxWithoutGain = calculateIncomeTax(otherIncome, taxYear)
   
   // The difference multiplied by 5 is the total tax on the gain
   const taxOnGain = (taxWithFifth - taxWithoutGain) * 5
@@ -199,6 +162,7 @@ export function calculateBusinessSaleTax(config: BusinessSaleConfig): BusinessSa
   
   const otherIncome = config.otherIncome ?? 0
   const applyFifthRule = config.applyFifthRule ?? true
+  const taxYear = config.taxYear ?? LATEST_TARIFF_YEAR
   
   // Calculate income tax
   let incomeTax: number
@@ -207,16 +171,18 @@ export function calculateBusinessSaleTax(config: BusinessSaleConfig): BusinessSa
   
   if (applyFifthRule && taxableGain > 0) {
     // Apply Fünftelregelung
-    incomeTax = calculateTaxWithFifthRule(taxableGain, otherIncome)
+    incomeTax = calculateTaxWithFifthRule(taxableGain, otherIncome, taxYear)
     fifthRuleApplied = true
     
     // Calculate savings compared to normal taxation
-    const normalTax = calculateIncomeTax(otherIncome + taxableGain) - calculateIncomeTax(otherIncome)
+    const normalTax =
+      calculateIncomeTax(otherIncome + taxableGain, taxYear) -
+      calculateIncomeTax(otherIncome, taxYear)
     fifthRuleSavings = Math.max(0, normalTax - incomeTax)
   } else {
     // Normal taxation without fifth rule
-    const totalIncomeTax = calculateIncomeTax(otherIncome + taxableGain)
-    const otherIncomeTax = calculateIncomeTax(otherIncome)
+    const totalIncomeTax = calculateIncomeTax(otherIncome + taxableGain, taxYear)
+    const otherIncomeTax = calculateIncomeTax(otherIncome, taxYear)
     incomeTax = totalIncomeTax - otherIncomeTax
   }
   
@@ -283,7 +249,7 @@ export function compareBusinessSaleTaxMethods(config: BusinessSaleConfig): {
  * @returns Analysis of each year with recommendation
  */
 export function calculateOptimalSaleTiming(
-  baseConfig: Omit<BusinessSaleConfig, 'otherIncome'>,
+  baseConfig: Omit<BusinessSaleConfig, 'otherIncome' | 'taxYear'>,
   startYear: number,
   endYear: number,
   yearlyOtherIncome: Map<number, number>,
@@ -315,6 +281,7 @@ export function calculateOptimalSaleTiming(
       ...baseConfig,
       sellerAge: ageAtSale,
       otherIncome,
+      taxYear: year,
     })
     
     yearAnalysis.push({

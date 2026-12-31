@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
+import { calculateIncomeTax, LATEST_TARIFF_YEAR } from '@domain/income-tax-tariff'
 import {
   calculateBusinessSaleExemption,
-  calculateIncomeTax,
   calculateTaxWithFifthRule,
   calculateBusinessSaleTax,
   compareBusinessSaleTaxMethods,
@@ -63,44 +63,64 @@ describe('business-sale', () => {
     })
   })
 
-  describe('calculateIncomeTax', () => {
-    it('should return 0 for income below Grundfreibetrag', () => {
-      const tax = calculateIncomeTax(10000)
-      expect(tax).toBe(0)
+  describe('income tax tariff (§ 32a EStG)', () => {
+    const noExemptionConfig = { bookValue: 0, sellerAge: 40, applyFifthRule: false }
+
+    it.each([20000, 60000, 300000])(
+      'should tax a gain of %i € with the official tariff of the latest year',
+      (gain) => {
+        const result = calculateBusinessSaleTax({ ...noExemptionConfig, salePrice: gain })
+
+        expect(result.incomeTax).toBe(calculateIncomeTax(gain, LATEST_TARIFF_YEAR))
+      },
+    )
+
+    it('should tax the gain as the difference to the tax on other income', () => {
+      const result = calculateBusinessSaleTax({
+        ...noExemptionConfig,
+        salePrice: 60000,
+        otherIncome: 40000,
+      })
+
+      expect(result.incomeTax).toBe(calculateIncomeTax(100000) - calculateIncomeTax(40000))
     })
 
-    it('should calculate tax for income in entry zone', () => {
-      const tax = calculateIncomeTax(15000)
-      expect(tax).toBeGreaterThan(0)
-      expect(tax).toBeLessThan(15000 * 0.14) // Should be less than max rate
+    it('should use the tariff of the configured tax year', () => {
+      const result2024 = calculateBusinessSaleTax({
+        ...noExemptionConfig,
+        salePrice: 20000,
+        taxYear: 2024,
+      })
+      const result2026 = calculateBusinessSaleTax({
+        ...noExemptionConfig,
+        salePrice: 20000,
+        taxYear: 2026,
+      })
+
+      expect(result2024.incomeTax).toBe(calculateIncomeTax(20000, 2024))
+      expect(result2026.incomeTax).toBe(calculateIncomeTax(20000, 2026))
+      expect(result2024.incomeTax).not.toBe(result2026.incomeTax)
     })
 
-    it('should calculate tax for middle income', () => {
-      const tax = calculateIncomeTax(50000)
-      expect(tax).toBeGreaterThan(0)
-      expect(tax).toBeLessThan(50000 * 0.24)
+    it('should use the latest tariff year when taxYear is not a finite number', () => {
+      const withNaN = calculateBusinessSaleTax({
+        ...noExemptionConfig,
+        salePrice: 60000,
+        taxYear: Number.NaN,
+      })
+
+      expect(withNaN.incomeTax).toBe(calculateIncomeTax(60000, LATEST_TARIFF_YEAR))
     })
 
-    it('should calculate tax for high income', () => {
-      const tax = calculateIncomeTax(100000)
-      expect(tax).toBeGreaterThan(0)
-      expect(tax).toBeLessThan(100000 * 0.42)
-    })
+    it('should use the latest tariff year when taxYear is empty', () => {
+      const withoutYear = calculateBusinessSaleTax({ ...noExemptionConfig, salePrice: 60000 })
+      const withLatestYear = calculateBusinessSaleTax({
+        ...noExemptionConfig,
+        salePrice: 60000,
+        taxYear: LATEST_TARIFF_YEAR,
+      })
 
-    it('should apply Reichensteuer for very high income', () => {
-      const tax = calculateIncomeTax(300000)
-      expect(tax).toBeGreaterThan(0)
-      expect(tax).toBeLessThan(300000 * 0.45)
-    })
-
-    it('should return 0 for zero income', () => {
-      const tax = calculateIncomeTax(0)
-      expect(tax).toBe(0)
-    })
-
-    it('should return 0 for negative income', () => {
-      const tax = calculateIncomeTax(-10000)
-      expect(tax).toBe(0)
+      expect(withoutYear.incomeTax).toBe(withLatestYear.incomeTax)
     })
   })
 
@@ -115,6 +135,16 @@ describe('business-sale', () => {
 
       expect(taxWithFifthRule).toBeLessThan(normalTax)
       expect(taxWithFifthRule).toBeGreaterThan(0)
+    })
+
+    it('should match the official tariff for a gain of 200,000 € and other income of 40,000 €', () => {
+      const expected = 5 * (calculateIncomeTax(40000 + 200000 / 5) - calculateIncomeTax(40000))
+
+      expect(calculateTaxWithFifthRule(200000, 40000)).toBe(expected)
+      // Fixed euro values of the § 32a EStG tariff: 5 × (22,464 € − 7,209 €) for 2026
+      expect(calculateTaxWithFifthRule(200000, 40000, 2026)).toBe(76275)
+      // 5 × (22,963 € − 7,461 €) for 2024
+      expect(calculateTaxWithFifthRule(200000, 40000, 2024)).toBe(77510)
     })
 
     it('should handle zero other income', () => {
@@ -353,6 +383,22 @@ describe('business-sale', () => {
       // Should prefer year 2026 or later (age 55+) for exemption
       expect(result.optimalYear).toBeGreaterThanOrEqual(2026)
       expect(result.optimalYearSavings).toBeGreaterThan(0)
+    })
+
+    it('should use the tariff of each analysed year', () => {
+      const result = calculateOptimalSaleTiming(
+        { salePrice: 60000, bookValue: 0, sellerAge: 40, applyFifthRule: false },
+        2024,
+        2026,
+        new Map(),
+      )
+
+      for (const entry of result.yearAnalysis) {
+        expect(entry.result.incomeTax).toBe(calculateIncomeTax(60000, entry.year))
+      }
+      expect(result.yearAnalysis[0].result.incomeTax).not.toBe(
+        result.yearAnalysis[2].result.incomeTax,
+      )
     })
 
     it('should consider both age and other income in optimization', () => {
