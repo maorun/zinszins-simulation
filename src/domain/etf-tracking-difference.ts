@@ -3,6 +3,8 @@
  * including German Teilfreistellung (§ 20 InvStG) and Abgeltungsteuer (§ 32d EStG).
  */
 
+import { DEFAULT_TAX_RATES } from './tax-constants'
+
 export type EtfReplicationMethod = 'physical-full' | 'physical-sampled' | 'synthetic-swap'
 
 export interface EtfTrackingDifferenceInput {
@@ -22,7 +24,7 @@ export interface EtfTrackingDifferenceInput {
   replicationMethod: EtfReplicationMethod
   /** German Teilfreistellung rate (0.30 equity ETF, 0.15 mixed, 0.00 bond) */
   teilfreistellungRate: number
-  /** Capital gains tax rate including SolZ (default 0.26375) */
+  /** Capital gains tax rate including SolZ (default from DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER) */
   capitalGainsTaxRate: number
 }
 
@@ -49,7 +51,7 @@ export function createDefaultEtfTrackingDifferenceInput(): EtfTrackingDifference
     trackingDifference: -0.0005,
     replicationMethod: 'synthetic-swap',
     teilfreistellungRate: 0.3,
-    capitalGainsTaxRate: 0.26375,
+    capitalGainsTaxRate: DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER,
   }
 }
 
