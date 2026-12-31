@@ -181,7 +181,7 @@ export function compareTaxScenarios(
   scenarioBHoldings: PortfolioHolding[],
   scenarioAName = 'Szenario A',
   scenarioBName = 'Szenario B',
-  capitalGainsTaxRate = DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER,
+  capitalGainsTaxRate: number = DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER,
 ): TaxScenarioComparison {
   const scenarioA = calculateWeightedTeilfreistellungsquote(scenarioAHoldings)
   const scenarioB = calculateWeightedTeilfreistellungsquote(scenarioBHoldings)
