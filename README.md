@@ -214,6 +214,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Batch-Szenario-Export (Excel & CSV)** - Export mehrerer Szenarien in eine Arbeitsmappe oder CSV-Übersicht (`src/infrastructure/export/batch-export.ts`)
 - **Steuer-Jahrestabellen (2024–2027)** - Zentralisierte Jahres-Presets für Grundfreibetrag, Basiszins und BBG (`src/domain/tax-year-presets.ts`)
 - **GKV-Familienversicherung-Prüfer** - Einkommensgrenzen-Check nach § 10 SGB V (`src/domain/health-care-insurance/family-coinsurance.ts`)
+- **PKV Altersrückstellungen & Beitragsentlastung** - Vergleich von PKV-Beitragsentlastungstarif (§ 10 Abs. 1 Nr. 3 EStG & AG-Zuschuss) gegen ETF-Anlage (`src/domain/health-care-insurance/pkv-entlastung.ts`, `src/features/insurance/PkvEntlastungCard.tsx`)
 - **Bundle-Optimierung** - Lazy-Splitting & `manualChunks` ohne Chunks über 600 kB (`vite.config.ts`)
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)

@@ -23,14 +23,6 @@ Rules for this file:
 
 ## Priority 2
 
-### Add PKV Altersrückstellungen and Beitragsentlastungstarif comparison
-
-- **Area:** feature, tax, insurance, retirement
-- **Rank:** Feature model. Total 29/40 (use 8, tax 7, harmony 6, safety 8). Effort M. Estimate.
-- **Code location:** `src/domain/health-care-insurance/pkv-entlastung.ts`, `src/features/insurance/`
-- **Goal:** Compare a private health-insurance contribution-relief tariff (§ 10 Abs. 1 Nr. 3 EStG tax-deductible share and employer match) against investing the same net premium in an ETF inside a hideable card.
-- **Acceptance test:** Unit tests verify tax deductibility, employer-subsidy cap, and net breakeven age; component tests verify card interaction and hiding.
-
 ### Add ETF replication and tracking-difference net return calculator
 
 - **Area:** feature, calculation, savings-plan, ui

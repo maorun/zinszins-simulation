@@ -4,7 +4,7 @@ import { DEFAULT_PROGRESSIONSVORBEHALT_CONFIG, type ProgressionsvorbehaltConfig 
 import { useLifePlanning, useTaxConfig } from '~/state'
 import { GoldEtcTaxCard, KinderfreibetragCard, TaxConfiguration, TaxRateBreakdownCard, VorabpauschaleLiquidityCard } from '~/features/tax'
 import { BridgePhaseCard, useWithdrawalConfig } from '~/features/withdrawal'
-import { FamilyCoInsuranceCard, InsuranceCostOverview } from '~/features/insurance'
+import { FamilyCoInsuranceCard, InsuranceCostOverview, PkvEntlastungCard } from '~/features/insurance'
 import { PensionComparisonTool, PensionThreeWayComparisonCard, PensionTopUpCard, RuerupVsEtfComparisonCard } from '~/features/pension'
 import { FinancialEducationQuiz } from '~/features/education'
 import { AccountTypeComparisonCard, FeeComparisonCard, LumpSumVsDcaCard, RebalancingComparisonCard } from '~/features/comparison'
@@ -53,6 +53,9 @@ function TaxAdditionalComparisonTools() {
       </HideableSection>
       <HideableSection id="insurance-family-coinsurance" title="GKV-Familienversicherung-Prüfer">
         <FamilyCoInsuranceCard />
+      </HideableSection>
+      <HideableSection id="insurance-pkv-entlastung" title="PKV Altersrückstellungen & Beitragsentlastung">
+        <PkvEntlastungCard />
       </HideableSection>
     </>
   )
