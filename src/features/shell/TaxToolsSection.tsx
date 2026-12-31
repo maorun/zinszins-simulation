@@ -5,7 +5,7 @@ import { useLifePlanning, useTaxConfig } from '~/state'
 import { GoldEtcTaxCard, KinderfreibetragCard, TaxConfiguration, TaxRateBreakdownCard, VorabpauschaleLiquidityCard } from '~/features/tax'
 import { BridgePhaseCard, useWithdrawalConfig } from '~/features/withdrawal'
 import { FamilyCoInsuranceCard, InsuranceCostOverview, PkvEntlastungCard } from '~/features/insurance'
-import { FlexirenteCard, PensionComparisonTool, PensionThreeWayComparisonCard, PensionTopUpCard, RuerupVsEtfComparisonCard } from '~/features/pension'
+import { FlexirenteCard, PensionComparisonTool, PensionThreeWayComparisonCard, PensionTopUpCard, RiesterClawbackCard, RuerupVsEtfComparisonCard } from '~/features/pension'
 import { FinancialEducationQuiz } from '~/features/education'
 import { AccountTypeComparisonCard, FeeComparisonCard, LumpSumVsDcaCard, RebalancingComparisonCard } from '~/features/comparison'
 import { CashflowRebalancingCard, EtfTrackingDifferenceCard, SellingStrategyCard } from '~/features/return-config'
@@ -62,6 +62,9 @@ function TaxAdditionalComparisonTools() {
       </HideableSection>
       <HideableSection id="pension-flexirente" title="Flexirente & Rentenaufschub (§ 77 SGB VI)">
         <FlexirenteCard />
+      </HideableSection>
+      <HideableSection id="pension-riester-clawback" title="Riester-Kündigung & Rückforderung (§ 93 EStG)">
+        <RiesterClawbackCard />
       </HideableSection>
     </>
   )
