@@ -24,6 +24,9 @@ const BausparComparisonCard = lazy(() =>
 const ImmobilienSpeculationCard = lazy(() =>
   import('./ImmobilienSpeculationCard').then(m => ({ default: m.ImmobilienSpeculationCard })),
 )
+const FamilienheimExemptionCard = lazy(() =>
+  import('./FamilienheimExemptionCard').then(m => ({ default: m.FamilienheimExemptionCard })),
+)
 
 /**
  * Real Estate Configuration Sections
@@ -72,6 +75,12 @@ export function RealEstateConfigurations() {
         Component={ImmobilienSpeculationCard}
         hideId="immobilien-speculation"
         hideTitle="10-Jahres-Spekulationsfrist (§ 23 EStG)"
+      />
+
+      <ConfigurationSection
+        Component={FamilienheimExemptionCard}
+        hideId="immobilien-familienheim"
+        hideTitle="Familienheim-Steuerbefreiung (§ 13 ErbStG)"
       />
     </CollapsibleCategory>
   )
