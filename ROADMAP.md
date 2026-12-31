@@ -23,14 +23,6 @@ Rules for this file:
 
 ## Priority 2
 
-### Add bAV employer-subsidy breakeven calculator (§ 1a BetrAVG)
-
-- **Area:** feature, tax, retirement, comparison
-- **Rank:** Feature model. Total 26/40 (use 8, tax 7, harmony 6, safety 5). Effort M. Estimate.
-- **Code location:** `src/domain/bav-breakeven.ts`, `src/features/comparison/`
-- **Goal:** Calculate the minimum employer match (%) needed for corporate pension Entgeltumwandlung to beat a private ETF, accounting for statutory pension reduction, retirement GKV/PV contributions, and income tax, in a hideable card.
-- **Acceptance test:** Unit tests verify breakeven employer-match percentages across tax brackets; component tests verify comparison output and hiding.
-
 ### Add Ehegattensplitting vs. Einzelveranlagung tax comparison
 
 - **Area:** feature, tax, calculation, ui

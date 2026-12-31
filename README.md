@@ -219,6 +219,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Flexirente & Rentenaufschub (§ 77 SGB VI)** - Berechnung des Rentenzuschlags (+0,5 %/Monat) und der Teilrente während des Aufschubs inkl. § 22 EStG Besteuerung (`src/domain/statutory-pension-flexirente.ts`, `src/features/pension/FlexirenteCard.tsx`)
 - **Riester-Kündigung & Rückforderung (§ 93 EStG)** - Berechnung von Zulagen-/Steuervorteils-Rückzahlung und Ertragsbesteuerung (§ 22 Nr. 5 EStG) bei schädlicher Verwendung (`src/domain/riester-clawback.ts`, `src/features/pension/RiesterClawbackCard.tsx`)
 - **10-Jahres-Spekulationsfrist (§ 23 EStG)** - Vergleich Immobilienverkauf vor vs. nach 10 Jahren Haltedauer inkl. AfA-Rückholung und § 32a EStG Tarif (`src/domain/immobilien-speculation.ts`, `src/features/real-estate/ImmobilienSpeculationCard.tsx`)
+- **bAV Arbeitgeberzuschuss-Breakeven (§ 1a BetrAVG)** - Mindest-AG-Zuschuss für Entgeltumwandlung vs. privaten ETF inkl. GRV-Minderung und GKV/PV im Alter (`src/domain/bav-breakeven.ts`, `src/features/comparison/BavBreakevenCard.tsx`)
 - **Bundle-Optimierung** - Lazy-Splitting & `manualChunks` ohne Chunks über 600 kB (`vite.config.ts`)
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)
