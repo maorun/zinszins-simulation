@@ -6,3 +6,4 @@ export type { HealthCareInsuranceChangeHandlers } from './HealthCareInsuranceCon
 export { useHealthCareInsuranceHandlers } from './hooks/useHealthCareInsuranceHandlers'
 export { FamilyCoInsuranceCard } from './FamilyCoInsuranceCard'
 export { PkvEntlastungCard } from './PkvEntlastungCard'
+export { CareGradeGapCard } from './CareGradeGapCard'

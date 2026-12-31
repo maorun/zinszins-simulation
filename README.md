@@ -226,6 +226,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Familienheim-Steuerbefreiung (§ 13 ErbStG)** - Erbschaftsteuer-Prüfer für Ehegatten und Kinder (200-m²-Grenze & 10-Jahres-Selbstnutzung) (`src/domain/familienheim-exemption.ts`, `src/features/real-estate/FamilienheimExemptionCard.tsx`)
 - **Jahresend-Sparer-Pauschbetrag-Optimierer (§ 20 Abs. 9 EStG)** - Exakter ETF-Verkaufsbetrag vor dem 31.12. (inkl. Teilfreistellung) zur steuerfreien Nutzung des ungenutzten Freibetrags (`src/domain/freibetrag-step-up.ts`, `src/features/tax/FreibetragStepUpCard.tsx`)
 - **Riester: Fortführen vs. Beitragsfrei vs. Kündigung (§ 93 EStG)** - 5–30-Jahres-Nettovergleich zwischen Vertragsfortführung, Beitragsfreistellung und förderschädlicher Kündigung mit ETF-Neuanlage (`src/domain/riester-exit-comparison.ts`, `src/features/comparison/RiesterExitComparisonCard.tsx`)
+- **Pflegegrad 1–5 Pflegelücken-Rechner (SGB XI)** - Gesetzliche Pflegekassen-Leistungen (ambulant & stationär) vs. Pflegekosten und monatliche Depot-Entnahme (`src/domain/care-grade-gap.ts`, `src/features/insurance/CareGradeGapCard.tsx`)
 - **Bundle-Optimierung** - Lazy-Splitting & `manualChunks` ohne Chunks über 600 kB (`vite.config.ts`)
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)

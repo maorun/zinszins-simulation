@@ -4,7 +4,7 @@ import { DEFAULT_PROGRESSIONSVORBEHALT_CONFIG, type ProgressionsvorbehaltConfig 
 import { useLifePlanning, useTaxConfig } from '~/state'
 import { ChildcareTaxReliefCard, FreibetragStepUpCard, GoldEtcTaxCard, KinderfreibetragCard, SplittingComparisonCard, TaxConfiguration, TaxRateBreakdownCard, VorabpauschaleLiquidityCard } from '~/features/tax'
 import { BridgePhaseCard, useWithdrawalConfig } from '~/features/withdrawal'
-import { FamilyCoInsuranceCard, InsuranceCostOverview, PkvEntlastungCard } from '~/features/insurance'
+import { CareGradeGapCard, FamilyCoInsuranceCard, InsuranceCostOverview, PkvEntlastungCard } from '~/features/insurance'
 import { FlexirenteCard, PensionComparisonTool, PensionDeductionOffsetCard, PensionThreeWayComparisonCard, PensionTopUpCard, RiesterClawbackCard, RuerupVsEtfComparisonCard } from '~/features/pension'
 import { FinancialEducationQuiz } from '~/features/education'
 import { AccountTypeComparisonCard, BavBreakevenCard, FeeComparisonCard, LumpSumVsDcaCard, RebalancingComparisonCard, RiesterExitComparisonCard } from '~/features/comparison'
@@ -91,6 +91,9 @@ function TaxRetirementAndInsuranceTools() {
       </HideableSection>
       <HideableSection id="comparison-riester-exit" title="Riester: Fortführen vs. Beitragsfrei vs. Kündigung">
         <RiesterExitComparisonCard />
+      </HideableSection>
+      <HideableSection id="insurance-care-grade-gap" title="Pflegegrad 1–5 Pflegelücken-Rechner">
+        <CareGradeGapCard />
       </HideableSection>
     </>
   )
