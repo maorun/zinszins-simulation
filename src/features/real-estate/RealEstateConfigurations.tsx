@@ -21,6 +21,9 @@ const SondertilgungVsEtfCard = lazy(() =>
 const BausparComparisonCard = lazy(() =>
   import('./BausparComparisonCard').then(m => ({ default: m.BausparComparisonCard })),
 )
+const ImmobilienSpeculationCard = lazy(() =>
+  import('./ImmobilienSpeculationCard').then(m => ({ default: m.ImmobilienSpeculationCard })),
+)
 
 /**
  * Real Estate Configuration Sections
@@ -63,6 +66,12 @@ export function RealEstateConfigurations() {
         Component={BausparComparisonCard}
         hideId="bauspar-comparison"
         hideTitle="Bausparvertrag vs. ETF"
+      />
+
+      <ConfigurationSection
+        Component={ImmobilienSpeculationCard}
+        hideId="immobilien-speculation"
+        hideTitle="10-Jahres-Spekulationsfrist (§ 23 EStG)"
       />
     </CollapsibleCategory>
   )
