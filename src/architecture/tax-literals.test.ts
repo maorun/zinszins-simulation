@@ -42,7 +42,11 @@ function collectSourceFiles(directory: string): string[] {
 function findFilesWithRateLiteral(): string[] {
   return collectSourceFiles(DOMAIN_DIR)
     .filter((path) => relative(SRC_DIR, path) !== ALLOWED_FILE)
-    .filter((path) => stripComments(readFileSync(path, 'utf8')).match(RATE_LITERAL_PATTERN) !== null)
+    .map((path) => ({ path, source: readFileSync(path, 'utf8') }))
+    // Skip the costly comment stripping for each file without the digits in any form
+    .filter(({ source }) => source.includes('26375'))
+    .filter(({ source }) => RATE_LITERAL_PATTERN.test(stripComments(source)))
+    .map(({ path }) => path)
     .map((path) => relative(SRC_DIR, path))
     .sort()
 }
