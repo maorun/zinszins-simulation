@@ -220,6 +220,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Riester-Kündigung & Rückforderung (§ 93 EStG)** - Berechnung von Zulagen-/Steuervorteils-Rückzahlung und Ertragsbesteuerung (§ 22 Nr. 5 EStG) bei schädlicher Verwendung (`src/domain/riester-clawback.ts`, `src/features/pension/RiesterClawbackCard.tsx`)
 - **10-Jahres-Spekulationsfrist (§ 23 EStG)** - Vergleich Immobilienverkauf vor vs. nach 10 Jahren Haltedauer inkl. AfA-Rückholung und § 32a EStG Tarif (`src/domain/immobilien-speculation.ts`, `src/features/real-estate/ImmobilienSpeculationCard.tsx`)
 - **bAV Arbeitgeberzuschuss-Breakeven (§ 1a BetrAVG)** - Mindest-AG-Zuschuss für Entgeltumwandlung vs. privaten ETF inkl. GRV-Minderung und GKV/PV im Alter (`src/domain/bav-breakeven.ts`, `src/features/comparison/BavBreakevenCard.tsx`)
+- **Ehegattensplitting vs. Einzelveranlagung (§ 32a Abs. 5 EStG)** - Steuervergleich bei gemischten Einkünften und Kapitalerträgen inkl. Günstigerprüfung (`src/domain/splitting-comparison.ts`, `src/features/tax/SplittingComparisonCard.tsx`)
 - **Bundle-Optimierung** - Lazy-Splitting & `manualChunks` ohne Chunks über 600 kB (`vite.config.ts`)
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)
