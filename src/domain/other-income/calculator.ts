@@ -11,6 +11,7 @@ import {
 } from './insurance'
 import { applyRiesterRenteLogic, applyRuerupRenteLogic } from './pensions'
 import { applyVersorgungsbezugLogic } from './versorgungsbezug'
+import { applySurvivorPensionLogic } from './survivor-pension'
 import { calculateRealEstateIncome } from './real-estate'
 import { applyAltersentlastungsbetragToYearSources, calculateTaxAndNet } from './tax'
 import type {
@@ -64,6 +65,7 @@ interface IncomeTypeLogicResult {
   ruerupRenteDetails?: OtherIncomeYearResult['ruerupRenteDetails']
   riesterRenteDetails?: OtherIncomeYearResult['riesterRenteDetails']
   versorgungsbezugDetails?: OtherIncomeYearResult['versorgungsbezugDetails']
+  survivorPensionDetails?: OtherIncomeYearResult['survivorPensionDetails']
 }
 
 /** Options that depend on the other sources of the same year */
@@ -88,6 +90,7 @@ function applyIncomeTypeLogic(
   result = applyRuerupRenteLogic(source, year, result)
   result = applyRiesterRenteLogic(source, year, result)
   result = applyVersorgungsbezugLogic(source, year, result, options)
+  result = applySurvivorPensionLogic(source, year, result)
 
   return result
 }
@@ -118,6 +121,7 @@ function assignIncomeTypeDetails2(
     ruerupRenteDetails?: OtherIncomeYearResult['ruerupRenteDetails']
     riesterRenteDetails?: OtherIncomeYearResult['riesterRenteDetails']
     versorgungsbezugDetails?: OtherIncomeYearResult['versorgungsbezugDetails']
+    survivorPensionDetails?: OtherIncomeYearResult['survivorPensionDetails']
   },
 ): void {
   if (incomeTypeResult.pflegezusatzversicherungDetails)
@@ -130,6 +134,8 @@ function assignIncomeTypeDetails2(
     result.riesterRenteDetails = incomeTypeResult.riesterRenteDetails
   if (incomeTypeResult.versorgungsbezugDetails)
     result.versorgungsbezugDetails = incomeTypeResult.versorgungsbezugDetails
+  if (incomeTypeResult.survivorPensionDetails)
+    result.survivorPensionDetails = incomeTypeResult.survivorPensionDetails
 }
 
 // Helper: Build the final year result
@@ -152,7 +158,7 @@ function buildYearResult(
     incomeTypeResult.grossAnnualAmount,
     incomeTypeResult.buRenteDetails,
     incomeTypeResult.kapitallebensversicherungDetails,
-    incomeTypeResult.versorgungsbezugDetails,
+    incomeTypeResult.versorgungsbezugDetails ?? incomeTypeResult.survivorPensionDetails,
   )
 
   const result: OtherIncomeYearResult = {

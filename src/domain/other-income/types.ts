@@ -25,6 +25,7 @@ export type IncomeType =
   | 'ruerup_rente'
   | 'riester_rente'
   | 'versorgungsbezug'
+  | 'survivor_pension'
   | 'other'
 
 /**
@@ -359,6 +360,24 @@ export interface VersorgungsbezugConfig {
 }
 
 /**
+ * Survivor pension (Witwenrente, § 46 SGB VI) specific configuration.
+ * The start year of the income source is the first year of the survivor pension.
+ */
+export interface SurvivorPensionConfig {
+  /** Gross monthly statutory pension of the deceased partner in EUR (value in the start year) */
+  partnerMonthlyPension: number
+
+  /** Year of the first pension payment of the partner; fixes the Besteuerungsanteil of the Folgerente (§ 22 EStG) */
+  partnerPensionStartYear: number
+
+  /** Own net monthly income of the survivor in EUR (value in the start year); basis of the income offset (§ 97 SGB VI) */
+  ownNetMonthlyIncome: number
+
+  /** Number of children with a claim to the Kinderzuschlag of the Freibetrag (§ 97 Abs. 2 SGB VI) */
+  numberOfChildren: number
+}
+
+/**
  * Whether the income amount is gross or net
  */
 export type IncomeAmountType = 'gross' | 'net'
@@ -435,6 +454,9 @@ export interface OtherIncomeSource {
 
   /** Versorgungsbezug-specific configuration (only for versorgungsbezug type) */
   versorgungsbezugConfig?: VersorgungsbezugConfig
+
+  /** Survivor-pension-specific configuration (only for survivor_pension type) */
+  survivorPensionConfig?: SurvivorPensionConfig
 }
 
 /**
@@ -677,6 +699,28 @@ export interface OtherIncomeYearResult {
     /** Werbungskosten-Pauschbetrag deducted in EUR */
     werbungskostenPauschbetrag: number
     /** Taxable part of the Versorgungsbezug in EUR */
+    taxableAmount: number
+  }
+
+  /** Survivor-pension-specific calculations (only for survivor_pension type) */
+  survivorPensionDetails?: {
+    /** Gross monthly pension of the partner in EUR (inflation-adjusted for this year) */
+    partnerMonthlyPension: number
+    /** 55 % of the partner pension before the income offset (monthly, EUR) */
+    grossBeforeOffsetMonthly: number
+    /** Own net monthly income in EUR (inflation-adjusted for this year) */
+    ownNetMonthlyIncome: number
+    /** Freibetrag of § 97 SGB VI in this year (monthly, EUR) */
+    freibetragMonthly: number
+    /** Reduction by the income offset (monthly, EUR) */
+    offsetMonthly: number
+    /** Survivor pension after the income offset (monthly, EUR) */
+    survivorPensionMonthly: number
+    /** Besteuerungsanteil of the first pension of the partner in % (Folgerente, § 22 EStG) */
+    besteuerungsanteil: number
+    /** Fixed Rentenfreibetrag in EUR per year */
+    rentenfreibetrag: number
+    /** Taxable part of the survivor pension in EUR */
     taxableAmount: number
   }
 }

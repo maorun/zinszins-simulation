@@ -15,6 +15,7 @@ import type {
   RiesterRenteConfig,
   RisikolebensversicherungConfig,
   RuerupRenteConfig,
+  SurvivorPensionConfig,
   VersorgungsbezugConfig,
 } from './types'
 
@@ -26,6 +27,7 @@ const DEFAULT_MONTHLY_AMOUNTS: Partial<Record<IncomeType, number>> = {
   ruerup_rente: 2000, // Expected monthly pension
   riester_rente: 800, // Expected monthly pension
   versorgungsbezug: 3000, // Typical monthly Beamtenpension
+  survivor_pension: 1100, // 55 % of a partner pension of 2,000 EUR
   kapitallebensversicherung: 0, // Lump sum, not monthly
 }
 
@@ -59,17 +61,24 @@ function getDefaultInflationRate(type: IncomeType): number {
 }
 
 /**
+ * Default tax rates in % for income types that differ from the standard rate
+ */
+const DEFAULT_TAX_RATE_BY_TYPE: Partial<Record<IncomeType, number>> = {
+  kindergeld: 0,
+  elterngeld: 0, // Elterngeld is tax-free but subject to Progressionsvorbehalt
+  bu_rente: 25.0, // Individual income tax rate (typical for disability pensions)
+  ruerup_rente: 25.0, // Tax rate in pension phase (typically lower in retirement)
+  riester_rente: 25.0, // Tax rate in pension phase (typically lower in retirement)
+  versorgungsbezug: 25.0, // Personal tax rate on the taxable part of the Versorgungsbezug
+  survivor_pension: 25.0, // Personal tax rate on the taxable part of the survivor pension
+  kapitallebensversicherung: 26.375, // Abgeltungsteuer (capital gains tax)
+}
+
+/**
  * Get default tax rate for income type
  */
 function getDefaultTaxRate(type: IncomeType): number {
-  if (type === 'kindergeld') return 0
-  if (type === 'elterngeld') return 0 // Elterngeld is tax-free but subject to Progressionsvorbehalt
-  if (type === 'bu_rente') return 25.0 // Individual income tax rate (typical for disability pensions)
-  if (type === 'ruerup_rente') return 25.0 // Tax rate in pension phase (typically lower in retirement)
-  if (type === 'riester_rente') return 25.0 // Tax rate in pension phase (typically lower in retirement)
-  if (type === 'versorgungsbezug') return 25.0 // Personal tax rate on the taxable part of the Versorgungsbezug
-  if (type === 'kapitallebensversicherung') return 26.375 // Abgeltungsteuer (capital gains tax)
-  return 30.0
+  return DEFAULT_TAX_RATE_BY_TYPE[type] ?? 30.0
 }
 
 /**
@@ -87,6 +96,7 @@ function getDefaultNameForType(type: IncomeType): string {
     ruerup_rente: 'Rürup-Rente (Basis-Rente)',
     riester_rente: 'Riester-Rente',
     versorgungsbezug: 'Beamtenpension',
+    survivor_pension: 'Witwenrente',
     kapitallebensversicherung: 'Kapitallebensversicherung',
     pflegezusatzversicherung: 'Pflegezusatzversicherung',
     risikolebensversicherung: 'Risikolebensversicherung',
@@ -161,6 +171,9 @@ function addPensionConfig(source: OtherIncomeSource, type: IncomeType): void {
   }
   if (type === 'versorgungsbezug') {
     source.versorgungsbezugConfig = createDefaultVersorgungsbezugConfig()
+  }
+  if (type === 'survivor_pension') {
+    source.survivorPensionConfig = createDefaultSurvivorPensionConfig()
   }
 }
 
@@ -259,6 +272,19 @@ export function createDefaultRuerupRenteConfig(): RuerupRenteConfig {
 export function createDefaultVersorgungsbezugConfig(): VersorgungsbezugConfig {
   return {
     firstPaymentYear: new Date().getFullYear(),
+  }
+}
+
+/**
+ * Create default survivor pension (Witwenrente) configuration
+ */
+export function createDefaultSurvivorPensionConfig(): SurvivorPensionConfig {
+  const currentYear = new Date().getFullYear()
+  return {
+    partnerMonthlyPension: 2000,
+    partnerPensionStartYear: currentYear,
+    ownNetMonthlyIncome: 0,
+    numberOfChildren: 0,
   }
 }
 
@@ -370,6 +396,7 @@ export function getIncomeTypeDisplayName(type: IncomeType): string {
     ruerup_rente: 'Rürup-Rente',
     riester_rente: 'Riester-Rente',
     versorgungsbezug: 'Versorgungsbezug (Beamtenpension)',
+    survivor_pension: 'Hinterbliebenenrente (Witwenrente)',
     kapitallebensversicherung: 'Kapitallebensversicherung',
     pflegezusatzversicherung: 'Pflegezusatzversicherung',
     risikolebensversicherung: 'Risikolebensversicherung',

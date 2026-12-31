@@ -1,11 +1,11 @@
-import type { OtherIncomeSource } from '@domain/other-income'
+import { syncSurvivorPensionMonthlyAmount, type OtherIncomeSource } from '@domain/other-income'
 import { AmountTypeSection } from './AmountTypeSection'
 import { TaxRateSection } from './TaxRateSection'
 import { InflationRateSection } from './InflationRateSection'
 import { MonthlyAmountSection } from './MonthlyAmountSection'
 import { TimePeriodSection } from './TimePeriodSection'
 import { RealEstateConfigSection } from '~/features/real-estate'
-import { VersorgungsbezugCard } from '~/features/pension'
+import { SurvivorPensionCard, VersorgungsbezugCard } from '~/features/pension'
 import { KindergeldConfigSection } from './KindergeldConfigSection'
 import { ElterngeldConfigSection } from './ElterngeldConfigSection'
 import { BURenteConfigSection } from './BURenteConfigSection'
@@ -205,13 +205,46 @@ function VersorgungsbezugConfigSection({
   )
 }
 
-export function FormConfigurationSections(props: FormConfigurationSectionsProps) {
+function SurvivorPensionConfigSection({
+  editingSource,
+  onUpdate,
+}: Pick<FormConfigurationSectionsProps, 'editingSource' | 'onUpdate'>) {
+  if (!editingSource.survivorPensionConfig) {
+    return null
+  }
+  if (editingSource.amountType !== 'gross') {
+    return (
+      <p className="text-xs text-gray-600">
+        Die Witwenrente wird nur für Bruttobeträge berechnet. Wählen Sie „Brutto", um Einkommensanrechnung und
+        Besteuerungsanteil zu nutzen.
+      </p>
+    )
+  }
+  return (
+    <SurvivorPensionCard
+      config={editingSource.survivorPensionConfig}
+      startYear={editingSource.startYear}
+      inflationRate={editingSource.inflationRate}
+      onChange={survivorPensionConfig => onUpdate({ ...editingSource, survivorPensionConfig })}
+    />
+  )
+}
+
+export function FormConfigurationSections(rawProps: FormConfigurationSectionsProps) {
+  // Each update keeps the monthly amount of a survivor pension equal to the calculated pension
+  const props = {
+    ...rawProps,
+    onUpdate: (source: OtherIncomeSource) => rawProps.onUpdate(syncSurvivorPensionMonthlyAmount(source)),
+  }
   return (
     <>
       <StandardConfigSections {...props} />
       {props.isRental && <RealEstateConfigSection editingSource={props.editingSource} onUpdate={props.onUpdate} />}
       {props.editingSource.type === 'versorgungsbezug' && (
         <VersorgungsbezugConfigSection editingSource={props.editingSource} onUpdate={props.onUpdate} />
+      )}
+      {props.editingSource.type === 'survivor_pension' && (
+        <SurvivorPensionConfigSection editingSource={props.editingSource} onUpdate={props.onUpdate} />
       )}
       <BasicIncomeConfigSections {...props} />
       <InsuranceConfigSections {...props} />

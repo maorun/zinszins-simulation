@@ -235,6 +235,7 @@ Umfassende Planung der Entnahmephase mit deutschen Steuerbesonderheiten:
 - **Riester-Rente** - Mit Zulagen und steuerlicher Förderung
 - **Rürup/Basisrente** - Steueroptimiert für Selbstständige
 - **Beamtenpension (Versorgungsbezug)** - Einkommensquelle „Beamtenpension" mit Versorgungsfreibetrag und Zuschlag nach der Tabelle des § 19 Abs. 2 EStG für das Jahr der ersten Zahlung (in Euro fest für alle Folgejahre), Werbungskosten-Pauschbetrag von 102 € (einmal je Jahr) und steuerpflichtigem Anteil in der Entnahmephase (`src/domain/versorgungsfreibetrag.ts`, `src/features/pension/VersorgungsbezugCard.tsx`)
+- **Hinterbliebenenrente (Witwenrente)** - Einkommensquelle „Witwenrente" für Paare: 55 % der gesetzlichen Rente des verstorbenen Partners (§ 46 SGB VI), Minderung um 40 % des eigenen Nettoeinkommens über dem Freibetrag (26,4 Rentenwerte plus 5,6 je Kind, § 97 SGB VI) und Besteuerungsanteil der ersten Rente des Partners als Folgerente mit festem Rentenfreibetrag (§ 22 EStG) für die Entnahmephase (große Witwenrente nach neuem Recht; ohne kleine Witwenrente, ohne 60-%-Regel des alten Rechts und ohne Sterbevierteljahr; `src/domain/survivor-pension.ts`, `src/domain/other-income/survivor-pension.ts`, `src/features/pension/SurvivorPensionCard.tsx`)
 
 #### Gesundheit & Pflege
 

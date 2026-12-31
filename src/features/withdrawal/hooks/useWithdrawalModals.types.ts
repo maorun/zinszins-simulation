@@ -56,7 +56,11 @@ export interface RowData extends Record<string, unknown> {
     totalNetAmount?: number
     totalTaxAmount?: number
     sourceCount?: number
-    sources?: Array<{ grossAnnualAmount?: number; versorgungsbezugDetails?: { taxableAmount: number } }>
+    sources?: Array<{
+      grossAnnualAmount?: number
+      versorgungsbezugDetails?: { taxableAmount: number }
+      survivorPensionDetails?: { taxableAmount: number }
+    }>
   }
   healthCareInsurance?: {
     totalAnnual?: number
