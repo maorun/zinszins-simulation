@@ -25,14 +25,6 @@ Rules for this file:
 
 ## Priority 3
 
-### Add year-end unused Sparer-Pauschbetrag step-up calculator
-
-- **Area:** feature, tax, withdrawal, ui
-- **Rank:** Feature model. Total 23/40 (use 7, tax 6, harmony 5, safety 5). Effort S. Estimate.
-- **Code location:** `src/domain/freibetrag-step-up.ts`, `src/features/tax/`
-- **Goal:** Compute the exact unused annual Sparer-Pauschbetrag (1,000 EUR single / 2,000 EUR married) and deterministic ETF sale amount (accounting for 30% Teilfreistellung) to step up cost basis before December 31 in a hideable card.
-- **Acceptance test:** Unit tests verify unused allowance calculation and required gross sale amount; component tests verify rendering and hiding.
-
 ### Add Riester keep vs. paid-up vs. cancel-to-ETF comparison
 
 - **Area:** feature, retirement, comparison, ui
