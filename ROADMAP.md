@@ -61,15 +61,6 @@ Rules for this file:
 - **Goal:** Replace each literal with `DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER`. Add a static scan test that fails when a non-test file in `src/domain/` contains `0.26375` outside `tax-constants.ts`. Strip comments before the scan.
 - **Acceptance test:** The new test fails on the current code and passes after the change. `npm test` keeps the same test results and the same snapshots.
 
-### Tax year data completeness check
-
-- **Rank:** Maintenance model. Total 21/40 (reach 6, safety 7, speed 4, unblocks 4). Effort S. Estimate.
-- **Area:** tests, tax, tech-debt.
-- **Code:** `src/domain/tax-years.test.ts`, `src/domain/income-tax-tariff.ts`, `src/domain/basiszins-table.ts`, `src/domain/solidaritaetszuschlag.ts`. Independent of all other entries.
-- **Problem:** The tariff, the Basiszins and the Soli thresholds are three separate tables. A new tax year can get a value in one table and miss it in another table. No test finds the gap. The functions then use the value of an older year without a warning.
-- **Goal:** Add a test that checks each year from 2023 to `LATEST_TAX_YEAR` in each table. Add a test that checks the Grundfreibetrag of each tariff against `GRUNDFREIBETRAG_BY_YEAR`. Write the expected year range in the test, so that a new year needs a deliberate test change.
-- **Acceptance test:** The test fails when one year is removed from one table. It passes on the current tables.
-
 ## Priority 4
 
 ## Priority 5

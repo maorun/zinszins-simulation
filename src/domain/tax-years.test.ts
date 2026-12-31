@@ -5,7 +5,10 @@ import {
   GRUNDFREIBETRAG_2023,
   GRUNDFREIBETRAG_2024_INITIAL,
   GRUNDFREIBETRAG_BY_YEAR,
+  INCOME_TAX_TARIFFS,
   LATEST_TAX_YEAR,
+  OFFICIAL_BASISZINSEN,
+  SOLI_THRESHOLDS,
   TAX_YEARS,
   getGrundfreibetragForYear,
   getTaxYearValues,
@@ -85,5 +88,67 @@ describe('tax-years', () => {
     }
 
     expect(offenders).toEqual([])
+  })
+
+  describe('table completeness', () => {
+    // Expected year range. Change these values on purpose when a new tax year enters the tables.
+    const FIRST_TAX_YEAR = 2023
+    const EXPECTED_LATEST_TAX_YEAR = 2026
+    // The tariff table starts in 2024. The year 2023 uses GRUNDFREIBETRAG_2023.
+    const FIRST_TARIFF_YEAR = 2024
+
+    const range = (from: number, to: number): number[] =>
+      Array.from({ length: to - from + 1 }, (_, index) => from + index)
+
+    it('pins the latest tax year to the expected year range', () => {
+      expect(LATEST_TAX_YEAR).toBe(EXPECTED_LATEST_TAX_YEAR)
+    })
+
+    it.each(range(FIRST_TAX_YEAR, EXPECTED_LATEST_TAX_YEAR))('has a Basiszins entry for %i', (year) => {
+      expect(Number.isFinite(OFFICIAL_BASISZINSEN[year])).toBe(true)
+      expect(OFFICIAL_BASISZINSEN[year]).toBeGreaterThan(0)
+    })
+
+    it.each(range(FIRST_TAX_YEAR, EXPECTED_LATEST_TAX_YEAR))('has Soli thresholds for %i', (year) => {
+      expect(SOLI_THRESHOLDS.some((entry) => entry.year === year)).toBe(true)
+    })
+
+    it.each(range(FIRST_TARIFF_YEAR, EXPECTED_LATEST_TAX_YEAR))('has an income tax tariff for %i', (year) => {
+      expect(INCOME_TAX_TARIFFS.some((tariff) => tariff.year === year)).toBe(true)
+    })
+
+    it.each(range(FIRST_TAX_YEAR, EXPECTED_LATEST_TAX_YEAR))('has a Grundfreibetrag entry for %i', (year) => {
+      expect(GRUNDFREIBETRAG_BY_YEAR[year]).toBeTypeOf('number')
+    })
+
+    it.each(range(FIRST_TAX_YEAR, EXPECTED_LATEST_TAX_YEAR))('has a TAX_YEARS entry for %i', (year) => {
+      expect(TAX_YEARS[year]?.year).toBe(year)
+    })
+
+    it('has no duplicate year in the tariff and Soli tables', () => {
+      const tariffYears = INCOME_TAX_TARIFFS.map((tariff) => tariff.year)
+      const soliYears = SOLI_THRESHOLDS.map((entry) => entry.year)
+      expect(new Set(tariffYears).size).toBe(tariffYears.length)
+      expect(new Set(soliYears).size).toBe(soliYears.length)
+    })
+
+    it('has no tariff year after the expected latest tax year', () => {
+      for (const tariff of INCOME_TAX_TARIFFS) {
+        expect(tariff.year).toBeLessThanOrEqual(EXPECTED_LATEST_TAX_YEAR)
+      }
+    })
+
+    it.each(INCOME_TAX_TARIFFS.map((tariff) => [tariff.year, tariff.grundfreibetrag] as const))(
+      'matches the Grundfreibetrag of the %i tariff with GRUNDFREIBETRAG_BY_YEAR',
+      (year, grundfreibetrag) => {
+        expect(GRUNDFREIBETRAG_BY_YEAR[year]).toBe(grundfreibetrag)
+        expect(getGrundfreibetragForYear(year)).toBe(grundfreibetrag)
+      },
+    )
+
+    it('keeps the first tariff year and the 2023 Grundfreibetrag consistent', () => {
+      expect(INCOME_TAX_TARIFFS[0].year).toBe(FIRST_TARIFF_YEAR)
+      expect(GRUNDFREIBETRAG_BY_YEAR[FIRST_TAX_YEAR]).toBe(GRUNDFREIBETRAG_2023)
+    })
   })
 })
