@@ -149,6 +149,7 @@ function createBusinessSaleSparplan(formValues: EventFormValues, nextId: number)
     permanentlyDisabled: formValues.permanentlyDisabled,
     otherIncome,
     applyFifthRule: formValues.applyFifthRule,
+    taxYear: formValues.date.getFullYear(),
   })
 
   return {
