@@ -23,14 +23,6 @@ Rules for this file:
 
 ## Priority 2
 
-### Add Ehegattensplitting vs. Einzelveranlagung tax comparison
-
-- **Area:** feature, tax, calculation, ui
-- **Rank:** Feature model. Total 26/40 (use 7, tax 8, harmony 5, safety 6). Effort M. Estimate.
-- **Code location:** `src/domain/splitting-comparison.ts`, `src/features/tax/`
-- **Goal:** Compare German joint assessment (§ 32a Abs. 5 EStG splitting tariff) against individual assessment across mixed salary, pension, and capital-income scenarios in a hideable `HideableSection` card.
-- **Acceptance test:** Unit tests verify splitting advantage for unequal incomes and zero advantage for equal incomes; component tests verify rendering and hiding.
-
 ## Priority 3
 
 ### Add voluntary pension top-up deduction-offset calculator (§ 187a SGB VI)
