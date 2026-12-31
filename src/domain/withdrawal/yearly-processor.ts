@@ -35,6 +35,7 @@ import type {
   WithdrawalYearParams,
   YearlyTaxesResult,
 } from './types'
+import { DEFAULT_TAX_RATES } from '../tax-constants'
 
 /**
  * Calculate initial capital and validate if withdrawal should proceed
@@ -440,7 +441,7 @@ export function calculateWithdrawal(params: CalculateWithdrawalParams): {
   const yearParams: WithdrawalYearParams = {
     ...params,
     withdrawalFrequency: params.withdrawalFrequency || 'yearly',
-    taxRate: params.taxRate || 0.26375,
+    taxRate: params.taxRate || DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER,
     teilfreistellungsquote: params.teilfreistellungsquote || 0.3,
     steuerReduzierenEndkapital: params.steuerReduzierenEndkapital !== false,
     kirchensteuerAktiv: params.kirchensteuerAktiv || false,

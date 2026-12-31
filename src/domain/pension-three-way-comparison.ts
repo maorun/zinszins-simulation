@@ -9,6 +9,7 @@
  */
 
 import { getRuerupPensionTaxablePercentage } from './ruerup-rente'
+import { DEFAULT_TAX_RATES } from './tax-constants'
 
 export type PensionWrapperId = 'riester' | 'ruerup' | 'bav' | 'etf'
 
@@ -64,7 +65,7 @@ const BAV_SV_FREE_MONTHLY = 322 // ~4% BBG West (3,864 EUR / 12)
 const BAV_EMPLOYEE_SV_RATE = 0.2
 const BAV_RETIREMENT_KV_PV_RATE = 0.185
 const BAV_RETIREMENT_KV_FREIBETRAG_MONTHLY = 187.25
-const ETF_ABGELTUNGSTEUER_RATE = 0.26375
+const ETF_ABGELTUNGSTEUER_RATE = DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER
 const ETF_TEILFREISTELLUNG = 0.3
 
 function clampNonNegative(value: number): number {

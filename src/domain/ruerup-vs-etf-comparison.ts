@@ -12,6 +12,7 @@
 import { calculateRuerupTaxDeduction, calculateRuerupPensionTaxation } from './ruerup-rente'
 import { calculateVorabpauschale, calculateSteuerOnVorabpauschale, getBasiszinsForYear } from './steuer'
 import type { BasiszinsConfiguration } from '@domain/types/basiszins'
+import { DEFAULT_TAX_RATES } from './tax-constants'
 
 /**
  * Configuration for Rürup vs. ETF comparison
@@ -574,7 +575,7 @@ export function createDefaultRuerupVsEtfConfig(): RuerupVsEtfComparisonConfig {
     contributionPhaseTaxRate: 0.42,
     retirementPhaseTaxRate: 0.25,
     civilStatus: 'single',
-    capitalGainsTaxRate: 0.26375,
+    capitalGainsTaxRate: DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER,
     teilfreistellungsquote: 0.30,
     freibetrag: 1000,
     retirementYears: 25,

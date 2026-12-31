@@ -12,6 +12,7 @@
 
 import { calculateVorabpauschale, calculateSteuerOnVorabpauschale, getBasiszinsForYear } from './steuer'
 import type { BasiszinsConfiguration } from '@domain/types/basiszins'
+import { DEFAULT_TAX_RATES } from './tax-constants'
 
 /**
  * Configuration for tax deferral comparison calculation
@@ -279,7 +280,7 @@ export function createDefaultTaxDeferralConfig(): TaxDeferralConfig {
     initialInvestment: 50000,
     annualReturn: 0.07, // 7% average return
     years: 20,
-    capitalGainsTaxRate: 0.26375, // 25% + 5.5% Soli
+    capitalGainsTaxRate: DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER, // 25% + 5.5% Soli
     teilfreistellungsquote: 0.3, // 30% for equity funds
     freibetrag: 1000, // €1,000 Sparer-Pauschbetrag (single person)
     startYear: currentYear,

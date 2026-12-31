@@ -1,3 +1,5 @@
+import { DEFAULT_TAX_RATES } from './tax-constants'
+
 export type BausparFilingStatus = 'single' | 'married'
 
 export interface BausparComparisonInput {
@@ -101,7 +103,7 @@ export const WOP_MAX_SAVINGS_SINGLE = 700
 export const WOP_MAX_SAVINGS_MARRIED = 1400
 export const WOP_MIN_ANNUAL_SAVINGS = 50
 
-const ETF_EFFECTIVE_TAX_RATE = 0.26375 * 0.7 // Abgeltungsteuer (26.375%) * (1 - 30% Teilfreistellung)
+const ETF_EFFECTIVE_TAX_RATE = DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER * 0.7 // Abgeltungsteuer * (1 - Teilfreistellung 30%)
 const MAX_SIMULATION_MONTHS = 600
 
 function roundCents(value: number): number {
