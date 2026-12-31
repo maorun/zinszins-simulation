@@ -14,6 +14,7 @@ describe('kirchensteuer-optimization', () => {
     kirchensteuersatz: 9,
     kapitalertragsteuer: 26.375,
     teilfreistellungsquote: 30,
+    sparerPauschbetrag: 1000,
   }
 
   describe('calculateYearlyKirchensteuer', () => {
@@ -23,19 +24,71 @@ describe('kirchensteuer-optimization', () => {
       expect(result.jahr).toBe(2024)
       expect(result.kapitalertrag).toBe(10000)
       expect(result.teilfreigestellterErtrag).toBe(7000) // 10000 * (1 - 0.3)
-      expect(result.steuerpflichtigerErtrag).toBe(7000)
+      expect(result.steuerpflichtigerErtrag).toBe(6000) // 7000 - 1000 Sparer-Pauschbetrag
 
-      // Abgeltungsteuer: 7000 * 0.26375 = 1846.25
-      expect(result.kapitalertragsteuerBetrag).toBeCloseTo(1846.25, 2)
+      // Abgeltungsteuer + Soli: 6000 * (0.244499 + 0.013447) = 1547.68
+      expect(result.kapitalertragsteuerBetrag).toBeCloseTo(1547.68, 2)
 
-      // Kirchensteuer: (7000 * 0.25) * 0.09 = 157.5
-      expect(result.kirchensteuerBetrag).toBeCloseTo(157.5, 2)
+      // Kirchensteuer: 6000 * 0.022005 = 132.03
+      expect(result.kirchensteuerBetrag).toBeCloseTo(132.03, 2)
 
-      // Total tax: 1846.25 + 157.5 = 2003.75
-      expect(result.gesamtsteuer).toBeCloseTo(2003.75, 2)
+      // Total tax: 6000 * 0.279951 = 1679.71
+      expect(result.gesamtsteuer).toBeCloseTo(1679.71, 2)
 
-      // Net gains: 10000 - 2003.75 = 7996.25
-      expect(result.nettoertrag).toBeCloseTo(7996.25, 2)
+      // Net gains: 10000 - 1679.71 = 8320.29
+      expect(result.nettoertrag).toBeCloseTo(8320.29, 2)
+    })
+
+    it('should apply the reduced Abgeltungsteuer rate (§ 32d Abs. 1 EStG) after the Sparer-Pauschbetrag', () => {
+      const config: KirchensteuerConfig = {
+        ...defaultConfig,
+        teilfreistellungsquote: 0,
+        sparerPauschbetrag: 1000,
+      }
+
+      // 11,000 € gain - 1,000 € Sparer-Pauschbetrag = 10,000 € taxable gain
+      const result = calculateYearlyKirchensteuer(2024, 11000, config)
+
+      expect(result.steuerpflichtigerErtrag).toBe(10000)
+      // Combined rate 27.995 % at 9 % church tax
+      expect(result.gesamtsteuer).toBeCloseTo(2799.51, 2)
+      expect(result.kirchensteuerBetrag).toBeCloseTo(220.05, 2)
+      expect(result.kapitalertragsteuerBetrag).toBeCloseTo(2579.46, 2)
+    })
+
+    it('should not deduct a Sparer-Pauschbetrag when it is 0', () => {
+      const config: KirchensteuerConfig = { ...defaultConfig, teilfreistellungsquote: 0, sparerPauschbetrag: 0 }
+
+      const result = calculateYearlyKirchensteuer(2024, 10000, config)
+
+      expect(result.steuerpflichtigerErtrag).toBe(10000)
+      expect(result.gesamtsteuer).toBeCloseTo(2799.51, 2)
+    })
+
+    it('should ignore a negative Sparer-Pauschbetrag', () => {
+      const config: KirchensteuerConfig = { ...defaultConfig, teilfreistellungsquote: 0, sparerPauschbetrag: -500 }
+
+      expect(calculateYearlyKirchensteuer(2024, 10000, config).steuerpflichtigerErtrag).toBe(10000)
+    })
+
+    it('should use the default 1,000 € Sparer-Pauschbetrag when the field is missing or NaN', () => {
+      const base = { kirchensteuerAktiv: true, kirchensteuersatz: 9, kapitalertragsteuer: 26.375, teilfreistellungsquote: 0 }
+
+      expect(calculateYearlyKirchensteuer(2024, 11000, base).steuerpflichtigerErtrag).toBe(10000)
+      expect(
+        calculateYearlyKirchensteuer(2024, 11000, { ...base, sparerPauschbetrag: Number.NaN }).steuerpflichtigerErtrag,
+      ).toBe(10000)
+    })
+
+    it('should return 0 € tax when the gain is below the Sparer-Pauschbetrag', () => {
+      const config: KirchensteuerConfig = { ...defaultConfig, teilfreistellungsquote: 0 }
+
+      const result = calculateYearlyKirchensteuer(2024, 800, config)
+
+      expect(result.steuerpflichtigerErtrag).toBe(0)
+      expect(result.gesamtsteuer).toBe(0)
+      expect(result.kirchensteuerBetrag).toBe(0)
+      expect(result.nettoertrag).toBe(800)
     })
 
     it('should not calculate church tax when kirchensteuerAktiv is false', () => {
@@ -47,8 +100,8 @@ describe('kirchensteuer-optimization', () => {
       const result = calculateYearlyKirchensteuer(2024, 10000, config)
 
       expect(result.kirchensteuerBetrag).toBe(0)
-      expect(result.gesamtsteuer).toBeCloseTo(1846.25, 2) // Only Abgeltungsteuer
-      expect(result.nettoertrag).toBeCloseTo(8153.75, 2) // 10000 - 1846.25
+      expect(result.gesamtsteuer).toBeCloseTo(1582.5, 2) // 6000 * 0.26375
+      expect(result.nettoertrag).toBeCloseTo(8417.5, 2) // 10000 - 1582.5
     })
 
     it('should handle 8% church tax rate (Bavaria, Baden-Württemberg)', () => {
@@ -59,11 +112,11 @@ describe('kirchensteuer-optimization', () => {
 
       const result = calculateYearlyKirchensteuer(2024, 10000, config)
 
-      // Kirchensteuer: (7000 * 0.25) * 0.08 = 140
-      expect(result.kirchensteuerBetrag).toBeCloseTo(140, 2)
+      // Kirchensteuer: 6000 * (0.25 / 1.02) * 0.08 = 117.65
+      expect(result.kirchensteuerBetrag).toBeCloseTo(117.65, 2)
 
-      // Total tax: 1846.25 + 140 = 1986.25
-      expect(result.gesamtsteuer).toBeCloseTo(1986.25, 2)
+      // Total tax: 6000 * 0.278186 = 1669.12
+      expect(result.gesamtsteuer).toBeCloseTo(1669.12, 2)
     })
 
     it('should handle zero capital gains', () => {
@@ -83,10 +136,10 @@ describe('kirchensteuer-optimization', () => {
       const result = calculateYearlyKirchensteuer(2024, 10000, config)
 
       expect(result.teilfreigestellterErtrag).toBe(10000) // No exemption
-      expect(result.steuerpflichtigerErtrag).toBe(10000)
+      expect(result.steuerpflichtigerErtrag).toBe(9000) // 10000 - 1000 Sparer-Pauschbetrag
 
-      // Kirchensteuer: (10000 * 0.25) * 0.09 = 225
-      expect(result.kirchensteuerBetrag).toBeCloseTo(225, 2)
+      // Kirchensteuer: 9000 * 0.022005 = 198.04
+      expect(result.kirchensteuerBetrag).toBeCloseTo(198.04, 2)
     })
   })
 
@@ -145,9 +198,15 @@ describe('kirchensteuer-optimization', () => {
 
       const comparison = compareKirchensteuerImpact(yearlyGains, defaultConfig)
 
-      // Additional burden should be around 1.5-2% of total gains
-      expect(comparison.mehrbelastungProzent).toBeGreaterThan(1)
-      expect(comparison.mehrbelastungProzent).toBeLessThan(3)
+      // Additional burden is below 1 % of total gains (reduced rate, Sparer-Pauschbetrag)
+      const totalGains = yearlyGains.reduce((sum, { kapitalertrag }) => sum + kapitalertrag, 0)
+      // Per year: taxable gain * (combined rate 27.995 % - 26.375 % without church tax)
+      const expectedBurden = yearlyGains.reduce(
+        (sum, { kapitalertrag }) => sum + (kapitalertrag * 0.7 - 1000) * (0.2799511002444988 - 0.26375),
+        0,
+      )
+      expect(comparison.mehrbelastung).toBeCloseTo(expectedBurden, 2)
+      expect(comparison.mehrbelastungProzent).toBeCloseTo((expectedBurden / totalGains) * 100, 2)
     })
   })
 
@@ -190,8 +249,8 @@ describe('kirchensteuer-optimization', () => {
     it('should calculate effective tax rate with church tax', () => {
       const effectiveRate = calculateEffectiveTaxRate(defaultConfig)
 
-      // Base: 25% + Soli: 1.375% + Kirchensteuer: ~2.25% = ~28.625%
-      expect(effectiveRate).toBeCloseTo(28.625, 2)
+      // § 32d Abs. 1 EStG: 24.45% + Soli 1.34% + Kirchensteuer 2.20% = 27.995%
+      expect(effectiveRate).toBeCloseTo(27.995, 3)
     })
 
     it('should calculate effective tax rate without church tax', () => {
@@ -214,8 +273,8 @@ describe('kirchensteuer-optimization', () => {
 
       const effectiveRate = calculateEffectiveTaxRate(config)
 
-      // Base: 25% + Soli: 1.375% + Kirchensteuer: 2% = 28.375%
-      expect(effectiveRate).toBeCloseTo(28.375, 2)
+      // § 32d Abs. 1 EStG: 24.51% + Soli 1.35% + Kirchensteuer 1.96% = 27.819%
+      expect(effectiveRate).toBeCloseTo(27.819, 3)
     })
   })
 
@@ -225,6 +284,22 @@ describe('kirchensteuer-optimization', () => {
 
       expect(validation.valid).toBe(true)
       expect(validation.errors).toHaveLength(0)
+    })
+
+    it('should reject a negative or non-finite Sparer-Pauschbetrag', () => {
+      for (const sparerPauschbetrag of [-1, Number.NaN, Number.POSITIVE_INFINITY]) {
+        const validation = validateKirchensteuerConfig({ ...defaultConfig, sparerPauschbetrag })
+
+        expect(validation.valid).toBe(false)
+        expect(validation.errors[0]).toContain('Sparer-Pauschbetrag')
+      }
+    })
+
+    it('should reject a church tax rate between 8 and 9', () => {
+      const validation = validateKirchensteuerConfig({ ...defaultConfig, kirchensteuersatz: 8.5 })
+
+      expect(validation.valid).toBe(false)
+      expect(validation.errors[0]).toContain('Kirchensteuersatz')
     })
 
     it('should reject invalid church tax rate', () => {
@@ -315,10 +390,10 @@ describe('kirchensteuer-optimization', () => {
       const totalGains = yearlyGains.reduce((sum, { kapitalertrag }) => sum + kapitalertrag, 0)
       expect(totalGains).toBeGreaterThan(150000)
 
-      // Additional burden should be around 1.5-2% of total gains
-      expect(comparison.mehrbelastung).toBeGreaterThan(2000)
-      expect(comparison.mehrbelastungProzent).toBeGreaterThan(1)
-      expect(comparison.mehrbelastungProzent).toBeLessThan(3)
+      // Additional burden is roughly 0.9-1.1% of total gains
+      expect(comparison.mehrbelastung).toBeGreaterThan(1000)
+      expect(comparison.mehrbelastungProzent).toBeGreaterThan(0.5)
+      expect(comparison.mehrbelastungProzent).toBeLessThan(1.5)
 
       // Net earnings difference should equal the additional burden
       const netDifference =
@@ -337,7 +412,7 @@ describe('kirchensteuer-optimization', () => {
       const comparison = compareKirchensteuerImpact(yearlyGains, config)
 
       // Church tax burden should be higher without partial exemption
-      expect(comparison.mehrbelastungProzent).toBeGreaterThan(2)
+      expect(comparison.mehrbelastungProzent).toBeGreaterThan(1)
     })
 
     it('should validate effective tax rate matches actual calculations', () => {
@@ -345,6 +420,7 @@ describe('kirchensteuer-optimization', () => {
       const result = calculateYearlyKirchensteuer(2024, 10000, {
         ...defaultConfig,
         teilfreistellungsquote: 0, // To simplify calculation
+        sparerPauschbetrag: 0, // To simplify calculation
       })
 
       const actualRate = (result.gesamtsteuer / result.kapitalertrag) * 100
