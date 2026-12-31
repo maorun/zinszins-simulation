@@ -109,6 +109,34 @@ export function useSimulationSetters(): SimulationSetters {
   return useMemo(() => createSetters(store), [store])
 }
 
+/** Translate the store state into the configuration of the savings-phase simulation. */
+function buildSavingsPlanConfig(state: SimulationStoreState) {
+  return createPlanConfig({
+    startEnd: state.startEnd,
+    rendite: state.rendite,
+    returnMode: state.returnMode,
+    averageReturn: state.averageReturn,
+    standardDeviation: state.standardDeviation,
+    randomSeed: state.randomSeed,
+    variableReturns: state.variableReturns,
+    historicalIndex: state.historicalIndex,
+    multiAssetConfig: state.multiAssetConfig,
+    simulationAnnual: state.simulationAnnual,
+    steuerlast: state.steuerlast,
+    teilfreistellungsquote: state.teilfreistellungsquote,
+    freibetragPerYear: state.freibetragPerYear,
+    basiszinsConfiguration: state.basiszinsConfiguration,
+    steuerReduzierenEndkapitalSparphase: state.steuerReduzierenEndkapitalSparphase,
+    inflationAktivSparphase: state.inflationAktivSparphase,
+    inflationsrateSparphase: state.inflationsrateSparphase,
+    inflationAnwendungSparphase: state.inflationAnwendungSparphase,
+    guenstigerPruefungAktiv: state.guenstigerPruefungAktiv,
+    personalTaxRate: state.personalTaxRate,
+    kirchensteuerAktiv: state.kirchensteuerAktiv,
+    kirchensteuersatz: state.kirchensteuersatz,
+  })
+}
+
 /** Return an action that runs the savings-phase simulation using the current store state without subscribing to changes. */
 export function usePerformSimulation() {
   const store = useSimulationStore()
@@ -119,28 +147,7 @@ export function usePerformSimulation() {
       store.update({ isLoading: true })
       try {
         const { savings } = runPlan(
-          createPlanConfig({
-            startEnd: state.startEnd,
-            rendite: state.rendite,
-            returnMode: state.returnMode,
-            averageReturn: state.averageReturn,
-            standardDeviation: state.standardDeviation,
-            randomSeed: state.randomSeed,
-            variableReturns: state.variableReturns,
-            historicalIndex: state.historicalIndex,
-            multiAssetConfig: state.multiAssetConfig,
-            simulationAnnual: state.simulationAnnual,
-            steuerlast: state.steuerlast,
-            teilfreistellungsquote: state.teilfreistellungsquote,
-            freibetragPerYear: state.freibetragPerYear,
-            basiszinsConfiguration: state.basiszinsConfiguration,
-            steuerReduzierenEndkapitalSparphase: state.steuerReduzierenEndkapitalSparphase,
-            inflationAktivSparphase: state.inflationAktivSparphase,
-            inflationsrateSparphase: state.inflationsrateSparphase,
-            inflationAnwendungSparphase: state.inflationAnwendungSparphase,
-            guenstigerPruefungAktiv: state.guenstigerPruefungAktiv,
-            personalTaxRate: state.personalTaxRate,
-          }),
+          buildSavingsPlanConfig(state),
           {
             yearToday,
             renditeOverride: overwrite.rendite,

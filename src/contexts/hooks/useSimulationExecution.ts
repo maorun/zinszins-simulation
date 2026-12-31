@@ -32,6 +32,8 @@ export interface SimulationExecutionState {
   inflationAnwendungSparphase: 'sparplan' | 'gesamtmenge'
   guenstigerPruefungAktiv: boolean
   personalTaxRate: number
+  kirchensteuerAktiv: boolean
+  kirchensteuersatz: number
 }
 
 /**
@@ -60,6 +62,8 @@ export function buildPlanConfig(state: SimulationExecutionState) {
     inflationAnwendungSparphase: state.inflationAnwendungSparphase,
     guenstigerPruefungAktiv: state.guenstigerPruefungAktiv,
     personalTaxRate: state.personalTaxRate,
+    kirchensteuerAktiv: state.kirchensteuerAktiv,
+    kirchensteuersatz: state.kirchensteuersatz,
   })
 }
 

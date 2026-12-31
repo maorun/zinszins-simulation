@@ -15,6 +15,7 @@ export function useBuildSimulationState(state: ReturnType<typeof useSimulationSt
     inflationScenarioRates, inflationScenarioReturnModifiers, multiAssetConfig,
     steuerlast, teilfreistellungsquote, freibetragPerYear, basiszinsConfiguration,
     steuerReduzierenEndkapitalSparphase, guenstigerPruefungAktiv, personalTaxRate,
+    kirchensteuerAktiv, kirchensteuersatz,
     inflationAktivSparphase, inflationsrateSparphase, inflationAnwendungSparphase,
     simulationAnnual, sparplanElemente, startEnd,
   } = state
@@ -28,6 +29,7 @@ export function useBuildSimulationState(state: ReturnType<typeof useSimulationSt
       // Tax config
       steuerlast, teilfreistellungsquote, freibetragPerYear, basiszinsConfiguration,
       steuerReduzierenEndkapitalSparphase, guenstigerPruefungAktiv, personalTaxRate,
+      kirchensteuerAktiv, kirchensteuersatz,
       // Inflation config
       inflationAktivSparphase, inflationsrateSparphase, inflationAnwendungSparphase,
       // Simulation basics
@@ -39,6 +41,7 @@ export function useBuildSimulationState(state: ReturnType<typeof useSimulationSt
       inflationScenarioRates, inflationScenarioReturnModifiers, multiAssetConfig,
       steuerlast, teilfreistellungsquote, freibetragPerYear, basiszinsConfiguration,
       steuerReduzierenEndkapitalSparphase, guenstigerPruefungAktiv, personalTaxRate,
+      kirchensteuerAktiv, kirchensteuersatz,
       inflationAktivSparphase, inflationsrateSparphase, inflationAnwendungSparphase,
       simulationAnnual, sparplanElemente, startEnd,
     ],

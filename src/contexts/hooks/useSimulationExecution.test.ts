@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { useSimulationExecution, type SimulationExecutionState } from './useSimulationExecution'
+import { buildPlanConfig, useSimulationExecution, type SimulationExecutionState } from './useSimulationExecution'
 import { createDefaultMultiAssetConfig } from '@domain/multi-asset-portfolio'
 import * as runPlanModule from '@domain/engine/run-plan'
 
@@ -41,6 +41,8 @@ describe('useSimulationExecution', () => {
     inflationAnwendungSparphase: 'sparplan',
     guenstigerPruefungAktiv: false,
     personalTaxRate: 0,
+    kirchensteuerAktiv: false,
+    kirchensteuersatz: 9,
   }
 
   const mockSimulationResult = [{ year: 2024, value: 1000 }]
@@ -48,6 +50,13 @@ describe('useSimulationExecution', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     vi.mocked(runPlanModule.runPlan).mockReturnValue({ savings: mockSimulationResult as any, withdrawal: null })
+  })
+
+  it('passes the church tax setting to the plan configuration', () => {
+    const config = buildPlanConfig({ ...mockState, kirchensteuerAktiv: true, kirchensteuersatz: 8 })
+
+    expect(config.kirchensteuerAktiv).toBe(true)
+    expect(config.kirchensteuersatz).toBe(8)
   })
 
   it('returns performSimulation function', () => {

@@ -47,6 +47,30 @@ describe('Capital Growth Comparison Helpers', () => {
   }
 
   describe('simulateScenario', () => {
+    it('should apply the church tax setting of the configuration to the savings phase', () => {
+      const base = createTestScenario('church', 'Church tax', 0.07, 0)
+      const withConfiguration = (kirchensteuerAktiv: boolean): ComparisonScenario => ({
+        ...base,
+        configuration: {
+          ...base.configuration,
+          startEnd: [2024, 2026] as [number, number],
+          freibetragPerYear: { 2024: 0, 2025: 0, 2026: 0 },
+          steuerlast: 0.26375,
+          teilfreistellungsquote: 0.3,
+          steuerReduzierenEndkapitalSparphase: true,
+          guenstigerPruefungAktiv: true,
+          kirchensteuerAktiv,
+          kirchensteuersatz: 9,
+          sparplan: [{ id: 1, start: new Date('2024-01-01'), end: new Date('2024-12-31'), einzahlung: 2000000 }],
+        },
+      })
+
+      const withChurchTax = simulateScenario(withConfiguration(true))
+      const withoutChurchTax = simulateScenario(withConfiguration(false))
+
+      expect(withChurchTax.metrics.endCapital).toBeLessThan(withoutChurchTax.metrics.endCapital)
+    })
+
     it('should simulate a scenario and return results with metrics', () => {
       const scenario = createTestScenario('test-1', 'Conservative', 0.05, 24000)
 

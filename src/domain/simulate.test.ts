@@ -596,6 +596,46 @@ describe('Simulate (Compound Interest) Calculations', () => {
     })
   })
 
+  describe('Günstigerprüfung with church tax in the savings phase', () => {
+    const runWithChurchTax = (kirchensteuerAktiv: boolean | undefined, kirchensteuersatz?: number) => {
+      const result = simulate({
+        startYear: 2023,
+        endYear: 2024,
+        elements: [createSparplanElement('2023-01-01', 2000000, 'einmalzahlung')],
+        returnConfig: { mode: 'fixed', fixedRate: 0.07 },
+        steuerlast: 0.26375,
+        simulationAnnual: 'yearly',
+        teilfreistellungsquote: 0.3,
+        freibetragPerYear: { 2023: 0, 2024: 0 },
+        guenstigerPruefungAktiv: true,
+        kirchensteuerAktiv,
+        kirchensteuersatz,
+      })
+      return result[0].simulation[2024].bezahlteSteuer
+    }
+
+    test('should charge a higher tax with church tax 9 % than without church tax', () => {
+      const taxWithoutChurchTax = runWithChurchTax(false, 9)
+      const taxWithChurchTax = runWithChurchTax(true, 9)
+
+      expect(taxWithoutChurchTax).toBeGreaterThan(0)
+      expect(taxWithChurchTax).toBeGreaterThan(taxWithoutChurchTax)
+    })
+
+    test('should scale the tax with the church tax rate', () => {
+      const taxWithoutChurchTax = runWithChurchTax(false, 9)
+      const taxAt8Percent = runWithChurchTax(true, 8)
+      const taxAt9Percent = runWithChurchTax(true, 9)
+
+      expect(taxAt8Percent).toBeGreaterThan(taxWithoutChurchTax)
+      expect(taxAt9Percent).toBeGreaterThan(taxAt8Percent)
+    })
+
+    test('should match the run without church tax when the option is not set', () => {
+      expect(runWithChurchTax(undefined)).toBe(runWithChurchTax(false, 9))
+    })
+  })
+
   describe('New API with ReturnConfiguration', () => {
     test('should work with fixed return configuration', () => {
       const elements = [createSparplanElement('2023-01-01', 24000)]

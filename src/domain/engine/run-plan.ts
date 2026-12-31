@@ -120,6 +120,8 @@ function buildSavingsParams(
       ) || {},
     guenstigerPruefungAktiv: config.guenstigerPruefungAktiv,
     personalTaxRate: config.personalTaxRate,
+    kirchensteuerAktiv: config.kirchensteuerAktiv,
+    kirchensteuersatz: config.kirchensteuersatz,
   }
 }
 

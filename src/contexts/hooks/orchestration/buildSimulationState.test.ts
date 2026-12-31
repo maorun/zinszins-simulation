@@ -33,6 +33,8 @@ const createMockState = (): ReturnType<typeof useSimulationState> =>
     inflationAnwendungSparphase: 'sparplan' as const,
     guenstigerPruefungAktiv: false,
     personalTaxRate: 0,
+    kirchensteuerAktiv: true,
+    kirchensteuersatz: 8,
   }) as any
 
 describe('useBuildSimulationState', () => {
@@ -67,6 +69,8 @@ describe('useBuildSimulationState', () => {
       inflationAnwendungSparphase: 'sparplan',
       guenstigerPruefungAktiv: false,
       personalTaxRate: 0,
+      kirchensteuerAktiv: true,
+      kirchensteuersatz: 8,
     })
   })
 
@@ -74,8 +78,8 @@ describe('useBuildSimulationState', () => {
     const mockState = createMockState()
     const { result } = renderHook(() => useBuildSimulationState(mockState))
 
-    // Verify all 24 properties are present
-    expect(Object.keys(result.current)).toHaveLength(24)
+    // Verify all 26 properties are present
+    expect(Object.keys(result.current)).toHaveLength(26)
 
     // Check presence of key properties from each category
     expect(result.current).toHaveProperty('rendite')
