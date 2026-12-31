@@ -25,15 +25,6 @@ Rules for this file:
 
 ## Priority 3
 
-### Central capital gains tax rate instead of literals
-
-- **Rank:** Maintenance model. Total 22/40 (reach 8, safety 6, speed 4, unblocks 4). Effort M. Estimate.
-- **Area:** tech-debt, tax, tests.
-- **Code:** 23 files in `src/domain/` with the literal `0.26375`, for example `rebalancing.ts`, `selling-strategy.ts`, `segmented-withdrawal.ts`, `engine/withdrawal-params.ts`; `src/domain/tax-constants.ts` (`DEFAULT_TAX_RATES`); new `src/architecture/tax-literals.test.ts`. Do this entry after the Priority 1 entries, because some of these files overlap.
-- **Problem:** 33 places in `src/domain/` repeat the rate 26.375 % as a literal. A rate change or a church tax change must edit each place. A missed place gives a wrong result.
-- **Goal:** Replace each literal with `DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER`. Add a static scan test that fails when a non-test file in `src/domain/` contains `0.26375` outside `tax-constants.ts`. Strip comments before the scan.
-- **Acceptance test:** The new test fails on the current code and passes after the change. `npm test` keeps the same test results and the same snapshots.
-
 ## Priority 4
 
 ## Priority 5

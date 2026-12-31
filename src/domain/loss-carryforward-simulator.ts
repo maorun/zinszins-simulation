@@ -27,6 +27,7 @@ import {
   type YearLossAnalysis,
   type LossRecommendation,
 } from './loss-offset-accounts'
+import { DEFAULT_TAX_RATES } from './tax-constants'
 
 /**
  * Loss realization strategy types
@@ -675,7 +676,7 @@ export function getDefaultSimulatorConfig(startYear: number, endYear: number): L
     projectedRealizedLosses: {},
     projectedMaxGains: {},
     strategy: 'optimized',
-    taxRate: 0.26375, // Standard German capital gains tax
+    taxRate: DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER, // Standard German capital gains tax
     startYear,
     endYear,
     minAnnualGainRealization: 500,

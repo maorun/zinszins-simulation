@@ -15,6 +15,7 @@ import type {
   SteueroptimierteEntnahmeConfig,
   WithdrawalStrategy,
 } from './types'
+import { DEFAULT_TAX_RATES } from '../tax-constants'
 
 /**
  * Helper function: Initialize cash cushion for bucket strategy
@@ -167,7 +168,7 @@ function calculateDynamicWithdrawal(initialStartingCapital: number, dynamicConfi
 function getDefaultSteueroptimierteConfig(): SteueroptimierteEntnahmeConfig {
   return {
     baseWithdrawalRate: 0.04,
-    targetTaxRate: 0.26375,
+    targetTaxRate: DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER,
     optimizationMode: 'balanced' as const,
     freibetragUtilizationTarget: 0.85,
     rebalanceFrequency: 'yearly' as const,

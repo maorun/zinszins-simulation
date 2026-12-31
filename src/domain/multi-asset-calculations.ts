@@ -16,6 +16,7 @@ import {
   type RebalancingTransaction,
 } from './multi-asset-portfolio'
 import { applyGlidePath } from './glide-path'
+import { DEFAULT_TAX_RATES } from './tax-constants'
 
 /**
  * Simple Linear Congruential Generator for reproducible random numbers
@@ -136,7 +137,7 @@ function calculateCapitalGainsTax(
   capitalGains: number,
   assetConfig: { taxCategory: 'equity' | 'bond' | 'reit' | 'commodity' | 'cash' },
 ): number {
-  const capitalGainsTaxRate = 0.26375 // 25% + 5.5% Soli
+  const capitalGainsTaxRate = DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER // 25% + 5.5% Soli
   let taxableGains = capitalGains
 
   if (assetConfig.taxCategory === 'equity') {

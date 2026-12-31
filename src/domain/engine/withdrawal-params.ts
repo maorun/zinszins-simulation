@@ -16,6 +16,7 @@ import type { SimulationConfig } from '@domain/types/simulation-config'
 import type { ComparisonStrategy, WithdrawalConfiguration, WithdrawalFormValue } from '@domain/types/withdrawal'
 import { createPlanningModeAwareFreibetragPerYear } from '@domain/freibetrag-calculation'
 import { getGrundfreibetragForYear } from '@domain/tax-years'
+import { DEFAULT_TAX_RATES } from '../tax-constants'
 
 export type LifeExpectancyTable = 'german_2020_22' | 'german_male_2020_22' | 'german_female_2020_22' | 'custom'
 
@@ -428,7 +429,7 @@ export function createFallbackWithdrawalConfiguration(rendite: number): Withdraw
       kapitalerhaltNominalReturn: 7,
       kapitalerhaltInflationRate: 2,
       steueroptimierteEntnahmeBaseWithdrawalRate: 0.04,
-      steueroptimierteEntnahmeTargetTaxRate: 0.26375,
+      steueroptimierteEntnahmeTargetTaxRate: DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER,
       steueroptimierteEntnahmeOptimizationMode: 'balanced',
       steueroptimierteEntnahmeFreibetragUtilizationTarget: 0.85,
       steueroptimierteEntnahmeRebalanceFrequency: 'yearly',
@@ -530,7 +531,7 @@ function buildSteueroptimierteEntnahmeConfig(strategy: ComparisonStrategy) {
   return strategy.strategie === 'steueroptimiert'
     ? {
         baseWithdrawalRate: 0.04,
-        targetTaxRate: 0.26375,
+        targetTaxRate: DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER,
         optimizationMode: 'balanced' as const,
         freibetragUtilizationTarget: 0.85,
         rebalanceFrequency: 'yearly' as const,

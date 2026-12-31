@@ -1,6 +1,7 @@
 import type { WithdrawalStrategy, MonthlyWithdrawalConfig, InflationConfig } from '@domain/withdrawal'
 import type { ReturnConfiguration } from '@domain/types/returns'
 import type { WithdrawalFrequency, WithdrawalSegment, SegmentedWithdrawalConfig } from '@domain/types/withdrawal'
+import { DEFAULT_TAX_RATES } from './tax-constants'
 
 /**
  * Validate segment date ranges
@@ -224,6 +225,6 @@ export function createSingleSegmentConfig(
 
   return {
     segments: [segment],
-    taxRate: 0.26375, // Default German capital gains tax
+    taxRate: DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER, // Default German capital gains tax
   }
 }

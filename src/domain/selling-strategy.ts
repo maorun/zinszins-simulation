@@ -12,6 +12,7 @@
  * - Freibetrag: Annual tax-free allowance (currently 2,000€)
  * - Spekulationsfrist: Holding period (not applicable for funds/stocks bought after 2009)
  */
+import { DEFAULT_TAX_RATES } from './tax-constants'
 
 /**
  * Cost basis tracking for an investment lot
@@ -461,7 +462,7 @@ export function getDefaultSellingStrategyConfig(startYear?: number): SellingStra
     targetAmount: 10000,
     startYear: startYear || new Date().getFullYear(),
     freibetrag: 2000,
-    taxRate: 0.26375,
+    taxRate: DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER,
     teilfreistellungsquote: 0.3,
   }
 }

@@ -18,7 +18,7 @@ import {
   type SimulationResultElement,
   type SimulationAnnualType,
 } from '@domain/types/simulation'
-import { FREIBETRAG_CONSTANTS } from '@domain/tax-constants'
+import { DEFAULT_TAX_RATES, FREIBETRAG_CONSTANTS } from '@domain/tax-constants'
 import type { SparplanElement } from '@domain/types/sparplan'
 import type { ReturnConfiguration } from '@domain/types/returns'
 
@@ -44,7 +44,7 @@ const FINANCIAL_DEFAULTS = {
    * German: Abgeltungssteuer mit Solidaritätszuschlag
    * Calculation: 25% * 1.055 = 26.375%
    */
-  DEFAULT_KAPITALERTRAGSTEUER: 0.26375,
+  DEFAULT_KAPITALERTRAGSTEUER: DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER,
 
   /**
    * Default ratio of capital gains from stock investments (70%)

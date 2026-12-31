@@ -17,9 +17,10 @@ import type { SparplanElement } from '@domain/types/sparplan'
 import { buildFinalReturnConfig } from './return-configuration'
 import { prepareVariableInflationRates } from './simulation-helpers'
 import { buildWithdrawalParams, getEffectiveStatutoryPensionConfig } from './withdrawal-params'
+import { DEFAULT_TAX_RATES } from '../tax-constants'
 
 /** Tax rate of the segmented withdrawal (Kapitalertragsteuer incl. Solidaritätszuschlag) */
-const SEGMENTED_WITHDRAWAL_TAX_RATE = 0.26375
+const SEGMENTED_WITHDRAWAL_TAX_RATE = DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER
 
 export interface PlanResult {
   /** The savings plan elements with their simulation */

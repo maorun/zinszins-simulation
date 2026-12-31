@@ -18,6 +18,7 @@ import {
   DEFAULT_TEILFREISTELLUNGSQUOTEN,
   getAssetClassName,
 } from './asset-class'
+import { DEFAULT_TAX_RATES } from './tax-constants'
 
 /**
  * Portfolio holding with allocation and fund type
@@ -180,7 +181,7 @@ export function compareTaxScenarios(
   scenarioBHoldings: PortfolioHolding[],
   scenarioAName = 'Szenario A',
   scenarioBName = 'Szenario B',
-  capitalGainsTaxRate = 0.26375,
+  capitalGainsTaxRate = DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER,
 ): TaxScenarioComparison {
   const scenarioA = calculateWeightedTeilfreistellungsquote(scenarioAHoldings)
   const scenarioB = calculateWeightedTeilfreistellungsquote(scenarioBHoldings)

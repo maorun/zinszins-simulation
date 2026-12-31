@@ -16,6 +16,7 @@
  */
 
 import { OFFICIAL_BASISZINSEN } from './basiszins-table'
+import { DEFAULT_TAX_RATES } from './tax-constants'
 
 /**
  * Configuration for reverse calculator
@@ -359,7 +360,7 @@ export function getDefaultReverseCalculatorConfig(): ReverseCalculatorConfig {
     years: 30,
     returnRate: 0.05, // 5%
     calculationMode: 'monthly',
-    taxRate: 0.26375, // German Abgeltungssteuer with Soli
+    taxRate: DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER, // German Abgeltungssteuer with Soli
     teilfreistellung: 0.3, // 30% for equity funds
     freibetrag: 2000, // €2,000 annual tax-free allowance (2024)
     basiszins: OFFICIAL_BASISZINSEN[2024], // 2.29% for 2024

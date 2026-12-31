@@ -12,6 +12,7 @@
  */
 
 import type { AssetClass } from './multi-asset-portfolio'
+import { DEFAULT_TAX_RATES } from './tax-constants'
 
 /**
  * Transaction cost configuration
@@ -127,7 +128,7 @@ export function createDefaultTransactionCostConfig(): TransactionCostConfig {
  */
 export function createDefaultRebalancingTaxConfig(): RebalancingTaxConfig {
   return {
-    kapitalertragsteuer: 0.26375, // 25% * 1.055 (with Soli)
+    kapitalertragsteuer: DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER, // 25% * 1.055 (with Soli)
     freibetragAvailable: 2000, // 2,000 EUR Freibetrag (2024 onwards)
     teilfreistellungsquoten: {
       equity: 0.3, // 30% exemption for equity funds
