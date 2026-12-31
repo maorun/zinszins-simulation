@@ -15,6 +15,7 @@ import {
   createHealthCareInsuranceExplanation,
 } from '~/features/planning/calculationHelpers'
 import type { CalculationExplanation, WithdrawalSegment, RowData, HandlerContext } from './useWithdrawalModals.types'
+import { getTaxableOtherIncomeAmount } from '@domain/other-income'
 
 /**
  * Find the applicable segment for a given year
@@ -149,13 +150,14 @@ function getGrundfreibetragAmount(grundfreibetragAktiv: boolean, grundfreibetrag
 }
 
 /**
- * Calculate total gross amount from other income sources
+ * Calculate total amount from other income sources that enters the taxable income
+ * (gross amount, or taxable part for a Versorgungsbezug)
  */
 function calculateOtherIncomeGross(rowData: RowData): number {
   if (!rowData.otherIncome?.sources) {
     return 0
   }
-  return rowData.otherIncome.sources.reduce((sum: number, source) => sum + (source.grossAnnualAmount || 0), 0)
+  return rowData.otherIncome.sources.reduce((sum: number, source) => sum + getTaxableOtherIncomeAmount(source), 0)
 }
 
 /**

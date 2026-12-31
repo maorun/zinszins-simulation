@@ -222,4 +222,55 @@ describe('FormConfigurationSections', () => {
 
     expect(screen.queryByText(/Kindergeld-spezifische Einstellungen/)).not.toBeInTheDocument()
   })
+
+  it('renders the Versorgungsbezug card for a Versorgungsbezug source', () => {
+    const source = createMockSource({
+      type: 'versorgungsbezug',
+      monthlyAmount: 3000,
+      versorgungsbezugConfig: { firstPaymentYear: 2026 },
+    })
+    render(
+      <FormConfigurationSections
+        editingSource={source}
+        monthlyAmountId="test-id"
+        currentYear={2026}
+        isKindergeld={false}
+        isElterngeld={false}
+        isBURente={false}
+        isRental={false}
+        isKapitallebensversicherung={false}
+        isPflegezusatzversicherung={false}
+        isRisikolebensversicherung={false}
+        isGrossIncome={true}
+        isDepotAufKind={false}
+        onUpdate={mockOnUpdate}
+      />,
+    )
+
+    expect(screen.getByText(/Versorgungsbezug \(Beamtenpension\)/)).toBeInTheDocument()
+    expect(screen.getByTestId('versorgungsbezug-freibetrag')).toHaveTextContent('840')
+  })
+
+  it('hides the Versorgungsbezug card for other income types', () => {
+    const source = createMockSource({ type: 'rental' })
+    render(
+      <FormConfigurationSections
+        editingSource={source}
+        monthlyAmountId="test-id"
+        currentYear={2026}
+        isKindergeld={false}
+        isElterngeld={false}
+        isBURente={false}
+        isRental={true}
+        isKapitallebensversicherung={false}
+        isPflegezusatzversicherung={false}
+        isRisikolebensversicherung={false}
+        isGrossIncome={true}
+        isDepotAufKind={false}
+        onUpdate={mockOnUpdate}
+      />,
+    )
+
+    expect(screen.queryByTestId('versorgungsbezug-freibetrag')).not.toBeInTheDocument()
+  })
 })

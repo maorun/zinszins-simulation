@@ -5,6 +5,7 @@ import { InflationRateSection } from './InflationRateSection'
 import { MonthlyAmountSection } from './MonthlyAmountSection'
 import { TimePeriodSection } from './TimePeriodSection'
 import { RealEstateConfigSection } from '~/features/real-estate'
+import { VersorgungsbezugCard } from '~/features/pension'
 import { KindergeldConfigSection } from './KindergeldConfigSection'
 import { ElterngeldConfigSection } from './ElterngeldConfigSection'
 import { BURenteConfigSection } from './BURenteConfigSection'
@@ -188,11 +189,30 @@ function InsuranceConfigSections({
   )
 }
 
+function VersorgungsbezugConfigSection({
+  editingSource,
+  onUpdate,
+}: Pick<FormConfigurationSectionsProps, 'editingSource' | 'onUpdate'>) {
+  if (!editingSource.versorgungsbezugConfig) {
+    return null
+  }
+  return (
+    <VersorgungsbezugCard
+      config={editingSource.versorgungsbezugConfig}
+      monthlyAmount={editingSource.monthlyAmount}
+      onChange={versorgungsbezugConfig => onUpdate({ ...editingSource, versorgungsbezugConfig })}
+    />
+  )
+}
+
 export function FormConfigurationSections(props: FormConfigurationSectionsProps) {
   return (
     <>
       <StandardConfigSections {...props} />
       {props.isRental && <RealEstateConfigSection editingSource={props.editingSource} onUpdate={props.onUpdate} />}
+      {props.editingSource.type === 'versorgungsbezug' && (
+        <VersorgungsbezugConfigSection editingSource={props.editingSource} onUpdate={props.onUpdate} />
+      )}
       <BasicIncomeConfigSections {...props} />
       <InsuranceConfigSections {...props} />
     </>

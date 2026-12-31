@@ -26,6 +26,8 @@ Diese Dokumentation listet potenzielle zukünftige Erweiterungen und explizit ni
 
 (Rürup/Basisrente Integration inkl. Vergleich mit ETF-Sparplan bereits implementiert)
 
+(Beamtenpension/Versorgungsbezug mit Versorgungsfreibetrag und Zuschlag nach § 19 Abs. 2 EStG in `src/domain/versorgungsfreibetrag.ts`, `src/domain/other-income/versorgungsbezug.ts` und `src/features/pension/VersorgungsbezugCard.tsx` bereits implementiert)
+
 (Dynamische Ausgabenanpassung im Ruhestand bereits implementiert)
 
 (Anschlussfinanzierung nach Ende der Zinsbindung mit optionaler Zinsbindungsfrist und Anschlusszinssatz in `src/domain/credit-calculation.ts` und `src/features/real-estate/FollowUpFinancingCalculator.tsx` bereits implementiert)

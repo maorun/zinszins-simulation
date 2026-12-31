@@ -10,6 +10,7 @@ import {
   applyRisikolebensversicherungLogic,
 } from './insurance'
 import { applyRiesterRenteLogic, applyRuerupRenteLogic } from './pensions'
+import { applyVersorgungsbezugLogic } from './versorgungsbezug'
 import { calculateRealEstateIncome } from './real-estate'
 import { applyAltersentlastungsbetragToYearSources, calculateTaxAndNet } from './tax'
 import type {
@@ -62,6 +63,13 @@ interface IncomeTypeLogicResult {
   risikolebensversicherungDetails?: OtherIncomeYearResult['risikolebensversicherungDetails']
   ruerupRenteDetails?: OtherIncomeYearResult['ruerupRenteDetails']
   riesterRenteDetails?: OtherIncomeYearResult['riesterRenteDetails']
+  versorgungsbezugDetails?: OtherIncomeYearResult['versorgungsbezugDetails']
+}
+
+/** Options that depend on the other sources of the same year */
+interface YearCalculationOptions {
+  /** Deduct the Werbungskosten-Pauschbetrag for Versorgungsbezüge (only once per year) */
+  includeWerbungskostenPauschbetrag?: boolean
 }
 
 // Helper: Apply all income type-specific logic
@@ -69,6 +77,7 @@ function applyIncomeTypeLogic(
   source: OtherIncomeSource,
   year: number,
   initialAmounts: { grossMonthlyAmount: number; grossAnnualAmount: number },
+  options: YearCalculationOptions = {},
 ): IncomeTypeLogicResult {
   let result: IncomeTypeLogicResult = applyKindergeldLogic(source, year, initialAmounts)
   result = applyElterngeldLogic(source, year, result)
@@ -78,6 +87,7 @@ function applyIncomeTypeLogic(
   result = applyRisikolebensversicherungLogic(source, year, result)
   result = applyRuerupRenteLogic(source, year, result)
   result = applyRiesterRenteLogic(source, year, result)
+  result = applyVersorgungsbezugLogic(source, year, result, options)
 
   return result
 }
@@ -107,6 +117,7 @@ function assignIncomeTypeDetails2(
     risikolebensversicherungDetails?: OtherIncomeYearResult['risikolebensversicherungDetails']
     ruerupRenteDetails?: OtherIncomeYearResult['ruerupRenteDetails']
     riesterRenteDetails?: OtherIncomeYearResult['riesterRenteDetails']
+    versorgungsbezugDetails?: OtherIncomeYearResult['versorgungsbezugDetails']
   },
 ): void {
   if (incomeTypeResult.pflegezusatzversicherungDetails)
@@ -117,6 +128,8 @@ function assignIncomeTypeDetails2(
     result.ruerupRenteDetails = incomeTypeResult.ruerupRenteDetails
   if (incomeTypeResult.riesterRenteDetails)
     result.riesterRenteDetails = incomeTypeResult.riesterRenteDetails
+  if (incomeTypeResult.versorgungsbezugDetails)
+    result.versorgungsbezugDetails = incomeTypeResult.versorgungsbezugDetails
 }
 
 // Helper: Build the final year result
@@ -139,6 +152,7 @@ function buildYearResult(
     incomeTypeResult.grossAnnualAmount,
     incomeTypeResult.buRenteDetails,
     incomeTypeResult.kapitallebensversicherungDetails,
+    incomeTypeResult.versorgungsbezugDetails,
   )
 
   const result: OtherIncomeYearResult = {
@@ -157,7 +171,11 @@ function buildYearResult(
   return result
 }
 
-export function calculateOtherIncomeForYear(source: OtherIncomeSource, year: number): OtherIncomeYearResult | null {
+export function calculateOtherIncomeForYear(
+  source: OtherIncomeSource,
+  year: number,
+  options: YearCalculationOptions = {},
+): OtherIncomeYearResult | null {
   if (!isIncomeActiveForYear(source, year)) {
     return null
   }
@@ -171,10 +189,15 @@ export function calculateOtherIncomeForYear(source: OtherIncomeSource, year: num
     realEstateDetails,
   } = calculateGrossAmounts(source, yearsFromStart, inflationFactor)
 
-  const incomeTypeResult = applyIncomeTypeLogic(source, year, {
-    grossMonthlyAmount: initialGrossMonthly,
-    grossAnnualAmount: initialGrossAnnual,
-  })
+  const incomeTypeResult = applyIncomeTypeLogic(
+    source,
+    year,
+    {
+      grossMonthlyAmount: initialGrossMonthly,
+      grossAnnualAmount: initialGrossAnnual,
+    },
+    options,
+  )
 
   // Return null for Kapitallebensversicherung if not the payout year
   const isNonPayoutKLV =
@@ -195,11 +218,18 @@ function calculateOtherIncomeForAllSourcesInYear(
   effectiveBirthYear: number | undefined,
 ): OtherIncomeResult[number] {
   const sources: OtherIncomeYearResult[] = []
+  // The Werbungskosten-Pauschbetrag for Versorgungsbezüge applies once per taxpayer and year
+  let pauschbetragUsed = false
 
   for (const source of sourcesConfig) {
-    const yearResult = calculateOtherIncomeForYear(source, year)
+    const yearResult = calculateOtherIncomeForYear(source, year, {
+      includeWerbungskostenPauschbetrag: !pauschbetragUsed,
+    })
     if (yearResult) {
       sources.push(yearResult)
+      if ((yearResult.versorgungsbezugDetails?.werbungskostenPauschbetrag ?? 0) > 0) {
+        pauschbetragUsed = true
+      }
     }
   }
 

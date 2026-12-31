@@ -31,6 +31,7 @@ export function TypeSelectSection({ editingSource, onTypeChange }: TypeSelectSec
         <option value="depot_auf_kind">Depot-auf-Kind-Strategie</option>
         <option value="ruerup_rente">Rürup-Rente</option>
         <option value="riester_rente">Riester-Rente</option>
+        <option value="versorgungsbezug">Beamtenpension (Versorgungsbezug)</option>
         <option value="other">Sonstige Einkünfte</option>
       </select>
     </div>

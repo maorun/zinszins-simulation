@@ -4,6 +4,7 @@ import { performGuenstigerPruefung } from '../steuer'
 import { calculateStatutoryPension, type StatutoryPensionConfig, type StatutoryPensionResult } from '../statutory-pension'
 import {
   calculateOtherIncome,
+  getTaxableOtherIncomeAmount,
   type OtherIncomeConfiguration,
   type OtherIncomeResult,
   type OtherIncomeYearResult,
@@ -184,8 +185,9 @@ function calculateTotalTaxableIncome(params: {
 
   // Add taxable amount from other income sources
   if (otherIncomeData[year]?.sources) {
+    // Versorgungsbezüge enter with the taxable part after Versorgungsfreibetrag and Zuschlag (§ 19 Abs. 2 EStG)
     const otherIncomeGrossTotal = otherIncomeData[year].sources.reduce(
-      (sum: number, source: OtherIncomeYearResult) => sum + (source.grossAnnualAmount || 0),
+      (sum: number, source: OtherIncomeYearResult) => sum + getTaxableOtherIncomeAmount(source),
       0,
     )
     totalTaxableIncome += otherIncomeGrossTotal
