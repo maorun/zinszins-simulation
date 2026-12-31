@@ -23,14 +23,6 @@ Rules for this file:
 
 ## Priority 2
 
-### Add Wohnungsbauprämie (§ 2 WoPG) bonus calculation
-
-- **Area:** feature, tax, savings-plan, ui
-- **Rank:** Feature model. Total 30/40 (use 8, tax 8, harmony 6, safety 8). Effort S. Estimate.
-- **Code location:** `src/domain/wohnungsbaupraemie.ts`, `src/features/savings-plan/`
-- **Goal:** Calculate the deterministic German housing-savings bonus (10% up to 700 EUR single / 1,400 EUR married, income limits 35,000 / 70,000 EUR taxable income) and integrate the result into a hideable `HideableSection` card.
-- **Acceptance test:** Unit tests verify bonus amounts, income-limit cutoffs, and single vs. joint filing; component tests verify card rendering and hiding.
-
 ### Add PKV Altersrückstellungen and Beitragsentlastungstarif comparison
 
 - **Area:** feature, tax, insurance, retirement

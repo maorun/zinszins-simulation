@@ -4,6 +4,7 @@ import SavingsPlan from './SavingsPlan'
 import { EmergencyFundSection } from '../planning/emergency-fund/EmergencyFundSection'
 import { ScenarioManagement } from '../scenarios/ScenarioManagement'
 import { MilestoneTrackerCard, CustomGoalTrackerCard } from '~/features/goals'
+import { WohnungsbaupraemieCard } from './WohnungsbaupraemieCard'
 import { useCurrentConfiguration } from '../../hooks/useCurrentConfiguration'
 import { useLoadSavedScenario } from '../../hooks/useLoadSavedScenario'
 import { useSimulationResults } from '~/state'
@@ -36,6 +37,10 @@ export function SparenView() {
 
       <HideableSection id="emergency-fund" title="Notgroschen & Liquiditätsreserve">
         <EmergencyFundSection />
+      </HideableSection>
+
+      <HideableSection id="wohnungsbaupraemie" title="Wohnungsbauprämie (§ 2 WoPG)">
+        <WohnungsbaupraemieCard />
       </HideableSection>
 
       <SavingsPlan />
