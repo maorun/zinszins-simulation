@@ -4,6 +4,7 @@ import type { DashboardSectionId, SectionPreference } from '~/infrastructure/sto
 import { DialogHeaderSection } from './DialogHeaderSection'
 import { DialogFooterSection } from './DialogFooterSection'
 import { SectionList } from './SectionList'
+import { StickyBarsSection } from './StickyBarsSection'
 
 interface DialogContentInnerProps {
   sortedPreferences: SectionPreference[]
@@ -17,6 +18,10 @@ interface DialogContentInnerProps {
   onMoveUp: (index: number) => void
   onMoveDown: (index: number) => void
   onVisibilityChange: (sectionId: DashboardSectionId, visible: boolean) => void
+  stickyHeaderVisible?: boolean
+  stickyFooterVisible?: boolean
+  onStickyHeaderVisibilityChange?: (visible: boolean) => void
+  onStickyFooterVisibilityChange?: (visible: boolean) => void
   onApplyMinimalist?: () => void
   onShowAll?: () => void
   onReset: () => void
@@ -50,6 +55,13 @@ export function DialogContentInner(props: DialogContentInnerProps) {
           onMoveUp={props.onMoveUp}
           onMoveDown={props.onMoveDown}
           onVisibilityChange={props.onVisibilityChange}
+        />
+
+        <StickyBarsSection
+          stickyHeaderVisible={props.stickyHeaderVisible ?? true}
+          stickyFooterVisible={props.stickyFooterVisible ?? true}
+          onStickyHeaderVisibilityChange={props.onStickyHeaderVisibilityChange}
+          onStickyFooterVisibilityChange={props.onStickyFooterVisibilityChange}
         />
       </div>
 

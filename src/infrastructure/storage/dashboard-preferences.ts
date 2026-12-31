@@ -53,6 +53,13 @@ export interface HiddenCardEntry {
   title: string
 }
 
+export const STICKY_HEADER_CARD_ID = 'sticky-header'
+export const STICKY_HEADER_CARD_TITLE = 'Sticky-Header'
+export const STICKY_FOOTER_CARD_ID = 'sticky-footer'
+export const STICKY_FOOTER_CARD_TITLE = 'Sticky-Footer'
+
+const INDEPENDENT_STICKY_CARD_IDS: ReadonlySet<string> = new Set([STICKY_HEADER_CARD_ID, STICKY_FOOTER_CARD_ID])
+
 /**
  * Complete dashboard preferences state
  */
@@ -340,12 +347,15 @@ export function showAllSectionsAndCards(preferences: DashboardPreferences): Dash
  * Apply minimalist preset: keep only core sections visible
  */
 export function applyMinimalistPreset(preferences: DashboardPreferences): DashboardPreferences {
+  const preservedStickyCards = (preferences.hiddenCards ?? []).filter((card) =>
+    INDEPENDENT_STICKY_CARD_IDS.has(card.id),
+  )
   return {
     ...preferences,
     sections: preferences.sections.map((section) => ({
       ...section,
       visible: MINIMALIST_VISIBLE_SECTIONS.has(section.id),
     })),
-    hiddenCards: MINIMALIST_HIDDEN_CARDS.map((card) => ({ ...card })),
+    hiddenCards: [...MINIMALIST_HIDDEN_CARDS.map((card) => ({ ...card })), ...preservedStickyCards],
   }
 }
