@@ -66,5 +66,6 @@ Follow these rules for each new feature:
 
 - Keep the calculation deterministic. Do not add machine learning.
 - Calculate only with German tax law.
+- Make each new feature card or section hideable with `HideableSection` or `ConfigurationSection`. Avoid duplicate hide buttons and test hiding.
 - Write unit tests for each new function and component tests for each new card.
 - Run `npm run lint`, `npm run typecheck` and `npm test` before the pull request.

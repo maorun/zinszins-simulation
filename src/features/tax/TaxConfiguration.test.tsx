@@ -40,6 +40,7 @@ vi.mock('~/state', async importOriginal => {
 })
 
 import { SimulationProvider } from '~/contexts/SimulationContext'
+import { DashboardPreferencesProvider } from '~/contexts/DashboardPreferencesProvider'
 
 // Mock BasiszinsConfiguration to avoid complex dependencies
 vi.mock('./BasiszinsConfiguration', () => ({
@@ -362,5 +363,29 @@ describe('TaxConfiguration - Grundfreibetrag of the current tax year', () => {
 
     expect(mockUseSimulation.setGrundfreibetragAktiv).toHaveBeenCalledWith(true)
     expect(mockUseSimulation.setGrundfreibetragBetrag).not.toHaveBeenCalled()
+  })
+
+  it('renders hide buttons for tax cards and hides a card when clicked', () => {
+    localStorage.clear()
+
+    render(
+      <DashboardPreferencesProvider>
+        <SimulationProvider>
+          <TaxConfiguration />
+        </SimulationProvider>
+      </DashboardPreferencesProvider>,
+    )
+
+    expect(screen.getByText('🏠 Grundfreibetrag-Konfiguration')).toBeInTheDocument()
+
+    const hideButton = screen.getByRole('button', { name: 'Grundfreibetrag-Konfiguration ausblenden' })
+    fireEvent.click(hideButton)
+
+    expect(screen.queryByText('🏠 Grundfreibetrag-Konfiguration')).not.toBeInTheDocument()
+    const stored = JSON.parse(localStorage.getItem('dashboard-preferences') || '{}')
+    expect(stored.hiddenCards).toContainEqual({
+      id: 'tax-grundfreibetrag',
+      title: 'Grundfreibetrag-Konfiguration',
+    })
   })
 })

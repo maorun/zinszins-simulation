@@ -6,6 +6,7 @@ import { Card, CardContent, CardContentProps, CardHeader, CardHeaderProps, CardP
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsible'
 import { useNavigationItem } from '../../hooks/useNavigationItem'
 import { useOptionalDashboardPreferences } from '../../contexts/DashboardPreferencesContext'
+import { useIsInsideHideableSection } from './hideable-section-context'
 import type { DashboardSectionId } from '~/infrastructure/storage/dashboard-preferences'
 
 interface CollapsibleCardHideContextValue {
@@ -143,12 +144,13 @@ function isCardOrSectionHidden(
 
 function getHideContextValue(
   hideable: boolean,
+  isInsideHideableSection: boolean,
   dashboardPreferences: ReturnType<typeof useOptionalDashboardPreferences>,
   cardId: string,
   cardTitle: string,
   sectionId?: DashboardSectionId,
 ): { hidden: boolean; contextValue: CollapsibleCardHideContextValue } {
-  const canHide = Boolean(hideable && dashboardPreferences && cardId)
+  const canHide = Boolean(hideable && !isInsideHideableSection && dashboardPreferences && cardId)
   const hidden = isCardOrSectionHidden(canHide, dashboardPreferences, cardId, sectionId)
   const contextValue: CollapsibleCardHideContextValue = {
     onHide: canHide ? () => dashboardPreferences?.hideCard(cardId, cardTitle || cardId) : undefined,
@@ -192,6 +194,7 @@ export const CollapsibleCard = React.forwardRef<
   ) => {
     const nestingLevel = useNestingLevel()
     const dashboardPreferences = useOptionalDashboardPreferences()
+    const isInsideHideableSection = useIsInsideHideableSection()
     const navigationRef = useNavigationItem({
       id: navigationId || '',
       title: navigationTitle || '',
@@ -202,7 +205,7 @@ export const CollapsibleCard = React.forwardRef<
 
     const titleProp = typeof props.title === 'string' ? props.title : undefined
     const { cardId, cardTitle } = resolveCardMetadata(hideId, navigationId, hideTitle, navigationTitle, titleProp, children)
-    const { hidden, contextValue } = getHideContextValue(hideable, dashboardPreferences, cardId, cardTitle, sectionId)
+    const { hidden, contextValue } = getHideContextValue(hideable, isInsideHideableSection, dashboardPreferences, cardId, cardTitle, sectionId)
 
     if (hidden) {
       return null

@@ -7,6 +7,7 @@
 
 import { useState, useMemo } from 'react'
 import { Card, CardContent } from '~/components/ui/card'
+import { HideableSection } from '~/components/ui/hideable-section'
 import { Collapsible, CollapsibleContent } from '~/components/ui/collapsible'
 import { CollapsibleCardHeader } from '~/components/ui/collapsible-card'
 import { Input } from '~/components/ui/input'
@@ -409,26 +410,28 @@ export function TaxStatementSimulatorCard() {
   }
 
   return (
-    <Card>
-      <Collapsible open={isOpen} onOpenChange={setIsOpen}>
-        <CollapsibleCardHeader titleClassName="text-left">📄 Steuerbescheinigung-Simulator</CollapsibleCardHeader>
-        <CollapsibleContent>
-          <CardContent>
-            <div className="space-y-4">
-              <TaxStatementInfoBox />
-              <YearSelector
-                yearInputId={yearInputId}
-                selectedYear={selectedYear}
-                availableYears={availableYears}
-                onYearChange={handleYearChange}
-              />
-              <TaxStatementDetails statement={statement} />
-              <ExportButton statement={statement} />
-              <LegalDisclaimer />
-            </div>
-          </CardContent>
-        </CollapsibleContent>
-      </Collapsible>
-    </Card>
+    <HideableSection id="tax-statement-simulator" title="Steuerbescheinigung-Simulator">
+      <Card>
+        <Collapsible open={isOpen} onOpenChange={setIsOpen}>
+          <CollapsibleCardHeader titleClassName="text-left">📄 Steuerbescheinigung-Simulator</CollapsibleCardHeader>
+          <CollapsibleContent>
+            <CardContent>
+              <div className="space-y-4">
+                <TaxStatementInfoBox />
+                <YearSelector
+                  yearInputId={yearInputId}
+                  selectedYear={selectedYear}
+                  availableYears={availableYears}
+                  onYearChange={handleYearChange}
+                />
+                <TaxStatementDetails statement={statement} />
+                <ExportButton statement={statement} />
+                <LegalDisclaimer />
+              </div>
+            </CardContent>
+          </CollapsibleContent>
+        </Collapsible>
+      </Card>
+    </HideableSection>
   )
 }
