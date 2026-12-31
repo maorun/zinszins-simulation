@@ -16,6 +16,7 @@ export function buildTaxConfigSetters(setters: ConfigurationStateSetters) {
     setSteuerReduzierenEndkapitalEntspharphase: setters.setSteuerReduzierenEndkapitalEntspharphase,
     setGrundfreibetragAktiv: setters.setGrundfreibetragAktiv,
     setGrundfreibetragBetrag: setters.setGrundfreibetragBetrag,
+    setGrundfreibetragManuell: setters.setGrundfreibetragManuell,
     setPersonalTaxRate: setters.setPersonalTaxRate,
     setGuenstigerPruefungAktiv: setters.setGuenstigerPruefungAktiv,
     setAssetClass: setters.setAssetClass,

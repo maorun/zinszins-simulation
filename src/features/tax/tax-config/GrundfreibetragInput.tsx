@@ -1,7 +1,6 @@
 import { Button } from '~/components/ui/button'
 import { Input } from '~/components/ui/input'
 import { Label } from '~/components/ui/label'
-import { GrundfreibetragInfo } from './GrundfreibetragInfo'
 
 interface GrundfreibetragInputProps {
   grundfreibetragBetrag: number
@@ -43,10 +42,6 @@ export function GrundfreibetragInput({
           }
         }}
         className="w-full"
-      />
-      <GrundfreibetragInfo
-        recommendedGrundfreibetrag={recommendedGrundfreibetrag}
-        planningModeLabel={planningModeLabel}
       />
     </div>
   )

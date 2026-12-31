@@ -18,6 +18,7 @@ export interface ConfigurationStateSetters {
   setSteuerReduzierenEndkapitalEntspharphase: (value: boolean) => void
   setGrundfreibetragAktiv: (value: boolean) => void
   setGrundfreibetragBetrag: (value: number) => void
+  setGrundfreibetragManuell: (value: boolean) => void
   setPersonalTaxRate: (value: number) => void
   setGuenstigerPruefungAktiv: (value: boolean) => void
   setKirchensteuerAktiv: (value: boolean) => void
@@ -75,6 +76,7 @@ export interface ConfigurationState {
   steuerReduzierenEndkapitalEntspharphase: boolean
   grundfreibetragAktiv: boolean
   grundfreibetragBetrag: number
+  grundfreibetragManuell: boolean
   personalTaxRate: number
   guenstigerPruefungAktiv: boolean
   kirchensteuerAktiv: boolean

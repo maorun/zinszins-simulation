@@ -6,6 +6,10 @@ import {
   calculateProgressiveTax,
   calculateProgressiveTaxOnVorabpauschale,
   performGuenstigerPruefung,
+  getGrundfreibetragForPlanningMode,
+  inferGrundfreibetragManuell,
+  isStandardGrundfreibetragValue,
+  resolveGrundfreibetragManuell,
 } from './steuer'
 import { calculateIncomeTax } from './income-tax-tariff'
 
@@ -306,5 +310,41 @@ describe('Steuer (Tax) Calculations - New', () => {
       expect(result.kirchensteuer).toBe(0)
       expect(result.usedGrundfreibetrag).toBe(7000)
     })
+  })
+})
+
+describe('Grundfreibetrag mode helpers', () => {
+  test('getGrundfreibetragForPlanningMode uses the official value of the requested year', () => {
+    expect(getGrundfreibetragForPlanningMode('individual', 2026)).toBe(12348)
+    expect(getGrundfreibetragForPlanningMode('couple', 2026)).toBe(2 * 12348)
+  })
+
+  test.each([
+    [11604, false],
+    [23208, false],
+    [undefined, false],
+    [null, false],
+    ['23208', false],
+    [15000, true],
+    [0, true],
+  ])('inferGrundfreibetragManuell(%s) is %s', (stored, expected) => {
+    expect(inferGrundfreibetragManuell(stored)).toBe(expected)
+  })
+
+  test('resolveGrundfreibetragManuell keeps an explicit boolean and infers otherwise', () => {
+    expect(resolveGrundfreibetragManuell(true, 23208)).toBe(true)
+    expect(resolveGrundfreibetragManuell(false, 15000)).toBe(false)
+    expect(resolveGrundfreibetragManuell('true', 15000)).toBe(true)
+    expect(resolveGrundfreibetragManuell(undefined, 23208)).toBe(false)
+  })
+
+  test('isStandardGrundfreibetragValue accepts legacy defaults and the recommended values only', () => {
+    expect(isStandardGrundfreibetragValue(11604)).toBe(true)
+    expect(isStandardGrundfreibetragValue(23208)).toBe(true)
+    expect(isStandardGrundfreibetragValue(getGrundfreibetragForPlanningMode('individual'))).toBe(true)
+    expect(isStandardGrundfreibetragValue(getGrundfreibetragForPlanningMode('couple'))).toBe(true)
+    // 2025 value: a deliberate input, not a placeholder
+    expect(isStandardGrundfreibetragValue(12096)).toBe(false)
+    expect(isStandardGrundfreibetragValue(15000)).toBe(false)
   })
 })

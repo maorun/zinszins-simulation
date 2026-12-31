@@ -4,6 +4,7 @@ import { mapSimulationContextToConfig } from '~/utils/config-mappers'
 import type { SavedConfiguration } from '~/infrastructure/storage/config-storage'
 import type { SpecialEventData, Sparplan } from '@domain/types/sparplan'
 import { logError } from '~/utils/logger'
+import { describeGrundfreibetrag } from './grundfreibetrag-text'
 
 export const PARAMETER_EXPORT_VERSION = 1
 
@@ -296,7 +297,7 @@ function formatGrundfreibetragConfig(context: SimulationStoreState, fv: FormValu
 
   if (context.grundfreibetragAktiv) {
     lines.push(`  Grundfreibetrag aktiv: Ja`)
-    lines.push(`  Grundfreibetrag: ${formatCurrency(context.grundfreibetragBetrag)}`)
+    lines.push(`  Grundfreibetrag: ${describeGrundfreibetrag(context)}`)
     lines.push(`  Einkommensteuersatz: ${fv.einkommensteuersatz.toFixed(2)} %`)
   } else {
     lines.push(`  Grundfreibetrag aktiv: Nein`)

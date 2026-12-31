@@ -42,6 +42,7 @@ export interface SimulationStoreState {
   steuerReduzierenEndkapitalEntspharphase: boolean
   grundfreibetragAktiv: boolean
   grundfreibetragBetrag: number
+  grundfreibetragManuell: boolean
   personalTaxRate: number
   guenstigerPruefungAktiv: boolean
   kirchensteuerAktiv: boolean
@@ -115,6 +116,7 @@ export const TAX_CONFIG_KEYS = sliceKeys(
   'steuerReduzierenEndkapitalEntspharphase',
   'grundfreibetragAktiv',
   'grundfreibetragBetrag',
+  'grundfreibetragManuell',
   'personalTaxRate',
   'guenstigerPruefungAktiv',
   'kirchensteuerAktiv',
@@ -190,7 +192,7 @@ export const SIMULATION_RESULT_KEYS = sliceKeys('simulationData', 'isLoading', '
 const STATE_KEY_MAP: Record<StateKey, true> = {
   rendite: true, steuerlast: true, teilfreistellungsquote: true, freibetragPerYear: true,
   basiszinsConfiguration: true, steuerReduzierenEndkapitalSparphase: true,
-  steuerReduzierenEndkapitalEntspharphase: true, grundfreibetragAktiv: true, grundfreibetragBetrag: true,
+  steuerReduzierenEndkapitalEntspharphase: true, grundfreibetragAktiv: true, grundfreibetragBetrag: true, grundfreibetragManuell: true,
   personalTaxRate: true, guenstigerPruefungAktiv: true, kirchensteuerAktiv: true, kirchensteuersatz: true,
   assetClass: true, customTeilfreistellungsquote: true, freistellungsauftragAccounts: true,
   returnMode: true, averageReturn: true, standardDeviation: true, randomSeed: true, variableReturns: true,

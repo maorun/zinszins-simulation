@@ -199,6 +199,38 @@ describe('runPlan', () => {
         expect(years(active)).not.toBe(years(base()))
       })
 
+      it('uses the official Grundfreibetrag of each year unless the manual mode is set', () => {
+        const official = runPlan(
+          createConfig({ ...large, withdrawal, grundfreibetragAktiv: true, grundfreibetragBetrag: 11604 }),
+          { yearToday: YEAR_TODAY },
+        ).withdrawal!
+        const manual = runPlan(
+          createConfig({
+            ...large,
+            withdrawal,
+            grundfreibetragAktiv: true,
+            grundfreibetragBetrag: 11604,
+            grundfreibetragManuell: true,
+          }),
+          { yearToday: YEAR_TODAY },
+        ).withdrawal!
+        const lastYear = Math.max(...Object.keys(official).map(Number))
+
+        expect(official[lastYear].genutzterGrundfreibetrag).toBeGreaterThan(manual[lastYear].genutzterGrundfreibetrag ?? 0)
+      })
+
+      it('falls back to the official Grundfreibetrag when the manual mode has no amount', () => {
+        const official = runPlan(createConfig({ ...large, withdrawal, grundfreibetragAktiv: true }), {
+          yearToday: YEAR_TODAY,
+        }).withdrawal!
+        const manualWithoutAmount = runPlan(
+          createConfig({ ...large, withdrawal, grundfreibetragAktiv: true, grundfreibetragManuell: true }),
+          { yearToday: YEAR_TODAY },
+        ).withdrawal!
+
+        expect(years(manualWithoutAmount)).toBe(years(official))
+      })
+
       it('applies the Günstigerprüfung', () => {
         const active = runPlan(
           createConfig({ ...large, withdrawal, guenstigerPruefungAktiv: true, personalTaxRate: 10 }),

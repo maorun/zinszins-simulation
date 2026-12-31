@@ -15,6 +15,7 @@ function useComparisonSimulationValues() {
     steuerReduzierenEndkapitalEntspharphase,
     grundfreibetragAktiv,
     grundfreibetragBetrag,
+    grundfreibetragManuell,
     guenstigerPruefungAktiv,
     personalTaxRate,
   } = useTaxConfig()
@@ -24,6 +25,7 @@ function useComparisonSimulationValues() {
     steuerReduzierenEndkapitalEntspharphase,
     grundfreibetragAktiv,
     grundfreibetragBetrag,
+    grundfreibetragManuell,
     endOfLife,
     lifeExpectancyTable,
     customLifeExpectancy,
@@ -36,6 +38,7 @@ function useComparisonSimulationValues() {
     steuerReduzierenEndkapitalEntspharphase,
     grundfreibetragAktiv,
     grundfreibetragBetrag,
+    grundfreibetragManuell,
     endOfLife,
     lifeExpectancyTable,
     customLifeExpectancy,
@@ -61,6 +64,7 @@ function buildComparisonStrategyParams(
     planningMode: 'individual' | 'couple'
     grundfreibetragAktiv: boolean
     grundfreibetragBetrag: number
+    grundfreibetragManuell: boolean
     einkommensteuersatz: number
     steuerReduzierenEndkapitalEntspharphase: boolean
     effectiveStatutoryPensionConfig: StatutoryPensionConfig | null
@@ -84,6 +88,7 @@ function buildComparisonStrategyParams(
     planningMode: params.planningMode,
     grundfreibetragAktiv: params.grundfreibetragAktiv,
     grundfreibetragBetrag: params.grundfreibetragBetrag,
+    grundfreibetragManuell: params.grundfreibetragManuell,
     steuerReduzierenEndkapitalEntspharphase: params.steuerReduzierenEndkapitalEntspharphase,
     effectiveStatutoryPensionConfig: params.effectiveStatutoryPensionConfig,
     otherIncomeConfig: params.otherIncomeConfig,
@@ -110,6 +115,7 @@ function calculateAllComparisonResults(
     planningMode: 'individual' | 'couple'
     grundfreibetragAktiv: boolean
     grundfreibetragBetrag: number
+    grundfreibetragManuell: boolean
     einkommensteuersatz: number
     steuerReduzierenEndkapitalEntspharphase: boolean
     effectiveStatutoryPensionConfig: StatutoryPensionConfig | null
@@ -143,6 +149,7 @@ function buildComparisonParams(
     steuerReduzierenEndkapitalEntspharphase,
     grundfreibetragAktiv,
     grundfreibetragBetrag,
+    grundfreibetragManuell,
     endOfLife,
     lifeExpectancyTable,
     customLifeExpectancy,
@@ -162,6 +169,7 @@ function buildComparisonParams(
     planningMode: planningMode || 'individual',
     grundfreibetragAktiv,
     grundfreibetragBetrag,
+    grundfreibetragManuell,
     einkommensteuersatz: formValue.einkommensteuersatz,
     steuerReduzierenEndkapitalEntspharphase,
     effectiveStatutoryPensionConfig: effectiveStatutoryPensionConfig || null,

@@ -49,6 +49,7 @@ type BuildWithdrawalResultParams = {
   teilfreistellungsquote: number
   grundfreibetragAktiv: boolean
   grundfreibetragBetrag: number
+  grundfreibetragManuell: boolean
   guenstigerPruefungAktiv: boolean
   personalTaxRate: number
   steuerReduzierenEndkapitalEntspharphase: boolean
@@ -93,6 +94,7 @@ function buildWithdrawalResult(params: BuildWithdrawalResultParams): WithdrawalR
     statutoryPensionConfig: params.effectiveStatutoryPensionConfig || undefined,
     grundfreibetragAktiv: params.grundfreibetragAktiv,
     grundfreibetragBetrag: params.grundfreibetragBetrag,
+    grundfreibetragManuell: params.grundfreibetragManuell,
     guenstigerPruefungAktiv: params.guenstigerPruefungAktiv,
     personalTaxRate: params.personalTaxRate,
     steuerReduzierenEndkapitalEntspharphase: params.steuerReduzierenEndkapitalEntspharphase,
@@ -114,6 +116,7 @@ function useSimulationValuesForWithdrawal() {
     steuerReduzierenEndkapitalEntspharphase,
     grundfreibetragAktiv,
     grundfreibetragBetrag,
+    grundfreibetragManuell,
     guenstigerPruefungAktiv,
     personalTaxRate,
   } = useTaxConfig()
@@ -131,6 +134,7 @@ function useSimulationValuesForWithdrawal() {
     steuerReduzierenEndkapitalEntspharphase,
     grundfreibetragAktiv,
     grundfreibetragBetrag,
+    grundfreibetragManuell,
     endOfLife,
     lifeExpectancyTable,
     customLifeExpectancy,
@@ -144,6 +148,7 @@ function useSimulationValuesForWithdrawal() {
     steuerReduzierenEndkapitalEntspharphase,
     grundfreibetragAktiv,
     grundfreibetragBetrag,
+    grundfreibetragManuell,
     endOfLife,
     lifeExpectancyTable,
     customLifeExpectancy,
@@ -181,6 +186,7 @@ function useWithdrawalCalculationParams(
       teilfreistellungsquote,
       grundfreibetragAktiv: simValues.grundfreibetragAktiv,
       grundfreibetragBetrag: simValues.grundfreibetragBetrag,
+      grundfreibetragManuell: simValues.grundfreibetragManuell,
       guenstigerPruefungAktiv: simValues.guenstigerPruefungAktiv,
       personalTaxRate: simValues.personalTaxRate,
       steuerReduzierenEndkapitalEntspharphase: simValues.steuerReduzierenEndkapitalEntspharphase,

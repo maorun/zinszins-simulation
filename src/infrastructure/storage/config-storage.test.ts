@@ -156,7 +156,7 @@ describe('config-storage', () => {
   it('should return null for data from a newer version', () => {
     localStorageMock.setItem(
       'zinszins-simulation-config',
-      JSON.stringify({ version: 2, config: mockConfig })
+      JSON.stringify({ version: CONFIGURATION_VERSION + 1, config: mockConfig })
     )
 
     expect(loadConfiguration()).toBeNull()

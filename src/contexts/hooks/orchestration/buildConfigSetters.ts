@@ -16,6 +16,7 @@ export function buildConfigSetters(state: ReturnType<typeof useSimulationState>)
     setSteuerReduzierenEndkapitalEntspharphase: state.setSteuerReduzierenEndkapitalEntspharphase,
     setGrundfreibetragAktiv: state.setGrundfreibetragAktiv,
     setGrundfreibetragBetrag: state.setGrundfreibetragBetrag,
+    setGrundfreibetragManuell: state.setGrundfreibetragManuell,
     setPersonalTaxRate: state.setPersonalTaxRate,
     setGuenstigerPruefungAktiv: state.setGuenstigerPruefungAktiv,
     setKirchensteuerAktiv: state.setKirchensteuerAktiv,

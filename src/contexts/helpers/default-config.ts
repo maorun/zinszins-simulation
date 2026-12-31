@@ -1,6 +1,7 @@
 import type { BasiszinsConfiguration } from '~/infrastructure/api/bundesbank-api'
 import type { DefaultConfiguration } from './config-types'
 import { OFFICIAL_BASISZINSEN } from '@domain/basiszins-table'
+import { getGrundfreibetragForYear, LATEST_TAX_YEAR } from '@domain/tax-years'
 import { initialSparplan } from '@domain/sparplan-utils'
 import { DEFAULT_TAX_RATES } from '../../utils/business-constants'
 import { SimulationAnnual, type SimulationAnnualType } from '@domain/types/simulation'
@@ -43,8 +44,10 @@ export function createDefaultConfiguration(): DefaultConfigType {
     steuerReduzierenEndkapitalEntspharphase: true,
     // Grundfreibetrag settings (German basic tax allowance for retirees)
     grundfreibetragAktiv: true,
-    // Updated to 2024 German basic tax allowance, default when activated will be double (23208)
-    grundfreibetragBetrag: 23208,
+    // Manual value per year. It applies only in the manual mode.
+    grundfreibetragBetrag: getGrundfreibetragForYear(LATEST_TAX_YEAR),
+    // Default: official Grundfreibetrag of each tax year
+    grundfreibetragManuell: false,
     // Personal income tax rate for Günstigerprüfung (default: 25% - typical middle income tax rate)
     personalTaxRate: 25,
     // Günstigerprüfung settings (automatic tax optimization: Abgeltungssteuer vs personal income tax)

@@ -3,6 +3,7 @@ import { act, render, renderHook, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import type { ReactNode } from 'react'
 import { createDefaultConfiguration } from '~/contexts/helpers/default-config'
+import { getGrundfreibetragForYear, LATEST_TAX_YEAR } from '@domain/tax-years'
 import { SimulationProvider } from '~/contexts/SimulationContext'
 import {
   SimulationStoreContext,
@@ -362,6 +363,27 @@ describe('SimulationProvider store integration', () => {
 describe('initial state defaults', () => {
   const defaultConfig = createDefaultConfiguration()
 
+  it.each([
+    [11604, false],
+    [23208, false],
+    [undefined, false],
+    [15000, true],
+  ])('infers the Grundfreibetrag mode of a saved config with the amount %s', (amount, expectedManuell) => {
+    const saved = { ...defaultConfig, grundfreibetragBetrag: amount, grundfreibetragManuell: undefined }
+
+    const state = createInitialState({ initialConfig: defaultConfig, extendedInitialConfig: saved, defaultConfig })
+
+    expect(state.grundfreibetragManuell).toBe(expectedManuell)
+  })
+
+  it('keeps an explicit Grundfreibetrag mode of a saved config', () => {
+    const saved = { ...defaultConfig, grundfreibetragBetrag: 23208, grundfreibetragManuell: true }
+
+    const state = createInitialState({ initialConfig: defaultConfig, extendedInitialConfig: saved, defaultConfig })
+
+    expect(state.grundfreibetragManuell).toBe(true)
+  })
+
   it('uses the former defaults for missing extended values', () => {
     const empty = {
       ...defaultConfig,
@@ -369,6 +391,7 @@ describe('initial state defaults', () => {
       steuerReduzierenEndkapitalEntspharphase: undefined,
       grundfreibetragAktiv: undefined,
       grundfreibetragBetrag: undefined,
+      grundfreibetragManuell: undefined,
       kirchensteuerAktiv: undefined,
       kirchensteuersatz: undefined,
       assetClass: undefined,
@@ -385,7 +408,8 @@ describe('initial state defaults', () => {
       steuerReduzierenEndkapitalSparphase: true,
       steuerReduzierenEndkapitalEntspharphase: true,
       grundfreibetragAktiv: true,
-      grundfreibetragBetrag: 23208,
+      grundfreibetragBetrag: getGrundfreibetragForYear(LATEST_TAX_YEAR),
+      grundfreibetragManuell: false,
       kirchensteuerAktiv: false,
       kirchensteuersatz: 9,
       assetClass: 'equity-fund',

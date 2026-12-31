@@ -17,6 +17,7 @@ export function buildTaxConfig(state: ConfigurationState) {
     steuerReduzierenEndkapitalEntspharphase: state.steuerReduzierenEndkapitalEntspharphase,
     grundfreibetragAktiv: state.grundfreibetragAktiv,
     grundfreibetragBetrag: state.grundfreibetragBetrag,
+    grundfreibetragManuell: state.grundfreibetragManuell,
     personalTaxRate: state.personalTaxRate,
     guenstigerPruefungAktiv: state.guenstigerPruefungAktiv,
     assetClass: state.assetClass,

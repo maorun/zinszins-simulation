@@ -28,6 +28,7 @@ describe('Parameter Export', () => {
       steuerReduzierenEndkapitalEntspharphase: false,
       grundfreibetragAktiv: false,
       grundfreibetragBetrag: 11604,
+      grundfreibetragManuell: false,
       returnMode: 'fixed' as const,
       averageReturn: 7.0,
       standardDeviation: 15.0,
@@ -184,6 +185,7 @@ describe('Parameter Export', () => {
       // Set Grundfreibetrag in global context (not form value)
       mockContext.grundfreibetragAktiv = true
       mockContext.grundfreibetragBetrag = 11000
+      mockContext.grundfreibetragManuell = true
       mockContext.withdrawalConfig = {
         formValue: {
           strategie: 'monatlich_fest',
@@ -235,6 +237,12 @@ describe('Parameter Export', () => {
       expect(result).toContain('Guardrails aktiv: Ja (15.0 %)')
       expect(result).toContain('Grundfreibetrag aktiv: Ja')
       expect(result).toContain('Grundfreibetrag: 11.000,00\u00A0€')
+
+      // The official mode names the mode instead of the stored amount
+      mockContext.grundfreibetragManuell = false
+      const officialResult = formatParametersForExport(mockContext)
+      expect(officialResult).toContain('Grundfreibetrag: Offizieller Wert je Steuerjahr')
+      expect(officialResult).not.toContain('11.000,00')
       expect(result).toContain('Einkommensteuersatz: 28.00 %')
       expect(result).toContain('Entnahme-Rendite-Modus: Zufällig')
       expect(result).toContain('Entnahme-Durchschnittsrendite: 6.50 %')
