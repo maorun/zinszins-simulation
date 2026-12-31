@@ -23,6 +23,7 @@ function extractTaxConfig(context: SimulationStoreState) {
     steuerReduzierenEndkapitalEntspharphase: context.steuerReduzierenEndkapitalEntspharphase,
     grundfreibetragAktiv: context.grundfreibetragAktiv,
     grundfreibetragBetrag: context.grundfreibetragBetrag,
+    grundfreibetragManuell: context.grundfreibetragManuell,
     personalTaxRate: context.personalTaxRate,
     guenstigerPruefungAktiv: context.guenstigerPruefungAktiv,
     kirchensteuerAktiv: context.kirchensteuerAktiv,

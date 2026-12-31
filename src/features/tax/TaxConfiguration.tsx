@@ -45,9 +45,11 @@ function useAutoUpdateGrundfreibetrag(
   simulation: TaxSimulation,
 ) {
   useEffect(() => {
-    const { grundfreibetragAktiv, grundfreibetragBetrag, setGrundfreibetragBetrag, performSimulation } = simulation
+    const { grundfreibetragAktiv, grundfreibetragManuell, grundfreibetragBetrag, setGrundfreibetragBetrag, performSimulation } =
+      simulation
     if (
       grundfreibetragAktiv &&
+      grundfreibetragManuell &&
       isStandardGrundfreibetragValue(grundfreibetragBetrag) &&
       grundfreibetragBetrag !== recommendedGrundfreibetrag
     ) {
@@ -75,12 +77,24 @@ function useTaxConfigurationHandlers(
 
   const handleGrundfreibetragAktivChange = (c: boolean) => {
     simulation.setGrundfreibetragAktiv(c)
-    if (c) simulation.setGrundfreibetragBetrag(recommendedGrundfreibetrag)
+    // Keep an amount that the user entered. Replace only a standard value.
+    if (c && isStandardGrundfreibetragValue(simulation.grundfreibetragBetrag)) {
+      simulation.setGrundfreibetragBetrag(recommendedGrundfreibetrag)
+    }
     simulation.performSimulation()
   }
 
   const handleGrundfreibetragBetragChange = (v: number) => {
     simulation.setGrundfreibetragBetrag(v)
+    simulation.performSimulation()
+  }
+
+  const handleGrundfreibetragManuellChange = (manuell: boolean) => {
+    simulation.setGrundfreibetragManuell(manuell)
+    // Keep an amount that the user entered. Replace only a standard value that the planning mode can change.
+    if (manuell && isStandardGrundfreibetragValue(simulation.grundfreibetragBetrag)) {
+      simulation.setGrundfreibetragBetrag(recommendedGrundfreibetrag)
+    }
     simulation.performSimulation()
   }
 
@@ -99,6 +113,7 @@ function useTaxConfigurationHandlers(
     resolvedEinkommensteuersatz,
     handleGrundfreibetragAktivChange,
     handleGrundfreibetragBetragChange,
+    handleGrundfreibetragManuellChange,
     handleEinkommensteuersatzChange,
   }
 }
@@ -135,6 +150,7 @@ const TaxConfiguration = ({
           recommendedGrundfreibetrag={recommendedGrundfreibetrag}
           handleGrundfreibetragAktivChange={handlers.handleGrundfreibetragAktivChange}
           handleGrundfreibetragBetragChange={handlers.handleGrundfreibetragBetragChange}
+          handleGrundfreibetragManuellChange={handlers.handleGrundfreibetragManuellChange}
           handleEinkommensteuersatzChange={handlers.handleEinkommensteuersatzChange}
         >
           {children}
@@ -151,6 +167,7 @@ interface TaxConfigurationCardsProps {
   recommendedGrundfreibetrag: number
   handleGrundfreibetragAktivChange: (c: boolean) => void
   handleGrundfreibetragBetragChange: (v: number) => void
+  handleGrundfreibetragManuellChange: (v: boolean) => void
   handleEinkommensteuersatzChange: (v: number) => void
   children?: ReactNode
 }
@@ -245,6 +262,7 @@ function TaxConfigurationCards({
   recommendedGrundfreibetrag,
   handleGrundfreibetragAktivChange,
   handleGrundfreibetragBetragChange,
+  handleGrundfreibetragManuellChange,
   handleEinkommensteuersatzChange,
   children,
 }: TaxConfigurationCardsProps) {
@@ -255,12 +273,14 @@ function TaxConfigurationCards({
       <GrundfreibetragConfiguration
         grundfreibetragAktiv={simulation.grundfreibetragAktiv}
         grundfreibetragBetrag={simulation.grundfreibetragBetrag}
+        grundfreibetragManuell={simulation.grundfreibetragManuell}
         recommendedGrundfreibetrag={recommendedGrundfreibetrag}
         planningModeLabel={planningMode === 'couple' ? 'Paare' : 'Einzelpersonen'}
         guenstigerPruefungAktiv={simulation.guenstigerPruefungAktiv}
         einkommensteuersatz={einkommensteuersatz}
         onGrundfreibetragAktivChange={handleGrundfreibetragAktivChange}
         onGrundfreibetragBetragChange={handleGrundfreibetragBetragChange}
+        onGrundfreibetragManuellChange={handleGrundfreibetragManuellChange}
         onEinkommensteuersatzChange={handleEinkommensteuersatzChange}
       />
       <TaxProgressionVisualization grundfreibetrag={recommendedGrundfreibetrag} />

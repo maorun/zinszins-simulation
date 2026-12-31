@@ -6,7 +6,28 @@
  * Add one function at the end of the list for each new storage version.
  */
 
+import { inferGrundfreibetragManuell } from '@domain/steuer'
+
 export type Migration = (data: unknown) => unknown
+
+function migrateGrundfreibetragMode(data: unknown): unknown {
+  if (typeof data !== 'object' || data === null) {
+    return data
+  }
+  const config = (data as { config?: unknown }).config
+  if (typeof config !== 'object' || config === null) {
+    return data
+  }
+  const { grundfreibetragBetrag, grundfreibetragManuell } = config as {
+    grundfreibetragBetrag?: unknown
+    grundfreibetragManuell?: unknown
+  }
+  // Keep an explicit mode. Decide the mode only for a stored number.
+  if (typeof grundfreibetragManuell === 'boolean' || typeof grundfreibetragBetrag !== 'number') {
+    return data
+  }
+  return { ...data, config: { ...config, grundfreibetragManuell: inferGrundfreibetragManuell(grundfreibetragBetrag) } }
+}
 
 /**
  * Migrations of the saved configuration envelope `{ version, timestamp, config }`.
@@ -17,6 +38,10 @@ export const CONFIGURATION_MIGRATIONS: Migration[] = [
   // The step exists so that version 0 data reaches the current version.
   // No earlier release wrote version 0. The step is the template for later versions.
   (data) => data,
+  // Version 1 -> 2: Grundfreibetrag mode. Before this version the withdrawal phase used one stored
+  // value for each year. The stored values 11,604 € and 23,208 € were only the 2024 defaults.
+  // They move to the official mode (value of each tax year). Other values stay as manual value.
+  migrateGrundfreibetragMode,
 ]
 
 /** Current version of the saved configuration envelope. */

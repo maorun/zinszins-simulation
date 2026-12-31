@@ -44,6 +44,7 @@ function resetFinancialAndTaxConfig(defaultConfig: DefaultConfigType, setters: M
   setters.setSteuerReduzierenEndkapitalEntspharphase(defaultConfig.steuerReduzierenEndkapitalEntspharphase)
   setters.setGrundfreibetragAktiv(defaultConfig.grundfreibetragAktiv)
   setters.setGrundfreibetragBetrag(defaultConfig.grundfreibetragBetrag)
+  setters.setGrundfreibetragManuell(defaultConfig.grundfreibetragManuell)
   setters.setPersonalTaxRate(defaultConfig.personalTaxRate)
   setters.setGuenstigerPruefungAktiv(defaultConfig.guenstigerPruefungAktiv)
 }

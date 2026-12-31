@@ -53,6 +53,8 @@ export const SimulationConfigSchema = z.object({
   steuerReduzierenEndkapitalEntspharphase: z.boolean().optional(),
   grundfreibetragAktiv: z.boolean().optional(),
   grundfreibetragBetrag: number.optional(),
+  // true: use `grundfreibetragBetrag` in each year. false or missing: official value of each tax year.
+  grundfreibetragManuell: z.boolean().optional(),
   personalTaxRate: number.optional(),
   guenstigerPruefungAktiv: z.boolean().optional(),
   kirchensteuerAktiv: z.boolean().optional(),

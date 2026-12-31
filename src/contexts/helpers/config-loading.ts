@@ -2,6 +2,8 @@ import { convertSparplanToElements } from '@domain/sparplan-utils'
 import { convertLegacyToCoupleConfig, type CoupleStatutoryPensionConfig } from '@domain/statutory-pension'
 import { defaultEmergencyFundConfig } from '@domain/emergency-fund'
 import { getDefaultAlimonyConfig } from '@domain/alimony'
+import { getGrundfreibetragForYear, LATEST_TAX_YEAR } from '@domain/tax-years'
+import { resolveGrundfreibetragManuell } from '@domain/steuer'
 import { OFFICIAL_BASISZINSEN } from '@domain/basiszins-table'
 import type { BasiszinsConfiguration } from '@domain/types/basiszins'
 import type { ExtendedSavedConfiguration, DefaultConfiguration, ConfigurationSetters } from './config-types'
@@ -57,7 +59,8 @@ function getBasicTaxSettings(savedConfig: ExtendedSavedConfiguration) {
     steuerReduzierenEndkapitalSparphase: savedConfig.steuerReduzierenEndkapitalSparphase ?? true,
     steuerReduzierenEndkapitalEntspharphase: savedConfig.steuerReduzierenEndkapitalEntspharphase ?? true,
     grundfreibetragAktiv: savedConfig.grundfreibetragAktiv ?? false,
-    grundfreibetragBetrag: savedConfig.grundfreibetragBetrag ?? 11604,
+    grundfreibetragBetrag: savedConfig.grundfreibetragBetrag ?? getGrundfreibetragForYear(LATEST_TAX_YEAR),
+    grundfreibetragManuell: resolveGrundfreibetragManuell(savedConfig.grundfreibetragManuell, savedConfig.grundfreibetragBetrag),
   }
 }
 
@@ -85,6 +88,7 @@ export function loadTaxConfig(
     | 'setSteuerReduzierenEndkapitalEntspharphase'
     | 'setGrundfreibetragAktiv'
     | 'setGrundfreibetragBetrag'
+    | 'setGrundfreibetragManuell'
     | 'setPersonalTaxRate'
     | 'setGuenstigerPruefungAktiv'
     | 'setAssetClass'
@@ -98,6 +102,7 @@ export function loadTaxConfig(
   setters.setSteuerReduzierenEndkapitalEntspharphase(basic.steuerReduzierenEndkapitalEntspharphase)
   setters.setGrundfreibetragAktiv(basic.grundfreibetragAktiv)
   setters.setGrundfreibetragBetrag(basic.grundfreibetragBetrag)
+  setters.setGrundfreibetragManuell(basic.grundfreibetragManuell)
   setters.setPersonalTaxRate(advanced.personalTaxRate)
   setters.setGuenstigerPruefungAktiv(advanced.guenstigerPruefungAktiv)
   setters.setAssetClass(advanced.assetClass)

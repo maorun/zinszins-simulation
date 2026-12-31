@@ -4,6 +4,8 @@ import { createDefaultCareCostConfiguration } from '@domain/care-cost-simulation
 import { defaultEmergencyFundConfig } from '@domain/emergency-fund'
 import { getDefaultAlimonyConfig } from '@domain/alimony'
 import { getDefaultBenchmarkConfig } from '@domain/benchmark'
+import { getGrundfreibetragForYear, LATEST_TAX_YEAR } from '@domain/tax-years'
+import { resolveGrundfreibetragManuell } from '@domain/steuer'
 import type { AssetClass } from '@domain/asset-class'
 import type { SavedConfiguration } from '~/infrastructure/storage/config-storage'
 import type { ExtendedSavedConfiguration } from '~/contexts/helpers/config-types'
@@ -63,10 +65,17 @@ function createTaxRateState({ initialConfig, extendedInitialConfig: ext, default
   }
 }
 
-function createPersonalTaxState({ extendedInitialConfig: ext, defaultConfig }: InitialStateInput) {
+function createGrundfreibetragState(ext: ExtendedSavedConfiguration) {
   return {
     grundfreibetragAktiv: ext.grundfreibetragAktiv ?? true,
-    grundfreibetragBetrag: ext.grundfreibetragBetrag ?? 23208,
+    grundfreibetragBetrag: ext.grundfreibetragBetrag ?? getGrundfreibetragForYear(LATEST_TAX_YEAR),
+    grundfreibetragManuell: resolveGrundfreibetragManuell(ext.grundfreibetragManuell, ext.grundfreibetragBetrag),
+  }
+}
+
+function createPersonalTaxState({ extendedInitialConfig: ext, defaultConfig }: InitialStateInput) {
+  return {
+    ...createGrundfreibetragState(ext),
     personalTaxRate: ext.personalTaxRate ?? defaultConfig.personalTaxRate,
     guenstigerPruefungAktiv: ext.guenstigerPruefungAktiv ?? defaultConfig.guenstigerPruefungAktiv,
     kirchensteuerAktiv: ext.kirchensteuerAktiv ?? false,

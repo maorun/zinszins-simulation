@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { loadBasicConfig, migrateBasiszinsConfiguration } from './config-loading'
+import { loadBasicConfig, loadTaxConfig, migrateBasiszinsConfiguration } from './config-loading'
 import { createDefaultConfiguration } from './default-config'
 import { OFFICIAL_BASISZINSEN } from '@domain/basiszins-table'
 import { getBasiszinsForYear } from '@domain/steuer'
@@ -136,5 +136,34 @@ describe('loadBasicConfig', () => {
     loadBasicConfig(savedConfig, defaultConfig, setters)
 
     expect(setters.setBasiszinsConfiguration).toHaveBeenCalledWith(defaultConfig.basiszinsConfiguration)
+  })
+})
+
+describe('loadTaxConfig - Grundfreibetrag mode', () => {
+  const load = (saved: Record<string, unknown>) => {
+    const setGrundfreibetragManuell = vi.fn()
+    loadTaxConfig(saved as ExtendedSavedConfiguration, createDefaultConfiguration(), {
+      setSteuerReduzierenEndkapitalSparphase: vi.fn(),
+      setSteuerReduzierenEndkapitalEntspharphase: vi.fn(),
+      setGrundfreibetragAktiv: vi.fn(),
+      setGrundfreibetragBetrag: vi.fn(),
+      setGrundfreibetragManuell,
+      setPersonalTaxRate: vi.fn(),
+      setGuenstigerPruefungAktiv: vi.fn(),
+      setAssetClass: vi.fn(),
+      setCustomTeilfreistellungsquote: vi.fn(),
+    })
+    return setGrundfreibetragManuell
+  }
+
+  it.each([
+    [{ grundfreibetragBetrag: 11604 }, false],
+    [{ grundfreibetragBetrag: 23208 }, false],
+    [{}, false],
+    [{ grundfreibetragBetrag: 15000 }, true],
+    [{ grundfreibetragBetrag: 23208, grundfreibetragManuell: true }, true],
+    [{ grundfreibetragBetrag: 15000, grundfreibetragManuell: 'yes' }, true],
+  ])('sets the mode of %j to manual=%s', (saved, expected) => {
+    expect(load(saved)).toHaveBeenCalledWith(expected)
   })
 })

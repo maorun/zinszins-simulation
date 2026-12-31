@@ -1,6 +1,11 @@
 import { calculateIncomeTax, getIncomeTaxTariff } from '@domain/income-tax-tariff'
 import type { BasiszinsConfiguration } from '@domain/types/basiszins'
-import { GRUNDFREIBETRAG_2024_INITIAL, OFFICIAL_BASISZINSEN } from '@domain/tax-years'
+import {
+  GRUNDFREIBETRAG_2024_INITIAL,
+  LATEST_TAX_YEAR,
+  OFFICIAL_BASISZINSEN,
+  getGrundfreibetragForYear,
+} from '@domain/tax-years'
 
 // German tax constants (as of 2024)
 export const GERMAN_TAX_CONSTANTS = {
@@ -33,26 +38,60 @@ export const GERMAN_TAX_CONSTANTS = {
 } as const
 
 /**
- * Get the appropriate Grundfreibetrag amount based on planning mode
+ * Get the Grundfreibetrag amount of a tax year based on planning mode
  * @param planningMode - 'individual' or 'couple'
+ * @param year - Tax year. Defaults to the latest tax year with complete data.
  * @returns The Grundfreibetrag amount in euros
  */
-export function getGrundfreibetragForPlanningMode(planningMode: 'individual' | 'couple'): number {
-  return planningMode === 'couple'
-    ? GERMAN_TAX_CONSTANTS.GRUNDFREIBETRAG_COUPLE
-    : GERMAN_TAX_CONSTANTS.GRUNDFREIBETRAG_INDIVIDUAL
+export function getGrundfreibetragForPlanningMode(
+  planningMode: 'individual' | 'couple',
+  year: number = LATEST_TAX_YEAR,
+): number {
+  const persons = planningMode === 'couple' ? 2 : 1
+  return getGrundfreibetragForYear(year) * persons
 }
 
 /**
- * Check if a given amount is a standard Grundfreibetrag value
+ * Check if a given amount is a standard Grundfreibetrag value: a legacy default or a value that the app
+ * recommends for the latest tax year. A value of another tax year is a deliberate user input.
  * Used to determine whether to auto-update user values when planning mode changes
  * @param amount - The amount to check
  * @returns true if the amount matches a standard Grundfreibetrag value
  */
 export function isStandardGrundfreibetragValue(amount: number): boolean {
   return (
-    amount === GERMAN_TAX_CONSTANTS.GRUNDFREIBETRAG_INDIVIDUAL || amount === GERMAN_TAX_CONSTANTS.GRUNDFREIBETRAG_COUPLE
+    LEGACY_DEFAULT_GRUNDFREIBETRAG_VALUES.includes(amount) ||
+    amount === getGrundfreibetragForPlanningMode('individual') ||
+    amount === getGrundfreibetragForPlanningMode('couple')
   )
+}
+
+/**
+ * Stored Grundfreibetrag values of the time before the official mode existed.
+ * The values 11,604 € (2024, one person) and 23,208 € (2024, couple) were defaults, not user input.
+ */
+const LEGACY_DEFAULT_GRUNDFREIBETRAG_VALUES: readonly number[] = [
+  GRUNDFREIBETRAG_2024_INITIAL,
+  GRUNDFREIBETRAG_2024_INITIAL * 2,
+]
+
+/**
+ * Decide the Grundfreibetrag mode for stored data without an explicit mode.
+ * A missing or legacy default value gives the official mode. A different number was a user input
+ * and stays a manual value.
+ * @returns true for the manual mode, false for the official mode
+ */
+export function inferGrundfreibetragManuell(storedBetrag: unknown): boolean {
+  return typeof storedBetrag === 'number' && !LEGACY_DEFAULT_GRUNDFREIBETRAG_VALUES.includes(storedBetrag)
+}
+
+/**
+ * Resolve the Grundfreibetrag mode of stored or imported data.
+ * An explicit boolean wins. Any other value (missing, string, null) falls back to the inference.
+ * @returns true for the manual mode, false for the official mode
+ */
+export function resolveGrundfreibetragManuell(storedManuell: unknown, storedBetrag: unknown): boolean {
+  return typeof storedManuell === 'boolean' ? storedManuell : inferGrundfreibetragManuell(storedBetrag)
 }
 
 /**

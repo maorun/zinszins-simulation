@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { getGrundfreibetragForPlanningMode } from '@domain/steuer'
 import {
   useTaxConfig,
   useReturnConfig,
@@ -11,9 +12,14 @@ import { useWithdrawalConfig } from './useWithdrawalConfig'
 import { useWithdrawalConfigValues } from './useWithdrawalConfigValues'
 
 function useEntnahmeSimulationSlice() {
-  const { grundfreibetragAktiv, grundfreibetragBetrag } = useTaxConfig()
+  const { grundfreibetragAktiv, grundfreibetragBetrag: manualBetrag, grundfreibetragManuell } = useTaxConfig()
   const { withdrawalMultiAssetConfig } = useReturnConfig()
   const { endOfLife, planningMode, birthYear, spouse } = useLifePlanning()
+  // The explanation dialogs show one amount. In the official mode this is the value of the latest tax year.
+  // The engine uses the same value for each year from the latest tax year on, which covers the future withdrawal years.
+  const grundfreibetragBetrag = grundfreibetragManuell
+    ? manualBetrag
+    : getGrundfreibetragForPlanningMode(planningMode ?? 'individual')
   const { coupleStatutoryPensionConfig } = useWithdrawalConfigSlice()
   const update = useSimulationUpdate()
 

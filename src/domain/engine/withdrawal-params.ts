@@ -15,6 +15,7 @@ import type { ReturnConfiguration } from '@domain/types/returns'
 import type { SimulationConfig } from '@domain/types/simulation-config'
 import type { ComparisonStrategy, WithdrawalConfiguration, WithdrawalFormValue } from '@domain/types/withdrawal'
 import { createPlanningModeAwareFreibetragPerYear } from '@domain/freibetrag-calculation'
+import { getGrundfreibetragForYear } from '@domain/tax-years'
 
 export type LifeExpectancyTable = 'german_2020_22' | 'german_male_2020_22' | 'german_female_2020_22' | 'custom'
 
@@ -192,17 +193,28 @@ export function buildWithdrawalReturnConfig(params: BuildWithdrawalReturnConfigP
   }
 }
 
+export interface GrundfreibetragPerYearOptions {
+  /** true: use `betrag` in each year. false: use the official value of each tax year. */
+  manuell: boolean
+  /** Manual value per year in euro. It applies only when `manuell` is true. */
+  betrag: number
+  planningMode: 'individual' | 'couple'
+}
+
 /**
- * Build grundfreibetrag per year object
+ * Build grundfreibetrag per year object.
+ * In the official mode, each year gets the official Grundfreibetrag of that year
+ * times the number of persons. In the manual mode, each year gets the manual value.
  */
 export function buildGrundfreibetragPerYear(
   startOfIndependence: number,
   endOfLife: number,
-  grundfreibetragBetrag: number,
+  options: GrundfreibetragPerYearOptions,
 ): { [year: number]: number } {
+  const persons = options.planningMode === 'couple' ? 2 : 1
   const grundfreibetragPerYear: { [year: number]: number } = {}
   for (let year = startOfIndependence + 1; year <= endOfLife; year++) {
-    grundfreibetragPerYear[year] = grundfreibetragBetrag
+    grundfreibetragPerYear[year] = options.manuell ? options.betrag : getGrundfreibetragForYear(year) * persons
   }
   return grundfreibetragPerYear
 }
@@ -308,6 +320,15 @@ function buildHealthCareInsuranceConfig(formValue: WithdrawalFormValue) {
     : undefined
 }
 
+function getGrundfreibetragOptions(config: SimulationConfig): GrundfreibetragPerYearOptions {
+  return {
+    // A manual mode without an amount falls back to the official value.
+    manuell: (config.grundfreibetragManuell ?? false) && config.grundfreibetragBetrag !== undefined,
+    betrag: config.grundfreibetragBetrag ?? 0,
+    planningMode: config.planningMode ?? 'individual',
+  }
+}
+
 /**
  * Tax parameters of the withdrawal calculation
  */
@@ -327,7 +348,7 @@ function buildWithdrawalTaxParams(config: SimulationConfig, withdrawal: Withdraw
       ? buildGrundfreibetragPerYear(
           startOfIndependence,
           config.endOfLife || config.startEnd[1],
-          config.grundfreibetragBetrag ?? 0,
+          getGrundfreibetragOptions(config),
         )
       : undefined,
     incomeTaxRate,
@@ -440,6 +461,7 @@ export interface CalculateComparisonStrategyParams {
   planningMode: 'individual' | 'couple'
   grundfreibetragAktiv: boolean
   grundfreibetragBetrag: number
+  grundfreibetragManuell: boolean
   steuerReduzierenEndkapitalEntspharphase: boolean
   effectiveStatutoryPensionConfig: StatutoryPensionConfig | null
   otherIncomeConfig: OtherIncomeConfiguration | undefined
@@ -562,7 +584,11 @@ export function buildComparisonWithdrawalParams(
     ...buildComparisonStrategyConfigs(strategy, params.getEffectiveLifeExpectancyTable, params.customLifeExpectancy),
     enableGrundfreibetrag: grundfreibetragAktiv,
     grundfreibetragPerYear: grundfreibetragAktiv
-      ? buildGrundfreibetragPerYear(startOfIndependence, endOfLife, params.grundfreibetragBetrag)
+      ? buildGrundfreibetragPerYear(startOfIndependence, endOfLife, {
+          manuell: params.grundfreibetragManuell,
+          betrag: params.grundfreibetragBetrag,
+          planningMode,
+        })
       : undefined,
     steuerReduzierenEndkapital: params.steuerReduzierenEndkapitalEntspharphase,
     statutoryPensionConfig: params.effectiveStatutoryPensionConfig || undefined,

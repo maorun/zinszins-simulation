@@ -44,6 +44,7 @@ export type DefaultConfiguration = SimulationConfig &
       | 'steuerReduzierenEndkapitalEntspharphase'
       | 'grundfreibetragAktiv'
       | 'grundfreibetragBetrag'
+      | 'grundfreibetragManuell'
       | 'personalTaxRate'
       | 'guenstigerPruefungAktiv'
       | 'historicalIndex'
@@ -69,6 +70,7 @@ export interface ConfigurationSetters {
   setSteuerReduzierenEndkapitalEntspharphase: (value: boolean) => void
   setGrundfreibetragAktiv: (value: boolean) => void
   setGrundfreibetragBetrag: (value: number) => void
+  setGrundfreibetragManuell: (value: boolean) => void
   setPersonalTaxRate: (value: number) => void
   setGuenstigerPruefungAktiv: (value: boolean) => void
   setAssetClass: (value: AssetClass) => void

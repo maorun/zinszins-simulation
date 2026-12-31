@@ -3,42 +3,96 @@ import { Collapsible, CollapsibleContent } from '~/components/ui/collapsible'
 import { CollapsibleCardHeader } from '~/components/ui/collapsible-card'
 import { GrundfreibetragToggle } from './GrundfreibetragToggle'
 import { GrundfreibetragInput } from './GrundfreibetragInput'
+import { GrundfreibetragInfo } from './GrundfreibetragInfo'
+import { GrundfreibetragModeToggle } from './GrundfreibetragModeToggle'
 import { EinkommensteuersatzInput } from './EinkommensteuersatzInput'
 
 interface GrundfreibetragConfigurationProps {
   grundfreibetragAktiv: boolean
   grundfreibetragBetrag: number
+  grundfreibetragManuell: boolean
   recommendedGrundfreibetrag: number
   planningModeLabel: string
   onGrundfreibetragAktivChange: (value: boolean) => void
   onGrundfreibetragBetragChange: (value: number) => void
+  onGrundfreibetragManuellChange: (value: boolean) => void
   // Optional props for Einkommensteuersatz (only needed when Günstigerprüfung is not active)
   guenstigerPruefungAktiv?: boolean
   einkommensteuersatz?: number
   onEinkommensteuersatzChange?: (value: number) => void
 }
 
-export function GrundfreibetragConfiguration({
-  grundfreibetragAktiv,
+function GrundfreibetragFields({
   grundfreibetragBetrag,
+  grundfreibetragManuell,
   recommendedGrundfreibetrag,
   planningModeLabel,
-  onGrundfreibetragAktivChange,
   onGrundfreibetragBetragChange,
-  guenstigerPruefungAktiv,
-  einkommensteuersatz,
-  onEinkommensteuersatzChange,
-}: GrundfreibetragConfigurationProps) {
+  onGrundfreibetragManuellChange,
+}: Pick<
+  GrundfreibetragConfigurationProps,
+  | 'grundfreibetragBetrag'
+  | 'grundfreibetragManuell'
+  | 'recommendedGrundfreibetrag'
+  | 'planningModeLabel'
+  | 'onGrundfreibetragBetragChange'
+  | 'onGrundfreibetragManuellChange'
+>) {
+  return (
+    <>
+      <GrundfreibetragModeToggle
+        grundfreibetragManuell={grundfreibetragManuell}
+        onGrundfreibetragManuellChange={onGrundfreibetragManuellChange}
+      />
+
+      {grundfreibetragManuell && (
+        <GrundfreibetragInput
+          grundfreibetragBetrag={grundfreibetragBetrag}
+          recommendedGrundfreibetrag={recommendedGrundfreibetrag}
+          planningModeLabel={planningModeLabel}
+          onGrundfreibetragBetragChange={onGrundfreibetragBetragChange}
+        />
+      )}
+
+      <GrundfreibetragInfo
+        recommendedGrundfreibetrag={recommendedGrundfreibetrag}
+        planningModeLabel={planningModeLabel}
+        officialMode={!grundfreibetragManuell}
+      />
+    </>
+  )
+}
+
+function GrundfreibetragSettings(props: GrundfreibetragConfigurationProps) {
+  const { guenstigerPruefungAktiv, einkommensteuersatz, onEinkommensteuersatzChange } = props
   // Show income tax rate input only when:
-  // - Grundfreibetrag is active
   // - Günstigerprüfung is NOT active (when it's active, progressive tax is used)
   // - The necessary props are provided
   const showEinkommensteuersatz =
-    grundfreibetragAktiv &&
-    !guenstigerPruefungAktiv &&
-    einkommensteuersatz !== undefined &&
-    onEinkommensteuersatzChange !== undefined
+    !guenstigerPruefungAktiv && einkommensteuersatz !== undefined && onEinkommensteuersatzChange !== undefined
 
+  return (
+    <>
+      <GrundfreibetragFields
+        grundfreibetragBetrag={props.grundfreibetragBetrag}
+        grundfreibetragManuell={props.grundfreibetragManuell}
+        recommendedGrundfreibetrag={props.recommendedGrundfreibetrag}
+        planningModeLabel={props.planningModeLabel}
+        onGrundfreibetragBetragChange={props.onGrundfreibetragBetragChange}
+        onGrundfreibetragManuellChange={props.onGrundfreibetragManuellChange}
+      />
+
+      {showEinkommensteuersatz && (
+        <EinkommensteuersatzInput
+          einkommensteuersatz={einkommensteuersatz}
+          onEinkommensteuersatzChange={onEinkommensteuersatzChange}
+        />
+      )}
+    </>
+  )
+}
+
+export function GrundfreibetragConfiguration(props: GrundfreibetragConfigurationProps) {
   return (
     <Card nestingLevel={1}>
       <Collapsible defaultOpen={false}>
@@ -48,27 +102,11 @@ export function GrundfreibetragConfiguration({
         <CollapsibleContent>
           <CardContent nestingLevel={1} className="space-y-6">
             <GrundfreibetragToggle
-              grundfreibetragAktiv={grundfreibetragAktiv}
-              onGrundfreibetragAktivChange={onGrundfreibetragAktivChange}
+              grundfreibetragAktiv={props.grundfreibetragAktiv}
+              onGrundfreibetragAktivChange={props.onGrundfreibetragAktivChange}
             />
 
-            {grundfreibetragAktiv && (
-              <>
-                <GrundfreibetragInput
-                  grundfreibetragBetrag={grundfreibetragBetrag}
-                  recommendedGrundfreibetrag={recommendedGrundfreibetrag}
-                  planningModeLabel={planningModeLabel}
-                  onGrundfreibetragBetragChange={onGrundfreibetragBetragChange}
-                />
-
-                {showEinkommensteuersatz && (
-                  <EinkommensteuersatzInput
-                    einkommensteuersatz={einkommensteuersatz}
-                    onEinkommensteuersatzChange={onEinkommensteuersatzChange}
-                  />
-                )}
-              </>
-            )}
+            {props.grundfreibetragAktiv && <GrundfreibetragSettings {...props} />}
           </CardContent>
         </CollapsibleContent>
       </Collapsible>

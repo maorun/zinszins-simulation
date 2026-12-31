@@ -21,15 +21,6 @@ Rules for this file:
 
 ## Priority 1: Faults that give a wrong result
 
-### Grundfreibetrag of each tax year in the withdrawal default
-
-- **Rank:** Feature model. Total 33/40 (use 9, tax 9, harmony 8, safety 7). Effort M. Estimate.
-- **Area:** fault, tax, calculation, ui.
-- **Code:** `src/state/initial-state.ts` (`grundfreibetragBetrag ?? 23208`), `src/contexts/helpers/config-loading.ts` (`?? 11604`), `src/domain/engine/withdrawal-params.ts` (`buildGrundfreibetragPerYear`), `src/domain/steuer.ts` (`GERMAN_TAX_CONSTANTS`, `getGrundfreibetragForPlanningMode`, `isStandardGrundfreibetragValue`), `src/features/tax/TaxConfiguration.tsx`, `src/features/tax/tax-config/GrundfreibetragInfo.tsx`, `src/infrastructure/storage/migrations.ts`. Do this entry after the other Priority 1 entries, because it changes `steuer.ts`.
-- **Problem:** The default Grundfreibetrag is 23,208 €. This is two times the initial 2024 value. `buildGrundfreibetragPerYear` writes this one value into each withdrawal year. The value overrides the year table in `tax-years.ts`. Each withdrawal year after 2024 uses a Grundfreibetrag that is too low. The UI shows "Grundfreibetrag 2024" as the current value.
-- **Goal:** Add the mode "official value per year". In this mode, `buildGrundfreibetragPerYear` uses `getGrundfreibetragForYear(year)` times the number of persons. Keep a manual value as an option. Make the official mode the default. Add a storage migration that moves the stored values 11,604 € and 23,208 € to the official mode. Keep the export `GRUNDFREIBETRAG_2024_INITIAL`.
-- **Acceptance test:** `src/domain/engine/withdrawal-params.test.ts` checks that the official mode gives 2 × 12,348 € for 2026 in couple mode. `src/infrastructure/storage/migrations.test.ts` checks the migration of 23,208 €. A component test of `TaxConfiguration` checks the label of the current tax year.
-
 ## Priority 2
 
 ## Priority 3

@@ -3,6 +3,7 @@ import type { ReadonlyRecord } from '~/types'
 import { formatCurrency, formatPercentage } from '~/utils/currency'
 import type { WithdrawalSegment } from '@domain/types/withdrawal'
 import { getWithdrawalStrategyLabel } from './shared-helpers'
+import { describeGrundfreibetrag } from '../grundfreibetrag-text'
 
 /**
  * Add segmented withdrawal strategy details to explanation lines
@@ -138,7 +139,7 @@ export function generateCalculationExplanations(context: SimulationStoreState): 
 
   if (context.grundfreibetragAktiv) {
     lines.push('5. GRUNDFREIBETRAG (ENTNAHMEPHASE)')
-    lines.push(`   Grundfreibetrag: ${formatCurrency(context.grundfreibetragBetrag)}`)
+    lines.push(`   Grundfreibetrag: ${describeGrundfreibetrag(context)}`)
     lines.push('   Wird bei der Einkommensteuer-Berechnung berücksichtigt')
     lines.push('')
   }

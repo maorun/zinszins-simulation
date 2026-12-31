@@ -18,6 +18,7 @@ function getBasicConfig(s: SimulationStoreState) {
     steuerReduzierenEndkapitalEntspharphase: s.steuerReduzierenEndkapitalEntspharphase,
     grundfreibetragAktiv: s.grundfreibetragAktiv,
     grundfreibetragBetrag: s.grundfreibetragBetrag,
+    grundfreibetragManuell: s.grundfreibetragManuell,
     personalTaxRate: s.personalTaxRate,
     guenstigerPruefungAktiv: s.guenstigerPruefungAktiv,
     kirchensteuerAktiv: s.kirchensteuerAktiv,

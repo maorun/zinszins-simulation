@@ -16,6 +16,7 @@ export function buildConfigState(state: ReturnType<typeof useSimulationState>): 
     steuerReduzierenEndkapitalEntspharphase: state.steuerReduzierenEndkapitalEntspharphase,
     grundfreibetragAktiv: state.grundfreibetragAktiv,
     grundfreibetragBetrag: state.grundfreibetragBetrag,
+    grundfreibetragManuell: state.grundfreibetragManuell,
     personalTaxRate: state.personalTaxRate,
     guenstigerPruefungAktiv: state.guenstigerPruefungAktiv,
     kirchensteuerAktiv: state.kirchensteuerAktiv,
