@@ -23,14 +23,6 @@ Rules for this file:
 
 ## Priority 2
 
-### Add 10-year real-estate speculation-period calculator (§ 23 EStG)
-
-- **Area:** feature, tax, real-estate, ui
-- **Rank:** Feature model. Total 27/40 (use 7, tax 8, harmony 6, safety 6). Effort M. Estimate.
-- **Code location:** `src/domain/immobilien-speculation.ts`, `src/features/real-estate/`
-- **Goal:** Compare selling a rented German property before vs. after the 10-year speculation period (§ 23 EStG), including AfA depreciation recapture and § 32a EStG marginal tax, in a hideable card.
-- **Acceptance test:** Unit tests verify taxable gain before year 10, tax-free sale from year 10, and AfA recapture; component tests verify card hiding.
-
 ### Add bAV employer-subsidy breakeven calculator (§ 1a BetrAVG)
 
 - **Area:** feature, tax, retirement, comparison
