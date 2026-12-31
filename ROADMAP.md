@@ -25,14 +25,6 @@ Rules for this file:
 
 ## Priority 3
 
-### Add deductible child-care cashflow & savings-boost calculator
-
-- **Area:** feature, tax, savings-plan, ui
-- **Rank:** Feature model. Total 24/40 (use 6, tax 7, harmony 5, safety 6). Effort S. Estimate.
-- **Code location:** `src/domain/childcare-tax-relief.ts`, `src/features/tax/`
-- **Goal:** Calculate annual German income-tax relief from child-care costs (80% deductible up to 4,800 EUR per child under § 10 Abs. 1 Nr. 5 EStG from 2025) and project its compounding if invested into an ETF in a hideable card.
-- **Acceptance test:** Unit tests verify cap at 4,800 EUR per child and tax savings across brackets; component tests verify rendering and hiding.
-
 ### Add Familienheim inheritance-tax exemption checker (§ 13 ErbStG)
 
 - **Area:** feature, tax, real-estate, ui
