@@ -1,4 +1,4 @@
-import type { WithdrawalResult } from '@domain/withdrawal'
+import type { WithdrawalResult, WithdrawalResultElement } from '@domain/withdrawal'
 import { getStrategyDisplayName } from '@domain/withdrawal-strategy-utils'
 import type { SimulationResult } from '@domain/types/simulation'
 import type { SparplanElement } from '@domain/types/sparplan'
@@ -144,10 +144,43 @@ function calculateAverageMonthlyWithdrawal(
   return 0
 }
 
+function getNetRefilledCash(yearData: WithdrawalResultElement | undefined, initialCashCushion: number): number {
+  if (!yearData || yearData.cashCushionEnd === undefined) {
+    return 0
+  }
+  return Math.max(0, yearData.cashCushionEnd - initialCashCushion)
+}
+
+function getSegmentInitialCashCushion(segment: WithdrawalSegment): number {
+  if (segment.strategy !== 'bucket_strategie') {
+    return 0
+  }
+  return segment.bucketConfig?.initialCashCushion ?? 0
+}
+
+function getFinalSegmentInitialCashCushion(
+  withdrawalResult: WithdrawalResult,
+  firstYear: number,
+  lastYear: number,
+  withdrawalSegments?: WithdrawalSegment[],
+): number {
+  if (!withdrawalSegments?.length) {
+    return withdrawalResult[firstYear]?.cashCushionStart ?? 0
+  }
+  const sortedSegments = [...withdrawalSegments].sort((a, b) => a.startYear - b.startYear)
+  const lastSegment =
+    sortedSegments.find(s => lastYear >= s.startYear && lastYear <= s.endYear) ??
+    sortedSegments[sortedSegments.length - 1]
+  return getSegmentInitialCashCushion(lastSegment)
+}
+
 /**
  * Extract withdrawal phase metrics from WithdrawalResult
  */
-export function extractWithdrawalMetrics(withdrawalResult: WithdrawalResult): {
+export function extractWithdrawalMetrics(
+  withdrawalResult: WithdrawalResult,
+  withdrawalSegments?: WithdrawalSegment[],
+): {
   totalYears: number
   finalCapital: number
   averageMonthlyWithdrawal: number
@@ -169,7 +202,9 @@ export function extractWithdrawalMetrics(withdrawalResult: WithdrawalResult): {
   const firstYear = years[0]
   const lastYear = years[years.length - 1]
   const totalYears = lastYear - firstYear + 1
-  const finalCapital = withdrawalResult[lastYear].endkapital
+  const initialCashCushion = getFinalSegmentInitialCashCushion(withdrawalResult, firstYear, lastYear, withdrawalSegments)
+  const finalCapital =
+    withdrawalResult[lastYear].endkapital + getNetRefilledCash(withdrawalResult[lastYear], initialCashCushion)
 
   const { totalWithdrawn, totalMonthlyWithdrawals, monthsWithData } = calculateWithdrawalTotals(withdrawalResult, years)
 
@@ -209,7 +244,10 @@ function addWithdrawalMetrics(
   withdrawalSegments: WithdrawalSegment[] | undefined,
   savingsEndCapital: number,
 ): void {
-  const withdrawalData = extractWithdrawalMetrics(withdrawalResult)
+  const withdrawalData = extractWithdrawalMetrics(
+    withdrawalResult,
+    isSegmentedWithdrawal ? withdrawalSegments : undefined,
+  )
 
   summary.endkapitalEntspharphase = withdrawalData.finalCapital
   summary.monatlicheAuszahlung = withdrawalData.averageMonthlyWithdrawal
@@ -457,32 +495,28 @@ function calculateSegmentMetrics(
   averageMonthlyWithdrawal: number
 } {
   const segmentYears = Array.from({ length: segment.endYear - segment.startYear + 1 }, (_, i) => segment.startYear + i)
+  const yearEntries = segmentYears.map(year => withdrawalResult[year]).filter((d): d is WithdrawalResultElement => Boolean(d))
 
-  let endCapital = startCapital
-  let totalWithdrawn = 0
-  let totalMonthlyWithdrawals = 0
-  let monthsWithData = 0
+  const { totalWithdrawn, totalMonthlyWithdrawals, monthsWithData } = yearEntries.reduce(
+    (acc, yearData) => ({
+      totalWithdrawn: acc.totalWithdrawn + yearData.entnahme,
+      totalMonthlyWithdrawals: acc.totalMonthlyWithdrawals + (yearData.monatlicheEntnahme ?? 0),
+      monthsWithData: acc.monthsWithData + (yearData.monatlicheEntnahme !== undefined ? 1 : 0),
+    }),
+    { totalWithdrawn: 0, totalMonthlyWithdrawals: 0, monthsWithData: 0 },
+  )
 
-  for (const year of segmentYears) {
-    const yearData = withdrawalResult[year]
-    if (yearData) {
-      endCapital = yearData.endkapital
-      totalWithdrawn += yearData.entnahme
+  const lastYearData = yearEntries[yearEntries.length - 1]
+  const endCapital = lastYearData
+    ? lastYearData.endkapital + getNetRefilledCash(lastYearData, getSegmentInitialCashCushion(segment))
+    : startCapital
 
-      if (yearData.monatlicheEntnahme !== undefined) {
-        totalMonthlyWithdrawals += yearData.monatlicheEntnahme
-        monthsWithData += 1
-      }
-    }
-  }
-
-  // Calculate average monthly withdrawal
-  let averageMonthlyWithdrawal = 0
-  if (monthsWithData > 0) {
-    averageMonthlyWithdrawal = totalMonthlyWithdrawals / monthsWithData
-  } else if (totalWithdrawn > 0) {
-    averageMonthlyWithdrawal = totalWithdrawn / segmentYears.length / 12
-  }
+  const averageMonthlyWithdrawal = calculateAverageMonthlyWithdrawal(
+    totalMonthlyWithdrawals,
+    monthsWithData,
+    totalWithdrawn,
+    segmentYears.length,
+  )
 
   return { endCapital, totalWithdrawn, averageMonthlyWithdrawal }
 }
