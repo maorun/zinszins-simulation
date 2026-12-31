@@ -15,20 +15,25 @@ import type {
   RiesterRenteConfig,
   RisikolebensversicherungConfig,
   RuerupRenteConfig,
+  VersorgungsbezugConfig,
 } from './types'
+
+const DEFAULT_MONTHLY_AMOUNTS: Partial<Record<IncomeType, number>> = {
+  rental: 1000,
+  kindergeld: 250,
+  elterngeld: 1200,
+  bu_rente: 1500,
+  ruerup_rente: 2000, // Expected monthly pension
+  riester_rente: 800, // Expected monthly pension
+  versorgungsbezug: 3000, // Typical monthly Beamtenpension
+  kapitallebensversicherung: 0, // Lump sum, not monthly
+}
 
 /**
  * Get default monthly amount for income type
  */
 function getDefaultMonthlyAmount(type: IncomeType): number {
-  if (type === 'rental') return 1000
-  if (type === 'kindergeld') return 250
-  if (type === 'elterngeld') return 1200
-  if (type === 'bu_rente') return 1500
-  if (type === 'ruerup_rente') return 2000 // Expected monthly pension
-  if (type === 'riester_rente') return 800 // Expected monthly pension
-  if (type === 'kapitallebensversicherung') return 0 // Lump sum, not monthly
-  return 800
+  return DEFAULT_MONTHLY_AMOUNTS[type] ?? 800
 }
 
 /**
@@ -62,6 +67,7 @@ function getDefaultTaxRate(type: IncomeType): number {
   if (type === 'bu_rente') return 25.0 // Individual income tax rate (typical for disability pensions)
   if (type === 'ruerup_rente') return 25.0 // Tax rate in pension phase (typically lower in retirement)
   if (type === 'riester_rente') return 25.0 // Tax rate in pension phase (typically lower in retirement)
+  if (type === 'versorgungsbezug') return 25.0 // Personal tax rate on the taxable part of the Versorgungsbezug
   if (type === 'kapitallebensversicherung') return 26.375 // Abgeltungsteuer (capital gains tax)
   return 30.0
 }
@@ -80,6 +86,7 @@ function getDefaultNameForType(type: IncomeType): string {
     bu_rente: 'BU-Rente',
     ruerup_rente: 'Rürup-Rente (Basis-Rente)',
     riester_rente: 'Riester-Rente',
+    versorgungsbezug: 'Beamtenpension',
     kapitallebensversicherung: 'Kapitallebensversicherung',
     pflegezusatzversicherung: 'Pflegezusatzversicherung',
     risikolebensversicherung: 'Risikolebensversicherung',
@@ -137,17 +144,24 @@ export function createDefaultOtherIncomeSource(type: IncomeType = 'rental'): Oth
     source.kapitallebensversicherungConfig = createDefaultKapitallebensversicherungConfig()
   }
 
-  // Add default Rürup-Rente configuration
+  addPensionConfig(source, type)
+
+  return source
+}
+
+/**
+ * Add the default configuration of private and civil servant pension types
+ */
+function addPensionConfig(source: OtherIncomeSource, type: IncomeType): void {
   if (type === 'ruerup_rente') {
     source.ruerupRenteConfig = createDefaultRuerupRenteConfig()
   }
-
-  // Add default Riester-Rente configuration
   if (type === 'riester_rente') {
     source.riesterRenteConfig = createDefaultRiesterRenteConfig()
   }
-
-  return source
+  if (type === 'versorgungsbezug') {
+    source.versorgungsbezugConfig = createDefaultVersorgungsbezugConfig()
+  }
 }
 
 /**
@@ -236,6 +250,15 @@ export function createDefaultRuerupRenteConfig(): RuerupRenteConfig {
     contributionPhaseTaxRate: 0.42, // 42% tax rate during working years
     pensionPhaseTaxRate: 0.25, // 25% tax rate in retirement (typically lower)
     birthYear: defaultBirthYear,
+  }
+}
+
+/**
+ * Create default Versorgungsbezug (Beamtenpension) configuration
+ */
+export function createDefaultVersorgungsbezugConfig(): VersorgungsbezugConfig {
+  return {
+    firstPaymentYear: new Date().getFullYear(),
   }
 }
 
@@ -346,6 +369,7 @@ export function getIncomeTypeDisplayName(type: IncomeType): string {
     bu_rente: 'BU-Rente',
     ruerup_rente: 'Rürup-Rente',
     riester_rente: 'Riester-Rente',
+    versorgungsbezug: 'Versorgungsbezug (Beamtenpension)',
     kapitallebensversicherung: 'Kapitallebensversicherung',
     pflegezusatzversicherung: 'Pflegezusatzversicherung',
     risikolebensversicherung: 'Risikolebensversicherung',

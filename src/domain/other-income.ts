@@ -15,6 +15,7 @@ export type {
   ElterngeldConfig,
   RuerupRenteConfig,
   RiesterRenteConfig,
+  VersorgungsbezugConfig,
   IncomeAmountType,
   OtherIncomeSource,
   OtherIncomeYearResult,
@@ -23,6 +24,7 @@ export type {
 } from './other-income/types'
 
 export { calculateOtherIncomeForYear, calculateOtherIncome } from './other-income/calculator'
+export { getTaxableOtherIncomeAmount } from './other-income/versorgungsbezug'
 
 export {
   createDefaultOtherIncomeSource,
@@ -32,6 +34,7 @@ export {
   createDefaultBURenteConfig,
   createDefaultRuerupRenteConfig,
   createDefaultRiesterRenteConfig,
+  createDefaultVersorgungsbezugConfig,
   createDefaultKapitallebensversicherungConfig,
   createDefaultPflegezusatzversicherungConfig,
   createDefaultRisikolebensversicherungConfig,

@@ -58,6 +58,7 @@ export function calculateTaxAndNet(
   grossAnnualAmount: number,
   buRenteDetails?: OtherIncomeYearResult['buRenteDetails'],
   kapitallebensversicherungDetails?: OtherIncomeYearResult['kapitallebensversicherungDetails'],
+  versorgungsbezugDetails?: OtherIncomeYearResult['versorgungsbezugDetails'],
 ): { taxAmount: number; netAnnualAmount: number; netMonthlyAmount: number } {
   if (source.amountType !== 'gross') {
     return {
@@ -67,12 +68,11 @@ export function calculateTaxAndNet(
     }
   }
 
-  const taxableAmount = calculateTaxableAmount(
-    source,
-    grossAnnualAmount,
-    buRenteDetails,
-    kapitallebensversicherungDetails,
-  )
+  // For Versorgungsbezug, Freibetrag, Zuschlag and Werbungskosten-Pauschbetrag reduce the taxable part (§ 19 Abs. 2 EStG)
+  const taxableAmount =
+    source.type === 'versorgungsbezug' && versorgungsbezugDetails
+      ? versorgungsbezugDetails.taxableAmount
+      : calculateTaxableAmount(source, grossAnnualAmount, buRenteDetails, kapitallebensversicherungDetails)
 
   const taxAmount = taxableAmount * (source.taxRate / 100)
   const netAnnualAmount = grossAnnualAmount - taxAmount

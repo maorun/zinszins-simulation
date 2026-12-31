@@ -46,6 +46,7 @@ const INELIGIBLE_OTHER_INCOME_TYPES = new Set<string>([
   'bu_rente',
   'ruerup_rente',
   'riester_rente',
+  'versorgungsbezug',
   'kindergeld',
   'elterngeld',
   'pflegezusatzversicherung',

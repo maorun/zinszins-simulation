@@ -233,6 +233,7 @@ Umfassende Planung der Entnahmephase mit deutschen Steuerbesonderheiten:
 - **Betriebsrente** - Direktzusagen, Pensionskassen, Direktversicherungen
 - **Riester-Rente** - Mit Zulagen und steuerlicher Förderung
 - **Rürup/Basisrente** - Steueroptimiert für Selbstständige
+- **Beamtenpension (Versorgungsbezug)** - Einkommensquelle „Beamtenpension" mit Versorgungsfreibetrag und Zuschlag nach der Tabelle des § 19 Abs. 2 EStG für das Jahr der ersten Zahlung (in Euro fest für alle Folgejahre), Werbungskosten-Pauschbetrag von 102 € (einmal je Jahr) und steuerpflichtigem Anteil in der Entnahmephase (`src/domain/versorgungsfreibetrag.ts`, `src/features/pension/VersorgungsbezugCard.tsx`)
 
 #### Gesundheit & Pflege
 

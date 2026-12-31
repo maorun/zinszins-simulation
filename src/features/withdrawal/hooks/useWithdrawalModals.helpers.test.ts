@@ -11,6 +11,7 @@ import {
   handleEndkapitalExplanation,
   handleHealthCareInsuranceExplanation,
 } from './useWithdrawalModals.helpers'
+import { createTaxableIncomeExplanation } from '~/features/planning/calculationHelpers'
 
 // Mock the calculation helpers
 vi.mock('~/features/planning/calculationHelpers', () => ({
@@ -251,6 +252,30 @@ describe('useWithdrawalModals.helpers', () => {
       const result = handleTaxableIncomeExplanation({ rowData, context })
       expect(result).toBeDefined()
       expect(result?.title).toBe('Taxable Income')
+    })
+  })
+
+  describe('handleTaxableIncomeExplanation with a Versorgungsbezug', () => {
+    it('uses the taxable amount instead of the gross amount', () => {
+      const rowData = {
+        year: 2026,
+        entnahme: 0,
+        otherIncome: {
+          sources: [{ grossAnnualAmount: 36000, versorgungsbezugDetails: { taxableAmount: 34806 } }],
+        },
+      }
+      const context = {
+        formValue: {},
+        withdrawalData: { startingCapital: 500000 },
+        startOfIndependence: 2023,
+        steuerlast: 0.26375,
+        teilfreistellungsquote: 0.3,
+        grundfreibetragAktiv: false,
+        grundfreibetragBetrag: 0,
+      }
+      handleTaxableIncomeExplanation({ rowData, context })
+      const otherIncomeArgument = vi.mocked(createTaxableIncomeExplanation).mock.lastCall?.[3]
+      expect(otherIncomeArgument).toBe(34806)
     })
   })
 

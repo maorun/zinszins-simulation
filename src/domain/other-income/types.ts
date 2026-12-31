@@ -24,6 +24,7 @@ export type IncomeType =
   | 'depot_auf_kind'
   | 'ruerup_rente'
   | 'riester_rente'
+  | 'versorgungsbezug'
   | 'other'
 
 /**
@@ -344,6 +345,20 @@ export interface RiesterRenteConfig {
 }
 
 /**
+ * Versorgungsbezug (Beamtenpension, § 19 Abs. 2 EStG) specific configuration
+ */
+export interface VersorgungsbezugConfig {
+  /** Year of the first payment; fixes the Versorgungsfreibetrag and the Zuschlag for all later years */
+  firstPaymentYear: number
+
+  /**
+   * Monthly pension of the first full month in EUR (basis for the Versorgungsfreibetrag).
+   * If empty, the monthly amount of the income source is used.
+   */
+  firstYearMonthlyAmount?: number
+}
+
+/**
  * Whether the income amount is gross or net
  */
 export type IncomeAmountType = 'gross' | 'net'
@@ -417,6 +432,9 @@ export interface OtherIncomeSource {
 
   /** Riester-Rente-specific configuration (only for riester_rente type) */
   riesterRenteConfig?: RiesterRenteConfig
+
+  /** Versorgungsbezug-specific configuration (only for versorgungsbezug type) */
+  versorgungsbezugConfig?: VersorgungsbezugConfig
 }
 
 /**
@@ -640,6 +658,26 @@ export interface OtherIncomeYearResult {
     incomeTax: number
     /** Net annual pension after taxes */
     netAnnualPension: number
+  }
+
+  /** Versorgungsbezug-specific calculations (only for versorgungsbezug type) */
+  versorgungsbezugDetails?: {
+    /** Year of the first payment (fixes the table row of § 19 Abs. 2 EStG) */
+    firstPaymentYear: number
+    /** Whether payments run in this year */
+    isPaymentActive: boolean
+    /** Percentage of the table of § 19 Abs. 2 EStG */
+    percentage: number
+    /** Maximum Versorgungsfreibetrag in EUR */
+    maxAmount: number
+    /** Versorgungsfreibetrag in EUR (fixed after the first payment year) */
+    freibetrag: number
+    /** Zuschlag zum Versorgungsfreibetrag in EUR (fixed after the first payment year) */
+    zuschlag: number
+    /** Werbungskosten-Pauschbetrag deducted in EUR */
+    werbungskostenPauschbetrag: number
+    /** Taxable part of the Versorgungsbezug in EUR */
+    taxableAmount: number
   }
 }
 

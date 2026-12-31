@@ -10,6 +10,7 @@ import {
   createDefaultKapitallebensversicherungConfig,
   createDefaultPflegezusatzversicherungConfig,
   createDefaultRisikolebensversicherungConfig,
+  createDefaultOtherIncomeSource,
 } from '@domain/other-income'
 import { createDefaultDepotAufKindConfig } from '@domain/depot-auf-kind'
 import { useFormId } from '../../../utils/unique-id'
@@ -164,6 +165,25 @@ function configureDepotAufKindSettings(source: OtherIncomeSource, newType: Incom
   }
 }
 
+// Helper to apply Versorgungsbezug defaults
+function applyVersorgungsbezugDefaults(source: OtherIncomeSource): void {
+  const defaults = createDefaultOtherIncomeSource('versorgungsbezug')
+  source.versorgungsbezugConfig = defaults.versorgungsbezugConfig
+  source.amountType = defaults.amountType
+  source.taxRate = defaults.taxRate
+  source.inflationRate = defaults.inflationRate
+  source.monthlyAmount = defaults.monthlyAmount
+}
+
+// Helper to configure Versorgungsbezug settings based on income type
+function configureVersorgungsbezugSettings(source: OtherIncomeSource, newType: IncomeType): void {
+  if (newType === 'versorgungsbezug' && !source.versorgungsbezugConfig) {
+    applyVersorgungsbezugDefaults(source)
+  } else if (newType !== 'versorgungsbezug' && source.versorgungsbezugConfig) {
+    delete source.versorgungsbezugConfig
+  }
+}
+
 // Helper to handle income type change
 function handleIncomeTypeChange(
   newType: IncomeType,
@@ -179,6 +199,7 @@ function handleIncomeTypeChange(
   configurePflegezusatzversicherungSettings(updatedSource, newType)
   configureRisikolebensversicherungSettings(updatedSource, newType)
   configureDepotAufKindSettings(updatedSource, newType)
+  configureVersorgungsbezugSettings(updatedSource, newType)
   onUpdate(updatedSource)
 }
 

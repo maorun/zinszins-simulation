@@ -32,15 +32,6 @@ Rules for this file:
 
 ## Priority 2
 
-### Versorgungsfreibetrag for civil servant pensions
-
-- **Rank:** Feature model. Total 29/40 (use 7, tax 9, harmony 6, safety 7). Effort M. Estimate.
-- **Area:** feature, tax, calculation, ui.
-- **Code:** new `src/domain/versorgungsfreibetrag.ts`, `src/domain/other-income/`, `src/domain/withdrawal/income-tax.ts`, `src/features/pension/`. Independent: uses no file of the Priority 1 entries except `withdrawal/income-tax.ts` (read only).
-- **Problem:** The app has no input for a civil servant pension (Beamtenpension, § 19 Abs. 2 EStG). Users with a pension of this type cannot calculate the tax in the withdrawal phase.
-- **Goal:** Add a pension source of the type Versorgungsbezug. Calculate the Versorgungsfreibetrag and the Zuschlag from the table of § 19 Abs. 2 EStG for the year of the first payment. Keep both values fixed in euro for later years. Deduct the Werbungskosten-Pauschbetrag of 102 €. Add the taxable amount to the income in the withdrawal phase.
-- **Acceptance test:** `src/domain/versorgungsfreibetrag.test.ts` checks the Freibetrag and the Zuschlag for a first payment in 2026. It checks that the values stay fixed in 2030. A component test checks the new pension card.
-
 ## Priority 3
 
 ### Survivor pension with income offset

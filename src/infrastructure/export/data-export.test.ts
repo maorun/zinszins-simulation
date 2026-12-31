@@ -213,6 +213,39 @@ describe('data-export', () => {
       expect(result).toContain('| 2041 |') // More flexible test for withdrawal data
     })
 
+    it('should label a Versorgungsbezug source in the other income section', () => {
+      mockContext.withdrawalConfig = {
+        ...mockContext.withdrawalConfig!,
+        otherIncomeConfig: {
+          enabled: true,
+          sources: [
+            {
+              id: 'beamtenpension',
+              name: 'Pension Land',
+              type: 'versorgungsbezug',
+              amountType: 'gross',
+              monthlyAmount: 3000,
+              startYear: 2026,
+              endYear: null,
+              inflationRate: 2,
+              taxRate: 25,
+              enabled: true,
+            },
+          ],
+        },
+      } as unknown as SimulationStoreState['withdrawalConfig']
+      const exportData: ExportData = {
+        savingsData: mockSavingsData as unknown as ExportData['savingsData'],
+        withdrawalData: mockWithdrawalData,
+        context: mockContext,
+      }
+
+      const result = exportDataToMarkdown(exportData)
+
+      expect(result).toContain('**Pension Land** (Beamtenpension (Versorgungsbezug))')
+      expect(result).not.toContain('(versorgungsbezug)')
+    })
+
     it('should handle only savings data', () => {
       const exportData: ExportData = {
         savingsData: mockSavingsData as unknown as ExportData['savingsData'],
