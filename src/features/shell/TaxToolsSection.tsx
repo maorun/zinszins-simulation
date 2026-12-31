@@ -5,7 +5,7 @@ import { useLifePlanning, useTaxConfig } from '~/state'
 import { GoldEtcTaxCard, KinderfreibetragCard, TaxConfiguration, TaxRateBreakdownCard, VorabpauschaleLiquidityCard } from '~/features/tax'
 import { BridgePhaseCard, useWithdrawalConfig } from '~/features/withdrawal'
 import { FamilyCoInsuranceCard, InsuranceCostOverview, PkvEntlastungCard } from '~/features/insurance'
-import { PensionComparisonTool, PensionThreeWayComparisonCard, PensionTopUpCard, RuerupVsEtfComparisonCard } from '~/features/pension'
+import { FlexirenteCard, PensionComparisonTool, PensionThreeWayComparisonCard, PensionTopUpCard, RuerupVsEtfComparisonCard } from '~/features/pension'
 import { FinancialEducationQuiz } from '~/features/education'
 import { AccountTypeComparisonCard, FeeComparisonCard, LumpSumVsDcaCard, RebalancingComparisonCard } from '~/features/comparison'
 import { CashflowRebalancingCard, EtfTrackingDifferenceCard, SellingStrategyCard } from '~/features/return-config'
@@ -59,6 +59,9 @@ function TaxAdditionalComparisonTools() {
       </HideableSection>
       <HideableSection id="etf-tracking-difference" title="ETF-Replikation & Tracking-Difference">
         <EtfTrackingDifferenceCard />
+      </HideableSection>
+      <HideableSection id="pension-flexirente" title="Flexirente & Rentenaufschub (§ 77 SGB VI)">
+        <FlexirenteCard />
       </HideableSection>
     </>
   )

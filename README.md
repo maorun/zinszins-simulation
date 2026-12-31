@@ -216,6 +216,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **GKV-Familienversicherung-Prüfer** - Einkommensgrenzen-Check nach § 10 SGB V (`src/domain/health-care-insurance/family-coinsurance.ts`)
 - **PKV Altersrückstellungen & Beitragsentlastung** - Vergleich von PKV-Beitragsentlastungstarif (§ 10 Abs. 1 Nr. 3 EStG & AG-Zuschuss) gegen ETF-Anlage (`src/domain/health-care-insurance/pkv-entlastung.ts`, `src/features/insurance/PkvEntlastungCard.tsx`)
 - **ETF-Replikation & Tracking-Difference** - Nettorendite-Vergleich zwischen TER und tatsächlicher Tracking Difference inkl. 30 % Teilfreistellung (`src/domain/etf-tracking-difference.ts`, `src/features/return-config/EtfTrackingDifferenceCard.tsx`)
+- **Flexirente & Rentenaufschub (§ 77 SGB VI)** - Berechnung des Rentenzuschlags (+0,5 %/Monat) und der Teilrente während des Aufschubs inkl. § 22 EStG Besteuerung (`src/domain/statutory-pension-flexirente.ts`, `src/features/pension/FlexirenteCard.tsx`)
 - **Bundle-Optimierung** - Lazy-Splitting & `manualChunks` ohne Chunks über 600 kB (`vite.config.ts`)
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)

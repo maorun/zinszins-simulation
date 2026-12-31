@@ -23,14 +23,6 @@ Rules for this file:
 
 ## Priority 2
 
-### Add statutory pension deferral bonus (0.5% per month) and Flexirente model
-
-- **Area:** feature, retirement, tax, calculation
-- **Rank:** Feature model. Total 28/40 (use 8, tax 6, harmony 7, safety 7). Effort M. Estimate.
-- **Code location:** `src/domain/statutory-pension.ts`, `src/features/pension/`
-- **Goal:** Model deferring statutory pension start past standard retirement age (+0.5% per month under § 77 SGB VI) and Flexirente partial-pension options with German § 22 EStG taxation in a hideable card.
-- **Acceptance test:** Unit tests verify deferral bonus factors, partial-pension shares, and net income; component tests verify UI controls and hiding.
-
 ### Add Riester early-cancellation clawback calculator (§ 93 EStG)
 
 - **Area:** feature, tax, retirement, ui
