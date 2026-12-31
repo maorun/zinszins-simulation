@@ -45,19 +45,23 @@ function useNavigationItems() {
   return { items, registerItem, unregisterItem }
 }
 
+function expandItemAndParents(items: Map<string, NavigationItem>, id: string) {
+  const item = items.get(id)
+  if (!item?.element) return
+
+  expandCollapsible(item.element)
+
+  if (item.parentId) {
+    expandItemAndParents(items, item.parentId)
+  }
+}
+
 export function NavigationProvider({ children }: NavigationProviderProps) {
   const { items, registerItem, unregisterItem } = useNavigationItems()
 
   const expandItem = useCallback(
     (id: string) => {
-      const item = items.get(id)
-      if (!item?.element) return
-
-      expandCollapsible(item.element)
-
-      if (item.parentId) {
-        expandItem(item.parentId)
-      }
+      expandItemAndParents(items, id)
     },
     [items],
   )
