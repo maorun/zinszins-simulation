@@ -23,14 +23,6 @@ Rules for this file:
 
 ## Priority 2
 
-### Add Riester early-cancellation clawback calculator (§ 93 EStG)
-
-- **Area:** feature, tax, retirement, ui
-- **Rank:** Feature model. Total 27/40 (use 7, tax 8, harmony 6, safety 6). Effort M. Estimate.
-- **Code location:** `src/domain/riester-clawback.ts`, `src/features/pension/`
-- **Goal:** Calculate the deterministic repayment of Riester allowances and tax savings on harmful early termination (§ 93 EStG) plus taxation of remaining gains in a hideable `HideableSection` card.
-- **Acceptance test:** Unit tests verify Zulagen clawback, tax-advantage clawback, and net surrender payout; component tests verify rendering and hiding.
-
 ### Add 10-year real-estate speculation-period calculator (§ 23 EStG)
 
 - **Area:** feature, tax, real-estate, ui
