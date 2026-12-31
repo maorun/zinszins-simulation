@@ -25,14 +25,6 @@ Rules for this file:
 
 ## Priority 3
 
-### Add Riester keep vs. paid-up vs. cancel-to-ETF comparison
-
-- **Area:** feature, retirement, comparison, ui
-- **Rank:** Feature model. Total 23/40 (use 7, tax 6, harmony 5, safety 5). Effort M. Estimate.
-- **Code location:** `src/domain/riester-exit-comparison.ts`, `src/features/comparison/`
-- **Goal:** Compare keeping a Riester contract, setting it paid-up (beitragsfrei), or cancelling it (§ 93 EStG clawback) and investing the net proceeds plus freed contributions into an ETF inside a hideable card.
-- **Acceptance test:** Unit tests verify all three deterministic paths over 5–30 years; component tests verify comparison table and hiding.
-
 ### Add Pflegegrad 1-5 care-cost gap and withdrawal calculator
 
 - **Area:** feature, insurance, withdrawal, ui

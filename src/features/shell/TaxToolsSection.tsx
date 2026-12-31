@@ -7,7 +7,7 @@ import { BridgePhaseCard, useWithdrawalConfig } from '~/features/withdrawal'
 import { FamilyCoInsuranceCard, InsuranceCostOverview, PkvEntlastungCard } from '~/features/insurance'
 import { FlexirenteCard, PensionComparisonTool, PensionDeductionOffsetCard, PensionThreeWayComparisonCard, PensionTopUpCard, RiesterClawbackCard, RuerupVsEtfComparisonCard } from '~/features/pension'
 import { FinancialEducationQuiz } from '~/features/education'
-import { AccountTypeComparisonCard, BavBreakevenCard, FeeComparisonCard, LumpSumVsDcaCard, RebalancingComparisonCard } from '~/features/comparison'
+import { AccountTypeComparisonCard, BavBreakevenCard, FeeComparisonCard, LumpSumVsDcaCard, RebalancingComparisonCard, RiesterExitComparisonCard } from '~/features/comparison'
 import { CashflowRebalancingCard, EtfTrackingDifferenceCard, SellingStrategyCard } from '~/features/return-config'
 import { SequenceRiskAnalysisCard, TailRiskHedgingCard } from '~/features/risk'
 import { ReverseCalculatorCard } from '~/features/planning/ReverseCalculatorCard'
@@ -88,6 +88,9 @@ function TaxRetirementAndInsuranceTools() {
       </HideableSection>
       <HideableSection id="tax-freibetrag-step-up" title="Jahresend-Sparer-Pauschbetrag-Optimierer">
         <FreibetragStepUpCard />
+      </HideableSection>
+      <HideableSection id="comparison-riester-exit" title="Riester: Fortführen vs. Beitragsfrei vs. Kündigung">
+        <RiesterExitComparisonCard />
       </HideableSection>
     </>
   )

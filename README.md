@@ -225,6 +225,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Kinderbetreuungskosten & Spar-Boost (§ 10 EStG)** - Steuerersparnis (80 % bis 4.800 €/Kind ab 2025) und ETF-Anlage der Ersparnis (`src/domain/childcare-tax-relief.ts`, `src/features/tax/ChildcareTaxReliefCard.tsx`)
 - **Familienheim-Steuerbefreiung (§ 13 ErbStG)** - Erbschaftsteuer-Prüfer für Ehegatten und Kinder (200-m²-Grenze & 10-Jahres-Selbstnutzung) (`src/domain/familienheim-exemption.ts`, `src/features/real-estate/FamilienheimExemptionCard.tsx`)
 - **Jahresend-Sparer-Pauschbetrag-Optimierer (§ 20 Abs. 9 EStG)** - Exakter ETF-Verkaufsbetrag vor dem 31.12. (inkl. Teilfreistellung) zur steuerfreien Nutzung des ungenutzten Freibetrags (`src/domain/freibetrag-step-up.ts`, `src/features/tax/FreibetragStepUpCard.tsx`)
+- **Riester: Fortführen vs. Beitragsfrei vs. Kündigung (§ 93 EStG)** - 5–30-Jahres-Nettovergleich zwischen Vertragsfortführung, Beitragsfreistellung und förderschädlicher Kündigung mit ETF-Neuanlage (`src/domain/riester-exit-comparison.ts`, `src/features/comparison/RiesterExitComparisonCard.tsx`)
 - **Bundle-Optimierung** - Lazy-Splitting & `manualChunks` ohne Chunks über 600 kB (`vite.config.ts`)
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)
