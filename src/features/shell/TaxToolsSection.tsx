@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { HideableSection } from '../../components/ui/hideable-section'
 import { DEFAULT_PROGRESSIONSVORBEHALT_CONFIG, type ProgressionsvorbehaltConfig } from '@domain/progressionsvorbehalt'
 import { useLifePlanning, useTaxConfig } from '~/state'
-import { GoldEtcTaxCard, KinderfreibetragCard, SplittingComparisonCard, TaxConfiguration, TaxRateBreakdownCard, VorabpauschaleLiquidityCard } from '~/features/tax'
+import { ChildcareTaxReliefCard, GoldEtcTaxCard, KinderfreibetragCard, SplittingComparisonCard, TaxConfiguration, TaxRateBreakdownCard, VorabpauschaleLiquidityCard } from '~/features/tax'
 import { BridgePhaseCard, useWithdrawalConfig } from '~/features/withdrawal'
 import { FamilyCoInsuranceCard, InsuranceCostOverview, PkvEntlastungCard } from '~/features/insurance'
 import { FlexirenteCard, PensionComparisonTool, PensionDeductionOffsetCard, PensionThreeWayComparisonCard, PensionTopUpCard, RiesterClawbackCard, RuerupVsEtfComparisonCard } from '~/features/pension'
@@ -82,6 +82,9 @@ function TaxRetirementAndInsuranceTools() {
       </HideableSection>
       <HideableSection id="pension-deduction-offset" title="Rentenabschlags-Ausgleich (§ 187a SGB VI)">
         <PensionDeductionOffsetCard />
+      </HideableSection>
+      <HideableSection id="tax-childcare-relief" title="Kinderbetreuungskosten & Spar-Boost (§ 10 EStG)">
+        <ChildcareTaxReliefCard />
       </HideableSection>
     </>
   )
