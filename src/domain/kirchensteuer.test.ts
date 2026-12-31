@@ -99,16 +99,7 @@ describe('Kirchensteuer Integration', () => {
       const testVorabpauschale = 5000 // Higher amount to avoid Grundfreibetrag
       const noGrundfreibetrag = 0 // No Grundfreibetrag to ensure tax is paid
 
-      const result = performGuenstigerPruefung(
-        testVorabpauschale,
-        abgeltungssteuer,
-        personalTaxRate,
-        teilfreistellungsquote,
-        noGrundfreibetrag,
-        alreadyUsedGrundfreibetrag,
-        true, // Kirchensteuer enabled
-        kirchensteuersatz,
-      )
+      const result = performGuenstigerPruefung(testVorabpauschale, abgeltungssteuer, personalTaxRate, teilfreistellungsquote, { grundfreibetrag: noGrundfreibetrag, alreadyUsedGrundfreibetrag: alreadyUsedGrundfreibetrag, kirchensteuerAktiv: true, kirchensteuersatz: kirchensteuersatz })
 
       expect(result.isFavorable).toBe('abgeltungssteuer')
       expect(result.abgeltungssteuerAmount).toBeLessThan(result.personalTaxAmount)
@@ -121,16 +112,7 @@ describe('Kirchensteuer Integration', () => {
       const kirchensteuersatz = 9 // 9%
       // Effective personal tax rate: 15% + (15% * 9%) = 16.35%
 
-      const result = performGuenstigerPruefung(
-        vorabpauschale,
-        abgeltungssteuer,
-        personalTaxRate,
-        teilfreistellungsquote,
-        grundfreibetrag,
-        alreadyUsedGrundfreibetrag,
-        true,
-        kirchensteuersatz,
-      )
+      const result = performGuenstigerPruefung(vorabpauschale, abgeltungssteuer, personalTaxRate, teilfreistellungsquote, { grundfreibetrag: grundfreibetrag, alreadyUsedGrundfreibetrag: alreadyUsedGrundfreibetrag, kirchensteuerAktiv: true, kirchensteuersatz: kirchensteuersatz })
 
       expect(result.isFavorable).toBe('personal')
       expect(result.personalTaxAmount).toBeLessThan(result.abgeltungssteuerAmount)
@@ -142,16 +124,7 @@ describe('Kirchensteuer Integration', () => {
       const personalTaxRate = 0.2 // 20%
       const kirchensteuersatz = 8 // 8%
 
-      const result = performGuenstigerPruefung(
-        vorabpauschale,
-        abgeltungssteuer,
-        personalTaxRate,
-        teilfreistellungsquote,
-        grundfreibetrag,
-        alreadyUsedGrundfreibetrag,
-        true,
-        kirchensteuersatz,
-      )
+      const result = performGuenstigerPruefung(vorabpauschale, abgeltungssteuer, personalTaxRate, teilfreistellungsquote, { grundfreibetrag: grundfreibetrag, alreadyUsedGrundfreibetrag: alreadyUsedGrundfreibetrag, kirchensteuerAktiv: true, kirchensteuersatz: kirchensteuersatz })
 
       // Calculate expected values
       const taxableIncome = Math.max(0, vorabpauschale * (1 - teilfreistellungsquote) - grundfreibetrag)
@@ -167,16 +140,7 @@ describe('Kirchensteuer Integration', () => {
       const personalTaxRate = 0.2 // 20%
       const kirchensteuersatz = 9
 
-      const result = performGuenstigerPruefung(
-        vorabpauschale,
-        abgeltungssteuer,
-        personalTaxRate,
-        teilfreistellungsquote,
-        grundfreibetrag,
-        alreadyUsedGrundfreibetrag,
-        false, // Kirchensteuer disabled
-        kirchensteuersatz,
-      )
+      const result = performGuenstigerPruefung(vorabpauschale, abgeltungssteuer, personalTaxRate, teilfreistellungsquote, { grundfreibetrag: grundfreibetrag, alreadyUsedGrundfreibetrag: alreadyUsedGrundfreibetrag, kirchensteuerAktiv: false, kirchensteuersatz: kirchensteuersatz })
 
       expect(result.explanation).not.toContain('Kirchensteuer')
       expect(result.explanation).not.toContain('inkl.')
@@ -186,16 +150,7 @@ describe('Kirchensteuer Integration', () => {
       const personalTaxRate = 0.25
       const kirchensteuersatz = 9
 
-      const result = performGuenstigerPruefung(
-        0, // Zero vorabpauschale
-        abgeltungssteuer,
-        personalTaxRate,
-        teilfreistellungsquote,
-        grundfreibetrag,
-        alreadyUsedGrundfreibetrag,
-        true,
-        kirchensteuersatz,
-      )
+      const result = performGuenstigerPruefung(0, abgeltungssteuer, personalTaxRate, teilfreistellungsquote, { grundfreibetrag: grundfreibetrag, alreadyUsedGrundfreibetrag: alreadyUsedGrundfreibetrag, kirchensteuerAktiv: true, kirchensteuersatz: kirchensteuersatz })
 
       expect(result.abgeltungssteuerAmount).toBe(0)
       expect(result.personalTaxAmount).toBe(0)

@@ -350,25 +350,39 @@ function addEffectiveRateInfo(
   return explanation
 }
 
+interface DetermineFavorableTaxOptionParams {
+  personalTaxAmount: number
+  abgeltungssteuerAmount: number
+  vorabpauschale: number
+  teilfreistellungsquote: number
+  abgeltungssteuer: number
+  personalTaxRate: number | undefined
+  kirchensteuerAktiv: boolean
+  kirchensteuersatz: number
+  useProgressiveTax: boolean
+  effectiveRate?: number
+}
+
 /**
  * Determine which tax option is more favorable and create explanation
  */
-function determineFavorableTaxOption(
-  personalTaxAmount: number,
-  abgeltungssteuerAmount: number,
-  vorabpauschale: number,
-  teilfreistellungsquote: number,
-  abgeltungssteuer: number,
-  personalTaxRate: number | undefined,
-  kirchensteuerAktiv: boolean,
-  kirchensteuersatz: number,
-  useProgressiveTax: boolean,
-  effectiveRate?: number,
-): {
+function determineFavorableTaxOption(params: DetermineFavorableTaxOptionParams): {
   isFavorable: 'abgeltungssteuer' | 'personal' | 'equal'
   usedTaxRate: number
   explanation: string
 } {
+  const {
+    personalTaxAmount,
+    abgeltungssteuerAmount,
+    vorabpauschale,
+    teilfreistellungsquote,
+    abgeltungssteuer,
+    personalTaxRate,
+    kirchensteuerAktiv,
+    kirchensteuersatz,
+    useProgressiveTax,
+    effectiveRate,
+  } = params
   const taxSystemText = buildTaxSystemText(
     useProgressiveTax,
     personalTaxRate,
@@ -679,34 +693,40 @@ export function calculateProgressiveTaxOnVorabpauschale(
  * @param year - Tax year of the progressive tariff. Without a value, the latest known tariff applies.
  * @returns Object with calculated tax amounts and recommendation
  */
+export interface GuenstigerPruefungOptions {
+  grundfreibetrag?: number
+  alreadyUsedGrundfreibetrag?: number
+  kirchensteuerAktiv?: boolean
+  kirchensteuersatz?: number
+  useProgressiveTax?: boolean
+  year?: number
+}
+
 export function performGuenstigerPruefung(
   vorabpauschale: number,
   abgeltungssteuer: number,
   personalTaxRate: number | undefined,
   teilfreistellungsquote: number,
-  grundfreibetrag = 0,
-  alreadyUsedGrundfreibetrag = 0,
-  kirchensteuerAktiv = false,
-  kirchensteuersatz = 9,
-  useProgressiveTax = false,
-  year?: number,
+  {
+    grundfreibetrag = 0,
+    alreadyUsedGrundfreibetrag = 0,
+    kirchensteuerAktiv = false,
+    kirchensteuersatz = 9,
+    useProgressiveTax = false,
+    year,
+  }: GuenstigerPruefungOptions = {},
 ): GuenstigerPruefungResult {
   if (vorabpauschale <= 0) {
     return createEmptyGuenstigerPruefungResult(abgeltungssteuer, grundfreibetrag, alreadyUsedGrundfreibetrag)
   }
   validateGuenstigerPruefungInputs(vorabpauschale, useProgressiveTax, personalTaxRate)
   const abgeltungssteuerAmount = calculateSteuerOnVorabpauschale(vorabpauschale, abgeltungssteuer, teilfreistellungsquote)
+  const availableGrundfreibetrag = Math.max(0, grundfreibetrag - alreadyUsedGrundfreibetrag)
   const { personalTaxAmount, usedGrundfreibetrag, effectiveRate } = calculatePersonalIncomeTax(
-    vorabpauschale,
-    personalTaxRate,
-    teilfreistellungsquote,
-    Math.max(0, grundfreibetrag - alreadyUsedGrundfreibetrag),
-    kirchensteuerAktiv,
-    kirchensteuersatz,
-    useProgressiveTax,
-    year,
+    vorabpauschale, personalTaxRate, teilfreistellungsquote, availableGrundfreibetrag,
+    kirchensteuerAktiv, kirchensteuersatz, useProgressiveTax, year,
   )
-  const { isFavorable, usedTaxRate, explanation } = determineFavorableTaxOption(
+  const { isFavorable, usedTaxRate, explanation } = determineFavorableTaxOption({
     personalTaxAmount,
     abgeltungssteuerAmount,
     vorabpauschale,
@@ -717,7 +737,7 @@ export function performGuenstigerPruefung(
     kirchensteuersatz,
     useProgressiveTax,
     effectiveRate,
-  )
+  })
   return {
     abgeltungssteuerAmount,
     personalTaxAmount,

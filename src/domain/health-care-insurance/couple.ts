@@ -10,30 +10,39 @@ import type {
 } from './types'
 import { calculateHealthCareInsuranceForYear } from './individual'
 
+interface PersonHealthInsuranceParams {
+  config: HealthCareInsuranceConfig
+  year: number
+  allocatedIncome: number
+  otherIncome: number
+  currentAge: number
+  additionalCareInsuranceForChildless: boolean
+  capitalIncome?: number
+  numberOfChildrenUnder25?: number
+  childrenBirthYears?: number[]
+}
+
 /**
  * Calculate health insurance for one person in a couple scenario
  */
-function calculatePersonHealthInsurance(
-  config: HealthCareInsuranceConfig,
-  year: number,
-  allocatedIncome: number,
-  otherIncome: number,
-  currentAge: number,
-  additionalCareInsuranceForChildless: boolean,
-  capitalIncome = 0,
-  numberOfChildrenUnder25 = 0,
-  childrenBirthYears?: number[],
-): HealthCareInsuranceYearResult {
+function calculatePersonHealthInsurance(params: PersonHealthInsuranceParams): HealthCareInsuranceYearResult {
   // Create individual config for this person
   const personConfig: HealthCareInsuranceConfig = {
-    ...config,
-    additionalCareInsuranceForChildless,
-    numberOfChildrenUnder25,
-    childrenBirthYears,
+    ...params.config,
+    additionalCareInsuranceForChildless: params.additionalCareInsuranceForChildless,
+    numberOfChildrenUnder25: params.numberOfChildrenUnder25 ?? 0,
+    childrenBirthYears: params.childrenBirthYears,
   }
 
-  const totalIncome = allocatedIncome + otherIncome
-  return calculateHealthCareInsuranceForYear(personConfig, year, totalIncome, 0, currentAge, capitalIncome)
+  const totalIncome = params.allocatedIncome + params.otherIncome
+  return calculateHealthCareInsuranceForYear(
+    personConfig,
+    params.year,
+    totalIncome,
+    0,
+    params.currentAge,
+    params.capitalIncome ?? 0,
+  )
 }
 
 /**
@@ -296,29 +305,29 @@ function calculateIndividualResults(
   person2Age: number,
   capitalIncome = 0,
 ) {
-  const person1IndividualResult = calculatePersonHealthInsurance(
+  const person1IndividualResult = calculatePersonHealthInsurance({
     config,
     year,
-    totalWithdrawal * coupleConfig.person1.withdrawalShare,
-    coupleConfig.person1.otherIncomeAnnual,
-    person1Age,
-    coupleConfig.person1.additionalCareInsuranceForChildless,
-    capitalIncome * coupleConfig.person1.withdrawalShare,
-    coupleConfig.person1.numberOfChildrenUnder25 ?? 0,
-    coupleConfig.person1.childrenBirthYears,
-  )
+    allocatedIncome: totalWithdrawal * coupleConfig.person1.withdrawalShare,
+    otherIncome: coupleConfig.person1.otherIncomeAnnual,
+    currentAge: person1Age,
+    additionalCareInsuranceForChildless: coupleConfig.person1.additionalCareInsuranceForChildless,
+    capitalIncome: capitalIncome * coupleConfig.person1.withdrawalShare,
+    numberOfChildrenUnder25: coupleConfig.person1.numberOfChildrenUnder25 ?? 0,
+    childrenBirthYears: coupleConfig.person1.childrenBirthYears,
+  })
 
-  const person2IndividualResult = calculatePersonHealthInsurance(
+  const person2IndividualResult = calculatePersonHealthInsurance({
     config,
     year,
-    totalWithdrawal * coupleConfig.person2.withdrawalShare,
-    coupleConfig.person2.otherIncomeAnnual,
-    person2Age,
-    coupleConfig.person2.additionalCareInsuranceForChildless,
-    capitalIncome * coupleConfig.person2.withdrawalShare,
-    coupleConfig.person2.numberOfChildrenUnder25 ?? 0,
-    coupleConfig.person2.childrenBirthYears,
-  )
+    allocatedIncome: totalWithdrawal * coupleConfig.person2.withdrawalShare,
+    otherIncome: coupleConfig.person2.otherIncomeAnnual,
+    currentAge: person2Age,
+    additionalCareInsuranceForChildless: coupleConfig.person2.additionalCareInsuranceForChildless,
+    capitalIncome: capitalIncome * coupleConfig.person2.withdrawalShare,
+    numberOfChildrenUnder25: coupleConfig.person2.numberOfChildrenUnder25 ?? 0,
+    childrenBirthYears: coupleConfig.person2.childrenBirthYears,
+  })
 
   return { person1IndividualResult, person2IndividualResult }
 }

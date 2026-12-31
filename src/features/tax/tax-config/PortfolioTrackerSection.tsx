@@ -469,6 +469,24 @@ function PortfolioContent({
  * Allows users to track their portfolio positions and automatically identifies
  * tax loss harvesting opportunities with wash-sale rule checking.
  */
+function buildPositionFromFormData(formData: PositionFormData): PortfolioPosition {
+  const purchasePrice = parseFloat(formData.purchasePrice)
+  const currentPrice = parseFloat(formData.currentPrice)
+  const quantity = parseFloat(formData.quantity)
+  return createPortfolioPosition({
+    id: formData.id,
+    name: formData.name,
+    symbol: formData.symbol,
+    assetClass: formData.assetClass,
+    acquisitionDate: new Date(formData.acquisitionDate),
+    purchasePrice,
+    currentPrice,
+    quantity,
+    totalCost: purchasePrice * quantity,
+    isStockFund: formData.isStockFund,
+  })
+}
+
 export function PortfolioTrackerSection({ taxRate, teilfreistellungsquote }: PortfolioTrackerSectionProps) {
   const [enabled, setEnabled] = useState(false)
   const [positions, setPositions] = useState<PortfolioPosition[]>([])
@@ -478,14 +496,7 @@ export function PortfolioTrackerSection({ taxRate, teilfreistellungsquote }: Por
   const enabledId = useMemo(() => generateFormId('portfolio-tracker', 'enabled'), [])
 
   const handleAddPosition = () => {
-    const purchasePrice = parseFloat(formData.purchasePrice)
-    const currentPrice = parseFloat(formData.currentPrice)
-    const quantity = parseFloat(formData.quantity)
-    const totalCost = purchasePrice * quantity
-
-    const position = createPortfolioPosition(formData.id, formData.name, formData.symbol, formData.assetClass, new Date(formData.acquisitionDate), purchasePrice, currentPrice, quantity, totalCost, formData.isStockFund)
-
-    setPositions([...positions, position])
+    setPositions([...positions, buildPositionFromFormData(formData)])
     setFormData(getDefaultFormData())
     setShowForm(false)
   }

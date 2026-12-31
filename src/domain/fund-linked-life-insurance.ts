@@ -259,34 +259,36 @@ function calculateUpdatedPortfolio(
   return applyGuarantee(updated, year, endYear, guaranteedMinimum)
 }
 
+interface CreateYearResultParams {
+  year: number
+  age: number
+  annualContribution: number
+  costs: ReturnType<typeof calculateYearCosts>
+  investmentReturn: number
+  portfolioValue: number
+  totalContributions: number
+  totalCostsPaid: number
+  policyDuration: number
+}
+
 /** Create year result object */
-function createYearResult(
-  year: number,
-  age: number,
-  annualContribution: number,
-  costs: ReturnType<typeof calculateYearCosts>,
-  investmentReturn: number,
-  portfolioValue: number,
-  totalContributions: number,
-  totalCostsPaid: number,
-  policyDuration: number,
-): FundLinkedLifeInsuranceYearResult {
-  const investmentGains = portfolioValue - totalContributions
-  const taxStatus = calculateTaxBenefitStatus(policyDuration, age)
+function createYearResult(params: CreateYearResultParams): FundLinkedLifeInsuranceYearResult {
+  const investmentGains = params.portfolioValue - params.totalContributions
+  const taxStatus = calculateTaxBenefitStatus(params.policyDuration, params.age)
   return {
-    year,
-    age,
-    annualContribution,
-    upfrontCosts: costs.upfrontCosts,
-    managementCosts: costs.managementCosts,
-    guaranteeCosts: costs.guaranteeCosts,
-    deathBenefitCosts: costs.deathBenefitCosts,
-    totalCosts: costs.totalCosts,
-    netInvestedAmount: annualContribution - costs.upfrontCosts,
-    investmentReturn,
-    portfolioValue,
-    totalContributions,
-    totalCostsPaid,
+    year: params.year,
+    age: params.age,
+    annualContribution: params.annualContribution,
+    upfrontCosts: params.costs.upfrontCosts,
+    managementCosts: params.costs.managementCosts,
+    guaranteeCosts: params.costs.guaranteeCosts,
+    deathBenefitCosts: params.costs.deathBenefitCosts,
+    totalCosts: params.costs.totalCosts,
+    netInvestedAmount: params.annualContribution - params.costs.upfrontCosts,
+    investmentReturn: params.investmentReturn,
+    portfolioValue: params.portfolioValue,
+    totalContributions: params.totalContributions,
+    totalCostsPaid: params.totalCostsPaid,
     investmentGains,
     taxBenefitsApply: taxStatus.taxBenefitsApply,
     taxableGainsPercent: taxStatus.taxableGainsPercent,
@@ -343,17 +345,17 @@ function processInsuranceYear(
     config.guaranteedMinimumAmount,
   )
   return {
-    yearResult: createYearResult(
+    yearResult: createYearResult({
       year,
-      params.age,
-      params.annualContribution,
-      params.costs,
-      params.investmentReturn,
-      updatedPortfolioValue,
-      updatedTotalContributions,
-      updatedTotalCostsPaid,
-      params.yearIndex,
-    ),
+      age: params.age,
+      annualContribution: params.annualContribution,
+      costs: params.costs,
+      investmentReturn: params.investmentReturn,
+      portfolioValue: updatedPortfolioValue,
+      totalContributions: updatedTotalContributions,
+      totalCostsPaid: updatedTotalCostsPaid,
+      policyDuration: params.yearIndex,
+    }),
     updatedPortfolioValue,
     updatedTotalContributions,
     updatedTotalCostsPaid,

@@ -198,17 +198,29 @@ export function synchronizeWithdrawalSegmentsEndYear(
  * @param inflationConfig - Inflation config (optional)
  * @returns Single segment configuration
  */
-export function createSingleSegmentConfig(
-  strategy: WithdrawalStrategy,
-  returnConfig: ReturnConfiguration,
-  startYear: number,
-  endYear: number,
-  withdrawalFrequency: WithdrawalFrequency = 'yearly',
-  customPercentage?: number,
-  monthlyConfig?: MonthlyWithdrawalConfig,
-  inflationConfig?: InflationConfig,
+export interface CreateSingleSegmentConfigParams {
+  strategy: WithdrawalStrategy
+  returnConfig: ReturnConfiguration
+  startYear: number
+  endYear: number
+  withdrawalFrequency?: WithdrawalFrequency
+  customPercentage?: number
+  monthlyConfig?: MonthlyWithdrawalConfig
+  inflationConfig?: InflationConfig
+  steuerReduzierenEndkapital?: boolean
+}
+
+export function createSingleSegmentConfig({
+  strategy,
+  returnConfig,
+  startYear,
+  endYear,
+  withdrawalFrequency = 'yearly',
+  customPercentage,
+  monthlyConfig,
+  inflationConfig,
   steuerReduzierenEndkapital = true,
-): SegmentedWithdrawalConfig {
+}: CreateSingleSegmentConfigParams): SegmentedWithdrawalConfig {
   const segment: WithdrawalSegment = {
     id: 'main',
     name: 'Hauptphase',

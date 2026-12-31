@@ -73,10 +73,9 @@ export function getPredefinedScenarios(): PredefinedScenario[] {
  * Predefined scenarios data
  * Extracted to separate constant to keep getPredefinedScenarios() function small
  */
-const PREDEFINED_SCENARIOS_DATA: PredefinedScenario[] = (() => {
-  const currentYear = new Date().getFullYear()
+const currentYear = new Date().getFullYear()
 
-  return [
+const PREDEFINED_SCENARIOS_DATA: PredefinedScenario[] = [
     // Berufsanfänger
     {
       id: 'career-starter-conservative',
@@ -482,7 +481,6 @@ const PREDEFINED_SCENARIOS_DATA: PredefinedScenario[] = (() => {
       tags: ['unternehmer', 'exit', 'großkapital', 'diversifikation'],
     },
   ]
-})()
 
 /**
  * Get scenarios filtered by category

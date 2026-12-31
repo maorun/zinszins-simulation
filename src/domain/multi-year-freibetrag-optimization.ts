@@ -126,21 +126,37 @@ function calculateAvailableFreibetrag(
   return Math.max(0, baseFreibetrag - consumed)
 }
 
+interface BuildYearScheduleEntryParams {
+  year: number
+  baseFreibetrag: number
+  currentPortfolioValue: number
+  annualReturnRate: number
+  expectedAnnualDistributions: number
+  teilfreistellung: number
+  capitalGainsTaxRate: number
+  remainingGains: number
+  cumulativeTaxSavings: number
+  basiszinsConfiguration?: BasiszinsConfiguration
+}
+
 /**
  * Build optimization schedule for a single year
  */
 function buildYearScheduleEntry(
-  year: number,
-  baseFreibetrag: number,
-  currentPortfolioValue: number,
-  annualReturnRate: number,
-  expectedAnnualDistributions: number,
-  teilfreistellung: number,
-  capitalGainsTaxRate: number,
-  remainingGains: number,
-  cumulativeTaxSavings: number,
-  basiszinsConfiguration?: BasiszinsConfiguration,
+  params: BuildYearScheduleEntryParams,
 ): { entry: OptimizationScheduleEntry; newRemainingGains: number; newCumulativeTaxSavings: number } {
+  const {
+    year,
+    baseFreibetrag,
+    currentPortfolioValue,
+    annualReturnRate,
+    expectedAnnualDistributions,
+    teilfreistellung,
+    capitalGainsTaxRate,
+    remainingGains,
+    cumulativeTaxSavings,
+    basiszinsConfiguration,
+  } = params
   // Calculate Vorabpauschale for this year
   const basiszins = getBasiszinsForYear(year, basiszinsConfiguration)
   const endValue = currentPortfolioValue * (1 + annualReturnRate)
@@ -240,7 +256,7 @@ function buildOptimizationSchedule(
     const year = startYear + yearOffset
     const baseFreibetrag = freibetragPerYear[year] || firstYearFreibetrag
 
-    const result = buildYearScheduleEntry(
+    const result = buildYearScheduleEntry({
       year,
       baseFreibetrag,
       currentPortfolioValue,
@@ -251,7 +267,7 @@ function buildOptimizationSchedule(
       remainingGains,
       cumulativeTaxSavings,
       basiszinsConfiguration,
-    )
+    })
 
     schedule.push(result.entry)
     remainingGains = result.newRemainingGains
