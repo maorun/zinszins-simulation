@@ -207,14 +207,14 @@
   /* Improved visual hierarchy for mobile scanning */
   .mobile-card-hierarchy {
     box-shadow:
-      0 1px 3px 0 rgba(0, 0, 0, 0.1),
-      0 1px 2px 0 rgba(0, 0, 0, 0.06);
+      0 1px 3px 0 rgb(0 0 0 / 10%),
+      0 1px 2px 0 rgb(0 0 0 / 6%);
     border-radius: 0.5rem;
   }
 
   /* Enhanced mobile interaction feedback */
   .mobile-interactive {
-    -webkit-tap-highlight-color: rgba(59, 130, 246, 0.1);
+    -webkit-tap-highlight-color: rgb(59 130 246 / 10%);
     transition:
       transform 0.1s ease,
       background-color 0.15s ease;
@@ -222,7 +222,7 @@
 
   .mobile-interactive:active {
     transform: scale(0.98);
-    background-color: rgba(0, 0, 0, 0.05);
+    background-color: rgb(0 0 0 / 5%);
   }
 
   /* Better mobile button feedback */
@@ -251,12 +251,12 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(156, 163, 175, 0.5);
+    background: rgb(156 163 175 / 50%);
     border-radius: 2px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(156, 163, 175, 0.8);
+    background: rgb(156 163 175 / 80%);
   }
 }
 
@@ -322,7 +322,7 @@
 .dark .bg-blue-100:not([class*='dark:bg-']),
 .dark .bg-indigo-50:not([class*='dark:bg-']),
 .dark .bg-indigo-100:not([class*='dark:bg-']) {
-  background-color: rgba(30, 58, 138, 0.28);
+  background-color: rgb(30 58 138 / 28%);
 }
 
 .dark .bg-green-50:not([class*='dark:bg-']),
@@ -331,12 +331,12 @@
 .dark .bg-emerald-100:not([class*='dark:bg-']),
 .dark .bg-teal-50:not([class*='dark:bg-']),
 .dark .bg-teal-100:not([class*='dark:bg-']) {
-  background-color: rgba(20, 83, 45, 0.28);
+  background-color: rgb(20 83 45 / 28%);
 }
 
 .dark .bg-red-50:not([class*='dark:bg-']),
 .dark .bg-red-100:not([class*='dark:bg-']) {
-  background-color: rgba(127, 29, 29, 0.28);
+  background-color: rgb(127 29 29 / 28%);
 }
 
 .dark .bg-yellow-50:not([class*='dark:bg-']),
@@ -345,52 +345,52 @@
 .dark .bg-amber-100:not([class*='dark:bg-']),
 .dark .bg-orange-50:not([class*='dark:bg-']),
 .dark .bg-orange-100:not([class*='dark:bg-']) {
-  background-color: rgba(120, 53, 15, 0.28);
+  background-color: rgb(120 53 15 / 28%);
 }
 
 .dark .bg-purple-50:not([class*='dark:bg-']),
 .dark .bg-purple-100:not([class*='dark:bg-']),
 .dark .bg-pink-50:not([class*='dark:bg-']),
 .dark .bg-pink-100:not([class*='dark:bg-']) {
-  background-color: rgba(88, 28, 135, 0.28);
+  background-color: rgb(88 28 135 / 28%);
 }
 
 .dark .bg-cyan-50:not([class*='dark:bg-']),
 .dark .bg-cyan-100:not([class*='dark:bg-']) {
-  background-color: rgba(22, 78, 99, 0.28);
+  background-color: rgb(22 78 99 / 28%);
 }
 
 .dark .border-blue-200:not([class*='dark:border-']),
 .dark .border-blue-300:not([class*='dark:border-']),
 .dark .border-indigo-200:not([class*='dark:border-']) {
-  border-color: rgba(30, 64, 175, 0.6);
+  border-color: rgb(30 64 175 / 60%);
 }
 
 .dark .border-green-200:not([class*='dark:border-']),
 .dark .border-green-300:not([class*='dark:border-']),
 .dark .border-emerald-200:not([class*='dark:border-']),
 .dark .border-teal-200:not([class*='dark:border-']) {
-  border-color: rgba(22, 101, 52, 0.6);
+  border-color: rgb(22 101 52 / 60%);
 }
 
 .dark .border-red-200:not([class*='dark:border-']),
 .dark .border-red-300:not([class*='dark:border-']) {
-  border-color: rgba(153, 27, 27, 0.6);
+  border-color: rgb(153 27 27 / 60%);
 }
 
 .dark .border-yellow-200:not([class*='dark:border-']),
 .dark .border-amber-200:not([class*='dark:border-']),
 .dark .border-orange-200:not([class*='dark:border-']) {
-  border-color: rgba(146, 64, 14, 0.6);
+  border-color: rgb(146 64 14 / 60%);
 }
 
 .dark .border-purple-200:not([class*='dark:border-']),
 .dark .border-pink-200:not([class*='dark:border-']) {
-  border-color: rgba(107, 33, 168, 0.6);
+  border-color: rgb(107 33 168 / 60%);
 }
 
 .dark .border-cyan-200:not([class*='dark:border-']) {
-  border-color: rgba(21, 94, 117, 0.6);
+  border-color: rgb(21 94 117 / 60%);
 }
 
 .dark .text-blue-900:not([class*='dark:text-']),
@@ -476,43 +476,43 @@
   --tw-gradient-to: hsl(var(--card));
 }
 .dark .from-blue-50:not([class*='dark:from-']) {
-  --tw-gradient-from: rgba(30, 58, 138, 0.3);
+  --tw-gradient-from: rgb(30 58 138 / 30%);
 }
 .dark .to-blue-50:not([class*='dark:to-']),
 .dark .to-blue-100:not([class*='dark:to-']),
 .dark .to-indigo-50:not([class*='dark:to-']) {
-  --tw-gradient-to: rgba(30, 64, 175, 0.25);
+  --tw-gradient-to: rgb(30 64 175 / 25%);
 }
 .dark .from-green-50:not([class*='dark:from-']) {
-  --tw-gradient-from: rgba(20, 83, 45, 0.3);
+  --tw-gradient-from: rgb(20 83 45 / 30%);
 }
 .dark .to-green-50:not([class*='dark:to-']),
 .dark .to-green-100:not([class*='dark:to-']),
 .dark .to-emerald-50:not([class*='dark:to-']) {
-  --tw-gradient-to: rgba(22, 101, 52, 0.25);
+  --tw-gradient-to: rgb(22 101 52 / 25%);
 }
 .dark .from-red-50:not([class*='dark:from-']) {
-  --tw-gradient-from: rgba(127, 29, 29, 0.3);
+  --tw-gradient-from: rgb(127 29 29 / 30%);
 }
 .dark .to-red-50:not([class*='dark:to-']),
 .dark .to-red-100:not([class*='dark:to-']) {
-  --tw-gradient-to: rgba(153, 27, 27, 0.25);
+  --tw-gradient-to: rgb(153 27 27 / 25%);
 }
 .dark .from-yellow-50:not([class*='dark:from-']),
 .dark .from-orange-50:not([class*='dark:from-']) {
-  --tw-gradient-from: rgba(120, 53, 15, 0.3);
+  --tw-gradient-from: rgb(120 53 15 / 30%);
 }
 .dark .from-purple-50:not([class*='dark:from-']) {
-  --tw-gradient-from: rgba(88, 28, 135, 0.3);
+  --tw-gradient-from: rgb(88 28 135 / 30%);
 }
 .dark .to-pink-50:not([class*='dark:to-']) {
-  --tw-gradient-to: rgba(131, 24, 67, 0.25);
+  --tw-gradient-to: rgb(131 24 67 / 25%);
 }
 .dark .from-cyan-50:not([class*='dark:from-']) {
-  --tw-gradient-from: rgba(22, 78, 99, 0.3);
+  --tw-gradient-from: rgb(22 78 99 / 30%);
 }
 .dark .to-cyan-100:not([class*='dark:to-']) {
-  --tw-gradient-to: rgba(21, 94, 117, 0.25);
+  --tw-gradient-to: rgb(21 94 117 / 25%);
 }
 
 .dark .mobile-section-separator {
@@ -529,20 +529,20 @@
   color: hsl(var(--muted-foreground));
 }
 
-.dark .recharts-default-tooltip {
-  background-color: hsl(var(--popover)) !important;
-  border-color: hsl(var(--border)) !important;
-  color: hsl(var(--popover-foreground)) !important;
+html.dark .recharts-wrapper .recharts-default-tooltip {
+  background-color: hsl(var(--popover));
+  border-color: hsl(var(--border));
+  color: hsl(var(--popover-foreground));
 }
 
-.dark .recharts-tooltip-label {
-  color: hsl(var(--popover-foreground)) !important;
+html.dark .recharts-wrapper .recharts-tooltip-label {
+  color: hsl(var(--popover-foreground));
 }
 
 /* Print-friendly report stylesheet */
 @media print {
   :root,
-  .dark {
+  html.dark {
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
     --card: 0 0% 100%;
@@ -555,54 +555,54 @@
   }
 
   html,
-  body,
-  #root,
-  .dark,
-  .dark body {
-    background: #ffffff !important;
-    background-color: #ffffff !important;
-    color: #111827 !important;
+  html body,
+  html #root,
+  html.dark,
+  html.dark body {
+    background: #ffffff;
+    background-color: #ffffff;
+    color: #111827;
   }
 
-  .dark .bg-white,
-  .dark .bg-gray-50,
-  .dark .bg-slate-50,
-  .dark .bg-gray-100,
-  .dark .bg-slate-100 {
-    background-color: #ffffff !important;
+  html.dark .bg-white,
+  html.dark .bg-gray-50,
+  html.dark .bg-slate-50,
+  html.dark .bg-gray-100,
+  html.dark .bg-slate-100 {
+    background-color: #ffffff;
   }
 
-  .dark .text-gray-900,
-  .dark .text-gray-800,
-  .dark .text-slate-900,
-  .dark .text-slate-800,
-  .dark .text-gray-700,
-  .dark .text-slate-700,
-  .dark .text-gray-600,
-  .dark .text-gray-500,
-  .dark .text-slate-600,
-  .dark .text-slate-500 {
-    color: #111827 !important;
+  html.dark .text-gray-900,
+  html.dark .text-gray-800,
+  html.dark .text-slate-900,
+  html.dark .text-slate-800,
+  html.dark .text-gray-700,
+  html.dark .text-slate-700,
+  html.dark .text-gray-600,
+  html.dark .text-gray-500,
+  html.dark .text-slate-600,
+  html.dark .text-slate-500 {
+    color: #111827;
   }
 
-  .no-print,
-  .print\:hidden {
-    display: none !important;
+  html body .no-print,
+  html body .print\:hidden {
+    display: none;
   }
 
-  [data-nesting-level],
-  [data-slot='card'],
-  .bg-card,
-  .rounded-xl,
-  .rounded-lg {
+  html [data-nesting-level],
+  html [data-slot='card'],
+  html .bg-card,
+  html .rounded-xl,
+  html .rounded-lg {
     break-inside: avoid;
     page-break-inside: avoid;
-    box-shadow: none !important;
+    box-shadow: none;
   }
 
-  * {
-    box-shadow: none !important;
-    text-shadow: none !important;
+  html * {
+    box-shadow: none;
+    text-shadow: none;
   }
 }
 

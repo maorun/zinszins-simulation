@@ -25,14 +25,6 @@ Rules for this file:
 
 ## Priority 3
 
-### Clean up Stylelint !important and CSS notation warnings in index.css
-
-- **Area:** tech-debt, ui, styling
-- **Rank:** Maintenance model. Total 23/40 (reach 5, safety 6, speed 7, unblocks 5). Effort S. Estimate.
-- **Code location:** `src/index.css`
-- **Goal:** Replace the three `!important` declarations and update `alpha-value-notation` in `src/index.css` using proper CSS specificity so Stylelint reports zero warnings.
-- **Acceptance test:** `npm run lint` and `npm run build` pass, and visual/print/reduced-motion behavior remains unchanged.
-
 ### Add year-end unused Sparer-Pauschbetrag step-up calculator
 
 - **Area:** feature, tax, withdrawal, ui
