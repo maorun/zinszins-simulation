@@ -223,6 +223,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Ehegattensplitting vs. Einzelveranlagung (§ 32a Abs. 5 EStG)** - Steuervergleich bei gemischten Einkünften und Kapitalerträgen inkl. Günstigerprüfung (`src/domain/splitting-comparison.ts`, `src/features/tax/SplittingComparisonCard.tsx`)
 - **Rentenabschlags-Ausgleich (§ 187a SGB VI)** - Freiwillige Ausgleichszahlung ab 50 Jahren inkl. Steuerabzug und Netto-IRR vs. ETF (`src/domain/pension-deduction-offset.ts`, `src/features/pension/PensionDeductionOffsetCard.tsx`)
 - **Kinderbetreuungskosten & Spar-Boost (§ 10 EStG)** - Steuerersparnis (80 % bis 4.800 €/Kind ab 2025) und ETF-Anlage der Ersparnis (`src/domain/childcare-tax-relief.ts`, `src/features/tax/ChildcareTaxReliefCard.tsx`)
+- **Familienheim-Steuerbefreiung (§ 13 ErbStG)** - Erbschaftsteuer-Prüfer für Ehegatten und Kinder (200-m²-Grenze & 10-Jahres-Selbstnutzung) (`src/domain/familienheim-exemption.ts`, `src/features/real-estate/FamilienheimExemptionCard.tsx`)
 - **Bundle-Optimierung** - Lazy-Splitting & `manualChunks` ohne Chunks über 600 kB (`vite.config.ts`)
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)

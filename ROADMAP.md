@@ -25,14 +25,6 @@ Rules for this file:
 
 ## Priority 3
 
-### Add Familienheim inheritance-tax exemption checker (§ 13 ErbStG)
-
-- **Area:** feature, tax, real-estate, ui
-- **Rank:** Feature model. Total 24/40 (use 6, tax 7, harmony 5, safety 6). Effort S. Estimate.
-- **Code location:** `src/domain/familienheim-exemption.ts`, `src/features/real-estate/`
-- **Goal:** Provide a deterministic German inheritance-tax exemption checker for owner-occupied family homes (§ 13 Abs. 1 Nr. 4b/4c ErbStG: spouse full exemption, children up to 200 sqm, 10-year occupancy rule) in a hideable card.
-- **Acceptance test:** Unit tests verify spouse vs. child exemptions, >200 sqm pro-rata taxation, and 10-year clawback; component tests verify hiding.
-
 ### Reduce Lizard complexity and file size in core domain modules
 
 - **Area:** tech-debt, domain, refactoring
