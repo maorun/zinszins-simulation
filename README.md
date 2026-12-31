@@ -56,6 +56,7 @@ Neue Nutzer starten mit einer geführten Schritt-für-Schritt-Navigation, die di
 - **Einmalzahlungen** - Flexible Zusatzeinzahlungen zu beliebigen Zeitpunkten
 - **Sonderereignisse** - Erbschaften, Bonuszahlungen, Schenkungen, Steuerrückzahlungen
 - **Vermögenswirksame Leistungen (VL) & Arbeitnehmersparzulage** - Optionaler VL-Betrag je Sparplan mit Berechnung der staatlichen Arbeitnehmersparzulage nach § 13 5. VermBG (20 % auf bis zu 400 € jährlich = max. 80 €/Jahr) unter Berücksichtigung der Einkommensgrenzen (40.000 € Einzelveranlagung / 80.000 € Zusammenveranlagung seit 2024)
+- **Wohnungsbauprämie (§ 2 WoPG)** - Ausblendbarer Rechner für die staatliche Wohnungsbauprämie (10 % auf 50 € bis 700 € / 1.400 € Sparleistung pro Jahr, Einkommensgrenze 35.000 € / 70.000 € zvE) inklusive Laufzeit-Projektion in `src/domain/wohnungsbaupraemie.ts` und `src/features/savings-plan/WohnungsbaupraemieCard.tsx`
 
 #### Finanzielle Meilensteine
 
