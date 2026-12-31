@@ -8,7 +8,7 @@ import { FamilyCoInsuranceCard, InsuranceCostOverview, PkvEntlastungCard } from 
 import { PensionComparisonTool, PensionThreeWayComparisonCard, PensionTopUpCard, RuerupVsEtfComparisonCard } from '~/features/pension'
 import { FinancialEducationQuiz } from '~/features/education'
 import { AccountTypeComparisonCard, FeeComparisonCard, LumpSumVsDcaCard, RebalancingComparisonCard } from '~/features/comparison'
-import { CashflowRebalancingCard, SellingStrategyCard } from '~/features/return-config'
+import { CashflowRebalancingCard, EtfTrackingDifferenceCard, SellingStrategyCard } from '~/features/return-config'
 import { SequenceRiskAnalysisCard, TailRiskHedgingCard } from '~/features/risk'
 import { ReverseCalculatorCard } from '~/features/planning/ReverseCalculatorCard'
 import { ProgressionsvorbehaltConfiguration } from '~/features/sonstiges/ProgressionsvorbehaltConfiguration'
@@ -56,6 +56,9 @@ function TaxAdditionalComparisonTools() {
       </HideableSection>
       <HideableSection id="insurance-pkv-entlastung" title="PKV Altersrückstellungen & Beitragsentlastung">
         <PkvEntlastungCard />
+      </HideableSection>
+      <HideableSection id="etf-tracking-difference" title="ETF-Replikation & Tracking-Difference">
+        <EtfTrackingDifferenceCard />
       </HideableSection>
     </>
   )

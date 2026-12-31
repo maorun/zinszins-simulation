@@ -10,3 +10,4 @@ export { BucketStrategyConfigurationForm } from './bucket-strategy/BucketStrateg
 export { TaxSection } from './withdrawal-card/TaxSection'
 export { IncomeTaxSection } from './withdrawal-card/IncomeTaxSection'
 export { CashflowRebalancingCard } from './CashflowRebalancingCard'
+export { EtfTrackingDifferenceCard } from './EtfTrackingDifferenceCard'

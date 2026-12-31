@@ -23,14 +23,6 @@ Rules for this file:
 
 ## Priority 2
 
-### Add ETF replication and tracking-difference net return calculator
-
-- **Area:** feature, calculation, savings-plan, ui
-- **Rank:** Feature model. Total 28/40 (use 8, tax 5, harmony 7, safety 8). Effort S. Estimate.
-- **Code location:** `src/domain/etf-tracking-difference.ts`, `src/features/return-config/`
-- **Goal:** Calculate the deterministic net-return difference between TER and actual tracking difference (including 30% Teilfreistellung for equity ETFs) in a hideable `HideableSection` card.
-- **Acceptance test:** Unit tests verify TER vs. tracking-difference compounding over 10–40 years; component tests verify input updates and hiding.
-
 ### Add statutory pension deferral bonus (0.5% per month) and Flexirente model
 
 - **Area:** feature, retirement, tax, calculation
