@@ -228,8 +228,14 @@ describe('Steuer (Tax) Calculations - New', () => {
     })
 
     test('performGuenstigerPruefung passes the year to the progressive tariff', () => {
-      const pruefung2024 = performGuenstigerPruefung(30000, 0.26375, undefined, 0, 0, 0, false, 9, true, 2024)
-      const pruefung2026 = performGuenstigerPruefung(30000, 0.26375, undefined, 0, 0, 0, false, 9, true, 2026)
+      const pruefung2024 = performGuenstigerPruefung(30000, 0.26375, undefined, 0, {
+        useProgressiveTax: true,
+        year: 2024,
+      })
+      const pruefung2026 = performGuenstigerPruefung(30000, 0.26375, undefined, 0, {
+        useProgressiveTax: true,
+        year: 2026,
+      })
 
       expect(pruefung2024.personalTaxAmount).toBe(calculateIncomeTax(30000, 2024))
       expect(pruefung2026.personalTaxAmount).toBe(calculateIncomeTax(30000, 2026))

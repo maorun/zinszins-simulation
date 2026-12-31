@@ -42,117 +42,117 @@ describe('calculatePositionGainLoss', () => {
 
 describe('arePositionsSubstantiallyIdentical', () => {
   it('identifies identical symbols', () => {
-    const pos1 = createPortfolioPosition(
-      '1',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      110,
-      10,
-      1000,
-      true,
-    )
-    const pos2 = createPortfolioPosition(
-      '2',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date('2023-06-01'),
-      105,
-      110,
-      10,
-      1050,
-      true,
-    )
+    const pos1 = createPortfolioPosition({
+      id: '1',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 110,
+      quantity: 10,
+      totalCost: 1000,
+      isStockFund: true,
+    })
+    const pos2 = createPortfolioPosition({
+      id: '2',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-06-01'),
+      purchasePrice: 105,
+      currentPrice: 110,
+      quantity: 10,
+      totalCost: 1050,
+      isStockFund: true,
+    })
 
     expect(arePositionsSubstantiallyIdentical(pos1, pos2)).toBe(true)
   })
 
   it('identifies similar names in same asset class', () => {
-    const pos1 = createPortfolioPosition(
-      '1',
-      'MSCI World ETF A',
-      'SYMBOL1',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      110,
-      10,
-      1000,
-      true,
-    )
-    const pos2 = createPortfolioPosition(
-      '2',
-      'MSCI World ETF B',
-      'SYMBOL2',
-      'stocks',
-      new Date('2023-06-01'),
-      105,
-      110,
-      10,
-      1050,
-      true,
-    )
+    const pos1 = createPortfolioPosition({
+      id: '1',
+      name: 'MSCI World ETF A',
+      symbol: 'SYMBOL1',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 110,
+      quantity: 10,
+      totalCost: 1000,
+      isStockFund: true,
+    })
+    const pos2 = createPortfolioPosition({
+      id: '2',
+      name: 'MSCI World ETF B',
+      symbol: 'SYMBOL2',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-06-01'),
+      purchasePrice: 105,
+      currentPrice: 110,
+      quantity: 10,
+      totalCost: 1050,
+      isStockFund: true,
+    })
 
     expect(arePositionsSubstantiallyIdentical(pos1, pos2)).toBe(true)
   })
 
   it('identifies different positions', () => {
-    const pos1 = createPortfolioPosition(
-      '1',
-      'MSCI World ETF',
-      'SYMBOL1',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      110,
-      10,
-      1000,
-      true,
-    )
-    const pos2 = createPortfolioPosition(
-      '2',
-      'S&P 500 ETF',
-      'SYMBOL2',
-      'stocks',
-      new Date('2023-06-01'),
-      105,
-      110,
-      10,
-      1050,
-      true,
-    )
+    const pos1 = createPortfolioPosition({
+      id: '1',
+      name: 'MSCI World ETF',
+      symbol: 'SYMBOL1',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 110,
+      quantity: 10,
+      totalCost: 1000,
+      isStockFund: true,
+    })
+    const pos2 = createPortfolioPosition({
+      id: '2',
+      name: 'S&P 500 ETF',
+      symbol: 'SYMBOL2',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-06-01'),
+      purchasePrice: 105,
+      currentPrice: 110,
+      quantity: 10,
+      totalCost: 1050,
+      isStockFund: true,
+    })
 
     expect(arePositionsSubstantiallyIdentical(pos1, pos2)).toBe(false)
   })
 
   it('identifies different asset classes as non-identical', () => {
-    const pos1 = createPortfolioPosition(
-      '1',
-      'Government Bonds',
-      'SYMBOL1',
-      'bonds',
-      new Date('2023-01-01'),
-      100,
-      110,
-      10,
-      1000,
-      false,
-    )
-    const pos2 = createPortfolioPosition(
-      '2',
-      'Government Bonds',
-      'SYMBOL2',
-      'stocks',
-      new Date('2023-06-01'),
-      105,
-      110,
-      10,
-      1050,
-      true,
-    )
+    const pos1 = createPortfolioPosition({
+      id: '1',
+      name: 'Government Bonds',
+      symbol: 'SYMBOL1',
+      assetClass: 'bonds',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 110,
+      quantity: 10,
+      totalCost: 1000,
+      isStockFund: false,
+    })
+    const pos2 = createPortfolioPosition({
+      id: '2',
+      name: 'Government Bonds',
+      symbol: 'SYMBOL2',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-06-01'),
+      purchasePrice: 105,
+      currentPrice: 110,
+      quantity: 10,
+      totalCost: 1050,
+      isStockFund: true,
+    })
 
     expect(arePositionsSubstantiallyIdentical(pos1, pos2)).toBe(false)
   })
@@ -166,31 +166,31 @@ describe('checkWashSaleViolation', () => {
   }
 
   it('detects wash-sale violation with recent purchase', () => {
-    const soldPosition = createPortfolioPosition(
-      '1',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      80,
-      10,
-      1000,
-      true,
-    )
+    const soldPosition = createPortfolioPosition({
+      id: '1',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 80,
+      quantity: 10,
+      totalCost: 1000,
+      isStockFund: true,
+    })
 
-    const recentPurchase = createPortfolioPosition(
-      '2',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date('2023-06-15'), // 15 days before sale
-      105,
-      80,
-      10,
-      1050,
-      true,
-    )
+    const recentPurchase = createPortfolioPosition({
+      id: '2',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-06-15'),
+      purchasePrice: 105,
+      currentPrice: 80,
+      quantity: 10,
+      totalCost: 1050,
+      isStockFund: true,
+    })
 
     const saleDate = new Date('2023-06-30')
     const portfolio = [soldPosition, recentPurchase]
@@ -204,31 +204,31 @@ describe('checkWashSaleViolation', () => {
   })
 
   it('detects wash-sale violation with future purchase', () => {
-    const soldPosition = createPortfolioPosition(
-      '1',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      80,
-      10,
-      1000,
-      true,
-    )
+    const soldPosition = createPortfolioPosition({
+      id: '1',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 80,
+      quantity: 10,
+      totalCost: 1000,
+      isStockFund: true,
+    })
 
-    const futurePurchase = createPortfolioPosition(
-      '2',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date('2023-07-15'), // 15 days after sale
-      105,
-      80,
-      10,
-      1050,
-      true,
-    )
+    const futurePurchase = createPortfolioPosition({
+      id: '2',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-07-15'),
+      purchasePrice: 105,
+      currentPrice: 80,
+      quantity: 10,
+      totalCost: 1050,
+      isStockFund: true,
+    })
 
     const saleDate = new Date('2023-06-30')
     const portfolio = [soldPosition, futurePurchase]
@@ -241,31 +241,31 @@ describe('checkWashSaleViolation', () => {
   })
 
   it('does not detect violation outside wash-sale window', () => {
-    const soldPosition = createPortfolioPosition(
-      '1',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      80,
-      10,
-      1000,
-      true,
-    )
+    const soldPosition = createPortfolioPosition({
+      id: '1',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 80,
+      quantity: 10,
+      totalCost: 1000,
+      isStockFund: true,
+    })
 
-    const oldPurchase = createPortfolioPosition(
-      '2',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date('2023-04-01'), // 90 days before sale
-      105,
-      80,
-      10,
-      1050,
-      true,
-    )
+    const oldPurchase = createPortfolioPosition({
+      id: '2',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-04-01'),
+      purchasePrice: 105,
+      currentPrice: 80,
+      quantity: 10,
+      totalCost: 1050,
+      isStockFund: true,
+    })
 
     const saleDate = new Date('2023-06-30')
     const portfolio = [soldPosition, oldPurchase]
@@ -276,31 +276,31 @@ describe('checkWashSaleViolation', () => {
   })
 
   it('does not detect violation for non-identical positions', () => {
-    const soldPosition = createPortfolioPosition(
-      '1',
-      'MSCI World ETF',
-      'SYMBOL1',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      80,
-      10,
-      1000,
-      true,
-    )
+    const soldPosition = createPortfolioPosition({
+      id: '1',
+      name: 'MSCI World ETF',
+      symbol: 'SYMBOL1',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 80,
+      quantity: 10,
+      totalCost: 1000,
+      isStockFund: true,
+    })
 
-    const differentPosition = createPortfolioPosition(
-      '2',
-      'S&P 500 ETF',
-      'SYMBOL2',
-      'stocks',
-      new Date('2023-06-15'),
-      105,
-      80,
-      10,
-      1050,
-      true,
-    )
+    const differentPosition = createPortfolioPosition({
+      id: '2',
+      name: 'S&P 500 ETF',
+      symbol: 'SYMBOL2',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-06-15'),
+      purchasePrice: 105,
+      currentPrice: 80,
+      quantity: 10,
+      totalCost: 1050,
+      isStockFund: true,
+    })
 
     const saleDate = new Date('2023-06-30')
     const portfolio = [soldPosition, differentPosition]
@@ -311,31 +311,31 @@ describe('checkWashSaleViolation', () => {
   })
 
   it('returns null when wash-sale checking is disabled', () => {
-    const soldPosition = createPortfolioPosition(
-      '1',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      80,
-      10,
-      1000,
-      true,
-    )
+    const soldPosition = createPortfolioPosition({
+      id: '1',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 80,
+      quantity: 10,
+      totalCost: 1000,
+      isStockFund: true,
+    })
 
-    const recentPurchase = createPortfolioPosition(
-      '2',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date('2023-06-15'),
-      105,
-      80,
-      10,
-      1050,
-      true,
-    )
+    const recentPurchase = createPortfolioPosition({
+      id: '2',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-06-15'),
+      purchasePrice: 105,
+      currentPrice: 80,
+      quantity: 10,
+      totalCost: 1050,
+      isStockFund: true,
+    })
 
     const saleDate = new Date('2023-06-30')
     const portfolio = [soldPosition, recentPurchase]
@@ -412,18 +412,18 @@ describe('calculateTaxSavings', () => {
 
 describe('generateReplacementSuggestions', () => {
   it('generates suggestions for stocks', () => {
-    const position = createPortfolioPosition(
-      '1',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      80,
-      10,
-      1000,
-      true,
-    )
+    const position = createPortfolioPosition({
+      id: '1',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 80,
+      quantity: 10,
+      totalCost: 1000,
+      isStockFund: true,
+    })
 
     const suggestions = generateReplacementSuggestions(position)
 
@@ -433,18 +433,18 @@ describe('generateReplacementSuggestions', () => {
   })
 
   it('generates suggestions for bonds', () => {
-    const position = createPortfolioPosition(
-      '1',
-      'Government Bonds',
-      'BOND123',
-      'bonds',
-      new Date('2023-01-01'),
-      100,
-      95,
-      10,
-      1000,
-      false,
-    )
+    const position = createPortfolioPosition({
+      id: '1',
+      name: 'Government Bonds',
+      symbol: 'BOND123',
+      assetClass: 'bonds',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 95,
+      quantity: 10,
+      totalCost: 1000,
+      isStockFund: false,
+    })
 
     const suggestions = generateReplacementSuggestions(position)
 
@@ -453,18 +453,18 @@ describe('generateReplacementSuggestions', () => {
   })
 
   it('always includes cash option', () => {
-    const position = createPortfolioPosition(
-      '1',
-      'Some Asset',
-      'ASSET123',
-      'other',
-      new Date('2023-01-01'),
-      100,
-      80,
-      10,
-      1000,
-      false,
-    )
+    const position = createPortfolioPosition({
+      id: '1',
+      name: 'Some Asset',
+      symbol: 'ASSET123',
+      assetClass: 'other',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 80,
+      quantity: 10,
+      totalCost: 1000,
+      isStockFund: false,
+    })
 
     const suggestions = generateReplacementSuggestions(position)
 
@@ -473,18 +473,18 @@ describe('generateReplacementSuggestions', () => {
   })
 
   it('suggests maintaining exposure for most replacements', () => {
-    const position = createPortfolioPosition(
-      '1',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      80,
-      10,
-      1000,
-      true,
-    )
+    const position = createPortfolioPosition({
+      id: '1',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 80,
+      quantity: 10,
+      totalCost: 1000,
+      isStockFund: true,
+    })
 
     const suggestions = generateReplacementSuggestions(position)
     const nonCashSuggestions = suggestions.filter(s => s.assetClass !== 'cash')
@@ -500,18 +500,18 @@ describe('identifyLossHarvestingOpportunities', () => {
   const washSaleConfig = getDefaultWashSaleConfig()
 
   it('identifies loss positions with positive net benefit', () => {
-    const lossPosition = createPortfolioPosition(
-      '1',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      80,
-      100, // 100 shares
-      10000,
-      true,
-    )
+    const lossPosition = createPortfolioPosition({
+      id: '1',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 80,
+      quantity: 100,
+      totalCost: 10000,
+      isStockFund: true,
+    })
 
     const portfolio = [lossPosition]
 
@@ -531,18 +531,18 @@ describe('identifyLossHarvestingOpportunities', () => {
 
   it('filters out positions with negative net benefit', () => {
     // Small loss with high transaction costs (small position)
-    const smallLossPosition = createPortfolioPosition(
-      '1',
-      'Small Position',
-      'SMALL123',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      99,
-      1, // Only 1 share - very small position
-      100,
-      true,
-    )
+    const smallLossPosition = createPortfolioPosition({
+      id: '1',
+      name: 'Small Position',
+      symbol: 'SMALL123',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 99,
+      quantity: 1,
+      totalCost: 100,
+      isStockFund: true,
+    })
 
     const portfolio = [smallLossPosition]
 
@@ -558,31 +558,31 @@ describe('identifyLossHarvestingOpportunities', () => {
   })
 
   it('identifies wash-sale risk', () => {
-    const lossPosition = createPortfolioPosition(
-      '1',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      80,
-      100,
-      10000,
-      true,
-    )
+    const lossPosition = createPortfolioPosition({
+      id: '1',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 80,
+      quantity: 100,
+      totalCost: 10000,
+      isStockFund: true,
+    })
 
-    const recentPurchase = createPortfolioPosition(
-      '2',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date(Date.now() - 15 * 24 * 60 * 60 * 1000), // 15 days ago
-      105,
-      80,
-      10,
-      1050,
-      true,
-    )
+    const recentPurchase = createPortfolioPosition({
+      id: '2',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000),
+      purchasePrice: 105,
+      currentPrice: 80,
+      quantity: 10,
+      totalCost: 1050,
+      isStockFund: true,
+    })
 
     const portfolio = [lossPosition, recentPurchase]
 
@@ -602,31 +602,31 @@ describe('identifyLossHarvestingOpportunities', () => {
   })
 
   it('sorts opportunities by net benefit', () => {
-    const bigLossPosition = createPortfolioPosition(
-      '1',
-      'Position A',
-      'A123',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      70, // 30% loss
-      100,
-      10000,
-      true,
-    )
+    const bigLossPosition = createPortfolioPosition({
+      id: '1',
+      name: 'Position A',
+      symbol: 'A123',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 70,
+      quantity: 100,
+      totalCost: 10000,
+      isStockFund: true,
+    })
 
-    const smallLossPosition = createPortfolioPosition(
-      '2',
-      'Position B',
-      'B123',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      90, // 10% loss
-      100,
-      10000,
-      true,
-    )
+    const smallLossPosition = createPortfolioPosition({
+      id: '2',
+      name: 'Position B',
+      symbol: 'B123',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 90,
+      quantity: 100,
+      totalCost: 10000,
+      isStockFund: true,
+    })
 
     const portfolio = [smallLossPosition, bigLossPosition]
 
@@ -645,18 +645,18 @@ describe('identifyLossHarvestingOpportunities', () => {
   })
 
   it('assigns priority levels correctly', () => {
-    const highPriorityPosition = createPortfolioPosition(
-      '1',
-      'High Priority',
-      'HIGH123',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      50, // Big loss - 50% loss on 100 shares = 5000 EUR loss
-      100,
-      10000,
-      true,
-    )
+    const highPriorityPosition = createPortfolioPosition({
+      id: '1',
+      name: 'High Priority',
+      symbol: 'HIGH123',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 50,
+      quantity: 100,
+      totalCost: 10000,
+      isStockFund: true,
+    })
 
     const portfolio = [highPriorityPosition]
 
@@ -674,18 +674,18 @@ describe('identifyLossHarvestingOpportunities', () => {
   })
 
   it('includes replacement suggestions', () => {
-    const lossPosition = createPortfolioPosition(
-      '1',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      80,
-      100,
-      10000,
-      true,
-    )
+    const lossPosition = createPortfolioPosition({
+      id: '1',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 80,
+      quantity: 100,
+      totalCost: 10000,
+      isStockFund: true,
+    })
 
     const portfolio = [lossPosition]
 
@@ -701,18 +701,18 @@ describe('identifyLossHarvestingOpportunities', () => {
   })
 
   it('filters out positions below minimum transaction amount', () => {
-    const tooSmallPosition = createPortfolioPosition(
-      '1',
-      'Too Small',
-      'SMALL123',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      50, // 50% loss but very small position
-      1, // Only 1 share
-      100, // Only 100 EUR
-      true,
-    )
+    const tooSmallPosition = createPortfolioPosition({
+      id: '1',
+      name: 'Too Small',
+      symbol: 'SMALL123',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 50,
+      quantity: 1,
+      totalCost: 100,
+      isStockFund: true,
+    })
 
     const portfolio = [tooSmallPosition]
 
@@ -731,18 +731,18 @@ describe('identifyLossHarvestingOpportunities', () => {
 
 describe('createPortfolioPosition', () => {
   it('creates a valid portfolio position', () => {
-    const position = createPortfolioPosition(
-      '1',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      110,
-      10,
-      1000,
-      true,
-    )
+    const position = createPortfolioPosition({
+      id: '1',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 110,
+      quantity: 10,
+      totalCost: 1000,
+      isStockFund: true,
+    })
 
     expect(position.id).toBe('1')
     expect(position.name).toBe('MSCI World ETF')
@@ -754,72 +754,72 @@ describe('createPortfolioPosition', () => {
 
 describe('validatePortfolioPosition', () => {
   it('validates correct position', () => {
-    const position = createPortfolioPosition(
-      '1',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      110,
-      10,
-      1000,
-      true,
-    )
+    const position = createPortfolioPosition({
+      id: '1',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 110,
+      quantity: 10,
+      totalCost: 1000,
+      isStockFund: true,
+    })
 
     const errors = validatePortfolioPosition(position)
     expect(errors.length).toBe(0)
   })
 
   it('detects missing ID', () => {
-    const position = createPortfolioPosition(
-      '',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      110,
-      10,
-      1000,
-      true,
-    )
+    const position = createPortfolioPosition({
+      id: '',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 110,
+      quantity: 10,
+      totalCost: 1000,
+      isStockFund: true,
+    })
 
     const errors = validatePortfolioPosition(position)
     expect(errors.some(e => e.includes('ID'))).toBe(true)
   })
 
   it('detects invalid purchase price', () => {
-    const position = createPortfolioPosition(
-      '1',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date('2023-01-01'),
-      -100,
-      110,
-      10,
-      1000,
-      true,
-    )
+    const position = createPortfolioPosition({
+      id: '1',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: -100,
+      currentPrice: 110,
+      quantity: 10,
+      totalCost: 1000,
+      isStockFund: true,
+    })
 
     const errors = validatePortfolioPosition(position)
     expect(errors.some(e => e.includes('Kaufpreis'))).toBe(true)
   })
 
   it('detects invalid quantity', () => {
-    const position = createPortfolioPosition(
-      '1',
-      'MSCI World ETF',
-      'IE00B4L5Y983',
-      'stocks',
-      new Date('2023-01-01'),
-      100,
-      110,
-      -10,
-      1000,
-      true,
-    )
+    const position = createPortfolioPosition({
+      id: '1',
+      name: 'MSCI World ETF',
+      symbol: 'IE00B4L5Y983',
+      assetClass: 'stocks',
+      acquisitionDate: new Date('2023-01-01'),
+      purchasePrice: 100,
+      currentPrice: 110,
+      quantity: -10,
+      totalCost: 1000,
+      isStockFund: true,
+    })
 
     const errors = validatePortfolioPosition(position)
     expect(errors.some(e => e.includes('Anzahl'))).toBe(true)

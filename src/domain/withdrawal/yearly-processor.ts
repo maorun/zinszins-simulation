@@ -70,17 +70,17 @@ function processBucketRefillAndFinalCapital(params: {
 } {
   const capitalAtEndOfYear = params.mutableLayers.reduce((sum: number, l: MutableLayer) => sum + l.currentValue, 0)
 
-  const refillResult = processCashCushionRefill(
-    params.strategy,
-    params.bucketConfig,
-    params.returnRate,
-    params.capitalAtStartOfYear,
+  const refillResult = processCashCushionRefill({
+    strategy: params.strategy,
+    bucketConfig: params.bucketConfig,
+    returnRate: params.returnRate,
+    capitalAtStartOfYear: params.capitalAtStartOfYear,
     capitalAtEndOfYear,
-    params.bucketUsed,
-    params.entnahme,
-    params.currentCashCushion,
-    params.mutableLayers,
-  )
+    bucketUsed: params.bucketUsed,
+    entnahme: params.entnahme,
+    cashCushion: params.currentCashCushion,
+    mutableLayers: params.mutableLayers,
+  })
 
   const finalCapitalAtEndOfYear = params.mutableLayers.reduce((sum: number, l: MutableLayer) => sum + l.currentValue, 0)
 

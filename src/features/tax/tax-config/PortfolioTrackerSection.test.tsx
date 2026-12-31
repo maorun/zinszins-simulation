@@ -4,12 +4,12 @@ import { PortfolioTrackerSection } from './PortfolioTrackerSection'
 
 // Mock the helper functions
 vi.mock('@domain/tax-loss-harvesting-tracker', () => ({
-  createPortfolioPosition: vi.fn((id, name, symbol, assetClass, date, purchasePrice, currentPrice, quantity, totalCost, isStockFund) => ({
+  createPortfolioPosition: vi.fn(({ id, name, symbol, assetClass, acquisitionDate, purchasePrice, currentPrice, quantity, totalCost, isStockFund }) => ({
     id,
     name,
     symbol,
     assetClass,
-    acquisitionDate: date,
+    acquisitionDate,
     purchasePrice,
     currentPrice,
     quantity,

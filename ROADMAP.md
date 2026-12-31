@@ -25,14 +25,6 @@ Rules for this file:
 
 ## Priority 3
 
-### Reduce Lizard complexity and file size in core domain modules
-
-- **Area:** tech-debt, domain, refactoring
-- **Rank:** Maintenance model. Total 24/40 (reach 7, safety 6, speed 6, unblocks 5). Effort M. Estimate.
-- **Code location:** `src/domain/multi-asset-calculations.ts`, `src/domain/withdrawal/strategies.ts`, `src/domain/withdrawal/types.ts`, `src/domain/steuer.ts`
-- **Goal:** Split oversized domain files (>500 NLOC) into focused submodules and replace functions with >8 parameters with typed parameter objects so Codacy Lizard warnings drop to zero in `src/domain/`.
-- **Acceptance test:** All existing domain tests pass and Codacy Lizard reports no file-NLOC or parameter-count warnings for the refactored files.
-
 ### Clean up Stylelint !important and CSS notation warnings in index.css
 
 - **Area:** tech-debt, ui, styling

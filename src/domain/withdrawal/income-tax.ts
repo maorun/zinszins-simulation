@@ -369,12 +369,14 @@ export function calculateRealizedGainsTax(
         taxRate,
         undefined, // personalTaxRate not needed when using progressive tax
         teilfreistellungsquote,
-        0,
-        0,
-        kirchensteuerAktiv,
-        kirchensteuersatz,
-        true, // use progressive tax
-        year,
+        {
+          grundfreibetrag: 0,
+          alreadyUsedGrundfreibetrag: 0,
+          kirchensteuerAktiv,
+          kirchensteuersatz,
+          useProgressiveTax: true,
+          year,
+        },
       )
 
       if (guenstigerPruefungResult.isFavorable === 'personal') {

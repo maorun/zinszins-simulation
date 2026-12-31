@@ -669,18 +669,31 @@ export function getDefaultTransactionCostConfig(): TransactionCostConfig {
 /**
  * Create a portfolio position
  */
-export function createPortfolioPosition(
-  id: string,
-  name: string,
-  symbol: string,
-  assetClass: PortfolioPosition['assetClass'],
-  acquisitionDate: Date,
-  purchasePrice: number,
-  currentPrice: number,
-  quantity: number,
-  totalCost: number,
+export interface CreatePortfolioPositionParams {
+  id: string
+  name: string
+  symbol: string
+  assetClass: PortfolioPosition['assetClass']
+  acquisitionDate: Date
+  purchasePrice: number
+  currentPrice: number
+  quantity: number
+  totalCost: number
+  isStockFund?: boolean
+}
+
+export function createPortfolioPosition({
+  id,
+  name,
+  symbol,
+  assetClass,
+  acquisitionDate,
+  purchasePrice,
+  currentPrice,
+  quantity,
+  totalCost,
   isStockFund = false,
-): PortfolioPosition {
+}: CreatePortfolioPositionParams): PortfolioPosition {
   const { currentValue, unrealizedGainLoss, unrealizedGainLossPercent } = calculatePositionGainLoss(
     purchasePrice,
     currentPrice,
