@@ -17,6 +17,7 @@ import {
   type ChildDepotAssetType,
   CHILD_TAX_ALLOWANCES,
 } from '@domain/depot-auf-kind'
+import { getGrundfreibetragForYear } from '@domain/tax-years'
 import { formatCurrency } from '../../../utils/currency'
 import { Info, TrendingUp, Shield, Calculator } from 'lucide-react'
 
@@ -458,7 +459,7 @@ function TaxSavingsPreview({ config }: { config: DepotAufKindConfig }) {
 /**
  * Information card about tax benefits
  */
-function TaxBenefitsInfo() {
+function TaxBenefitsInfo({ year }: { year: number }) {
   return (
     <Alert>
       <Shield className="h-4 w-4" />
@@ -470,7 +471,7 @@ function TaxBenefitsInfo() {
             steuerfrei
           </li>
           <li>
-            <strong>Grundfreibetrag:</strong> {formatCurrency(CHILD_TAX_ALLOWANCES.GRUNDFREIBETRAG)} auf alle Einkünfte
+            <strong>Grundfreibetrag:</strong> {formatCurrency(getGrundfreibetragForYear(year))} auf alle Einkünfte
           </li>
           <li>
             <strong>Niedrigere Steuersätze:</strong> Bei geringem Einkommen zahlt das Kind weniger Steuern als die Eltern
@@ -526,7 +527,7 @@ export function DepotAufKindConfigSection({
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-          <TaxBenefitsInfo />
+          <TaxBenefitsInfo year={currentYear} />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-4">

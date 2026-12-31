@@ -6,7 +6,7 @@
  * 
  * German Tax Benefits:
  * - Child's Sparerpauschbetrag: €1,000 per year (capital gains tax exemption)
- * - Child's Grundfreibetrag: €11,604 per year (2024) for all income
+ * - Child's Grundfreibetrag: year-specific (§ 32a EStG tariff) for all income
  * - Lower marginal tax rates when child has minimal other income
  * - Avoids parent's high marginal tax rate on investment returns
  * 
@@ -16,17 +16,19 @@
  * - § 20 EStG: Einkünfte aus Kapitalvermögen (capital income)
  */
 
-import { GERMAN_TAX_CONSTANTS, getBasiszinsForYear } from './steuer'
+import { calculateIncomeTax } from './income-tax-tariff'
+import { calculateSolidaritaetszuschlag } from './solidaritaetszuschlag'
+import { calculateVorabpauschale, getBasiszinsForYear } from './steuer'
+import { DEFAULT_TAX_RATES } from './tax-constants'
 import type { BasiszinsConfiguration } from '@domain/types/basiszins'
 
 /**
- * Child's tax allowances for 2024 (German tax law)
+ * Child's tax allowances (German tax law).
+ * The Grundfreibetrag is year-specific: use `getGrundfreibetragForYear` from `@domain/tax-years`.
  */
 export const CHILD_TAX_ALLOWANCES = {
   /** Sparerpauschbetrag (capital gains tax exemption) for children */
   SPARERPAUSCHBETRAG: 1000,
-  /** Grundfreibetrag (basic tax allowance) for children - same as adults */
-  GRUNDFREIBETRAG: GERMAN_TAX_CONSTANTS.GRUNDFREIBETRAG_2024,
   /** Sonderausgaben-Pauschbetrag (special expenses flat rate) */
   SONDERAUSGABEN_PAUSCHBETRAG: 36,
 } as const
@@ -104,9 +106,9 @@ export interface DepotAufKindYearlyResult {
   otherIncome: number
   /** Total taxable income (capital + other) */
   totalTaxableIncome: number
-  /** Income tax on other income (progressive rates) */
+  /** Income tax on other income (§ 32a EStG tariff of the year, before Soli) */
   incomeTaxOnOtherIncome: number
-  /** Solidarity surcharge (Solidaritätszuschlag) */
+  /** Soli on the income tax only (with Freigrenze); the Soli on Abgeltungsteuer is part of the capital gains tax */
   solidaritySurcharge: number
   /** Total tax burden for the year */
   totalTax: number
@@ -148,81 +150,6 @@ export interface DepotAufKindResult {
 }
 
 /**
- * Calculate Vorabpauschale for a given year
- * Simplified calculation for child's depot (uses Basiszins × 0.7)
- * 
- * @param startValue - Depot value at start of year
- * @param endValue - Depot value at end of year
- * @param basiszins - Base interest rate for the year
- * @returns Vorabpauschale amount
- */
-function calculateVorabpauschale(startValue: number, endValue: number, basiszins: number): number {
-  // Basisertrag = Startwert × Basiszins × 0.7 (Vorabpauschale percentage)
-  const basisertrag = startValue * basiszins * GERMAN_TAX_CONSTANTS.VORABPAUSCHALE_PERCENTAGE
-
-  // Vorabpauschale is limited by actual gains
-  const actualGain = endValue - startValue
-  const vorabpauschale = Math.min(basisertrag, actualGain)
-
-  return Math.max(0, vorabpauschale)
-}
-
-/**
- * Calculate capital gains tax (Kapitalertragsteuer + Solidaritätszuschlag)
- * Standard rate: 25% + 5.5% Soli = 26.375%
- * 
- * @param taxableGains - Taxable capital gains
- * @returns Total capital gains tax
- */
-function calculateCapitalGainsTax(taxableGains: number): number {
-  if (taxableGains <= 0) return 0
-
-  const CAPITAL_GAINS_TAX_RATE = 0.25 // 25% Abgeltungsteuer
-  const SOLIDARITY_SURCHARGE_RATE = 0.055 // 5.5% on income tax
-
-  const baseTax = taxableGains * CAPITAL_GAINS_TAX_RATE
-  const soli = baseTax * SOLIDARITY_SURCHARGE_RATE
-
-  return baseTax + soli
-}
-
-/**
- * Calculate income tax using simplified progressive brackets
- * Based on German Einkommensteuertarif 2024
- * 
- * @param taxableIncome - Taxable income amount
- * @returns Income tax amount
- */
-function calculateIncomeTax(taxableIncome: number): number {
-  if (taxableIncome <= CHILD_TAX_ALLOWANCES.GRUNDFREIBETRAG) return 0
-
-  // Simplified progressive tax calculation
-  // Real calculation uses formulas in EStG, this is a reasonable approximation
-  const taxableAboveGrundfreibetrag = taxableIncome - CHILD_TAX_ALLOWANCES.GRUNDFREIBETRAG
-
-  let tax = 0
-
-  if (taxableAboveGrundfreibetrag <= 5401) {
-    // Entry zone: 14% to ~24% (linear progression)
-    tax = taxableAboveGrundfreibetrag * 0.14
-  } else if (taxableAboveGrundfreibetrag <= 55156) {
-    // Progressive zone: ~24% to 42%
-    tax = 5401 * 0.14 + (taxableAboveGrundfreibetrag - 5401) * 0.24
-  } else if (taxableAboveGrundfreibetrag <= 266221) {
-    // Top rate zone: 42%
-    tax = 5401 * 0.14 + 49755 * 0.24 + (taxableAboveGrundfreibetrag - 55156) * 0.42
-  } else {
-    // Reichensteuer: 45%
-    tax = 5401 * 0.14 + 49755 * 0.24 + 211065 * 0.42 + (taxableAboveGrundfreibetrag - 266221) * 0.45
-  }
-
-  // Add Solidaritätszuschlag (simplified - normally has exemption threshold)
-  const soli = tax * 0.055
-
-  return tax + soli
-}
-
-/**
  * Calculate yearly result for child's depot
  */
 function calculateYearlyDepotResult(
@@ -245,23 +172,25 @@ function calculateYearlyDepotResult(
   const teilfreistellungAmount = vorabpauschale * teilfreistellungsquote
   const taxableCapitalGains = vorabpauschale - teilfreistellungAmount
 
-  // Calculate capital gains tax before exemption
-  const capitalGainsTaxBeforeExemption = calculateCapitalGainsTax(taxableCapitalGains)
+  // Abgeltungsteuer incl. Soli (26.375 %); the Soli on Abgeltungsteuer has no Freigrenze.
+  // Both bases are non-negative (Vorabpauschale is floored at 0 and the Teilfreistellung rate is <= 1).
+  const capitalGainsTaxBeforeExemption = taxableCapitalGains * DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER
 
   // Apply Sparerpauschbetrag
   const sparerpauschbetragApplied = Math.min(taxableCapitalGains, CHILD_TAX_ALLOWANCES.SPARERPAUSCHBETRAG)
   const taxableAfterSparerpauschbetrag = Math.max(0, taxableCapitalGains - sparerpauschbetragApplied)
 
   // Calculate final capital gains tax
-  const capitalGainsTaxAfterExemption = calculateCapitalGainsTax(taxableAfterSparerpauschbetrag)
+  const capitalGainsTaxAfterExemption = taxableAfterSparerpauschbetrag * DEFAULT_TAX_RATES.KAPITALERTRAGSTEUER
 
   // Calculate income tax on other income (if any)
   const otherIncome = config.hasOtherIncome ? config.otherAnnualIncome : 0
-  const incomeTaxOnOtherIncome = calculateIncomeTax(otherIncome)
+  const incomeTaxOnOtherIncome = calculateIncomeTax(otherIncome, year)
+  const solidaritySurcharge = calculateSolidaritaetszuschlag(incomeTaxOnOtherIncome, 'individual', year).soli
 
   // Total taxable income and tax
   const totalTaxableIncome = taxableAfterSparerpauschbetrag + otherIncome
-  const totalTax = capitalGainsTaxAfterExemption + incomeTaxOnOtherIncome
+  const totalTax = capitalGainsTaxAfterExemption + incomeTaxOnOtherIncome + solidaritySurcharge
 
   // Calculate what parent would pay
   const parentTaxOnCapitalGains = taxableCapitalGains * config.parentMarginalTaxRate * 1.055 // Include Soli
@@ -284,7 +213,7 @@ function calculateYearlyDepotResult(
     otherIncome,
     totalTaxableIncome,
     incomeTaxOnOtherIncome,
-    solidaritySurcharge: totalTax - capitalGainsTaxAfterExemption - incomeTaxOnOtherIncome,
+    solidaritySurcharge,
     totalTax,
     endValue,
     taxSavedVsParent,

@@ -3,6 +3,9 @@
  */
 
 import { describe, it, expect } from 'vitest'
+import { calculateIncomeTax } from './income-tax-tariff'
+import { calculateSolidaritaetszuschlag } from './solidaritaetszuschlag'
+import { getGrundfreibetragForYear } from './tax-years'
 import {
   simulateDepotAufKind,
   calculateOptimalTransferTiming,
@@ -16,10 +19,6 @@ import {
 describe('Child Tax Allowances Constants', () => {
   it('should have correct Sparerpauschbetrag for children', () => {
     expect(CHILD_TAX_ALLOWANCES.SPARERPAUSCHBETRAG).toBe(1000)
-  })
-
-  it('should have correct Grundfreibetrag', () => {
-    expect(CHILD_TAX_ALLOWANCES.GRUNDFREIBETRAG).toBe(11604)
   })
 
   it('should have correct Teilfreistellung rates', () => {
@@ -324,7 +323,7 @@ describe('simulateDepotAufKind - Child with Other Income', () => {
     const result = simulateDepotAufKind(config)
     result.yearlyResults.forEach((yearResult) => {
       // Income tax should be 0 or minimal if total income is below Grundfreibetrag
-      if (yearResult.totalTaxableIncome < CHILD_TAX_ALLOWANCES.GRUNDFREIBETRAG) {
+      if (yearResult.totalTaxableIncome < getGrundfreibetragForYear(yearResult.year)) {
         expect(yearResult.incomeTaxOnOtherIncome).toBe(0)
       }
     })
@@ -535,5 +534,67 @@ describe('simulateDepotAufKind - Realistic Scenarios', () => {
     result.yearlyResults.forEach((yearResult) => {
       expect(yearResult.totalTaxableIncome).toBeLessThan(30000)
     })
+  })
+})
+
+describe('simulateDepotAufKind - exact tariff and Soli Freigrenze', () => {
+  const incomeOnlyConfig = (otherAnnualIncome: number, startYear: number): DepotAufKindConfig => ({
+    childName: 'Tarif',
+    birthYear: 2008,
+    initialDepotValue: 0, // no capital gains: isolates the income tax on other income
+    expectedAnnualReturn: 0.05,
+    assetType: 'equity_fund',
+    hasOtherIncome: true,
+    otherAnnualIncome,
+    parentMarginalTaxRate: 0.35,
+    simulationYears: 1,
+    startYear,
+  })
+
+  it('should tax a child income of 14,000 EUR in 2026 with the official § 32a tariff', () => {
+    const [year2026] = simulateDepotAufKind(incomeOnlyConfig(14000, 2026)).yearlyResults
+
+    expect(year2026.incomeTaxOnOtherIncome).toBe(calculateIncomeTax(14000, 2026))
+    // § 32a EStG 2026: y = (14,000 - 12,348) / 10,000; tax = floor((914.51 * y + 1,400) * y) = 256 EUR
+    expect(year2026.incomeTaxOnOtherIncome).toBe(256)
+  })
+
+  it('should charge 0 EUR Soli below the Soli Freigrenze', () => {
+    const [year2026] = simulateDepotAufKind(incomeOnlyConfig(14000, 2026)).yearlyResults
+
+    expect(calculateSolidaritaetszuschlag(year2026.incomeTaxOnOtherIncome, 'individual', 2026).isExempt).toBe(true)
+    expect(year2026.solidaritySurcharge).toBe(0)
+    expect(year2026.totalTax).toBe(year2026.incomeTaxOnOtherIncome)
+  })
+
+  it('should apply Soli to the income tax above the Soli Freigrenze', () => {
+    const [year2026] = simulateDepotAufKind(incomeOnlyConfig(120000, 2026)).yearlyResults
+    const expectedSoli = calculateSolidaritaetszuschlag(calculateIncomeTax(120000, 2026), 'individual', 2026).soli
+
+    expect(expectedSoli).toBeGreaterThan(0)
+    expect(year2026.solidaritySurcharge).toBe(expectedSoli)
+    expect(year2026.totalTax).toBe(year2026.incomeTaxOnOtherIncome + expectedSoli)
+  })
+
+  it('should apply the Grundfreibetrag of 2026 (12,348 EUR) and not the 2024 value', () => {
+    expect(getGrundfreibetragForYear(2026)).toBe(12348)
+
+    const atAllowance = simulateDepotAufKind(incomeOnlyConfig(12348, 2026)).yearlyResults[0]
+    expect(atAllowance.incomeTaxOnOtherIncome).toBe(0)
+
+    const aboveAllowance = simulateDepotAufKind(incomeOnlyConfig(13000, 2026)).yearlyResults[0]
+    expect(aboveAllowance.incomeTaxOnOtherIncome).toBe(calculateIncomeTax(13000, 2026))
+    expect(aboveAllowance.incomeTaxOnOtherIncome).toBeGreaterThan(0)
+  })
+
+  it('should use the tariff of each simulation year', () => {
+    const result = simulateDepotAufKind({ ...incomeOnlyConfig(20000, 2024), simulationYears: 3 })
+
+    expect(result.yearlyResults.map((r) => r.incomeTaxOnOtherIncome)).toEqual([
+      calculateIncomeTax(20000, 2024),
+      calculateIncomeTax(20000, 2025),
+      calculateIncomeTax(20000, 2026),
+    ])
+    expect(calculateIncomeTax(20000, 2024)).toBeGreaterThan(calculateIncomeTax(20000, 2026))
   })
 })

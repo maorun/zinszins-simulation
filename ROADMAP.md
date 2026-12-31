@@ -30,15 +30,6 @@ Rules for this file:
 - **Goal:** Replace the brackets with `calculateIncomeTax(taxableIncome, year)` from `@domain/income-tax-tariff`. Add a `taxYear` field to `BusinessSaleConfig`. Use `LATEST_TARIFF_YEAR` when the field is empty. Remove `INCOME_TAX_BRACKETS` and update its callers.
 - **Acceptance test:** `src/domain/business-sale.test.ts` checks the tax for 20,000 €, 60,000 € and 300,000 € against `calculateIncomeTax` of `income-tax-tariff.ts`. A second test checks the Fünftelregelung result for a gain of 200,000 € and other income of 40,000 €.
 
-### Exact tariff and Soli Freigrenze in the child depot calculator
-
-- **Rank:** Feature model. Total 30/40 (use 5, tax 9, harmony 6, safety 10). Effort S. Estimate.
-- **Area:** fault, tax, calculation.
-- **Code:** `src/domain/depot-auf-kind.ts` (`CHILD_TAX_ALLOWANCES`, local `calculateIncomeTax`, local `calculateVorabpauschale`, local `calculateCapitalGainsTax`). Independent: changes no other file in `src/domain/`.
-- **Problem:** The module has its own income tax approximation with flat bracket rates. It adds 5.5 % Soli to each income tax amount and ignores the Soli Freigrenze. It uses the fixed Grundfreibetrag 11,604 € for each year. The child depot result is wrong for each year after 2024.
-- **Goal:** Use `calculateIncomeTax` from `@domain/income-tax-tariff` and `calculateSolidaritaetszuschlag` from `@domain/solidaritaetszuschlag` with the simulation year. Use `getGrundfreibetragForYear` from `@domain/tax-years`. Use `calculateVorabpauschale` from `@domain/steuer`. Remove the local copies.
-- **Acceptance test:** `src/domain/depot-auf-kind.test.ts` checks a child income of 14,000 € in 2026 against the official tariff. It checks that the Soli is 0 € below the Freigrenze. It checks that the Grundfreibetrag of 2026 applies.
-
 ### Reduced Abgeltungsteuer rate in the church tax optimization
 
 - **Rank:** Feature model. Total 29/40 (use 6, tax 9, harmony 5, safety 9). Effort S. Estimate.
