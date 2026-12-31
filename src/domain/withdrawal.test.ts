@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest'
-import { calculateWithdrawal } from './withdrawal'
+import { calculateSegmentedWithdrawal, calculateWithdrawal } from './withdrawal'
 import { getBasiszinsForYear, calculateVorabpauschale, calculateSteuerOnVorabpauschale } from './steuer'
 import type { SparplanElement } from '@domain/types/sparplan'
 import type { ReturnConfiguration } from '@domain/types/returns'
@@ -1500,6 +1500,57 @@ describe('Bucket Strategy Tests', () => {
       expect(year1.entnahme / year1.startkapital).toBeCloseTo(expectedRate)
       expect(year2.entnahme / year2.startkapital).toBeCloseTo(expectedRate)
       expect(year3.entnahme / year3.startkapital).toBeCloseTo(expectedRate)
+    })
+  })
+
+  describe('Segmented Bucket Strategy Handoff', () => {
+    test('preserves refilled cash cushion from bucket strategy segment into next segment', () => {
+      const mockElements = [createMockElement(2026, 500000, 1000000, 0, 2040)]
+
+      const result = calculateSegmentedWithdrawal(mockElements, {
+        taxRate,
+        segments: [
+          {
+            id: 'seg-1',
+            name: 'Hauptphase',
+            startYear: 2041,
+            endYear: 2045,
+            strategy: 'bucket_strategie',
+            withdrawalFrequency: 'yearly',
+            returnConfig: { mode: 'fixed', fixedRate: 0.07 },
+            bucketConfig: {
+              initialCashCushion: 100000,
+              refillThreshold: 25000,
+              refillPercentage: 0.5,
+              baseWithdrawalRate: 0.04,
+              subStrategy: 'dynamisch',
+              dynamischBasisrate: 4,
+              dynamischObereSchwell: 8,
+              dynamischObereAnpassung: 5,
+              dynamischUntereSchwell: 2,
+              dynamischUntereAnpassung: -5,
+            },
+            inflationConfig: { inflationRate: 0.02 },
+          },
+          {
+            id: 'seg-2',
+            name: 'Phase 2',
+            startYear: 2046,
+            endYear: 2047,
+            strategy: 'monatlich_fest',
+            withdrawalFrequency: 'monthly',
+            returnConfig: { mode: 'fixed', fixedRate: 0.07 },
+            monthlyConfig: { monthlyAmount: 2000 },
+          },
+        ],
+      })
+
+      const endOfSeg1 = result[2045]
+      const startOfSeg2 = result[2046]
+
+      expect(endOfSeg1.cashCushionEnd).toBeGreaterThan(100000)
+      const netRefilledCash = endOfSeg1.cashCushionEnd! - 100000
+      expect(startOfSeg2.startkapital).toBeCloseTo(endOfSeg1.endkapital + netRefilledCash, 2)
     })
   })
 })

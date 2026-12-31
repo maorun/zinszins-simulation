@@ -3,6 +3,63 @@ import type { SegmentedWithdrawalConfig, WithdrawalSegment } from '@domain/types
 import type { WithdrawalResult } from './types'
 import { calculateWithdrawal } from './yearly-processor'
 
+function createRefilledCashLayer(year: number, amount: number): SparplanElement {
+  return {
+    start: new Date(year, 0, 1),
+    type: 'einmalzahlung',
+    gewinn: 0,
+    einzahlung: amount,
+    simulation: {
+      [year]: {
+        startkapital: amount,
+        zinsen: 0,
+        endkapital: amount,
+        bezahlteSteuer: 0,
+        genutzterFreibetrag: 0,
+        vorabpauschale: 0,
+        vorabpauschaleAccumulated: 0,
+      },
+    },
+  }
+}
+
+function getNetRefilledCashForSegment(segment: WithdrawalSegment, segmentResultData: WithdrawalResult): number {
+  const lastYearOfSegment = Object.keys(segmentResultData)
+    .map(Number)
+    .sort((a, b) => b - a)[0]
+  if (lastYearOfSegment === undefined || segment.strategy !== 'bucket_strategie') {
+    return 0
+  }
+
+  const lastYearResult = segmentResultData[lastYearOfSegment]
+  if (lastYearResult.cashCushionEnd === undefined) {
+    return 0
+  }
+
+  const initialCashCushion = segment.bucketConfig?.initialCashCushion ?? 0
+  return Math.max(0, lastYearResult.cashCushionEnd - initialCashCushion)
+}
+
+function finalizeSegmentLayers(
+  segment: WithdrawalSegment,
+  segmentResultData: WithdrawalResult,
+  finalLayers: SparplanElement[],
+): { nextLayers: SparplanElement[]; shouldStop: boolean } {
+  const lastYearOfSegment = Object.keys(segmentResultData)
+    .map(Number)
+    .sort((a, b) => b - a)[0]
+  if (lastYearOfSegment === undefined) {
+    return { nextLayers: finalLayers, shouldStop: false }
+  }
+
+  const netRefilledCash = getNetRefilledCashForSegment(segment, segmentResultData)
+  const nextLayers =
+    netRefilledCash > 0 ? [...finalLayers, createRefilledCashLayer(segment.endYear, netRefilledCash)] : finalLayers
+  const shouldStop = segmentResultData[lastYearOfSegment].endkapital + netRefilledCash <= 0
+
+  return { nextLayers, shouldStop }
+}
+
 export function calculateSegmentedWithdrawal(
   elements: SparplanElement[],
   segmentedConfig: SegmentedWithdrawalConfig,
@@ -40,12 +97,10 @@ export function calculateSegmentedWithdrawal(
     })
 
     Object.assign(result, segmentResultData)
-    currentLayers = finalLayers
+    const { nextLayers, shouldStop } = finalizeSegmentLayers(segment, segmentResultData, finalLayers)
+    currentLayers = nextLayers
 
-    const lastYearOfSegment = Object.keys(segmentResultData)
-      .map(Number)
-      .sort((a, b) => b - a)[0]
-    if (lastYearOfSegment && segmentResultData[lastYearOfSegment].endkapital <= 0) {
+    if (shouldStop) {
       break
     }
   }
