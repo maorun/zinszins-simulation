@@ -25,14 +25,6 @@ Rules for this file:
 
 ## Priority 3
 
-### Add voluntary pension top-up deduction-offset calculator (§ 187a SGB VI)
-
-- **Area:** feature, retirement, tax, ui
-- **Rank:** Feature model. Total 25/40 (use 7, tax 6, harmony 6, safety 6). Effort M. Estimate.
-- **Code location:** `src/domain/pension-deduction-offset.ts`, `src/features/pension/`
-- **Goal:** Calculate voluntary statutory pension buy-in amounts from age 50 (§ 187a SGB VI) to offset early-retirement deductions (0.3% per month), including Altersvorsorgeaufwendungen tax deduction, in a hideable card.
-- **Acceptance test:** Unit tests verify buy-in cost, tax deduction, and net IRR vs. ETF; component tests verify card controls and hiding.
-
 ### Add deductible child-care cashflow & savings-boost calculator
 
 - **Area:** feature, tax, savings-plan, ui
