@@ -25,15 +25,6 @@ Rules for this file:
 
 ## Priority 3
 
-### Survivor pension with income offset
-
-- **Rank:** Feature model. Total 24/40 (use 7, tax 5, harmony 6, safety 6). Effort M. Estimate.
-- **Area:** feature, calculation, ui.
-- **Code:** new `src/domain/survivor-pension.ts`, `src/domain/other-income/`, `src/features/pension/`. Independent of all other entries.
-- **Problem:** Couples cannot plan the income after the death of one partner. The app has no widow pension (Witwenrente, § 46 SGB VI) and no income offset (§ 97 SGB VI).
-- **Goal:** Add a survivor pension of 55 % of the statutory pension of the partner. Reduce the pension by 40 % of the own net income above the Freibetrag of § 97 SGB VI. Use the Besteuerungsanteil of the first pension of the partner (§ 22 EStG, Folgerente).
-- **Acceptance test:** `src/domain/survivor-pension.test.ts` checks the pension with and without own income. It checks the Besteuerungsanteil of a Folgerente. A component test checks the input card.
-
 ### Central capital gains tax rate instead of literals
 
 - **Rank:** Maintenance model. Total 22/40 (reach 8, safety 6, speed 4, unblocks 4). Effort M. Estimate.

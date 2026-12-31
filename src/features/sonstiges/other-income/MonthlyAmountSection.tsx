@@ -31,6 +31,9 @@ export function MonthlyAmountSection({
     })
   }
 
+  const isCalculated =
+    editingSource.type === 'survivor_pension' && isGrossIncome && editingSource.survivorPensionConfig !== undefined
+
   return (
     <div className="space-y-2">
       <Label htmlFor={monthlyAmountId}>{getAmountLabel(isKindergeld, isGrossIncome)}</Label>
@@ -41,8 +44,11 @@ export function MonthlyAmountSection({
         onChange={e => handleAmountChange(e.target.value)}
         min={0}
         step={100}
-        disabled={isKindergeld}
+        disabled={isKindergeld || isCalculated}
       />
+      {isCalculated && (
+        <p className="text-xs text-gray-600">Der Betrag ergibt sich aus der Berechnung der Witwenrente (siehe unten).</p>
+      )}
       {isKindergeld && (
         <p className="text-xs text-gray-600">Kindergeld-Betrag ist festgelegt (250€/Monat, Stand 2024)</p>
       )}

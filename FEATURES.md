@@ -28,6 +28,8 @@ Diese Dokumentation listet potenzielle zukünftige Erweiterungen und explizit ni
 
 (Beamtenpension/Versorgungsbezug mit Versorgungsfreibetrag und Zuschlag nach § 19 Abs. 2 EStG in `src/domain/versorgungsfreibetrag.ts`, `src/domain/other-income/versorgungsbezug.ts` und `src/features/pension/VersorgungsbezugCard.tsx` bereits implementiert)
 
+(Hinterbliebenenrente/Witwenrente mit Einkommensanrechnung nach § 97 SGB VI und Besteuerungsanteil der Folgerente nach § 22 EStG (große Witwenrente nach neuem Recht, 55 %; ohne kleine Witwenrente, 60-%-Regel und Sterbevierteljahr) in `src/domain/survivor-pension.ts`, `src/domain/other-income/survivor-pension.ts` und `src/features/pension/SurvivorPensionCard.tsx` bereits implementiert)
+
 (Dynamische Ausgabenanpassung im Ruhestand bereits implementiert)
 
 (Anschlussfinanzierung nach Ende der Zinsbindung mit optionaler Zinsbindungsfrist und Anschlusszinssatz in `src/domain/credit-calculation.ts` und `src/features/real-estate/FollowUpFinancingCalculator.tsx` bereits implementiert)

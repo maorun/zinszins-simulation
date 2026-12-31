@@ -58,11 +58,14 @@ export function applyVersorgungsbezugLogic(
 /**
  * Annual amount of an other income source that enters the taxable income of the withdrawal phase.
  * A Versorgungsbezug enters with its taxable part after Versorgungsfreibetrag, Zuschlag and
- * Werbungskosten-Pauschbetrag (§ 19 Abs. 2 EStG). All other sources enter with the gross amount.
+ * Werbungskosten-Pauschbetrag (§ 19 Abs. 2 EStG). A survivor pension enters with its taxable part
+ * after the Rentenfreibetrag (§ 22 EStG). All other sources enter with the gross amount.
  */
 export function getTaxableOtherIncomeAmount(source: {
   grossAnnualAmount?: number
   versorgungsbezugDetails?: { taxableAmount: number }
+  survivorPensionDetails?: { taxableAmount: number }
 }): number {
-  return source.versorgungsbezugDetails?.taxableAmount ?? (source.grossAnnualAmount || 0)
+  const details = source.versorgungsbezugDetails ?? source.survivorPensionDetails
+  return details?.taxableAmount ?? (source.grossAnnualAmount || 0)
 }

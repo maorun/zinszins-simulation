@@ -20,6 +20,7 @@ function getIncomeTypeLabel(type: string): string {
     kindergeld: 'Kindergeld',
     bu_rente: 'BU-Rente',
     versorgungsbezug: 'Beamtenpension (Versorgungsbezug)',
+    survivor_pension: 'Hinterbliebenenrente (Witwenrente)',
     kapitallebensversicherung: 'Kapitallebensversicherung',
     other: 'Sonstige Einkünfte',
   }

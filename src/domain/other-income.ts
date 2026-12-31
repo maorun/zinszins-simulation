@@ -16,6 +16,7 @@ export type {
   RuerupRenteConfig,
   RiesterRenteConfig,
   VersorgungsbezugConfig,
+  SurvivorPensionConfig,
   IncomeAmountType,
   OtherIncomeSource,
   OtherIncomeYearResult,
@@ -25,6 +26,7 @@ export type {
 
 export { calculateOtherIncomeForYear, calculateOtherIncome } from './other-income/calculator'
 export { getTaxableOtherIncomeAmount } from './other-income/versorgungsbezug'
+export { syncSurvivorPensionMonthlyAmount, calculateSurvivorPensionForYear } from './other-income/survivor-pension'
 
 export {
   createDefaultOtherIncomeSource,
@@ -35,6 +37,7 @@ export {
   createDefaultRuerupRenteConfig,
   createDefaultRiesterRenteConfig,
   createDefaultVersorgungsbezugConfig,
+  createDefaultSurvivorPensionConfig,
   createDefaultKapitallebensversicherungConfig,
   createDefaultPflegezusatzversicherungConfig,
   createDefaultRisikolebensversicherungConfig,

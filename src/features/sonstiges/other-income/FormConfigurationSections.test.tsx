@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import { FormConfigurationSections } from './FormConfigurationSections'
 import type { OtherIncomeSource } from '@domain/other-income'
 
@@ -272,5 +272,82 @@ describe('FormConfigurationSections', () => {
     )
 
     expect(screen.queryByTestId('versorgungsbezug-freibetrag')).not.toBeInTheDocument()
+  })
+
+  describe('survivor pension', () => {
+    const survivorSource = (overrides?: Partial<OtherIncomeSource>) =>
+      createMockSource({
+        type: 'survivor_pension',
+        monthlyAmount: 1100,
+        startYear: 2030,
+        inflationRate: 0,
+        survivorPensionConfig: {
+          partnerMonthlyPension: 2000,
+          partnerPensionStartYear: 2015,
+          ownNetMonthlyIncome: 0,
+          numberOfChildren: 0,
+        },
+        ...overrides,
+      })
+
+    const renderSections = (source: OtherIncomeSource, onUpdate = mockOnUpdate) =>
+      render(
+        <FormConfigurationSections
+          editingSource={source}
+          monthlyAmountId="test-id"
+          currentYear={2030}
+          isKindergeld={false}
+          isElterngeld={false}
+          isBURente={false}
+          isRental={false}
+          isKapitallebensversicherung={false}
+          isPflegezusatzversicherung={false}
+          isRisikolebensversicherung={false}
+          isGrossIncome={source.amountType === 'gross'}
+          isDepotAufKind={false}
+          onUpdate={onUpdate}
+        />,
+      )
+
+    it('renders the survivor pension card for a survivor pension source', () => {
+      renderSections(survivorSource())
+      expect(screen.getByText(/Hinterbliebenenrente \(Witwenrente\)/)).toBeInTheDocument()
+      expect(screen.getByTestId('survivor-pension-monthly')).toBeInTheDocument()
+    })
+
+    it('shows a hint instead of the card for a net survivor pension source', () => {
+      renderSections(survivorSource({ amountType: 'net' }))
+      expect(screen.queryByTestId('survivor-pension-monthly')).not.toBeInTheDocument()
+      expect(screen.getByText(/nur für Bruttobeträge berechnet/)).toBeInTheDocument()
+    })
+
+    it('locks the monthly amount field of a gross survivor pension source', () => {
+      renderSections(survivorSource())
+      expect(screen.getByLabelText(/Monatlicher Betrag/)).toBeDisabled()
+    })
+
+    it('keeps the monthly amount field editable for a survivor pension source without a config', () => {
+      renderSections(survivorSource({ survivorPensionConfig: undefined }))
+      expect(screen.getByLabelText(/Monatlicher Betrag/)).toBeEnabled()
+    })
+
+    it('keeps the monthly amount field of a net survivor pension source editable', () => {
+      renderSections(survivorSource({ amountType: 'net' }))
+      expect(screen.getByLabelText(/Monatlicher Betrag/)).toBeEnabled()
+    })
+
+    it('hides the survivor pension card for other income types', () => {
+      renderSections(createMockSource({ type: 'rental' }))
+      expect(screen.queryByTestId('survivor-pension-monthly')).not.toBeInTheDocument()
+    })
+
+    it('syncs the monthly amount of the source when the card changes', () => {
+      const onUpdate = vi.fn()
+      renderSections(survivorSource(), onUpdate)
+      fireEvent.change(screen.getByLabelText(/Bruttorente des Partners/i), { target: { value: '3000' } })
+      const updated = onUpdate.mock.lastCall?.[0] as OtherIncomeSource
+      expect(updated.survivorPensionConfig?.partnerMonthlyPension).toBe(3000)
+      expect(updated.monthlyAmount).toBeCloseTo(1650, 2)
+    })
   })
 })

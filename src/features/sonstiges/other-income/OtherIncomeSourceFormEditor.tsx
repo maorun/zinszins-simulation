@@ -11,6 +11,7 @@ import {
   createDefaultPflegezusatzversicherungConfig,
   createDefaultRisikolebensversicherungConfig,
   createDefaultOtherIncomeSource,
+  syncSurvivorPensionMonthlyAmount,
 } from '@domain/other-income'
 import { createDefaultDepotAufKindConfig } from '@domain/depot-auf-kind'
 import { useFormId } from '../../../utils/unique-id'
@@ -184,6 +185,25 @@ function configureVersorgungsbezugSettings(source: OtherIncomeSource, newType: I
   }
 }
 
+// Helper to apply survivor pension defaults
+function applySurvivorPensionDefaults(source: OtherIncomeSource): void {
+  const defaults = createDefaultOtherIncomeSource('survivor_pension')
+  source.survivorPensionConfig = defaults.survivorPensionConfig
+  source.amountType = defaults.amountType
+  source.taxRate = defaults.taxRate
+  source.inflationRate = defaults.inflationRate
+  source.monthlyAmount = defaults.monthlyAmount
+}
+
+// Helper to configure survivor pension settings based on income type
+function configureSurvivorPensionSettings(source: OtherIncomeSource, newType: IncomeType): void {
+  if (newType === 'survivor_pension' && !source.survivorPensionConfig) {
+    applySurvivorPensionDefaults(source)
+  } else if (newType !== 'survivor_pension' && source.survivorPensionConfig) {
+    delete source.survivorPensionConfig
+  }
+}
+
 // Helper to handle income type change
 function handleIncomeTypeChange(
   newType: IncomeType,
@@ -200,7 +220,8 @@ function handleIncomeTypeChange(
   configureRisikolebensversicherungSettings(updatedSource, newType)
   configureDepotAufKindSettings(updatedSource, newType)
   configureVersorgungsbezugSettings(updatedSource, newType)
-  onUpdate(updatedSource)
+  configureSurvivorPensionSettings(updatedSource, newType)
+  onUpdate(syncSurvivorPensionMonthlyAmount(updatedSource))
 }
 
 function getFormTitle(isAddingNew: boolean): string {

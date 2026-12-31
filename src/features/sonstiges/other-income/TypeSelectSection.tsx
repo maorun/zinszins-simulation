@@ -32,6 +32,7 @@ export function TypeSelectSection({ editingSource, onTypeChange }: TypeSelectSec
         <option value="ruerup_rente">Rürup-Rente</option>
         <option value="riester_rente">Riester-Rente</option>
         <option value="versorgungsbezug">Beamtenpension (Versorgungsbezug)</option>
+        <option value="survivor_pension">Hinterbliebenenrente (Witwenrente)</option>
         <option value="other">Sonstige Einkünfte</option>
       </select>
     </div>

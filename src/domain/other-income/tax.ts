@@ -58,7 +58,7 @@ export function calculateTaxAndNet(
   grossAnnualAmount: number,
   buRenteDetails?: OtherIncomeYearResult['buRenteDetails'],
   kapitallebensversicherungDetails?: OtherIncomeYearResult['kapitallebensversicherungDetails'],
-  versorgungsbezugDetails?: OtherIncomeYearResult['versorgungsbezugDetails'],
+  precomputedTaxation?: { taxableAmount: number },
 ): { taxAmount: number; netAnnualAmount: number; netMonthlyAmount: number } {
   if (source.amountType !== 'gross') {
     return {
@@ -68,10 +68,11 @@ export function calculateTaxAndNet(
     }
   }
 
-  // For Versorgungsbezug, Freibetrag, Zuschlag and Werbungskosten-Pauschbetrag reduce the taxable part (§ 19 Abs. 2 EStG)
+  // A Versorgungsbezug (§ 19 Abs. 2 EStG) and a survivor pension (§ 22 EStG) bring their own taxable part
+  const hasOwnTaxation = source.type === 'versorgungsbezug' || source.type === 'survivor_pension'
   const taxableAmount =
-    source.type === 'versorgungsbezug' && versorgungsbezugDetails
-      ? versorgungsbezugDetails.taxableAmount
+    hasOwnTaxation && precomputedTaxation
+      ? precomputedTaxation.taxableAmount
       : calculateTaxableAmount(source, grossAnnualAmount, buRenteDetails, kapitallebensversicherungDetails)
 
   const taxAmount = taxableAmount * (source.taxRate / 100)
