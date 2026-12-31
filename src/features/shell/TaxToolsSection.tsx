@@ -5,7 +5,7 @@ import { useLifePlanning, useTaxConfig } from '~/state'
 import { GoldEtcTaxCard, KinderfreibetragCard, SplittingComparisonCard, TaxConfiguration, TaxRateBreakdownCard, VorabpauschaleLiquidityCard } from '~/features/tax'
 import { BridgePhaseCard, useWithdrawalConfig } from '~/features/withdrawal'
 import { FamilyCoInsuranceCard, InsuranceCostOverview, PkvEntlastungCard } from '~/features/insurance'
-import { FlexirenteCard, PensionComparisonTool, PensionThreeWayComparisonCard, PensionTopUpCard, RiesterClawbackCard, RuerupVsEtfComparisonCard } from '~/features/pension'
+import { FlexirenteCard, PensionComparisonTool, PensionDeductionOffsetCard, PensionThreeWayComparisonCard, PensionTopUpCard, RiesterClawbackCard, RuerupVsEtfComparisonCard } from '~/features/pension'
 import { FinancialEducationQuiz } from '~/features/education'
 import { AccountTypeComparisonCard, BavBreakevenCard, FeeComparisonCard, LumpSumVsDcaCard, RebalancingComparisonCard } from '~/features/comparison'
 import { CashflowRebalancingCard, EtfTrackingDifferenceCard, SellingStrategyCard } from '~/features/return-config'
@@ -79,6 +79,9 @@ function TaxRetirementAndInsuranceTools() {
       </HideableSection>
       <HideableSection id="tax-splitting-comparison" title="Ehegattensplitting vs. Einzelveranlagung">
         <SplittingComparisonCard />
+      </HideableSection>
+      <HideableSection id="pension-deduction-offset" title="Rentenabschlags-Ausgleich (§ 187a SGB VI)">
+        <PensionDeductionOffsetCard />
       </HideableSection>
     </>
   )
