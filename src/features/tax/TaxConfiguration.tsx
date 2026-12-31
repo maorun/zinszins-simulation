@@ -10,6 +10,7 @@ import BasiszinsConfiguration from './BasiszinsConfiguration'
 import { useEffect, useMemo, type ReactNode } from 'react'
 import { getGrundfreibetragForPlanningMode, isStandardGrundfreibetragValue } from '@domain/steuer'
 import { TooltipProvider } from '~/components/ui/tooltip'
+import { HideableSection } from '~/components/ui/hideable-section'
 import { GrundfreibetragConfiguration } from './tax-config/GrundfreibetragConfiguration'
 import { TaxConfigurationCard } from './tax-config/TaxConfigurationCard'
 import { TaxLossHarvestingCard } from './TaxLossHarvestingCard'
@@ -221,36 +222,64 @@ function TaxSuggestionsSection({
   )
 }
 
+function TaxLossAndPrepaymentCards({ simulation }: { simulation: TaxSimulation }) {
+  return (
+    <>
+      <HideableSection id="tax-loss-harvesting" title="Tax-Loss Harvesting">
+        <TaxLossHarvestingCard />
+      </HideableSection>
+      <HideableSection id="tax-multi-year-loss-tracking" title="Mehrjährige Verlustverrechnung">
+        <MultiYearLossTrackingDashboard
+          taxRate={simulation.steuerlast}
+          startYear={2025}
+          endYear={2045}
+          initialStockLosses={0}
+          initialOtherLosses={0}
+        />
+      </HideableSection>
+      <HideableSection id="tax-loss-carryforward-simulator" title="Verlustvortrags-Simulator">
+        <LossCarryforwardSimulator currentYear={new Date().getFullYear()} taxRate={simulation.steuerlast} />
+      </HideableSection>
+      <HideableSection id="tax-quarterly-prepayment" title="Steuer-Vorauszahlungen">
+        <QuarterlyTaxPrepaymentCard />
+      </HideableSection>
+      <HideableSection id="tax-solidaritaetszuschlag" title="Solidaritätszuschlag">
+        <SolidaritaetszuschlagCard />
+      </HideableSection>
+      <HideableSection id="tax-basiszins" title="Basiszins-Konfiguration">
+        <NestingProvider>
+          <BasiszinsConfiguration />
+        </NestingProvider>
+      </HideableSection>
+    </>
+  )
+}
+
 function TaxOptimizationCards({ simulation }: { simulation: TaxSimulation }) {
   return (
     <>
       <TaxStatementSimulatorCard />
-      <KirchensteuerOptimizationCard
-        kirchensteuerAktiv={simulation.kirchensteuerAktiv}
-        kirchensteuersatz={simulation.kirchensteuersatz}
-        kapitalertragsteuer={simulation.steuerlast}
-        teilfreistellungsquote={simulation.teilfreistellungsquote}
-      />
-      <PortfolioTeilfreistellungCard />
-      <TaxDeferralCalculatorCard />
-      <MultiYearFreibetragOptimizationCard />
-      <QuellensteuerconfigCard />
-      <TaxLossHarvestingCard />
-      {/* Multi-Year Loss Tracking Dashboard */}
-      <MultiYearLossTrackingDashboard
-        taxRate={simulation.steuerlast}
-        startYear={2025}
-        endYear={2045}
-        initialStockLosses={0}
-        initialOtherLosses={0}
-      />
-      {/* Extended Loss Carryforward Strategy Simulator */}
-      <LossCarryforwardSimulator currentYear={new Date().getFullYear()} taxRate={simulation.steuerlast} />
-      <QuarterlyTaxPrepaymentCard />
-      <SolidaritaetszuschlagCard />
-      <NestingProvider>
-        <BasiszinsConfiguration />
-      </NestingProvider>
+      <HideableSection id="tax-kirchensteuer-optimization" title="Kirchensteuer-Optimierung">
+        <KirchensteuerOptimizationCard
+          kirchensteuerAktiv={simulation.kirchensteuerAktiv}
+          kirchensteuersatz={simulation.kirchensteuersatz}
+          kapitalertragsteuer={simulation.steuerlast}
+          teilfreistellungsquote={simulation.teilfreistellungsquote}
+        />
+      </HideableSection>
+      <HideableSection id="tax-portfolio-teilfreistellung" title="Portfolio-Teilfreistellung">
+        <PortfolioTeilfreistellungCard />
+      </HideableSection>
+      <HideableSection id="tax-deferral-calculator" title="Steuerstundungs-Rechner">
+        <TaxDeferralCalculatorCard />
+      </HideableSection>
+      <HideableSection id="tax-multi-year-freibetrag" title="Mehrjährige Freibetrag-Optimierung">
+        <MultiYearFreibetragOptimizationCard />
+      </HideableSection>
+      <HideableSection id="tax-quellensteuer" title="Ausländische Quellensteuer">
+        <QuellensteuerconfigCard />
+      </HideableSection>
+      <TaxLossAndPrepaymentCards simulation={simulation} />
     </>
   )
 }
@@ -268,23 +297,33 @@ function TaxConfigurationCards({
 }: TaxConfigurationCardsProps) {
   return (
     <div className="space-y-4">
-      <TaxConfigurationCard simulation={simulation} yearToday={new Date().getFullYear()} />
-      <FreistellungsauftragSection planningMode={planningMode} simulation={simulation} />
-      <GrundfreibetragConfiguration
-        grundfreibetragAktiv={simulation.grundfreibetragAktiv}
-        grundfreibetragBetrag={simulation.grundfreibetragBetrag}
-        grundfreibetragManuell={simulation.grundfreibetragManuell}
-        recommendedGrundfreibetrag={recommendedGrundfreibetrag}
-        planningModeLabel={planningMode === 'couple' ? 'Paare' : 'Einzelpersonen'}
-        guenstigerPruefungAktiv={simulation.guenstigerPruefungAktiv}
-        einkommensteuersatz={einkommensteuersatz}
-        onGrundfreibetragAktivChange={handleGrundfreibetragAktivChange}
-        onGrundfreibetragBetragChange={handleGrundfreibetragBetragChange}
-        onGrundfreibetragManuellChange={handleGrundfreibetragManuellChange}
-        onEinkommensteuersatzChange={handleEinkommensteuersatzChange}
-      />
-      <TaxProgressionVisualization grundfreibetrag={recommendedGrundfreibetrag} />
-      <TaxSuggestionsSection simulation={simulation} planningMode={planningMode} />
+      <HideableSection id="tax-configuration-card" title="Steuer-Konfiguration (Basis)">
+        <TaxConfigurationCard simulation={simulation} yearToday={new Date().getFullYear()} />
+      </HideableSection>
+      <HideableSection id="tax-freistellungsauftrag-optimizer" title="Freistellungsauftrag-Optimierung">
+        <FreistellungsauftragSection planningMode={planningMode} simulation={simulation} />
+      </HideableSection>
+      <HideableSection id="tax-grundfreibetrag" title="Grundfreibetrag-Konfiguration">
+        <GrundfreibetragConfiguration
+          grundfreibetragAktiv={simulation.grundfreibetragAktiv}
+          grundfreibetragBetrag={simulation.grundfreibetragBetrag}
+          grundfreibetragManuell={simulation.grundfreibetragManuell}
+          recommendedGrundfreibetrag={recommendedGrundfreibetrag}
+          planningModeLabel={planningMode === 'couple' ? 'Paare' : 'Einzelpersonen'}
+          guenstigerPruefungAktiv={simulation.guenstigerPruefungAktiv}
+          einkommensteuersatz={einkommensteuersatz}
+          onGrundfreibetragAktivChange={handleGrundfreibetragAktivChange}
+          onGrundfreibetragBetragChange={handleGrundfreibetragBetragChange}
+          onGrundfreibetragManuellChange={handleGrundfreibetragManuellChange}
+          onEinkommensteuersatzChange={handleEinkommensteuersatzChange}
+        />
+      </HideableSection>
+      <HideableSection id="tax-progression-visualization" title="Steuerprogression">
+        <TaxProgressionVisualization grundfreibetrag={recommendedGrundfreibetrag} />
+      </HideableSection>
+      <HideableSection id="tax-suggestions" title="Steuer-Optimierungsvorschläge">
+        <TaxSuggestionsSection simulation={simulation} planningMode={planningMode} />
+      </HideableSection>
       <TaxOptimizationCards simulation={simulation} />
       {children}
     </div>
