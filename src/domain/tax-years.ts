@@ -33,7 +33,7 @@ export const GRUNDFREIBETRAG_2023 = 10908
 /**
  * Initial 2024 Grundfreibetrag before the retroactive increase to 11,784 €.
  * Retained for legacy constants (`GERMAN_TAX_CONSTANTS.GRUNDFREIBETRAG_2024`,
- * `INCOME_TAX_BRACKETS` in `business-sale.ts`, `CHILD_TAX_ALLOWANCES.GRUNDFREIBETRAG`).
+ * `INCOME_TAX_BRACKETS` in `business-sale.ts`).
  */
 export const GRUNDFREIBETRAG_2024_INITIAL = 11604
 
