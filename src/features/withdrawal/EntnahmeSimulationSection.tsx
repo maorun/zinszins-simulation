@@ -54,19 +54,24 @@ export function EntnahmeSimulationSection(props: EntnahmeSimulationSectionProps)
 
   // Delay content rendering to avoid Recharts mounting during collapsible animation
   useEffect(() => {
-    if (isOpen) {
-      // Wait for collapsible animation to complete before rendering charts
-      const timer = setTimeout(() => {
-        setRenderContent(true)
-      }, 500) // Increased delay to ensure animation is complete
-      return () => clearTimeout(timer)
-    } else {
-      setRenderContent(false)
-    }
+    if (!isOpen) return
+
+    // Wait for collapsible animation to complete before rendering charts
+    const timer = setTimeout(() => {
+      setRenderContent(true)
+    }, 500) // Increased delay to ensure animation is complete
+    return () => clearTimeout(timer)
   }, [isOpen])
 
+  const handleOpenChange = (open: boolean) => {
+    setIsOpen(open)
+    if (!open) {
+      setRenderContent(false)
+    }
+  }
+
   return (
-    <Collapsible open={isOpen} onOpenChange={setIsOpen}>
+    <Collapsible open={isOpen} onOpenChange={handleOpenChange}>
       <Card>
         <CardHeader>
           <CollapsibleTrigger asChild>

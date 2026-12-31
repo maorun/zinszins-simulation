@@ -254,23 +254,23 @@ describe('utility-types', () => {
   describe('Integration: Type utilities in real scenarios', () => {
     it('should support configuration objects with Result type', () => {
       interface Config {
-        apiKey: string
+        serviceName: string
         timeout: number
       }
       
       function loadConfig(): Result<Config> {
-        const apiKey = 'test-key'
-        if (!apiKey) {
+        const serviceName = 'simulation-service'
+        if (!serviceName) {
           return {
             success: false,
-            error: new Error('API key not found'),
+            error: new Error('Service name not found'),
           }
         }
         
         return {
           success: true,
           data: {
-            apiKey,
+            serviceName,
             timeout: 5000,
           },
         }
@@ -279,7 +279,7 @@ describe('utility-types', () => {
       const result = loadConfig()
       expect(result.success).toBe(true)
       if (result.success) {
-        expect(result.data.apiKey).toBe('test-key')
+        expect(result.data.serviceName).toBe('simulation-service')
         expect(result.data.timeout).toBe(5000)
       }
     })

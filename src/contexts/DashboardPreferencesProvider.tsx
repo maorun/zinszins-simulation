@@ -52,9 +52,6 @@ function useDashboardPreferencesValue() {
   const [isLoading] = useState(false)
 
   useEffect(() => {
-    setPreferences(loadDashboardPreferences())
-  }, [])
-  useEffect(() => {
     saveDashboardPreferences(preferences)
   }, [preferences])
 

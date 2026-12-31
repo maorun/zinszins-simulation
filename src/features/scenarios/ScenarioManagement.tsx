@@ -3,7 +3,7 @@
  * Allows users to save and load their financial planning scenarios
  */
 
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/card'
 import { Button } from '../../components/ui/button'
 import { Input } from '../../components/ui/input'
@@ -174,7 +174,6 @@ function ScenarioList({ scenarios, onLoad, onDelete }: ScenarioListProps) {
 interface ScenarioCardProps {
   isOpen: boolean
   setIsOpen: (open: boolean) => void
-  navigationRef: React.RefObject<HTMLDivElement | null>
   scenarioName: string
   scenarioDescription: string
   saveSuccess: boolean
@@ -187,9 +186,16 @@ interface ScenarioCardProps {
 }
 
 function ScenarioCard(props: ScenarioCardProps) {
+  const navigationRef = useNavigationItem({
+    id: 'scenario-management',
+    title: 'Szenario-Verwaltung',
+    icon: '💾',
+    level: 0,
+  })
+
   return (
     <Collapsible open={props.isOpen} onOpenChange={props.setIsOpen}>
-      <Card ref={props.navigationRef} className="w-full">
+      <Card ref={navigationRef} className="w-full">
         <CollapsibleTrigger asChild>
           <CardHeader className="cursor-pointer hover:bg-gray-50 transition-colors">
             <CardTitle className="flex items-center justify-between">
@@ -257,13 +263,6 @@ export function ScenarioManagement({ currentConfiguration, onLoadScenario }: Sce
   const [isOpen, setIsOpen] = useState(false)
   const [saveSuccess, setSaveSuccess] = useState(false)
 
-  const navigationRef = useNavigationItem({
-    id: 'scenario-management',
-    title: 'Szenario-Verwaltung',
-    icon: '💾',
-    level: 0,
-  })
-
   const { handleSave, handleDeleteClick, handleDeleteConfirm, deleteDialogOpen, setDeleteDialogOpen } =
     useScenarioHandlers(
       saveScenario,
@@ -281,7 +280,6 @@ export function ScenarioManagement({ currentConfiguration, onLoadScenario }: Sce
       <ScenarioCard
         isOpen={isOpen}
         setIsOpen={setIsOpen}
-        navigationRef={navigationRef}
         scenarioName={scenarioName}
         scenarioDescription={scenarioDescription}
         saveSuccess={saveSuccess}

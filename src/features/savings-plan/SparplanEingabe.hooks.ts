@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { toast } from 'sonner'
 import {
   createNewSparplan,
@@ -20,13 +20,15 @@ import type { Sparplan } from '@domain/types/sparplan'
  */
 export function useSparplanState(currentSparplans: Sparplan[]) {
   const [sparplans, setSparplans] = useState<Sparplan[]>(currentSparplans)
+  const [prevCurrentSparplans, setPrevCurrentSparplans] = useState<Sparplan[]>(currentSparplans)
   const [singleFormValue, setSingleFormValue] = useState<SingleFormValue>(getInitialSingleFormValue())
   const [sparplanFormValues, setSparplanFormValues] = useState<SparplanFormValue>(getInitialSparplanFormValue())
 
   // Synchronize local state with prop changes
-  useEffect(() => {
+  if (prevCurrentSparplans !== currentSparplans) {
+    setPrevCurrentSparplans(currentSparplans)
     setSparplans(currentSparplans)
-  }, [currentSparplans])
+  }
 
   return {
     sparplans,

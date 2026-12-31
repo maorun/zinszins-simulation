@@ -629,12 +629,6 @@ function useDataExportHooks() {
   const dataAvailability = useDataAvailability()
   const reportGeneration = useReportGeneration()
   const nestingLevel = useNestingLevel()
-  const navigationRef = useNavigationItem({
-    id: 'data-export',
-    title: 'Export',
-    icon: '📤',
-    level: 0,
-  })
 
   return {
     exportParameters: parameterExport.exportParameters,
@@ -649,7 +643,6 @@ function useDataExportHooks() {
     reportGenerationResult: reportGeneration.lastResult,
     generateReport: reportGeneration.generateReport,
     nestingLevel,
-    navigationRef,
   }
 }
 
@@ -766,9 +759,15 @@ function DataExportContent(props: DataExportContentProps) {
 
 const DataExport = () => {
   const hooks = useDataExportHooks()
+  const navigationRef = useNavigationItem({
+    id: 'data-export',
+    title: 'Export',
+    icon: '📤',
+    level: 0,
+  })
 
   return (
-    <Card nestingLevel={hooks.nestingLevel} className="mb-4" ref={hooks.navigationRef}>
+    <Card nestingLevel={hooks.nestingLevel} className="mb-4" ref={navigationRef}>
       <Collapsible defaultOpen={false}>
         <CardHeader nestingLevel={hooks.nestingLevel}>
           <CollapsibleTrigger asChild>
