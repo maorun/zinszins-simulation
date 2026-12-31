@@ -282,8 +282,8 @@ function InformationSection({ teilfreistellungsquote }: { teilfreistellungsquote
           <strong>Bundeslandabhängig:</strong> 8% (Bayern, Baden-Württemberg) oder 9% (andere Bundesländer)
         </li>
         <li>
-          <strong>Berechnungsbasis:</strong> Kirchensteuer wird auf die Abgeltungsteuer (25%) berechnet, nicht auf den
-          vollen Kapitalertrag
+          <strong>Berechnungsbasis:</strong> Kirchensteuer wird auf die ermäßigte Abgeltungsteuer (§ 32d Abs. 1 EStG)
+          berechnet, nicht auf den vollen Kapitalertrag. Der Sparer-Pauschbetrag (angenommen: 1.000 € pro Jahr) mindert den Ertrag vor der Steuer
         </li>
         <li>
           <strong>Teilfreistellung:</strong> Bei Aktienfonds wird die Teilfreistellung (derzeit {teilfreistellungsquote}

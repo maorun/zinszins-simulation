@@ -7,10 +7,17 @@
  *
  * Key German Tax Rules:
  * - Kirchensteuer is 8% (Bavaria, Baden-Württemberg) or 9% (other states) of income tax
- * - For capital gains, Kirchensteuer is calculated on the Abgeltungsteuer (25% flat tax)
+ * - § 32d Abs. 1 EStG reduces the Abgeltungsteuer when church tax applies (24.45% at 9%, 24.51% at 8%)
+ * - Kirchensteuer is calculated on this reduced Abgeltungsteuer, not on the full 25% flat tax
+ * - Sparer-Pauschbetrag (1,000 EUR) is deducted before the tax
  * - Sperrvermerk (blocking notice) can prevent automatic church tax deduction
  * - Teilfreistellung (partial exemption) for equity funds applies before church tax
  */
+
+import { calculateEffectiveCapitalGainsRates, type ChurchTaxRate } from './tax-rate-breakdown'
+
+/** Default Sparer-Pauschbetrag in EUR (single person, per year) */
+const DEFAULT_SPARER_PAUSCHBETRAG = 1000
 
 /**
  * Configuration for church tax calculation
@@ -18,8 +25,25 @@
 export interface KirchensteuerConfig {
   kirchensteuerAktiv: boolean
   kirchensteuersatz: number // 8 or 9 (as percentage)
-  kapitalertragsteuer: number // e.g., 26.375 for Abgeltungsteuer + Soli
+  /**
+   * Abgeltungsteuer + Soli in percent (e.g., 26.375). Used for validation only.
+   * The tax calculation uses the statutory rates of calculateEffectiveCapitalGainsRates.
+   */
+  kapitalertragsteuer: number
   teilfreistellungsquote: number // e.g., 30 for equity funds
+  /** Sparer-Pauschbetrag in EUR per year (default: 1,000) */
+  sparerPauschbetrag?: number
+}
+
+/**
+ * Map the config to a statutory church tax rate.
+ * An active rate other than 8 or 9 gives 0 (no church tax). Use validateKirchensteuerConfig to reject it.
+ */
+function toChurchTaxRate(config: KirchensteuerConfig): ChurchTaxRate {
+  if (!config.kirchensteuerAktiv) {
+    return 0
+  }
+  return config.kirchensteuersatz === 8 ? 0.08 : config.kirchensteuersatz === 9 ? 0.09 : 0
 }
 
 /**
@@ -82,17 +106,21 @@ export function calculateYearlyKirchensteuer(
   const teilfreistellungsFaktor = 1 - config.teilfreistellungsquote / 100
   const teilfreigestellterErtrag = kapitalertrag * teilfreistellungsFaktor
 
-  // Calculate taxable gains
-  const steuerpflichtigerErtrag = teilfreigestellterErtrag
+  // Deduct the Sparer-Pauschbetrag before the tax
+  const configuredPauschbetrag = config.sparerPauschbetrag
+  const sparerPauschbetrag = Math.max(
+    0,
+    configuredPauschbetrag !== undefined && Number.isFinite(configuredPauschbetrag)
+      ? configuredPauschbetrag
+      : DEFAULT_SPARER_PAUSCHBETRAG,
+  )
+  const steuerpflichtigerErtrag = Math.max(0, teilfreigestellterErtrag - sparerPauschbetrag)
 
-  // Calculate Abgeltungsteuer + Soli (base capital gains tax)
-  const kapitalertragsteuerBetrag = steuerpflichtigerErtrag * (config.kapitalertragsteuer / 100)
-
-  // Calculate Kirchensteuer
-  // Note: Kirchensteuer is calculated on the Abgeltungsteuer (25%), not including Soli
-  // For simplicity, we use the base 25% rate
-  const baseAbgeltungsteuer = steuerpflichtigerErtrag * 0.25
-  const kirchensteuerBetrag = config.kirchensteuerAktiv ? baseAbgeltungsteuer * (config.kirchensteuersatz / 100) : 0
+  // § 32d Abs. 1 EStG: the Abgeltungsteuer is reduced when church tax applies
+  const rates = calculateEffectiveCapitalGainsRates(toChurchTaxRate(config))
+  const kapitalertragsteuerBetrag =
+    steuerpflichtigerErtrag * (rates.abgeltungsteuerRate + rates.solidaritaetszuschlagRate)
+  const kirchensteuerBetrag = steuerpflichtigerErtrag * rates.kirchensteuerRate
 
   // Total tax and net gains
   const gesamtsteuer = kapitalertragsteuerBetrag + kirchensteuerBetrag
@@ -195,18 +223,12 @@ export function simulateSperrvermerk(
  * Calculate the effective tax rate including church tax
  */
 export function calculateEffectiveTaxRate(config: KirchensteuerConfig): number {
-  // Base Abgeltungsteuer is 25%
-  const baseAbgeltungsteuer = 25
+  // Combined rate in percent per § 32d Abs. 1 EStG (27.995 % at 9 % church tax)
+  return calculateEffectiveCapitalGainsRates(toChurchTaxRate(config)).combinedRate * 100
+}
 
-  // Kirchensteuer on Abgeltungsteuer
-  const kirchensteuerOnAbgeltung = config.kirchensteuerAktiv ? baseAbgeltungsteuer * (config.kirchensteuersatz / 100) : 0
-
-  // Solidaritätszuschlag (included in kapitalertragsteuer, but separate from kirchensteuer calculation)
-  // Assuming config.kapitalertragsteuer already includes Soli (e.g., 26.375%)
-  const soliRate = config.kapitalertragsteuer - baseAbgeltungsteuer
-
-  // Total effective rate
-  return baseAbgeltungsteuer + soliRate + kirchensteuerOnAbgeltung
+function isValidSparerPauschbetrag(value: number | undefined): boolean {
+  return value === undefined || (Number.isFinite(value) && value >= 0)
 }
 
 /**
@@ -218,7 +240,7 @@ export function validateKirchensteuerConfig(config: KirchensteuerConfig): {
 } {
   const errors: string[] = []
 
-  if (config.kirchensteuersatz < 8 || config.kirchensteuersatz > 9) {
+  if (config.kirchensteuersatz !== 8 && config.kirchensteuersatz !== 9) {
     errors.push('Kirchensteuersatz muss 8% (Bayern, Baden-Württemberg) oder 9% (andere Bundesländer) sein')
   }
 
@@ -228,6 +250,10 @@ export function validateKirchensteuerConfig(config: KirchensteuerConfig): {
 
   if (config.teilfreistellungsquote < 0 || config.teilfreistellungsquote > 100) {
     errors.push('Teilfreistellungsquote muss zwischen 0% und 100% liegen')
+  }
+
+  if (!isValidSparerPauschbetrag(config.sparerPauschbetrag)) {
+    errors.push('Sparer-Pauschbetrag muss eine Zahl größer oder gleich 0 sein')
   }
 
   return {

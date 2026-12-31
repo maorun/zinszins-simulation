@@ -21,15 +21,6 @@ Rules for this file:
 
 ## Priority 1: Faults that give a wrong result
 
-### Reduced Abgeltungsteuer rate in the church tax optimization
-
-- **Rank:** Feature model. Total 29/40 (use 6, tax 9, harmony 5, safety 9). Effort S. Estimate.
-- **Area:** fault, tax, calculation.
-- **Code:** `src/domain/kirchensteuer-optimization.ts` (`calculateYearlyKirchensteuer`), `src/domain/tax-rate-breakdown.ts` (`calculateEffectiveCapitalGainsRates`, read only). Independent: changes no other file in `src/domain/`.
-- **Problem:** The module adds church tax on top of the full 26.375 % rate. It calculates church tax as 25 % of the gain times the church tax rate. § 32d Abs. 1 EStG reduces the Abgeltungsteuer when church tax applies (24.45 % at 9 %). The module also ignores the Sparer-Pauschbetrag. The total tax is too high.
-- **Goal:** Calculate the rates with `calculateEffectiveCapitalGainsRates`. Deduct the Sparer-Pauschbetrag before the tax. Add the field `sparerPauschbetrag` to `KirchensteuerConfig` with the default 1,000 €.
-- **Acceptance test:** `src/domain/kirchensteuer-optimization.test.ts` checks a taxable gain of 10,000 € at 9 % church tax. The expected total tax is 2,799.51 € (combined rate 27.995 %). A second test checks that a gain below the Sparer-Pauschbetrag gives 0 € tax.
-
 ### Grundfreibetrag of each tax year in the withdrawal default
 
 - **Rank:** Feature model. Total 33/40 (use 9, tax 9, harmony 8, safety 7). Effort M. Estimate.
