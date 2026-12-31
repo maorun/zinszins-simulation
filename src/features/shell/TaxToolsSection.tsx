@@ -7,7 +7,7 @@ import { BridgePhaseCard, useWithdrawalConfig } from '~/features/withdrawal'
 import { FamilyCoInsuranceCard, InsuranceCostOverview, PkvEntlastungCard } from '~/features/insurance'
 import { FlexirenteCard, PensionComparisonTool, PensionThreeWayComparisonCard, PensionTopUpCard, RiesterClawbackCard, RuerupVsEtfComparisonCard } from '~/features/pension'
 import { FinancialEducationQuiz } from '~/features/education'
-import { AccountTypeComparisonCard, FeeComparisonCard, LumpSumVsDcaCard, RebalancingComparisonCard } from '~/features/comparison'
+import { AccountTypeComparisonCard, BavBreakevenCard, FeeComparisonCard, LumpSumVsDcaCard, RebalancingComparisonCard } from '~/features/comparison'
 import { CashflowRebalancingCard, EtfTrackingDifferenceCard, SellingStrategyCard } from '~/features/return-config'
 import { SequenceRiskAnalysisCard, TailRiskHedgingCard } from '~/features/risk'
 import { ReverseCalculatorCard } from '~/features/planning/ReverseCalculatorCard'
@@ -54,6 +54,14 @@ function TaxAdditionalComparisonTools() {
       <HideableSection id="insurance-family-coinsurance" title="GKV-Familienversicherung-Prüfer">
         <FamilyCoInsuranceCard />
       </HideableSection>
+      <TaxRetirementAndInsuranceTools />
+    </>
+  )
+}
+
+function TaxRetirementAndInsuranceTools() {
+  return (
+    <>
       <HideableSection id="insurance-pkv-entlastung" title="PKV Altersrückstellungen & Beitragsentlastung">
         <PkvEntlastungCard />
       </HideableSection>
@@ -65,6 +73,9 @@ function TaxAdditionalComparisonTools() {
       </HideableSection>
       <HideableSection id="pension-riester-clawback" title="Riester-Kündigung & Rückforderung (§ 93 EStG)">
         <RiesterClawbackCard />
+      </HideableSection>
+      <HideableSection id="bav-breakeven" title="bAV Arbeitgeberzuschuss-Breakeven (§ 1a BetrAVG)">
+        <BavBreakevenCard />
       </HideableSection>
     </>
   )
