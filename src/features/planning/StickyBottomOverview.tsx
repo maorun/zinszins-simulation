@@ -1,7 +1,10 @@
 import { useState, useEffect, useMemo, type RefObject, type ReactElement } from 'react'
+import { EyeOff } from 'lucide-react'
 import { useSimulationResults, useSavingsPlan, useReturnConfig, useTaxConfig, useLifePlanning } from '~/state'
 import { getEnhancedOverviewSummary } from '../../utils/enhanced-summary'
 import type { EnhancedSummary } from '../../utils/summary-utils'
+import { useOptionalDashboardPreferences } from '../../contexts/DashboardPreferencesContext'
+import { STICKY_FOOTER_CARD_ID, STICKY_FOOTER_CARD_TITLE } from '~/infrastructure/storage/dashboard-preferences'
 
 interface StickyBottomOverviewProps {
   overviewElementRef: RefObject<HTMLElement | null>
@@ -187,6 +190,7 @@ function renderEntnahmenContent(
 export function StickyBottomOverview({ overviewElementRef }: StickyBottomOverviewProps) {
   const isMobile = useIsMobile()
   const isSticky = useIsSticky(overviewElementRef)
+  const dashboardPreferences = useOptionalDashboardPreferences()
 
   const { simulationData, withdrawalResults } = useSimulationResults()
   const { startEnd } = useSavingsPlan()
@@ -207,15 +211,28 @@ export function StickyBottomOverview({ overviewElementRef }: StickyBottomOvervie
     )
   }, [simulationData, startEnd, withdrawalResults, rendite, steuerlast, teilfreistellungsquote, endOfLife])
 
+  const isHidden = dashboardPreferences ? dashboardPreferences.isCardHidden(STICKY_FOOTER_CARD_ID) : false
+
   // Only show when main overview is not visible and we have withdrawal data
-  if (!isSticky || !enhancedSummary || !simulationData || !enhancedSummary.endkapitalEntspharphase) {
+  if (isHidden || !isSticky || !enhancedSummary || !simulationData || !enhancedSummary.endkapitalEntspharphase) {
     return null
   }
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-[999] bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-t border-gray-200 dark:border-slate-800 shadow-lg animate-slide-up">
-      <div className="max-w-6xl mx-auto px-4 py-2 md:px-6">
-        {renderEntnahmenContent(enhancedSummary, isMobile, startEnd, endOfLife)}
+      <div className="max-w-6xl mx-auto px-4 py-2 md:px-6 flex items-start justify-between gap-2">
+        <div className="flex-1 min-w-0">{renderEntnahmenContent(enhancedSummary, isMobile, startEnd, endOfLife)}</div>
+        {dashboardPreferences && (
+          <button
+            type="button"
+            onClick={() => dashboardPreferences.hideCard(STICKY_FOOTER_CARD_ID, STICKY_FOOTER_CARD_TITLE)}
+            aria-label="Sticky-Footer ausblenden"
+            title="Sticky-Footer ausblenden"
+            className="p-1.5 rounded-md text-gray-400 hover:text-gray-700 hover:bg-gray-200/70 dark:text-gray-400 dark:hover:text-gray-100 dark:hover:bg-slate-700/70 transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            <EyeOff className="h-4 w-4" aria-hidden="true" />
+          </button>
+        )}
       </div>
     </div>
   )

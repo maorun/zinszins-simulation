@@ -336,4 +336,33 @@ describe('DashboardCustomization', () => {
     // Note: Testing state cleanup after drag end
     // In real implementation, the opacity class should be removed after React re-renders
   })
+
+  it('should toggle sticky header and sticky footer independently when handlers are provided', () => {
+    const onStickyHeaderVisibilityChange = vi.fn()
+    const onStickyFooterVisibilityChange = vi.fn()
+
+    render(
+      <DashboardCustomization
+        {...defaultProps}
+        stickyHeaderVisible={true}
+        stickyFooterVisible={false}
+        onStickyHeaderVisibilityChange={onStickyHeaderVisibilityChange}
+        onStickyFooterVisibilityChange={onStickyFooterVisibilityChange}
+      />,
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: /dashboard anpassen/i }))
+
+    const headerSwitch = screen.getByRole('switch', { name: 'Sticky-Header' })
+    const footerSwitch = screen.getByRole('switch', { name: 'Sticky-Footer' })
+
+    expect(headerSwitch).toBeChecked()
+    expect(footerSwitch).not.toBeChecked()
+
+    fireEvent.click(headerSwitch)
+    fireEvent.click(footerSwitch)
+
+    expect(onStickyHeaderVisibilityChange).toHaveBeenCalledWith(false)
+    expect(onStickyFooterVisibilityChange).toHaveBeenCalledWith(true)
+  })
 })

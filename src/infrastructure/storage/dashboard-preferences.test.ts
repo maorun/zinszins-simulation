@@ -16,6 +16,10 @@ import {
   showAllSectionsAndCards,
   applyMinimalistPreset,
   MINIMALIST_VISIBLE_SECTIONS,
+  STICKY_HEADER_CARD_ID,
+  STICKY_HEADER_CARD_TITLE,
+  STICKY_FOOTER_CARD_ID,
+  STICKY_FOOTER_CARD_TITLE,
   type DashboardPreferences,
   type DashboardSectionId,
 } from './dashboard-preferences'
@@ -575,6 +579,18 @@ describe('dashboard-preferences', () => {
 
       expect(prefs.sections.every((s) => s.visible)).toBe(true)
       expect(prefs.hiddenCards).toEqual([])
+    })
+
+    it('should preserve independent sticky header and footer hidden state when applying minimalist preset', () => {
+      let prefs = getDefaultPreferences()
+      prefs = hideCardPreference(prefs, STICKY_HEADER_CARD_ID, STICKY_HEADER_CARD_TITLE)
+      prefs = applyMinimalistPreset(prefs)
+
+      expect(prefs.hiddenCards?.some((c) => c.id === STICKY_HEADER_CARD_ID)).toBe(true)
+      expect(prefs.hiddenCards?.some((c) => c.id === STICKY_FOOTER_CARD_ID)).toBe(false)
+
+      prefs = hideCardPreference(prefs, STICKY_FOOTER_CARD_ID, STICKY_FOOTER_CARD_TITLE)
+      expect(prefs.hiddenCards?.some((c) => c.id === STICKY_FOOTER_CARD_ID)).toBe(true)
     })
   })
 })

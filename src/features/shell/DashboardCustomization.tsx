@@ -9,6 +9,10 @@ interface DashboardCustomizationProps {
   preferences: SectionPreference[]
   onVisibilityChange: (sectionId: DashboardSectionId, visible: boolean) => void
   onOrderChange: (sectionIds: DashboardSectionId[]) => void
+  stickyHeaderVisible?: boolean
+  stickyFooterVisible?: boolean
+  onStickyHeaderVisibilityChange?: (visible: boolean) => void
+  onStickyFooterVisibilityChange?: (visible: boolean) => void
   onApplyMinimalist?: () => void
   onShowAll?: () => void
   onReset: () => void
@@ -18,6 +22,10 @@ export function DashboardCustomization({
   preferences,
   onVisibilityChange,
   onOrderChange,
+  stickyHeaderVisible,
+  stickyFooterVisible,
+  onStickyHeaderVisibilityChange,
+  onStickyFooterVisibilityChange,
   onApplyMinimalist,
   onShowAll,
   onReset,
@@ -45,6 +53,10 @@ export function DashboardCustomization({
           onMoveUp={customization.moveUp}
           onMoveDown={customization.moveDown}
           onVisibilityChange={onVisibilityChange}
+          stickyHeaderVisible={stickyHeaderVisible}
+          stickyFooterVisible={stickyFooterVisible}
+          onStickyHeaderVisibilityChange={onStickyHeaderVisibilityChange}
+          onStickyFooterVisibilityChange={onStickyFooterVisibilityChange}
           onApplyMinimalist={onApplyMinimalist}
           onShowAll={onShowAll}
           onReset={onReset}

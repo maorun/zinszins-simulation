@@ -1,4 +1,5 @@
 import { useMemo, type RefObject } from 'react'
+import { EyeOff } from 'lucide-react'
 import { useSimulationResults, useSavingsPlan, useReturnConfig, useTaxConfig, useLifePlanning } from '~/state'
 import { getEnhancedOverviewSummary } from '../../utils/enhanced-summary'
 import { formatCompactCurrency } from '../../utils/currency'
@@ -6,6 +7,8 @@ import { getYearsRange } from '../../utils/years-range'
 import { useMobileDetection } from '../../hooks/useMobileDetection'
 import { useStickyBehavior } from '../../hooks/useStickyBehavior'
 import { BurgerNavigation } from '../shell/BurgerNavigation'
+import { useOptionalDashboardPreferences } from '../../contexts/DashboardPreferencesContext'
+import { STICKY_HEADER_CARD_ID, STICKY_HEADER_CARD_TITLE } from '~/infrastructure/storage/dashboard-preferences'
 
 interface StickyOverviewProps {
   overviewElementRef: RefObject<HTMLElement | null>
@@ -122,6 +125,7 @@ function AnsparenContent({
 export function StickyOverview({ overviewElementRef }: StickyOverviewProps) {
   const isMobile = useMobileDetection()
   const isSticky = useStickyBehavior(overviewElementRef)
+  const dashboardPreferences = useOptionalDashboardPreferences()
   const { simulationData, withdrawalResults } = useSimulationResults()
   const { startEnd } = useSavingsPlan()
   const { rendite } = useReturnConfig()
@@ -143,15 +147,28 @@ export function StickyOverview({ overviewElementRef }: StickyOverviewProps) {
     [simulationData, startEnd, withdrawalResults, rendite, steuerlast, teilfreistellungsquote, endOfLife],
   )
 
-  if (!isSticky || !enhancedSummary || !simulationData) return null
+  const isHidden = dashboardPreferences ? dashboardPreferences.isCardHidden(STICKY_HEADER_CARD_ID) : false
+
+  if (isHidden || !isSticky || !enhancedSummary || !simulationData) return null
 
   const yearsRange = getYearsRange(simulationData, startEnd[0])
 
   return (
     <div className="fixed top-0 left-0 right-0 z-[1000] bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-gray-200 dark:border-slate-800 shadow-lg animate-slide-down">
       <div className="max-w-6xl mx-auto px-4 py-3 md:px-6 relative">
-        <div className="absolute top-3 right-4 md:right-6">
+        <div className="absolute top-3 right-4 md:right-6 flex items-center gap-1.5">
           <BurgerNavigation />
+          {dashboardPreferences && (
+            <button
+              type="button"
+              onClick={() => dashboardPreferences.hideCard(STICKY_HEADER_CARD_ID, STICKY_HEADER_CARD_TITLE)}
+              aria-label="Sticky-Header ausblenden"
+              title="Sticky-Header ausblenden"
+              className="p-1.5 rounded-md text-gray-400 hover:text-gray-700 hover:bg-gray-200/70 dark:text-gray-400 dark:hover:text-gray-100 dark:hover:bg-slate-700/70 transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <EyeOff className="h-4 w-4" aria-hidden="true" />
+            </button>
+          )}
         </div>
         <AnsparenContent isMobile={isMobile} yearsRange={yearsRange} enhancedSummary={enhancedSummary} />
       </div>

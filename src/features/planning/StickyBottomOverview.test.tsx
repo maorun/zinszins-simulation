@@ -1,7 +1,9 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import type { ReactElement } from 'react'
 import { StickyBottomOverview } from './StickyBottomOverview'
+import { HiddenSectionsBar } from '../shell/HiddenSectionsBar'
+import { DashboardPreferencesProvider } from '../../contexts/DashboardPreferencesProvider'
 import { getEnhancedOverviewSummary } from '../../utils/enhanced-summary'
 import { SimulationStoreContext, createInitialState, createSimulationStore, type SimulationStoreState } from '~/state'
 import { createDefaultConfiguration } from '~/contexts/helpers/default-config'
@@ -326,6 +328,41 @@ describe('StickyBottomOverview - Withdrawal Phase Display', () => {
       // Should remove event listeners
       expect(window.removeEventListener).toHaveBeenCalledWith('scroll', expect.any(Function))
       expect(window.removeEventListener).toHaveBeenCalledWith('resize', expect.any(Function))
+    })
+  })
+
+  describe('independent visibility toggle', () => {
+    it('hides sticky footer when clicking hide button and re-enables via HiddenSectionsBar', () => {
+      localStorage.clear()
+      mockOverviewRef.current.getBoundingClientRect = () =>
+        ({
+          bottom: -10,
+          top: -200,
+          left: 0,
+          right: 1000,
+          width: 1000,
+          height: 190,
+          x: 0,
+          y: -200,
+          toJSON: () => ({}),
+        }) as DOMRect
+
+      renderWithStore(
+        <DashboardPreferencesProvider>
+          <HiddenSectionsBar />
+          <StickyBottomOverview overviewElementRef={mockOverviewRef} />
+        </DashboardPreferencesProvider>,
+      )
+
+      expect(screen.getByText(/Entsparphase/)).toBeInTheDocument()
+
+      fireEvent.click(screen.getByRole('button', { name: 'Sticky-Footer ausblenden' }))
+      expect(screen.queryByText(/Entsparphase/)).not.toBeInTheDocument()
+      expect(screen.getByTestId('hidden-sections-bar')).toHaveTextContent('Ausgeblendet (1):')
+
+      fireEvent.click(screen.getByRole('button', { name: 'Sticky-Footer' }))
+      expect(screen.getByText(/Entsparphase/)).toBeInTheDocument()
+      expect(screen.queryByTestId('hidden-sections-bar')).not.toBeInTheDocument()
     })
   })
 })

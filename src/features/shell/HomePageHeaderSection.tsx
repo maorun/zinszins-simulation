@@ -3,6 +3,12 @@ import Header from './Header'
 import { DashboardCustomization } from './DashboardCustomization'
 import { HiddenSectionsBar } from './HiddenSectionsBar'
 import { useDashboardPreferences } from '../../contexts/DashboardPreferencesContext'
+import {
+  STICKY_FOOTER_CARD_ID,
+  STICKY_FOOTER_CARD_TITLE,
+  STICKY_HEADER_CARD_ID,
+  STICKY_HEADER_CARD_TITLE,
+} from '~/infrastructure/storage/dashboard-preferences'
 
 interface HomePageHeaderSectionProps {
   handleRecalculate: () => void
@@ -17,6 +23,9 @@ export function HomePageHeaderSection({ handleRecalculate }: HomePageHeaderSecti
     preferences,
     updateSectionVisibility,
     updateSectionOrder,
+    isCardHidden,
+    hideCard,
+    showCard,
     applyMinimalistPreset,
     showAll,
     resetPreferences,
@@ -35,6 +44,14 @@ export function HomePageHeaderSection({ handleRecalculate }: HomePageHeaderSecti
           preferences={preferences.sections}
           onVisibilityChange={updateSectionVisibility}
           onOrderChange={updateSectionOrder}
+          stickyHeaderVisible={!isCardHidden(STICKY_HEADER_CARD_ID)}
+          stickyFooterVisible={!isCardHidden(STICKY_FOOTER_CARD_ID)}
+          onStickyHeaderVisibilityChange={(visible) =>
+            visible ? showCard(STICKY_HEADER_CARD_ID) : hideCard(STICKY_HEADER_CARD_ID, STICKY_HEADER_CARD_TITLE)
+          }
+          onStickyFooterVisibilityChange={(visible) =>
+            visible ? showCard(STICKY_FOOTER_CARD_ID) : hideCard(STICKY_FOOTER_CARD_ID, STICKY_FOOTER_CARD_TITLE)
+          }
           onApplyMinimalist={applyMinimalistPreset}
           onShowAll={showAll}
           onReset={resetPreferences}
