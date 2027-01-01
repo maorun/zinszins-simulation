@@ -25,14 +25,6 @@ Rules for this file:
 
 ## Priority 3
 
-### Add Pflegegrad 1-5 care-cost gap and withdrawal calculator
-
-- **Area:** feature, insurance, withdrawal, ui
-- **Rank:** Feature model. Total 22/40 (use 7, tax 3, harmony 6, safety 6). Effort M. Estimate.
-- **Code location:** `src/domain/care-grade-gap.ts`, `src/features/insurance/`
-- **Goal:** Model statutory German care-insurance benefits across Pflegegrade 1–5 (ambulant vs. stationär) against expected care costs and compute the required monthly portfolio withdrawal in a hideable card.
-- **Acceptance test:** Unit tests verify Pflegegrad 1–5 benefit tables and monthly gap calculation; component tests verify rendering and hiding.
-
 ### Add distributing vs. accumulating ETF Vorabpauschale comparison
 
 - **Area:** feature, tax, comparison, savings-plan
