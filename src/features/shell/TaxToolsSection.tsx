@@ -7,7 +7,7 @@ import { BridgePhaseCard, RollingRetirementWindowsCard, useWithdrawalConfig } fr
 import { CareGradeGapCard, FamilyCoInsuranceCard, InsuranceCostOverview, PkvEntlastungCard } from '~/features/insurance'
 import { FlexirenteCard, PensionComparisonTool, PensionDeductionOffsetCard, PensionThreeWayComparisonCard, PensionTopUpCard, RiesterClawbackCard, RuerupVsEtfComparisonCard } from '~/features/pension'
 import { FinancialEducationQuiz } from '~/features/education'
-import { AccountTypeComparisonCard, BafoegRepaymentCard, BavBreakevenCard, EtfDistributionComparisonCard, FeeComparisonCard, LumpSumVsDcaCard, RebalancingComparisonCard, RiesterExitComparisonCard } from '~/features/comparison'
+import { AccountTypeComparisonCard, BafoegRepaymentCard, BavBreakevenCard, EtfDistributionComparisonCard, FeeComparisonCard, LumpSumVsDcaCard, RebalancingBandComparisonCard, RebalancingComparisonCard, RiesterExitComparisonCard } from '~/features/comparison'
 import { CashflowRebalancingCard, EtfTrackingDifferenceCard, SellingStrategyCard } from '~/features/return-config'
 import { SequenceRiskAnalysisCard, TailRiskHedgingCard } from '~/features/risk'
 import { ReverseCalculatorCard } from '~/features/planning/ReverseCalculatorCard'
@@ -125,6 +125,9 @@ function TaxAdvancedPlanningTools() {
       </HideableSection>
       <HideableSection id="tax-precious-metals-cost" title="Edelmetall-Kostenrechner">
         <PreciousMetalsCostCard />
+      </HideableSection>
+      <HideableSection id="comparison-rebalancing-band" title="Toleranzband- vs. Kalender-Rebalancing">
+        <RebalancingBandComparisonCard />
       </HideableSection>
     </>
   )

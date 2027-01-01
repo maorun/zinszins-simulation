@@ -234,6 +234,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **BAföG-Vorzeitige Rückzahlung vs. ETF (§ 18 Abs. 10 BAföG)** - Vergleich zwischen vorzeitiger Einmal-Ablöse mit Nachlass und Ratenzahlung bei ETF-Anlage (`src/domain/bafoeg-repayment.ts`, `src/features/comparison/BafoegRepaymentCard.tsx`)
 - **Annuitätendarlehen vs. Endfälliges Darlehen + ETF** - Vergleich von klassischer Tilgung vs. Tilgungsaussetzung mit ETF-Anlage nach Abgeltungsteuer (`src/domain/bullet-vs-annuity-loan.ts`, `src/features/real-estate/BulletVsAnnuityLoanCard.tsx`)
 - **Edelmetall-Kostenrechner (Gold & Silber)** - Nettorendite nach Spread, Lagergebühr, 19 % MwSt (Silber) vs. § 25c UStG (Gold) und § 23 EStG Haltefrist (`src/domain/precious-metals-cost.ts`, `src/features/tax/PreciousMetalsCostCard.tsx`)
+- **Toleranzband- vs. Kalender-Rebalancing** - Vergleich von jährlichem vs. 5%/25%-Toleranzband-Rebalancing inkl. Abgeltungsteuer-Abfluss (`src/domain/rebalancing-band-comparison.ts`, `src/features/comparison/RebalancingBandComparisonCard.tsx`)
 - **Bundle-Optimierung** - Lazy-Splitting & `manualChunks` ohne Chunks über 600 kB (`vite.config.ts`)
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)
