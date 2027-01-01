@@ -231,6 +231,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Historische Entnahme-Startjahre (Rollierende Fenster)** - Deterministische 20–35-Jahres-Überlebensrate und Endvermögen über alle historischen Startjahre (`src/domain/rolling-retirement-windows.ts`, `src/features/withdrawal/RollingRetirementWindowsCard.tsx`)
 - **NV-Bescheinigung & Quellensteuer-Befreiung (§ 44a Abs. 2 EStG)** - Anspruchsprüfung (Grundfreibetrag + Sparer-Pauschbetrag + Sonderausgaben-Pauschbetrag) und vermiedener Steuerabzug (`src/domain/nv-bescheinigung.ts`, `src/features/tax/NvBescheinigungCard.tsx`)
 - **Elternzeit-Sparpause & Aufholraten-Rechner** - Endkapitallücke nach 6–36 Monaten Sparpause und exakte Aufhol-Sparrate (`src/domain/parental-leave-catchup.ts`, `src/features/savings-plan/ParentalLeaveCatchupCard.tsx`)
+- **BAföG-Vorzeitige Rückzahlung vs. ETF (§ 18 Abs. 10 BAföG)** - Vergleich zwischen vorzeitiger Einmal-Ablöse mit Nachlass und Ratenzahlung bei ETF-Anlage (`src/domain/bafoeg-repayment.ts`, `src/features/comparison/BafoegRepaymentCard.tsx`)
 - **Bundle-Optimierung** - Lazy-Splitting & `manualChunks` ohne Chunks über 600 kB (`vite.config.ts`)
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)

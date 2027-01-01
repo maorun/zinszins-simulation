@@ -7,7 +7,7 @@ import { BridgePhaseCard, RollingRetirementWindowsCard, useWithdrawalConfig } fr
 import { CareGradeGapCard, FamilyCoInsuranceCard, InsuranceCostOverview, PkvEntlastungCard } from '~/features/insurance'
 import { FlexirenteCard, PensionComparisonTool, PensionDeductionOffsetCard, PensionThreeWayComparisonCard, PensionTopUpCard, RiesterClawbackCard, RuerupVsEtfComparisonCard } from '~/features/pension'
 import { FinancialEducationQuiz } from '~/features/education'
-import { AccountTypeComparisonCard, BavBreakevenCard, EtfDistributionComparisonCard, FeeComparisonCard, LumpSumVsDcaCard, RebalancingComparisonCard, RiesterExitComparisonCard } from '~/features/comparison'
+import { AccountTypeComparisonCard, BafoegRepaymentCard, BavBreakevenCard, EtfDistributionComparisonCard, FeeComparisonCard, LumpSumVsDcaCard, RebalancingComparisonCard, RiesterExitComparisonCard } from '~/features/comparison'
 import { CashflowRebalancingCard, EtfTrackingDifferenceCard, SellingStrategyCard } from '~/features/return-config'
 import { SequenceRiskAnalysisCard, TailRiskHedgingCard } from '~/features/risk'
 import { ReverseCalculatorCard } from '~/features/planning/ReverseCalculatorCard'
@@ -112,9 +112,14 @@ function TaxRetirementAndInsuranceTools() {
 
 function TaxAdvancedPlanningTools() {
   return (
-    <HideableSection id="savings-parental-leave-catchup" title="Elternzeit-Sparpause & Aufholrechner">
-      <ParentalLeaveCatchupCard />
-    </HideableSection>
+    <>
+      <HideableSection id="savings-parental-leave-catchup" title="Elternzeit-Sparpause & Aufholrechner">
+        <ParentalLeaveCatchupCard />
+      </HideableSection>
+      <HideableSection id="comparison-bafoeg-repayment" title="BAföG-Vorzeitige Rückzahlung vs. ETF">
+        <BafoegRepaymentCard />
+      </HideableSection>
+    </>
   )
 }
 
