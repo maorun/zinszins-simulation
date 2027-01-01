@@ -25,14 +25,6 @@ Rules for this file:
 
 ## Priority 4
 
-### Add parental-leave savings-pause and catch-up rate calculator
-
-- **Area:** feature, savings-plan, planning, ui
-- **Rank:** Feature model. Total 20/40 (use 6, tax 2, harmony 6, safety 6). Effort S. Estimate.
-- **Code location:** `src/domain/parental-leave-catchup.ts`, `src/features/savings-plan/`
-- **Goal:** Calculate the ending-capital shortfall caused by a 6- to 36-month parental-leave savings pause and compute the exact monthly catch-up rate needed afterward in a hideable card.
-- **Acceptance test:** Unit tests verify shortfall and required catch-up rate across pause durations; component tests verify UI inputs and hiding.
-
 ### Add BAföG early-repayment discount vs. ETF investment comparison
 
 - **Area:** feature, comparison, savings-plan, ui

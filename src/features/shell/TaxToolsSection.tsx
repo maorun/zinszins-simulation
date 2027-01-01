@@ -11,6 +11,7 @@ import { AccountTypeComparisonCard, BavBreakevenCard, EtfDistributionComparisonC
 import { CashflowRebalancingCard, EtfTrackingDifferenceCard, SellingStrategyCard } from '~/features/return-config'
 import { SequenceRiskAnalysisCard, TailRiskHedgingCard } from '~/features/risk'
 import { ReverseCalculatorCard } from '~/features/planning/ReverseCalculatorCard'
+import { ParentalLeaveCatchupCard } from '~/features/savings-plan'
 import { ProgressionsvorbehaltConfiguration } from '~/features/sonstiges/ProgressionsvorbehaltConfiguration'
 import { ImmobilienSteueroptimierungCard } from '~/features/sonstiges/ImmobilienSteueroptimierungCard'
 import { SozialversicherungsOptimierungCard } from '~/features/sonstiges/SozialversicherungsOptimierungCard'
@@ -104,7 +105,16 @@ function TaxRetirementAndInsuranceTools() {
       <HideableSection id="tax-nv-bescheinigung" title="NV-Bescheinigung (§ 44a Abs. 2 EStG)">
         <NvBescheinigungCard />
       </HideableSection>
+      <TaxAdvancedPlanningTools />
     </>
+  )
+}
+
+function TaxAdvancedPlanningTools() {
+  return (
+    <HideableSection id="savings-parental-leave-catchup" title="Elternzeit-Sparpause & Aufholrechner">
+      <ParentalLeaveCatchupCard />
+    </HideableSection>
   )
 }
 
