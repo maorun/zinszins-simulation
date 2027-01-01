@@ -25,14 +25,6 @@ Rules for this file:
 
 ## Priority 4
 
-### Split oversized test files to meet Codacy NLOC limits
-
-- **Area:** tech-debt, tests, refactoring
-- **Rank:** Maintenance model. Total 17/40 (reach 5, safety 4, speed 5, unblocks 3). Effort M. Estimate.
-- **Code location:** `src/infrastructure/export/parameter-export.test.ts`, `src/domain/depot-auf-kind.test.ts`, `src/domain/simulate.test.ts`, `src/features/withdrawal/EntnahmeSimulationDisplay.test.tsx`, `src/features/return-config/DynamicSpendingConfiguration.test.tsx`
-- **Goal:** Split test files exceeding 500 NLOC and test callbacks exceeding 50 NLOC into smaller, focused test files and helper builders.
-- **Acceptance test:** All split test suites pass under `npm test` and Codacy Lizard reports zero NLOC warnings for these test files.
-
 ### Add Stiftung endowment-stock 10-year tax-deduction planner (§ 10b EStG)
 
 - **Area:** feature, tax, planning, ui
