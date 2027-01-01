@@ -25,14 +25,6 @@ Rules for this file:
 
 ## Priority 4
 
-### Add Stiftung endowment-stock 10-year tax-deduction planner (§ 10b EStG)
-
-- **Area:** feature, tax, planning, ui
-- **Rank:** Feature model. Total 16/40 (use 3, tax 6, harmony 3, safety 4). Effort M. Estimate.
-- **Code location:** `src/domain/stiftung-deduction.ts`, `src/features/tax/`
-- **Goal:** Model the German 1,000,000 EUR endowment-stock deduction spread over up to 10 years (§ 10b Abs. 1a EStG, doubled for married couples) and compute annual income-tax savings in a hideable card.
-- **Acceptance test:** Unit tests verify 10-year allocation, single vs. married caps, and tax savings; component tests verify rendering and hiding.
-
 ## Priority 5
 
 ### Add company-car 1% vs. 0.25% EV net-savings-to-ETF calculator
