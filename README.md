@@ -235,6 +235,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Annuitätendarlehen vs. Endfälliges Darlehen + ETF** - Vergleich von klassischer Tilgung vs. Tilgungsaussetzung mit ETF-Anlage nach Abgeltungsteuer (`src/domain/bullet-vs-annuity-loan.ts`, `src/features/real-estate/BulletVsAnnuityLoanCard.tsx`)
 - **Edelmetall-Kostenrechner (Gold & Silber)** - Nettorendite nach Spread, Lagergebühr, 19 % MwSt (Silber) vs. § 25c UStG (Gold) und § 23 EStG Haltefrist (`src/domain/precious-metals-cost.ts`, `src/features/tax/PreciousMetalsCostCard.tsx`)
 - **Toleranzband- vs. Kalender-Rebalancing** - Vergleich von jährlichem vs. 5%/25%-Toleranzband-Rebalancing inkl. Abgeltungsteuer-Abfluss (`src/domain/rebalancing-band-comparison.ts`, `src/features/comparison/RebalancingBandComparisonCard.tsx`)
+- **Stiftungs-Vermögensstock-Planer (§ 10b Abs. 1a EStG)** - 10-Jahres-Verteilung von Zustiftungen (1 Mio. € / 2 Mio. € Höchstbetrag) inklusive Einkommensteuerersparnis (`src/domain/stiftung-deduction.ts`, `src/features/tax/StiftungDeductionCard.tsx`)
 - **Bundle-Optimierung** - Lazy-Splitting & `manualChunks` ohne Chunks über 600 kB (`vite.config.ts`)
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)
