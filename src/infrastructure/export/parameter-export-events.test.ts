@@ -13,63 +13,65 @@ Object.assign(navigator, {
 })
 
 
+function createEventsMockContext(): SimulationStoreState {
+  return {
+    rendite: 5.0,
+    steuerlast: 26.375,
+    teilfreistellungsquote: 30.0,
+    freibetragPerYear: {},
+    steuerReduzierenEndkapitalSparphase: true,
+    steuerReduzierenEndkapitalEntspharphase: true,
+    returnMode: 'fixed' as const,
+    averageReturn: 7.0,
+    standardDeviation: 15.0,
+    variableReturns: {},
+    inflationAktivSparphase: false,
+    inflationsrateSparphase: 2.0,
+    startEnd: [2025, 2040] as [number, number],
+    sparplan: [],
+    simulationAnnual: 'yearly' as const,
+    endOfLife: 2080,
+    lifeExpectancyTable: 'german_2020_22' as const,
+    customLifeExpectancy: undefined,
+    withdrawalConfig: null,
+    setRendite: vi.fn(),
+    setSteuerlast: vi.fn(),
+    setTeilfreistellungsquote: vi.fn(),
+    setFreibetragPerYear: vi.fn(),
+    setSteuerReduzierenEndkapitalSparphase: vi.fn(),
+    setSteuerReduzierenEndkapitalEntspharphase: vi.fn(),
+    setReturnMode: vi.fn(),
+    setAverageReturn: vi.fn(),
+    setStandardDeviation: vi.fn(),
+    setRandomSeed: vi.fn(),
+    setVariableReturns: vi.fn(),
+    setInflationAktivSparphase: vi.fn(),
+    setInflationsrateSparphase: vi.fn(),
+    setStartEnd: vi.fn(),
+    setSparplan: vi.fn(),
+    setSimulationAnnual: vi.fn(),
+    setSparplanElemente: vi.fn(),
+    setWithdrawalResults: vi.fn(),
+    performSimulation: vi.fn(),
+    saveCurrentConfiguration: vi.fn(),
+    loadSavedConfiguration: vi.fn(),
+    resetToDefaults: vi.fn(),
+    setWithdrawalConfig: vi.fn(),
+    sparplanElemente: [],
+    simulationData: {},
+    isLoading: false,
+    withdrawalResults: null,
+    setEndOfLife: vi.fn(),
+    setLifeExpectancyTable: vi.fn(),
+    setCustomLifeExpectancy: vi.fn(),
+  } as unknown as SimulationStoreState
+}
+
 describe('Parameter Export Special Events', () => {
   let mockContext: SimulationStoreState
 
   beforeEach(() => {
-    // Create a minimal mock context with required properties for special events
-    mockContext = {
-      rendite: 5.0,
-      steuerlast: 26.375,
-      teilfreistellungsquote: 30.0,
-      freibetragPerYear: {},
-      steuerReduzierenEndkapitalSparphase: true,
-      steuerReduzierenEndkapitalEntspharphase: true,
-      returnMode: 'fixed' as const,
-      averageReturn: 7.0,
-      standardDeviation: 15.0,
-      variableReturns: {},
-      inflationAktivSparphase: false,
-      inflationsrateSparphase: 2.0,
-      startEnd: [2025, 2040] as [number, number],
-      sparplan: [],
-      simulationAnnual: 'yearly' as const,
-      endOfLife: 2080,
-      lifeExpectancyTable: 'german_2020_22' as const,
-      customLifeExpectancy: undefined,
-      withdrawalConfig: null,
-      // Mock functions (not used in formatting)
-      setRendite: vi.fn(),
-      setSteuerlast: vi.fn(),
-      setTeilfreistellungsquote: vi.fn(),
-      setFreibetragPerYear: vi.fn(),
-      setSteuerReduzierenEndkapitalSparphase: vi.fn(),
-      setSteuerReduzierenEndkapitalEntspharphase: vi.fn(),
-      setReturnMode: vi.fn(),
-      setAverageReturn: vi.fn(),
-      setStandardDeviation: vi.fn(),
-      setRandomSeed: vi.fn(),
-      setVariableReturns: vi.fn(),
-      setInflationAktivSparphase: vi.fn(),
-      setInflationsrateSparphase: vi.fn(),
-      setStartEnd: vi.fn(),
-      setSparplan: vi.fn(),
-      setSimulationAnnual: vi.fn(),
-      setSparplanElemente: vi.fn(),
-      setWithdrawalResults: vi.fn(),
-      performSimulation: vi.fn(),
-      saveCurrentConfiguration: vi.fn(),
-      loadSavedConfiguration: vi.fn(),
-      resetToDefaults: vi.fn(),
-      setWithdrawalConfig: vi.fn(),
-      sparplanElemente: [],
-      simulationData: {},
-      isLoading: false,
-      withdrawalResults: null,
-      setEndOfLife: vi.fn(),
-      setLifeExpectancyTable: vi.fn(),
-      setCustomLifeExpectancy: vi.fn(),
-    } as any
+    mockContext = createEventsMockContext()
   })
 
   it('should export inheritance event correctly', () => {
@@ -129,44 +131,48 @@ describe('Parameter Export Special Events', () => {
     expect(result).toContain('Beschreibung: Neuwagenkauf Tesla')
   })
 
+function createMixedSparplan(): SimulationStoreState['sparplan'] {
+  return [
+    {
+      id: 1,
+      start: new Date('2025-01-01'),
+      end: null,
+      einzahlung: 24000,
+    },
+    {
+      id: 2,
+      start: new Date('2025-06-01'),
+      end: new Date('2025-06-01'),
+      einzahlung: 50000,
+      eventType: 'inheritance',
+      specialEventData: {
+        relationshipType: 'spouse',
+        grossInheritanceAmount: 50000,
+        description: 'Lebensversicherung',
+      },
+    },
+    {
+      id: 3,
+      start: new Date('2025-12-01'),
+      end: new Date('2025-12-01'),
+      einzahlung: 5000,
+    },
+    {
+      id: 4,
+      start: new Date('2026-03-01'),
+      end: new Date('2026-03-01'),
+      einzahlung: -15000,
+      eventType: 'expense',
+      specialEventData: {
+        expenseType: 'medical',
+        description: 'Zahnbehandlung',
+      },
+    },
+  ]
+}
+
   it('should export mixed savings plans and special events', () => {
-    mockContext.sparplan = [
-      {
-        id: 1,
-        start: new Date('2025-01-01'),
-        end: null,
-        einzahlung: 24000,
-      },
-      {
-        id: 2,
-        start: new Date('2025-06-01'),
-        end: new Date('2025-06-01'),
-        einzahlung: 50000,
-        eventType: 'inheritance',
-        specialEventData: {
-          relationshipType: 'spouse',
-          grossInheritanceAmount: 50000,
-          description: 'Lebensversicherung',
-        },
-      },
-      {
-        id: 3,
-        start: new Date('2025-12-01'),
-        end: new Date('2025-12-01'),
-        einzahlung: 5000,
-      },
-      {
-        id: 4,
-        start: new Date('2026-03-01'),
-        end: new Date('2026-03-01'),
-        einzahlung: -15000,
-        eventType: 'expense',
-        specialEventData: {
-          expenseType: 'medical',
-          description: 'Zahnbehandlung',
-        },
-      },
-    ]
+    mockContext.sparplan = createMixedSparplan()
 
     const result = formatParametersForExport(mockContext)
 
@@ -174,13 +180,10 @@ describe('Parameter Export Special Events', () => {
     expect(result).toContain('Sparplan 1:')
     expect(result).toContain('Betrag: 24.000,00\u00A0€')
     expect(result).toContain('Ende: Unbegrenzt')
-
     expect(result).toContain('Erbschaft 2:')
     expect(result).toContain('Verwandtschaftsgrad: spouse')
-
     expect(result).toContain('Einmalzahlung 3:')
     expect(result).toContain('Betrag: 5.000,00\u00A0€')
-
     expect(result).toContain('Ausgabe 4:')
     expect(result).toContain('Betrag: 15.000,00\u00A0€ (Ausgabe)')
     expect(result).toContain('Ausgabentyp: medical')
