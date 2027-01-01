@@ -27,14 +27,6 @@ Rules for this file:
 
 ## Priority 5
 
-### Add foreign dividend withholding-tax credit & reclaim drag calculator
-
-- **Area:** feature, tax, calculation, ui
-- **Rank:** Feature model. Total 15/40 (use 3, tax 5, harmony 3, safety 4). Effort S. Estimate.
-- **Code location:** `src/domain/foreign-withholding-drag.ts`, `src/features/tax/`
-- **Goal:** Calculate deterministic German Abgeltungsteuer credit (max 15% under § 32d Abs. 5 EStG) and non-creditable excess withholding drag for foreign dividends (e.g. Switzerland 35%, France 25%, USA 15%) in a hideable card.
-- **Acceptance test:** Unit tests verify creditable 15% cap, remaining German tax, and net dividend yield; component tests verify rendering and hiding.
-
 ### Add federal-state Kirchensteuer capping (Kappung) calculator
 
 - **Area:** feature, tax, calculation, ui
