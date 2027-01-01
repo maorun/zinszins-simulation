@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { HideableSection } from '../../components/ui/hideable-section'
 import { DEFAULT_PROGRESSIONSVORBEHALT_CONFIG, type ProgressionsvorbehaltConfig } from '@domain/progressionsvorbehalt'
 import { useLifePlanning, useTaxConfig } from '~/state'
-import { ChildcareTaxReliefCard, FreibetragStepUpCard, GoldEtcTaxCard, KinderfreibetragCard, SplittingComparisonCard, TaxConfiguration, TaxRateBreakdownCard, VorabpauschaleLiquidityCard } from '~/features/tax'
+import { ChildcareTaxReliefCard, FreibetragStepUpCard, GoldEtcTaxCard, KinderfreibetragCard, NvBescheinigungCard, SplittingComparisonCard, TaxConfiguration, TaxRateBreakdownCard, VorabpauschaleLiquidityCard } from '~/features/tax'
 import { BridgePhaseCard, RollingRetirementWindowsCard, useWithdrawalConfig } from '~/features/withdrawal'
 import { CareGradeGapCard, FamilyCoInsuranceCard, InsuranceCostOverview, PkvEntlastungCard } from '~/features/insurance'
 import { FlexirenteCard, PensionComparisonTool, PensionDeductionOffsetCard, PensionThreeWayComparisonCard, PensionTopUpCard, RiesterClawbackCard, RuerupVsEtfComparisonCard } from '~/features/pension'
@@ -100,6 +100,9 @@ function TaxRetirementAndInsuranceTools() {
       </HideableSection>
       <HideableSection id="withdrawal-rolling-windows" title="Historische Entnahme-Startjahre (Rollierende Fenster)">
         <RollingRetirementWindowsCard />
+      </HideableSection>
+      <HideableSection id="tax-nv-bescheinigung" title="NV-Bescheinigung (§ 44a Abs. 2 EStG)">
+        <NvBescheinigungCard />
       </HideableSection>
     </>
   )
