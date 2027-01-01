@@ -25,14 +25,6 @@ Rules for this file:
 
 ## Priority 4
 
-### Add drift-band vs. calendar rebalancing tax-cost comparison
-
-- **Area:** feature, portfolio, tax, comparison
-- **Rank:** Feature model. Total 18/40 (use 5, tax 4, harmony 5, safety 4). Effort M. Estimate.
-- **Code location:** `src/domain/rebalancing-band-comparison.ts`, `src/features/comparison/`
-- **Goal:** Compare annual calendar rebalancing against relative drift-band rebalancing (e.g. 5%/25% rule) and measure deterministic Abgeltungsteuer realization drag in a hideable card.
-- **Acceptance test:** Unit tests verify trade triggers, realized gains tax, and net portfolio value for both strategies; component tests verify hiding.
-
 ### Split oversized test files to meet Codacy NLOC limits
 
 - **Area:** tech-debt, tests, refactoring
