@@ -200,16 +200,17 @@ describe('Milestone Tracker Utility', () => {
     })
 
     it('should calculate estimated year to complete', () => {
+      const currentYear = new Date().getFullYear()
       const data = createMultiYearSimulationData({
-        2024: 50000,
-        2025: 75000,
-        2026: 100000,
-        2027: 125000,
+        [currentYear - 1]: 50000,
+        [currentYear]: 75000,
+        [currentYear + 1]: 100000,
+        [currentYear + 2]: 125000,
       })
 
       const progress = calculateMilestoneProgress(testMilestone, 50000, data)
 
-      expect(progress.estimatedYearToComplete).toBe(2026)
+      expect(progress.estimatedYearToComplete).toBe(currentYear + 1)
       expect(progress.yearsRemaining).toBeGreaterThanOrEqual(0)
     })
 
