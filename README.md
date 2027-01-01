@@ -230,6 +230,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Thesaurierend vs. Ausschüttend (§ 18 InvStG)** - 10–40-Jahres-Vergleich von Vorabpauschale (Basiszins) vs. Ausschüttungsbesteuerung inkl. Sparer-Pauschbetrag (`src/domain/etf-distribution-comparison.ts`, `src/features/comparison/EtfDistributionComparisonCard.tsx`)
 - **Historische Entnahme-Startjahre (Rollierende Fenster)** - Deterministische 20–35-Jahres-Überlebensrate und Endvermögen über alle historischen Startjahre (`src/domain/rolling-retirement-windows.ts`, `src/features/withdrawal/RollingRetirementWindowsCard.tsx`)
 - **NV-Bescheinigung & Quellensteuer-Befreiung (§ 44a Abs. 2 EStG)** - Anspruchsprüfung (Grundfreibetrag + Sparer-Pauschbetrag + Sonderausgaben-Pauschbetrag) und vermiedener Steuerabzug (`src/domain/nv-bescheinigung.ts`, `src/features/tax/NvBescheinigungCard.tsx`)
+- **Elternzeit-Sparpause & Aufholraten-Rechner** - Endkapitallücke nach 6–36 Monaten Sparpause und exakte Aufhol-Sparrate (`src/domain/parental-leave-catchup.ts`, `src/features/savings-plan/ParentalLeaveCatchupCard.tsx`)
 - **Bundle-Optimierung** - Lazy-Splitting & `manualChunks` ohne Chunks über 600 kB (`vite.config.ts`)
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)
