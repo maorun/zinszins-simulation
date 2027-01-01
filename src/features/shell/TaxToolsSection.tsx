@@ -12,6 +12,7 @@ import { CashflowRebalancingCard, EtfTrackingDifferenceCard, SellingStrategyCard
 import { SequenceRiskAnalysisCard, TailRiskHedgingCard } from '~/features/risk'
 import { ReverseCalculatorCard } from '~/features/planning/ReverseCalculatorCard'
 import { ParentalLeaveCatchupCard } from '~/features/savings-plan'
+import { BulletVsAnnuityLoanCard } from '~/features/real-estate'
 import { ProgressionsvorbehaltConfiguration } from '~/features/sonstiges/ProgressionsvorbehaltConfiguration'
 import { ImmobilienSteueroptimierungCard } from '~/features/sonstiges/ImmobilienSteueroptimierungCard'
 import { SozialversicherungsOptimierungCard } from '~/features/sonstiges/SozialversicherungsOptimierungCard'
@@ -118,6 +119,9 @@ function TaxAdvancedPlanningTools() {
       </HideableSection>
       <HideableSection id="comparison-bafoeg-repayment" title="BAföG-Vorzeitige Rückzahlung vs. ETF">
         <BafoegRepaymentCard />
+      </HideableSection>
+      <HideableSection id="real-estate-bullet-vs-annuity" title="Annuitätendarlehen vs. Endfälliges Darlehen + ETF">
+        <BulletVsAnnuityLoanCard />
       </HideableSection>
     </>
   )
