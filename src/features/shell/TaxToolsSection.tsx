@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { HideableSection } from '../../components/ui/hideable-section'
 import { DEFAULT_PROGRESSIONSVORBEHALT_CONFIG, type ProgressionsvorbehaltConfig } from '@domain/progressionsvorbehalt'
 import { useLifePlanning, useTaxConfig } from '~/state'
-import { ChildcareTaxReliefCard, FreibetragStepUpCard, GoldEtcTaxCard, KinderfreibetragCard, NvBescheinigungCard, PreciousMetalsCostCard, SplittingComparisonCard, StiftungDeductionCard, TaxConfiguration, TaxRateBreakdownCard, VorabpauschaleLiquidityCard } from '~/features/tax'
+import { ChildcareTaxReliefCard, ForeignWithholdingDragCard, FreibetragStepUpCard, GoldEtcTaxCard, KinderfreibetragCard, NvBescheinigungCard, PreciousMetalsCostCard, SplittingComparisonCard, StiftungDeductionCard, TaxConfiguration, TaxRateBreakdownCard, VorabpauschaleLiquidityCard } from '~/features/tax'
 import { BridgePhaseCard, RollingRetirementWindowsCard, useWithdrawalConfig } from '~/features/withdrawal'
 import { CareGradeGapCard, FamilyCoInsuranceCard, InsuranceCostOverview, PkvEntlastungCard } from '~/features/insurance'
 import { FlexirenteCard, PensionComparisonTool, PensionDeductionOffsetCard, PensionThreeWayComparisonCard, PensionTopUpCard, RiesterClawbackCard, RuerupVsEtfComparisonCard } from '~/features/pension'
@@ -142,6 +142,9 @@ function TaxEndowmentAndRemainingTools() {
       </HideableSection>
       <HideableSection id="savings-company-car-etf" title="Dienstwagen 1 % vs. 0,25 % E-Auto → ETF">
         <CompanyCarEtfCard />
+      </HideableSection>
+      <HideableSection id="tax-foreign-withholding-drag" title="Ausländische Quellensteuer & Anrechnungs-Drag">
+        <ForeignWithholdingDragCard />
       </HideableSection>
     </>
   )

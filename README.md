@@ -237,6 +237,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Toleranzband- vs. Kalender-Rebalancing** - Vergleich von jährlichem vs. 5%/25%-Toleranzband-Rebalancing inkl. Abgeltungsteuer-Abfluss (`src/domain/rebalancing-band-comparison.ts`, `src/features/comparison/RebalancingBandComparisonCard.tsx`)
 - **Stiftungs-Vermögensstock-Planer (§ 10b Abs. 1a EStG)** - 10-Jahres-Verteilung von Zustiftungen (1 Mio. € / 2 Mio. € Höchstbetrag) inklusive Einkommensteuerersparnis (`src/domain/stiftung-deduction.ts`, `src/features/tax/StiftungDeductionCard.tsx`)
 - **Dienstwagen 1 % vs. 0,25 % E-Auto → ETF-Sparplan** - Monatliche Netto-Ersparnis beim Wechsel zum E-Dienstwagen (§ 6 Abs. 1 Nr. 4 EStG) als ETF-Sparplan (`src/domain/company-car-etf.ts`, `src/features/savings-plan/CompanyCarEtfCard.tsx`)
+- **Ausländische Quellensteuer & Anrechnungs-Drag (§ 32d Abs. 5 EStG)** - Anrechnung bis 15 % auf deutsche Abgeltungsteuer und Erstattungs-Drag für Auslandsdividenden (`src/domain/foreign-withholding-drag.ts`, `src/features/tax/ForeignWithholdingDragCard.tsx`)
 - **Bundle-Optimierung** - Lazy-Splitting & `manualChunks` ohne Chunks über 600 kB (`vite.config.ts`)
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)
