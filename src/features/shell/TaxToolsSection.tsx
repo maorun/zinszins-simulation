@@ -7,7 +7,7 @@ import { BridgePhaseCard, useWithdrawalConfig } from '~/features/withdrawal'
 import { CareGradeGapCard, FamilyCoInsuranceCard, InsuranceCostOverview, PkvEntlastungCard } from '~/features/insurance'
 import { FlexirenteCard, PensionComparisonTool, PensionDeductionOffsetCard, PensionThreeWayComparisonCard, PensionTopUpCard, RiesterClawbackCard, RuerupVsEtfComparisonCard } from '~/features/pension'
 import { FinancialEducationQuiz } from '~/features/education'
-import { AccountTypeComparisonCard, BavBreakevenCard, FeeComparisonCard, LumpSumVsDcaCard, RebalancingComparisonCard, RiesterExitComparisonCard } from '~/features/comparison'
+import { AccountTypeComparisonCard, BavBreakevenCard, EtfDistributionComparisonCard, FeeComparisonCard, LumpSumVsDcaCard, RebalancingComparisonCard, RiesterExitComparisonCard } from '~/features/comparison'
 import { CashflowRebalancingCard, EtfTrackingDifferenceCard, SellingStrategyCard } from '~/features/return-config'
 import { SequenceRiskAnalysisCard, TailRiskHedgingCard } from '~/features/risk'
 import { ReverseCalculatorCard } from '~/features/planning/ReverseCalculatorCard'
@@ -94,6 +94,9 @@ function TaxRetirementAndInsuranceTools() {
       </HideableSection>
       <HideableSection id="insurance-care-grade-gap" title="Pflegegrad 1–5 Pflegelücken-Rechner">
         <CareGradeGapCard />
+      </HideableSection>
+      <HideableSection id="comparison-etf-distribution" title="Thesaurierend vs. Ausschüttend (Vorabpauschale)">
+        <EtfDistributionComparisonCard />
       </HideableSection>
     </>
   )

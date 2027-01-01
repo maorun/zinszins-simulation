@@ -25,14 +25,6 @@ Rules for this file:
 
 ## Priority 3
 
-### Add distributing vs. accumulating ETF Vorabpauschale comparison
-
-- **Area:** feature, tax, comparison, savings-plan
-- **Rank:** Feature model. Total 22/40 (use 7, tax 6, harmony 5, safety 4). Effort M. Estimate.
-- **Code location:** `src/domain/etf-distribution-comparison.ts`, `src/features/comparison/`
-- **Goal:** Compare an accumulating ETF (Vorabpauschale under § 18 InvStG) against a distributing ETF (annual dividend taxation and reinvestment) over 10–40 years in a hideable `HideableSection` card.
-- **Acceptance test:** Unit tests verify Sparer-Pauschbetrag usage, Basiszins Vorabpauschale, and final net wealth for both variants; component tests verify hiding.
-
 ### Add rolling-window retirement start-year sensitivity table
 
 - **Area:** feature, withdrawal, risk, ui
