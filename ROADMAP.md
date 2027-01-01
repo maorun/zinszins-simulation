@@ -25,14 +25,6 @@ Rules for this file:
 
 ## Priority 4
 
-### Add NV-Bescheinigung eligibility and withholding-avoidance simulator
-
-- **Area:** feature, tax, withdrawal, ui
-- **Rank:** Feature model. Total 20/40 (use 5, tax 6, harmony 4, safety 5). Effort S. Estimate.
-- **Code location:** `src/domain/nv-bescheinigung.ts`, `src/features/tax/`
-- **Goal:** Check deterministic eligibility for a German Nichtveranlagungs-Bescheinigung (§ 44a Abs. 2 EStG) when total income stays below Grundfreibetrag + Sparer-Pauschbetrag + Sonderausgaben-Pauschbetrag in a hideable card.
-- **Acceptance test:** Unit tests verify eligibility thresholds for single and married retirees and avoided withholding tax; component tests verify hiding.
-
 ### Add parental-leave savings-pause and catch-up rate calculator
 
 - **Area:** feature, savings-plan, planning, ui

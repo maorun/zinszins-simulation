@@ -229,6 +229,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Pflegegrad 1–5 Pflegelücken-Rechner (SGB XI)** - Gesetzliche Pflegekassen-Leistungen (ambulant & stationär) vs. Pflegekosten und monatliche Depot-Entnahme (`src/domain/care-grade-gap.ts`, `src/features/insurance/CareGradeGapCard.tsx`)
 - **Thesaurierend vs. Ausschüttend (§ 18 InvStG)** - 10–40-Jahres-Vergleich von Vorabpauschale (Basiszins) vs. Ausschüttungsbesteuerung inkl. Sparer-Pauschbetrag (`src/domain/etf-distribution-comparison.ts`, `src/features/comparison/EtfDistributionComparisonCard.tsx`)
 - **Historische Entnahme-Startjahre (Rollierende Fenster)** - Deterministische 20–35-Jahres-Überlebensrate und Endvermögen über alle historischen Startjahre (`src/domain/rolling-retirement-windows.ts`, `src/features/withdrawal/RollingRetirementWindowsCard.tsx`)
+- **NV-Bescheinigung & Quellensteuer-Befreiung (§ 44a Abs. 2 EStG)** - Anspruchsprüfung (Grundfreibetrag + Sparer-Pauschbetrag + Sonderausgaben-Pauschbetrag) und vermiedener Steuerabzug (`src/domain/nv-bescheinigung.ts`, `src/features/tax/NvBescheinigungCard.tsx`)
 - **Bundle-Optimierung** - Lazy-Splitting & `manualChunks` ohne Chunks über 600 kB (`vite.config.ts`)
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)
