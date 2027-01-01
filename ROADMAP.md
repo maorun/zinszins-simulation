@@ -23,16 +23,6 @@ Rules for this file:
 
 ## Priority 2
 
-## Priority 3
-
-### Add rolling-window retirement start-year sensitivity table
-
-- **Area:** feature, withdrawal, risk, ui
-- **Rank:** Feature model. Total 21/40 (use 6, tax 2, harmony 6, safety 7). Effort M. Estimate.
-- **Code location:** `src/domain/rolling-retirement-windows.ts`, `src/features/withdrawal/`
-- **Goal:** Compute deterministic portfolio survival and ending wealth across rolling 20- to 35-year historical return windows in `src/domain/historical-data.ts` and display them in a hideable card.
-- **Acceptance test:** Unit tests verify rolling window counts, worst/median/best ending wealth, and depletion years; component tests verify hiding.
-
 ## Priority 4
 
 ### Add NV-Bescheinigung eligibility and withholding-avoidance simulator

@@ -228,6 +228,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Riester: Fortführen vs. Beitragsfrei vs. Kündigung (§ 93 EStG)** - 5–30-Jahres-Nettovergleich zwischen Vertragsfortführung, Beitragsfreistellung und förderschädlicher Kündigung mit ETF-Neuanlage (`src/domain/riester-exit-comparison.ts`, `src/features/comparison/RiesterExitComparisonCard.tsx`)
 - **Pflegegrad 1–5 Pflegelücken-Rechner (SGB XI)** - Gesetzliche Pflegekassen-Leistungen (ambulant & stationär) vs. Pflegekosten und monatliche Depot-Entnahme (`src/domain/care-grade-gap.ts`, `src/features/insurance/CareGradeGapCard.tsx`)
 - **Thesaurierend vs. Ausschüttend (§ 18 InvStG)** - 10–40-Jahres-Vergleich von Vorabpauschale (Basiszins) vs. Ausschüttungsbesteuerung inkl. Sparer-Pauschbetrag (`src/domain/etf-distribution-comparison.ts`, `src/features/comparison/EtfDistributionComparisonCard.tsx`)
+- **Historische Entnahme-Startjahre (Rollierende Fenster)** - Deterministische 20–35-Jahres-Überlebensrate und Endvermögen über alle historischen Startjahre (`src/domain/rolling-retirement-windows.ts`, `src/features/withdrawal/RollingRetirementWindowsCard.tsx`)
 - **Bundle-Optimierung** - Lazy-Splitting & `manualChunks` ohne Chunks über 600 kB (`vite.config.ts`)
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)
