@@ -11,7 +11,7 @@ import { AccountTypeComparisonCard, BafoegRepaymentCard, BavBreakevenCard, EtfDi
 import { CashflowRebalancingCard, EtfTrackingDifferenceCard, SellingStrategyCard } from '~/features/return-config'
 import { SequenceRiskAnalysisCard, TailRiskHedgingCard } from '~/features/risk'
 import { ReverseCalculatorCard } from '~/features/planning/ReverseCalculatorCard'
-import { ParentalLeaveCatchupCard } from '~/features/savings-plan'
+import { CompanyCarEtfCard, ParentalLeaveCatchupCard } from '~/features/savings-plan'
 import { BulletVsAnnuityLoanCard } from '~/features/real-estate'
 import { ProgressionsvorbehaltConfiguration } from '~/features/sonstiges/ProgressionsvorbehaltConfiguration'
 import { ImmobilienSteueroptimierungCard } from '~/features/sonstiges/ImmobilienSteueroptimierungCard'
@@ -129,8 +129,19 @@ function TaxAdvancedPlanningTools() {
       <HideableSection id="comparison-rebalancing-band" title="Toleranzband- vs. Kalender-Rebalancing">
         <RebalancingBandComparisonCard />
       </HideableSection>
+      <TaxEndowmentAndRemainingTools />
+    </>
+  )
+}
+
+function TaxEndowmentAndRemainingTools() {
+  return (
+    <>
       <HideableSection id="tax-stiftung-deduction" title="Stiftungs-Vermögensstock-Planer (§ 10b Abs. 1a EStG)">
         <StiftungDeductionCard />
+      </HideableSection>
+      <HideableSection id="savings-company-car-etf" title="Dienstwagen 1 % vs. 0,25 % E-Auto → ETF">
+        <CompanyCarEtfCard />
       </HideableSection>
     </>
   )

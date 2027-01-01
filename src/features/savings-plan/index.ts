@@ -4,3 +4,4 @@ export { default as SavingsPhaseMonteCarloAnalysis } from './SavingsPhaseMonteCa
 export { SavingsRateKPI } from './SavingsRateKPI'
 export { WohnungsbaupraemieCard } from './WohnungsbaupraemieCard'
 export { ParentalLeaveCatchupCard } from './ParentalLeaveCatchupCard'
+export { CompanyCarEtfCard } from './CompanyCarEtfCard'

@@ -27,14 +27,6 @@ Rules for this file:
 
 ## Priority 5
 
-### Add company-car 1% vs. 0.25% EV net-savings-to-ETF calculator
-
-- **Area:** feature, tax, savings-plan, ui
-- **Rank:** Feature model. Total 15/40 (use 4, tax 4, harmony 3, safety 4). Effort S. Estimate.
-- **Code location:** `src/domain/company-car-etf.ts`, `src/features/savings-plan/`
-- **Goal:** Calculate monthly net-salary savings from switching a 1% combustion company car to a 0.25% electric company car (§ 6 Abs. 1 Nr. 4 EStG) and compound the savings into an ETF in a hideable card.
-- **Acceptance test:** Unit tests verify taxable benefit difference, net pay delta, and compounded ETF balance; component tests verify hiding.
-
 ### Add foreign dividend withholding-tax credit & reclaim drag calculator
 
 - **Area:** feature, tax, calculation, ui
