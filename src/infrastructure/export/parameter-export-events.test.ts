@@ -13,7 +13,7 @@ Object.assign(navigator, {
 })
 
 
-function createEventsMockContext(): SimulationStoreState {
+function createEventsMockStateFields() {
   return {
     rendite: 5.0,
     steuerlast: 26.375,
@@ -34,6 +34,16 @@ function createEventsMockContext(): SimulationStoreState {
     lifeExpectancyTable: 'german_2020_22' as const,
     customLifeExpectancy: undefined,
     withdrawalConfig: null,
+    sparplanElemente: [],
+    simulationData: {},
+    isLoading: false,
+    withdrawalResults: null,
+  }
+}
+
+function createEventsMockContext(): SimulationStoreState {
+  return {
+    ...createEventsMockStateFields(),
     setRendite: vi.fn(),
     setSteuerlast: vi.fn(),
     setTeilfreistellungsquote: vi.fn(),
@@ -57,10 +67,6 @@ function createEventsMockContext(): SimulationStoreState {
     loadSavedConfiguration: vi.fn(),
     resetToDefaults: vi.fn(),
     setWithdrawalConfig: vi.fn(),
-    sparplanElemente: [],
-    simulationData: {},
-    isLoading: false,
-    withdrawalResults: null,
     setEndOfLife: vi.fn(),
     setLifeExpectancyTable: vi.fn(),
     setCustomLifeExpectancy: vi.fn(),
