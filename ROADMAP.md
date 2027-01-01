@@ -25,14 +25,6 @@ Rules for this file:
 
 ## Priority 4
 
-### Add BAföG early-repayment discount vs. ETF investment comparison
-
-- **Area:** feature, comparison, savings-plan, ui
-- **Rank:** Feature model. Total 19/40 (use 5, tax 3, harmony 5, safety 6). Effort S. Estimate.
-- **Code location:** `src/domain/bafoeg-repayment.ts`, `src/features/comparison/`
-- **Goal:** Compare paying off BAföG debt early with the statutory lump-sum discount (§ 18 Abs. 10 BAföG) against keeping installments and investing the lump sum in an ETF in a hideable card.
-- **Acceptance test:** Unit tests verify discounted payoff amount, after-tax ETF return, and net advantage; component tests verify rendering and hiding.
-
 ### Add annuity loan vs. bullet loan with ETF repayment comparison
 
 - **Area:** feature, real-estate, comparison, tax
