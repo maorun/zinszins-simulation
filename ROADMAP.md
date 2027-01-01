@@ -25,14 +25,6 @@ Rules for this file:
 
 ## Priority 4
 
-### Add annuity loan vs. bullet loan with ETF repayment comparison
-
-- **Area:** feature, real-estate, comparison, tax
-- **Rank:** Feature model. Total 19/40 (use 5, tax 4, harmony 5, safety 5). Effort M. Estimate.
-- **Code location:** `src/domain/bullet-vs-annuity-loan.ts`, `src/features/real-estate/`
-- **Goal:** Compare a standard German Annuitätendarlehen against an interest-only loan paired with an ETF repayment plan (Tilgungsaussetzung), including Abgeltungsteuer on ETF gains, in a hideable card.
-- **Acceptance test:** Unit tests verify remaining debt, after-tax ETF balance, and net wealth difference; component tests verify rendering and hiding.
-
 ### Add precious-metals spread and storage-fee drag calculator
 
 - **Area:** feature, tax, calculation, ui
