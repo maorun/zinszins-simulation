@@ -25,14 +25,6 @@ Rules for this file:
 
 ## Priority 4
 
-### Add precious-metals spread and storage-fee drag calculator
-
-- **Area:** feature, tax, calculation, ui
-- **Rank:** Feature model. Total 18/40 (use 4, tax 4, harmony 5, safety 5). Effort S. Estimate.
-- **Code location:** `src/domain/precious-metals-cost.ts`, `src/features/tax/`
-- **Goal:** Extend physical gold and silver comparisons with bid/ask spread, annual custody/storage fees, and 19% VAT on silver vs. VAT-exempt investment gold (§ 25c UStG) in a hideable card.
-- **Acceptance test:** Unit tests verify net return after spread, storage fees, VAT, and 1-year § 23 EStG holding period; component tests verify hiding.
-
 ### Add drift-band vs. calendar rebalancing tax-cost comparison
 
 - **Area:** feature, portfolio, tax, comparison
