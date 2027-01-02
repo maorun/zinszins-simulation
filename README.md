@@ -239,6 +239,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Dienstwagen 1 % vs. 0,25 % E-Auto → ETF-Sparplan** - Monatliche Netto-Ersparnis beim Wechsel zum E-Dienstwagen (§ 6 Abs. 1 Nr. 4 EStG) als ETF-Sparplan (`src/domain/company-car-etf.ts`, `src/features/savings-plan/CompanyCarEtfCard.tsx`)
 - **Ausländische Quellensteuer & Anrechnungs-Drag (§ 32d Abs. 5 EStG)** - Anrechnung bis 15 % auf deutsche Abgeltungsteuer und Erstattungs-Drag für Auslandsdividenden (`src/domain/foreign-withholding-drag.ts`, `src/features/tax/ForeignWithholdingDragCard.tsx`)
 - **Kirchensteuer-Kappung nach Bundesland** - Berechnung des Kappungssatzes (2,75 %–4,0 % zvE nach Bundesland vs. unbegrenzt in Bayern) für einkommensstarke Jahre (`src/domain/kirchensteuer-kappung.ts`, `src/features/tax/KirchensteuerKappungCard.tsx`)
+- **Versionierte JSON-Schema-Validierung** - Validierung importierter und exportierter JSON-Parameterdateien mit deutschen Feldfehlermeldungen (`src/infrastructure/export/parameter-schema.ts`)
 - **Bundle-Optimierung** - Lazy-Splitting & `manualChunks` ohne Chunks über 600 kB (`vite.config.ts`)
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)
