@@ -27,14 +27,6 @@ Rules for this file:
 
 ## Priority 5
 
-### Add versioned JSON Schema validation for parameter import/export
-
-- **Area:** tech-debt, export, tests
-- **Rank:** Maintenance model. Total 13/40 (reach 4, safety 5, speed 2, unblocks 2). Effort S. Estimate.
-- **Code location:** `src/infrastructure/export/parameter-schema.ts`, `src/infrastructure/export/parameter-export.ts`
-- **Goal:** Add a versioned schema validator for exported and imported JSON parameter files that returns clear German field-level validation errors on malformed imports.
-- **Acceptance test:** Unit tests verify valid exports pass validation and malformed or unknown-version imports return descriptive error messages.
-
 ## Rules for ranking
 
 Rate each entry with one of two models. Each model has four criteria. Each criterion has a value from 0 to 10. The total score is the sum, with a maximum of 40.

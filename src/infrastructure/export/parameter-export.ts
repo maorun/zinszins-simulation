@@ -5,6 +5,7 @@ import type { SavedConfiguration } from '~/infrastructure/storage/config-storage
 import type { SpecialEventData, Sparplan } from '@domain/types/sparplan'
 import { logError } from '~/utils/logger'
 import { describeGrundfreibetrag } from './grundfreibetrag-text'
+import { formatValidationErrors, validateParameterExport } from './parameter-schema'
 
 export const PARAMETER_EXPORT_VERSION = 1
 
@@ -30,43 +31,12 @@ export function parseParameterImport(json: string): SavedConfiguration {
     throw new Error('Die Datei enthält kein gültiges JSON.')
   }
 
-  const candidate =
-    typeof data === 'object' && data !== null && 'configuration' in data
-      ? (data as { configuration: unknown }).configuration
-      : data
-
-  if (!isConfiguration(candidate)) {
-    throw new Error('Die Datei enthält keine gültige Simulation-Konfiguration.')
+  const result = validateParameterExport(data)
+  if (!result.valid) {
+    throw new Error(formatValidationErrors(result.errors))
   }
 
-  return candidate
-}
-
-function isConfiguration(value: unknown): value is SavedConfiguration {
-  if (typeof value !== 'object' || value === null) return false
-  const config = value as Partial<SavedConfiguration>
-  return hasRequiredConfigurationValues(config)
-}
-
-function hasRequiredConfigurationValues(config: Partial<SavedConfiguration>): boolean {
-  const checks = [
-    isFiniteNumber(config.rendite),
-    isFiniteNumber(config.steuerlast),
-    isFiniteNumber(config.teilfreistellungsquote),
-    isValidYearRange(config.startEnd),
-    Array.isArray(config.sparplan),
-    typeof config.simulationAnnual === 'string',
-    typeof config.returnMode === 'string',
-  ]
-  return checks.every(Boolean)
-}
-
-function isFiniteNumber(value: unknown): value is number {
-  return typeof value === 'number' && Number.isFinite(value)
-}
-
-function isValidYearRange(value: unknown): value is [number, number] {
-  return Array.isArray(value) && value.length === 2 && value.every(isFiniteNumber)
+  return result.configuration
 }
 
 /**
