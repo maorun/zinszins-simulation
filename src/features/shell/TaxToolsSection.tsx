@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { HideableSection } from '../../components/ui/hideable-section'
 import { DEFAULT_PROGRESSIONSVORBEHALT_CONFIG, type ProgressionsvorbehaltConfig } from '@domain/progressionsvorbehalt'
 import { useLifePlanning, useTaxConfig } from '~/state'
-import { ChildcareTaxReliefCard, ForeignWithholdingDragCard, FreibetragStepUpCard, GoldEtcTaxCard, KinderfreibetragCard, NvBescheinigungCard, PreciousMetalsCostCard, SplittingComparisonCard, StiftungDeductionCard, TaxConfiguration, TaxRateBreakdownCard, VorabpauschaleLiquidityCard } from '~/features/tax'
+import { ChildcareTaxReliefCard, ForeignWithholdingDragCard, FreibetragStepUpCard, GoldEtcTaxCard, KinderfreibetragCard, KirchensteuerKappungCard, NvBescheinigungCard, PreciousMetalsCostCard, SplittingComparisonCard, StiftungDeductionCard, TaxConfiguration, TaxRateBreakdownCard, VorabpauschaleLiquidityCard } from '~/features/tax'
 import { BridgePhaseCard, RollingRetirementWindowsCard, useWithdrawalConfig } from '~/features/withdrawal'
 import { CareGradeGapCard, FamilyCoInsuranceCard, InsuranceCostOverview, PkvEntlastungCard } from '~/features/insurance'
 import { FlexirenteCard, PensionComparisonTool, PensionDeductionOffsetCard, PensionThreeWayComparisonCard, PensionTopUpCard, RiesterClawbackCard, RuerupVsEtfComparisonCard } from '~/features/pension'
@@ -145,6 +145,9 @@ function TaxEndowmentAndRemainingTools() {
       </HideableSection>
       <HideableSection id="tax-foreign-withholding-drag" title="Ausländische Quellensteuer & Anrechnungs-Drag">
         <ForeignWithholdingDragCard />
+      </HideableSection>
+      <HideableSection id="tax-kirchensteuer-kappung" title="Kirchensteuer-Kappung nach Bundesland">
+        <KirchensteuerKappungCard />
       </HideableSection>
     </>
   )

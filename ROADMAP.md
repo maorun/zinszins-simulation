@@ -27,14 +27,6 @@ Rules for this file:
 
 ## Priority 5
 
-### Add federal-state Kirchensteuer capping (Kappung) calculator
-
-- **Area:** feature, tax, calculation, ui
-- **Rank:** Feature model. Total 14/40 (use 3, tax 5, harmony 3, safety 3). Effort S. Estimate.
-- **Code location:** `src/domain/kirchensteuer-kappung.ts`, `src/features/tax/`
-- **Goal:** Calculate German Kirchensteuer capping (Kappungssatz 2.75%–4% of taxable income by federal state) for high-income years such as business sales or large withdrawals in a hideable card.
-- **Acceptance test:** Unit tests verify uncapped vs. capped Kirchensteuer across federal states; component tests verify rendering and hiding.
-
 ### Add versioned JSON Schema validation for parameter import/export
 
 - **Area:** tech-debt, export, tests

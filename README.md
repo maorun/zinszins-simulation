@@ -238,6 +238,7 @@ Vollständige Integration deutscher Steuervorschriften:
 - **Stiftungs-Vermögensstock-Planer (§ 10b Abs. 1a EStG)** - 10-Jahres-Verteilung von Zustiftungen (1 Mio. € / 2 Mio. € Höchstbetrag) inklusive Einkommensteuerersparnis (`src/domain/stiftung-deduction.ts`, `src/features/tax/StiftungDeductionCard.tsx`)
 - **Dienstwagen 1 % vs. 0,25 % E-Auto → ETF-Sparplan** - Monatliche Netto-Ersparnis beim Wechsel zum E-Dienstwagen (§ 6 Abs. 1 Nr. 4 EStG) als ETF-Sparplan (`src/domain/company-car-etf.ts`, `src/features/savings-plan/CompanyCarEtfCard.tsx`)
 - **Ausländische Quellensteuer & Anrechnungs-Drag (§ 32d Abs. 5 EStG)** - Anrechnung bis 15 % auf deutsche Abgeltungsteuer und Erstattungs-Drag für Auslandsdividenden (`src/domain/foreign-withholding-drag.ts`, `src/features/tax/ForeignWithholdingDragCard.tsx`)
+- **Kirchensteuer-Kappung nach Bundesland** - Berechnung des Kappungssatzes (2,75 %–4,0 % zvE nach Bundesland vs. unbegrenzt in Bayern) für einkommensstarke Jahre (`src/domain/kirchensteuer-kappung.ts`, `src/features/tax/KirchensteuerKappungCard.tsx`)
 - **Bundle-Optimierung** - Lazy-Splitting & `manualChunks` ohne Chunks über 600 kB (`vite.config.ts`)
 
 ### 🎯 Auszahlungsphase (Entnahmeplanung)
